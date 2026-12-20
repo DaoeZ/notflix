@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Naudota paskutinį kartą</string>
+    <string name="settings_appearance_amoled_black">AMOLED juoda</string>
+    <string name="settings_appearance_amoled_description">Naudoti visiškai juodą foną OLED ekranams.</string>
 </resources>

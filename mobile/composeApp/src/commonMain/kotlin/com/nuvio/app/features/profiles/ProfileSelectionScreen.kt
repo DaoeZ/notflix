@@ -333,6 +333,7 @@ private fun ProfileAvatarCard(
     onClick: () -> Unit,
 ) {
     val isKids = com.notflix.mobile.age.rememberIsKidsProfile(profile.profileIndex)
+    val ageBadge = com.notflix.mobile.age.rememberProfileAgeBadgeLevel(profile.profileIndex)
     val avatarColor = remember(profile.avatarColorHex) {
         parseHexColor(profile.avatarColorHex)
     }
@@ -416,6 +417,8 @@ private fun ProfileAvatarCard(
 
             if (isKids) {
                 com.notflix.mobile.age.NotflixKidsBadge(Modifier.align(Alignment.BottomStart))
+            } else if (ageBadge != null) {
+                com.notflix.mobile.age.NotflixAgeBadge(ageBadge, Modifier.align(Alignment.BottomStart))
             }
 
             if (isEditMode) {

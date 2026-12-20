@@ -770,6 +770,7 @@ fun ActiveProfileMiniAvatar(
     }
 
     val isKids = com.notflix.mobile.age.rememberIsKidsProfile(profile.profileIndex)
+    val ageBadge = com.notflix.mobile.age.rememberProfileAgeBadgeLevel(profile.profileIndex)
     val borderColor = if (selected) {
         tokens.colors.borderSelected
     } else {
@@ -814,6 +815,8 @@ fun ActiveProfileMiniAvatar(
         }
         if (isKids) {
             com.notflix.mobile.age.NotflixKidsBadge(Modifier.align(Alignment.BottomCenter), size = 9)
+        } else if (ageBadge != null) {
+            com.notflix.mobile.age.NotflixAgeBadge(ageBadge, Modifier.align(Alignment.BottomCenter), size = 9)
         }
     }
 }

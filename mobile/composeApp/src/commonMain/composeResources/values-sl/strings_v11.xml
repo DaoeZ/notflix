@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Nazadnje uporabljeno</string>
+    <string name="settings_appearance_amoled_black">AMOLED črna</string>
+    <string name="settings_appearance_amoled_description">Uporabi popolnoma črno ozadje za zaslone OLED.</string>
 </resources>

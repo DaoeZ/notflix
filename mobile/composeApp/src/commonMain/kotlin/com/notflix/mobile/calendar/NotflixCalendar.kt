@@ -9,7 +9,18 @@ import com.nuvio.app.features.addons.httpGetTextWithHeaders
 import com.nuvio.app.features.trakt.TraktAuthRepository
 import com.nuvio.app.features.watchprogress.ContinueWatchingItem
 import com.nuvio.app.features.watchprogress.parseReleaseDateToEpochMs
+import com.nuvio.app.core.time.parseEpisodeReleaseLocalDate
+import com.nuvio.app.features.addons.AddonRepository
+import com.nuvio.app.features.details.MetaDetailsRepository
+import com.nuvio.app.features.library.LibraryRepository
+import com.nuvio.app.features.notifications.isSeriesLibraryType
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -62,7 +73,7 @@ object NotflixCalendar {
         todayIsoDate: String,
         localDay: (Long) -> Long = ::notflixLocalEpochDay,
     ): CalendarResult {
-        val nuvio = nuvioUpcoming.mapNotNull { it.toCalendarEntry(localDay) }
+        val nuvio = mergeEntries(nuvioUpcoming.mapNotNull { it.toCalendarEntry(localDay) }, followedEpisodes(nuvioUpcoming, todayIsoDate))
         if (!TraktAuthRepository.isAuthenticated.value) return CalendarResult(CalendarSource.NUVIO, nuvio)
         return try {
             val headers = TraktAuthRepository.authorizedHeaders() ?: return CalendarResult(CalendarSource.NUVIO, nuvio, traktFailed = true)
@@ -78,7 +89,66 @@ object NotflixCalendar {
             CalendarResult(CalendarSource.NUVIO, nuvio, traktFailed = true)
         }
     }
+
+    /**
+     * Tester 20-12, «calendar still not working»: without Trakt only the next unaired episode of a show in
+     * Continue Watching appeared, so the series saved in My List never did. Now each followed series (My
+     * List and Continue Watching) gives its episodes of the window from its add-on metadata, as the
+     * release notifications already read them.
+     *
+     * shortcut: at most [MAX_FOLLOWED_SERIES] series, one metadata read each (cached by the details
+     * repository); move to a background index if libraries of hundreds of series are slow.
+     */
+    private suspend fun followedEpisodes(nuvioUpcoming: List<ContinueWatchingItem>, todayIsoDate: String): List<CalendarEntry> {
+        val today = epochDayOf(todayIsoDate) ?: return emptyList()
+        LibraryRepository.ensureLoaded()
+        val fromLibrary = LibraryRepository.uiState.value.items
+            .filter { isSeriesLibraryType(it.type) }
+            .map { it.type to it.id }
+        val fromWatching = nuvioUpcoming
+            .map { it.parentMetaType.ifBlank { "series" } to it.parentMetaId }
+            .filter { isSeriesLibraryType(it.first) }
+        val shows = (fromWatching + fromLibrary).filter { it.second.isNotBlank() }
+            .distinctBy { it.second }.take(MAX_FOLLOWED_SERIES)
+        if (shows.isEmpty()) return emptyList()
+        AddonRepository.initialize()
+        withTimeoutOrNull(10_000L) { AddonRepository.awaitManifestsLoaded() }
+        val semaphore = Semaphore(4)
+        return coroutineScope {
+            shows.map { (type, id) ->
+                async {
+                    semaphore.withPermit {
+                        val meta = runCatching { MetaDetailsRepository.fetch(type = type, id = id) }.getOrNull()
+                            ?: return@withPermit emptyList<CalendarEntry>()
+                        meta.videos.mapNotNull { video ->
+                            if (video.season == null && video.episode == null) return@mapNotNull null
+                            if (video.season == 0) return@mapNotNull null
+                            val day = parseEpisodeReleaseLocalDate(video.released)?.let(::epochDayOf) ?: return@mapNotNull null
+                            if (day < today || day >= today + CALENDAR_WINDOW_DAYS) return@mapNotNull null
+                            CalendarEntry(
+                                contentId = id,
+                                seriesName = meta.name.ifBlank { id },
+                                poster = meta.poster,
+                                season = video.season,
+                                episode = video.episode,
+                                episodeTitle = video.title.trim().takeIf { it.isNotEmpty() },
+                                epochDay = day,
+                                airEpochMs = null,
+                                contentType = type,
+                            )
+                        }
+                    }
+                }
+            }.awaitAll().flatten()
+        }
+    }
+
+    private const val MAX_FOLLOWED_SERIES = 60
 }
+
+/** The first list wins on the same episode: it may carry the release time. */
+internal fun mergeEntries(first: List<CalendarEntry>, second: List<CalendarEntry>): List<CalendarEntry> =
+    (first + second).distinctBy { "${it.contentId}|${it.season ?: 0}|${it.episode ?: 0}" }
 
 /** By local day, inside [today, today + days); by time and then by series. */
 fun groupByLocalDay(entries: List<CalendarEntry>, today: Long, days: Int = CALENDAR_WINDOW_DAYS): List<CalendarDay> =

@@ -1333,7 +1333,9 @@ internal fun NotflixPosterRatingBadge(rating: Double, modifier: Modifier = Modif
 
 @Composable
 private fun HeroTitle(item: MetaPreview, tmdbLogo: String?, alignment: Alignment, textAlign: TextAlign, logoHeight: Dp) {
-    val logo = item.logo?.takeIf(String::isNotBlank) ?: tmdbLogo
+    // Promoter 20-12: TMDB's logo first, it is picked in the app language (then English); the add-on's is
+    // usually the English one.
+    val logo = tmdbLogo?.takeIf(String::isNotBlank) ?: item.logo?.takeIf(String::isNotBlank)
     if (logo != null) {
         AsyncImage(
             model = logo,

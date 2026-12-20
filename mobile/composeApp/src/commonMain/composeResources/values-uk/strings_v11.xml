@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Використано минулого разу</string>
+    <string name="settings_appearance_amoled_black">AMOLED чорний</string>
+    <string name="settings_appearance_amoled_description">Використовувати повністю чорне тло для OLED-екранів.</string>
 </resources>

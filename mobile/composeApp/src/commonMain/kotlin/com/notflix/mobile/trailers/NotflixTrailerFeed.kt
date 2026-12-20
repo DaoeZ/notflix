@@ -430,7 +430,7 @@ private fun TrailerPage(
     var fullscreen by remember(item.feedKey) { mutableStateOf(false) }
     val source = (trailer as? FeedTrailer.Ready)?.source
     // The player is released when neither on screen nor next; coming back, a new one has to load again.
-    LaunchedEffect(active, preload) { if (!active && !preload) ready = false }
+    LaunchedEffect(active, preload, fullscreen) { if ((!active && !preload) || fullscreen) ready = false }
     val videoAlpha by animateFloatAsState(if (ready && active) 1f else 0f, label = "feedTrailerAlpha")
     Box(Modifier.fillMaxSize()) {
         AsyncImage(
@@ -459,12 +459,13 @@ private fun TrailerPage(
                 modifier = Modifier.fillMaxSize(),
             )
             // The settled page plays and the next one buffers paused and silent (promoter 01-12: "like TikTok");
-            // at most two decoders, none for pages swiped past.
-            if ((active || preload) && source != null) {
+            // at most two decoders, none for pages swiped past. Released while the full-screen player has the
+            // trailer: a second player on the same YouTube stream could fail and drop the title from the feed.
+            if ((active || preload) && source != null && !fullscreen) {
                 HeroTrailerPlayerSurface(
                     sourceUrl = source.videoUrl,
                     sourceAudioUrl = source.audioUrl,
-                    playWhenReady = active && !fullscreen,
+                    playWhenReady = active,
                     muted = muted || !active,
                     modifier = Modifier.fillMaxSize().alpha(videoAlpha),
                     onReady = { ready = true },

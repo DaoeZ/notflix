@@ -664,6 +664,11 @@ private fun DetailHeader(
                     meta.runtime?.trim()?.takeIf { it.isNotEmpty() }?.let { MetaText(it) }
                 }
                 meta.imdbRating?.trim()?.takeIf { it.isNotEmpty() }?.let { MetaText("IMDb $it") }
+                // Reddit 20-12: country of origin and original language, as codes (first country only, to fit).
+                listOfNotNull(
+                    meta.country?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() },
+                    meta.language?.trim()?.takeIf { it.isNotEmpty() }?.uppercase(),
+                ).takeIf { it.isNotEmpty() }?.let { MetaText(it.joinToString(" · ")) }
             }
             val playButton: @Composable (Modifier) -> Unit = { modifier ->
                 Box(

@@ -36,6 +36,8 @@ internal actual fun PlayerSeekThumbnail(
     url: String,
     headers: Map<String, String>,
     positionMs: Long?,
+    durationMs: Long,
+    playheadMs: Long,
     modifier: Modifier,
 ) {
     val loader = remember(url, headers) { url.takeIf { it.isNotBlank() }?.let { IosSeekThumbnailLoader(it, headers.toMap()) } }

@@ -193,6 +193,17 @@ fun NotflixMainTabs(
         }
     }
     com.nuvio.app.core.ui.PlatformBackHandler(enabled = showTrailers && active) { trailersOpen = false }
+    // Movable like [tabs]: the full-screen trailer turns the phone, the bottom bar becomes the rail, and a
+    // rebuilt feed would reshuffle, close the full-screen player and drop back to portrait (promoter 20-12).
+    val trailerFeed = remember {
+        movableContentOf<Boolean> { playing ->
+            com.notflix.mobile.trailers.NotflixTrailerFeedScreen(
+                onOpenDetails = { NotflixNavigationActions.openPreview?.invoke(it) },
+                playing = playing,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+    }
 
     // [tabs] is movable (rememberNotflixMovableTabs): turning the phone swaps the bottom bar for
     // the side rail, and the tab host travels with its state instead of being rebuilt.
@@ -207,13 +218,7 @@ fun NotflixMainTabs(
             ) {
                 tabs(Modifier.fillMaxSize())
             }
-            if (showTrailers) {
-                com.notflix.mobile.trailers.NotflixTrailerFeedScreen(
-                    onOpenDetails = { NotflixNavigationActions.openPreview?.invoke(it) },
-                    playing = active,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+            if (showTrailers) trailerFeed(active)
             com.notflix.mobile.hidden.NotflixHiddenUndoBar(
                 Modifier
                     .align(Alignment.BottomCenter)

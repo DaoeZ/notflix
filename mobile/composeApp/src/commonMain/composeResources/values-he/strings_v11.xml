@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">שימוש אחרון</string>
+    <string name="settings_appearance_amoled_black">שחור AMOLED</string>
+    <string name="settings_appearance_amoled_description">רקע שחור מלא למסכי OLED.</string>
 </resources>

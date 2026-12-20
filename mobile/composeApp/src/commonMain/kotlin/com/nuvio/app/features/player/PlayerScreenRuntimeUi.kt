@@ -18,6 +18,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -560,12 +564,23 @@ private fun BoxScope.RenderPlaybackOverlays(
     folded: Boolean,
 ) {
     runtime.run {
-        PlayerSeekThumbnail(
-            url = activeSourceUrl,
-            headers = activeSourceHeaders,
-            positionMs = if (isScrubbingTimeline) scrubbingPositionMs else currentGestureFeedback?.previewPositionMs,
-            modifier = Modifier.align(Alignment.Center),
-        )
+        val previewMs = if (isScrubbingTimeline) scrubbingPositionMs else currentGestureFeedback?.previewPositionMs
+        val durationMs = playbackSnapshot.durationMs
+        var overlayOrigin by remember { mutableStateOf(Offset.Zero) }
+        Box(Modifier.matchParentSize().onGloballyPositioned { overlayOrigin = it.positionInRoot() }) {
+            PlayerSeekThumbnail(
+                url = activeSourceUrl,
+                headers = activeSourceHeaders,
+                positionMs = previewMs,
+                durationMs = durationMs,
+                playheadMs = displayedPositionMs,
+                // Above the dragged point of the timeline, as on YouTube (promoter 20-12), not mid-screen.
+                modifier = Modifier.seekPreviewPlacement(
+                    fraction = if (previewMs != null && durationMs > 0L) previewMs.toFloat() / durationMs else 0f,
+                    parentInRoot = overlayOrigin,
+                ),
+            )
+        }
         PlayerPlaybackOverlays(
             playerControlsLocked = playerControlsLocked,
             useLegacyLayout = playerSettingsUiState.useLegacyPlayerLayout,

@@ -257,7 +257,7 @@ private fun NotflixSettingsBody(
                                 "SUBTITLES" -> { current.parts.forEach(::render); link("SUBTITLES_ADVANCED") }
                                 "HOME" -> {
                                     // 1. Visual look
-                                    item("notflix_accent") { NotflixAccentSettings() }
+                                    item("notflix_accent") { androidx.compose.foundation.layout.Column { NotflixAccentSettings() } }
                                     item { NotflixPosterSettings() }
                                     item("notflix_intro") { NotflixIntroSettings() }
                                     item("notflix_custom_poster") {

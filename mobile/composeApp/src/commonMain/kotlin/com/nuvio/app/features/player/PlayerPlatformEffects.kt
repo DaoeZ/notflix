@@ -73,11 +73,16 @@ fun rememberPlayerGestureController(restoreBrightness: Boolean): PlayerGestureCo
 @Composable
 internal expect fun rememberPlatformPlayerGestureController(): PlayerGestureController?
 
-/** W1: frame of the stream at [positionMs] while the user scrubs; null hides it. Android only, no-op on iOS. */
+/**
+ * W1: frame of the stream at [positionMs] while the user scrubs; null hides it. [durationMs] and [playheadMs]
+ * let the platform prepare frames ahead while the title plays, so scrubbing shows one at once.
+ */
 @Composable
 internal expect fun PlayerSeekThumbnail(
     url: String,
     headers: Map<String, String>,
     positionMs: Long?,
+    durationMs: Long,
+    playheadMs: Long,
     modifier: androidx.compose.ui.Modifier,
 )

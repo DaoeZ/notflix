@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Senast använd</string>
+    <string name="settings_appearance_amoled_black">AMOLED-svart</string>
+    <string name="settings_appearance_amoled_description">Använd helsvart bakgrund för OLED-skärmar.</string>
 </resources>

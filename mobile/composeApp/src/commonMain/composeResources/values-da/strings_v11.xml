@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Senest brugt</string>
+    <string name="settings_appearance_amoled_black">AMOLED-sort</string>
+    <string name="settings_appearance_amoled_description">Brug helt sort baggrund på OLED-skærme.</string>
 </resources>

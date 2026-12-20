@@ -42,6 +42,28 @@ internal fun rememberIsKidsProfile(profileId: Int): Boolean {
     return androidx.compose.runtime.remember(profileId, revision) { isKidsProfile(NotflixAgeLimit.limit(profileId)) }
 }
 
+/** The profile's age limit when it is not Kids or unlimited (X): the one shown as a badge on its avatar. */
+@Composable
+internal fun rememberProfileAgeBadgeLevel(profileId: Int): AgeLevel? {
+    if (!isNotflixAppearance) return null
+    val revision by NotflixAgeLimit.revision.collectAsStateWithLifecycle()
+    return androidx.compose.runtime.remember(profileId, revision) {
+        NotflixAgeLimit.limit(profileId)?.takeIf { it != AgeLevel.TP && it != AgeLevel.X }
+    }
+}
+
+/** "+12", "+14"… in the Kids badge's style (promoter 20-12: limited profiles show their limit like Kids). */
+@Composable
+internal fun NotflixAgeBadge(level: AgeLevel, modifier: Modifier = Modifier, size: Int = 15) {
+    Text(
+        stringResource(level.labelRes),
+        modifier.background(NotflixColors.Background, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 2.dp),
+        color = NotflixColors.Text,
+        fontFamily = NotflixBrandFont,
+        fontSize = size.sp,
+    )
+}
+
 @Composable
 internal fun NotflixKidsBadge(modifier: Modifier = Modifier, size: Int = 15) {
     Row(

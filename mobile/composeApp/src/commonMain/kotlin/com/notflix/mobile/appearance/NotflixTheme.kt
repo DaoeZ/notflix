@@ -269,10 +269,11 @@ fun NotflixAppearanceTheme(
     val typeScale = remember(body, brand) { notflixTypeScale(body, brand) }
     remember { NotflixAccent.ensureLoaded() }
     val accent = NotflixAccent.selected
-    val palette = remember(accent) { NotflixPalette }
-    val colorScheme = remember(accent) { NotflixColorScheme }
-    val tokens = remember(accent) {
-        defaultNuvioThemeTokens(palette, amoled = false, colorScheme = colorScheme).let {
+    val amoled = NotflixAccent.amoled
+    val palette = remember(accent, amoled) { NotflixPalette }
+    val colorScheme = remember(accent, amoled) { NotflixColorScheme }
+    val tokens = remember(accent, amoled) {
+        defaultNuvioThemeTokens(palette, amoled = amoled, colorScheme = colorScheme).let {
             // Square profile pictures with soft corners, as in the approved mockup (Nuvio's are round).
             it.copy(shapes = it.shapes.copy(avatar = androidx.compose.foundation.shape.CircleShape))
         }

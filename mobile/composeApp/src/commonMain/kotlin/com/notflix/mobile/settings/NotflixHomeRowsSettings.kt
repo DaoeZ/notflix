@@ -7,6 +7,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notflix.mobile.home.NotflixHomeRowsPreference
 import com.nuvio.app.features.settings.SettingsSwitchRow
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.settings_appearance_amoled_black
+import nuvio.composeapp.generated.resources.settings_appearance_amoled_description
 import nuvio.composeapp.generated.resources.extras_accent_blue
 import nuvio.composeapp.generated.resources.extras_accent_green
 import nuvio.composeapp.generated.resources.extras_accent_orange
@@ -53,6 +55,13 @@ internal fun NotflixAccentSettings() {
             )
         }
     }
+    SettingsSwitchRow(
+        title = stringResource(Res.string.settings_appearance_amoled_black),
+        description = stringResource(Res.string.settings_appearance_amoled_description),
+        checked = com.notflix.mobile.appearance.NotflixAccent.amoled,
+        isTablet = false,
+        onCheckedChange = { com.notflix.mobile.appearance.NotflixAccent.setAmoled(it) },
+    )
 }
 
 /** Home → show the Top 10 rows, and the « · add-on» suffix of catalog rows (per profile). */
