@@ -36,7 +36,7 @@ class NotflixAgeRatingScaleTest {
         assertEquals(AgeLevel.A7, level("TV-Y7"))
         assertEquals(AgeLevel.A7, level("TV-Y7-FV"))
         assertEquals(AgeLevel.A7, level("TV-PG"))
-        assertEquals(AgeLevel.A12, level("TV-14"))
+        assertEquals(AgeLevel.A14, level("TV-14"))
         assertEquals(AgeLevel.A16, level("TV-MA"))
     }
 
@@ -60,7 +60,7 @@ class NotflixAgeRatingScaleTest {
         assertEquals(AgeLevel.A12, level("10"))
         assertEquals(AgeLevel.A16, level("16"))
         assertEquals(AgeLevel.TP, level("T"))
-        assertEquals(AgeLevel.A16, level("VM14"))
+        assertEquals(AgeLevel.A14, level("VM14"))
         assertEquals(AgeLevel.A18, level("VM18"))
         assertEquals(AgeLevel.TP, level("L"))
         assertEquals(AgeLevel.TP, level("AL"))
@@ -77,7 +77,9 @@ class NotflixAgeRatingScaleTest {
         assertEquals(AgeLevel.A7, level("7"))
         assertEquals(AgeLevel.A12, level("8"))
         assertEquals(AgeLevel.A12, level("12"))
-        assertEquals(AgeLevel.A16, level("13"))
+        assertEquals(AgeLevel.A14, level("13"))
+        assertEquals(AgeLevel.A14, level("14"))
+        assertEquals(AgeLevel.A16, level("15"))
         assertEquals(AgeLevel.A16, level("16"))
         assertEquals(AgeLevel.A18, level("17"))
         assertEquals(AgeLevel.A18, level("18"))

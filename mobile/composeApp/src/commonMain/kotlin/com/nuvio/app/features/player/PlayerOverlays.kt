@@ -75,6 +75,8 @@ internal data class GestureFeedbackState(
     val secondaryMessageArgs: List<Any> = emptyList(),
     val secondaryMessageColor: Color? = null,
     val level: Float? = null,
+    /** W1: scrub position of a horizontal seek gesture, for the seek thumbnail. */
+    val previewPositionMs: Long? = null,
 )
 
 

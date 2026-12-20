@@ -85,7 +85,7 @@ internal fun buildSubtitleLanguageItems(
     ).distinct()
     val preferredKeys = preferredOrder.toSet()
     val visibleEntries = counts.entries.filter { entry ->
-        !showOnlyPreferredLanguages || entry.key in preferredKeys || entry.key == selectedLanguageKey
+        !showOnlyPreferredLanguages || preferredKeys.isEmpty() || entry.key in preferredKeys || entry.key == selectedLanguageKey
     }
     val sortedEntries = visibleEntries.sortedWith(
         compareBy<Map.Entry<String, Int>>(

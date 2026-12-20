@@ -107,7 +107,9 @@ internal object NotflixSettingsSync {
                     if (!enabled || owner() != current) return@collect
                     val local = NotflixSettingsLocal.export(current.profile)
                     val pendingAgeLimit = NotflixAgeLimit.hasPendingSync(current.profile)
-                    val next = remote?.let { reconcileSettings(it, base, local, epochMs(), pendingAgeLimit) }
+                    val keepRemote = if (com.notflix.mobile.streams.NotflixStreamPriorityRepository.syncEnabled(current.profile))
+                        emptySet() else streamPriorityKeys
+                    val next = remote?.let { reconcileSettings(it, base, local, epochMs(), pendingAgeLimit, keepRemote) }
                         ?: settingsEnvelope(local)
                     currentCoroutineContext().ensureActive()
                     if (!enabled || owner() != current) return@collect

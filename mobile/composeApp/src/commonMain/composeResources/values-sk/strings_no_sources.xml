@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Zatiaľ žiadne zdroje</string>
+    <string name="no_sources_body">Notflix nemá vlastné filmy ani seriály. Ak ich chcete prehrať, pridajte doplnky so zdrojmi (trvá to asi 5 minút) a potom sa týmto účtom Nuvio prihláste v Nastavenia › Profil a účet.</string>
+    <string name="no_sources_guide">Otvoriť návod krok za krokom</string>
+    <string name="no_sources_ok">Rozumiem</string>
+</resources>

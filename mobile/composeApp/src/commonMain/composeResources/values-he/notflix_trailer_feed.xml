@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">מושתק</string>
     <string name="notflix_floating_nav_bar_title">סרגל ניווט צף</string>
     <string name="notflix_floating_nav_bar_desc">סרגל זכוכית שקוף וצף בתחתית המסך, בסגנון Netflix</string>
+    <string name="notflix_trailers_search">חיפוש טריילרים</string>
+    <string name="notflix_trailers_fullscreen">מסך מלא</string>
 </resources>

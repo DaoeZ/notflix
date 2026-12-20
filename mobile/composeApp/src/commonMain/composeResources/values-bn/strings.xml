@@ -552,7 +552,7 @@
     <string name="settings_advanced_section_diagnostics">ডায়াগনস্টিকস</string>
     <string name="settings_advanced_section_cache">ক্যাশে</string>
     <string name="settings_advanced_remember_last_profile">শেষ প্রোফাইল মনে রাখুন</string>
-    <string name="settings_advanced_remember_last_profile_description">স্টার্টআপে সর্বশেষ নির্বাচিত প্রোফাইল মনে রাখবেন</string>
+    <string name="settings_advanced_remember_last_profile_description">চালু করার সময় সর্বশেষ নির্বাচিত প্রোফাইল খোলে। লক করা প্রোফাইল তবুও তার PIN চাইবে।</string>
     <string name="settings_advanced_sentry_reports">সেন্ট্রি ক্র্যাশ রিপোর্ট</string>
     <string name="settings_advanced_sentry_reports_subtitle">সেফ কনটেক্সটসহ ক্র্যাশ এবং ANR রিপোর্ট পাঠান। ডিফল্টভাবে চালু।</string>
     <string name="sentry_enable_dialog_title">ক্র্যাশ রিপোর্ট চালু করবেন?</string>

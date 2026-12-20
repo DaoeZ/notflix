@@ -591,11 +591,9 @@ fun inferForcedSubtitleTrack(
     val normalizedLanguage = normalizeLanguageCode(language)
     if (normalizedLanguage == SubtitleLanguageOption.FORCED) return true
 
-    val text = listOfNotNull(label, language, trackId)
-        .joinToString(" ")
-        .lowercase()
-
-    if ("forced" in text) return true
+    val fields = listOfNotNull(label, language, trackId)
+    if (fields.any(::hasForcedSubtitleHint)) return true
+    val text = fields.joinToString(" ").lowercase()
     return text.contains("songs") && text.contains("sign")
 }
 

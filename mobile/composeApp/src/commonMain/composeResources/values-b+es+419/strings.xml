@@ -333,7 +333,7 @@
     <string name="compose_settings_root_trakt_description">Abrir pantalla de conexión con Trakt</string>
     <string name="compose_settings_root_tracking_description">Conecta servicios de seguimiento y elige cuál usará Notflix para tu Biblioteca y Continuar viendo.</string>
     <string name="settings_advanced_remember_last_profile">Recordar último perfil</string>
-    <string name="settings_advanced_remember_last_profile_description">Recordar el último perfil seleccionado al iniciar</string>
+    <string name="settings_advanced_remember_last_profile_description">Abre el último perfil seleccionado al iniciar. Un perfil bloqueado sigue pidiendo su PIN.</string>
     <string name="settings_advanced_sentry_reports_subtitle">Enviar reportes de fallos y ANR con contexto seguro. Activado de forma predeterminada.</string>
     <string name="sentry_enable_dialog_title">¿Activar reportes de fallos?</string>
     <string name="sentry_enable_dialog_subtitle">Los reportes de fallos ayudan a identificar errores específicos del dispositivo sin pedirte que reproduzcas el problema con registros ADB.</string>

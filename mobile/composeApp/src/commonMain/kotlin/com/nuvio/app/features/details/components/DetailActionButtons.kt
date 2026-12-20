@@ -117,11 +117,11 @@ fun DetailActionButtons(
                     modifier = Modifier
                         .fillMaxWidth()
                         .combinedClickable(
-                            enabled = playEnabled,
+                            // U3: an unavailable Play stays tappable and explains why.
                             onClick = {
-                                onPlayClick()
+                                if (playEnabled) onPlayClick() else com.nuvio.app.features.streams.NoSourcesHelp.show()
                             },
-                            onLongClick = onPlayLongClick,
+                            onLongClick = onPlayLongClick?.takeIf { playEnabled },
                             role = Role.Button,
                         )
                         .height(buttonHeight),

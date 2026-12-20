@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Источников пока нет</string>
+    <string name="no_sources_body">В Notflix нет собственных фильмов и сериалов. Чтобы их смотреть, добавьте дополнения с источниками (это займёт около 5 минут), а затем войдите с этим аккаунтом Nuvio в Настройки › Профиль и аккаунт.</string>
+    <string name="no_sources_guide">Открыть пошаговое руководство</string>
+    <string name="no_sources_ok">Понятно</string>
+</resources>

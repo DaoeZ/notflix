@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in tagline (same text as the TV app) -->
+    <string name="notflix_auth_tagline">সব স্ক্রিনে আপনার লাইব্রেরি ও অগ্রগতি সিঙ্ক করতে সাইন ইন করুন।</string>
+</resources>

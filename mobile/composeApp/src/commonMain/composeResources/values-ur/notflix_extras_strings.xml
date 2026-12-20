@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">اندرونی اسٹوریج</string>
     <string name="extras_download_location_sd">SD کارڈ</string>
     <string name="extras_download_location_free">%1$s خالی</string>
+    <string name="extras_smart_downloads_addons">خودکار ڈاؤن لوڈز کے لیے ایڈ آنز</string>
+    <string name="extras_smart_downloads_addons_all">تمام</string>
+    <string name="extras_bug_report_title">خرابی کی اطلاع دیں</string>
+    <string name="extras_bug_report_desc">آپ کے آلے اور ورژن کے ساتھ r/NotflixTV میں ایک پوسٹ کھولتا ہے</string>
+    <string name="extras_bug_report_post_body">کیا ہوا:\n\n\nدوبارہ کیسے کریں:\n\n\n---\n%1$s</string>
 </resources>

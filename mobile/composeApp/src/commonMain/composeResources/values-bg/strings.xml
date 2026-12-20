@@ -593,7 +593,7 @@
     <string name="settings_advanced_section_diagnostics">ДИАГНОСТИКА</string>
     <string name="settings_advanced_section_cache">КЕШ</string>
     <string name="settings_advanced_remember_last_profile">Запомни последния профил</string>
-    <string name="settings_advanced_remember_last_profile_description">Запомни последно избрания профил при стартиране</string>
+    <string name="settings_advanced_remember_last_profile_description">Отваря последния избран профил при стартиране. Заключен профил пак иска своя ПИН.</string>
     <string name="settings_advanced_sentry_reports">Sentry доклади за сривове</string>
     <string name="settings_advanced_sentry_reports_subtitle">Изпращай доклади за сривове и ANR със защитен контекст. Включено по подразбиране.</string>
     <string name="sentry_enable_dialog_title">Включване на докладите за сривове?</string>

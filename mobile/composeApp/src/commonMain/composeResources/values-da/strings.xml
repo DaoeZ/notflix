@@ -251,7 +251,7 @@
     <string name="compose_settings_root_integrations_description">Administrer tilgængelige integrationer</string>
     <string name="compose_settings_root_trakt_description">Åbn Trakt-forbindelsesskærm</string>
     <string name="settings_advanced_remember_last_profile">Husk seneste profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Husk senest valgte profil ved opstart</string>
+    <string name="settings_advanced_remember_last_profile_description">Åbn den senest valgte profil ved opstart. En låst profil beder stadig om sin pinkode.</string>
     <string name="sentry_sent_title">Sendt</string>
     <string name="settings_advanced_clear_cw_cache">Ryd cache for fortsæt med at se</string>
     <string name="settings_advanced_clear_cw_cache_done">Cache ryddet</string>

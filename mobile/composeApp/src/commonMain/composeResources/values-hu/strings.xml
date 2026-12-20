@@ -1383,7 +1383,7 @@
     <string name="settings_advanced_section_startup">INDÍTÁS</string>
     <string name="settings_advanced_section_cache">GYORSÍTÓTÁR</string>
     <string name="settings_advanced_remember_last_profile">Utolsó profil megjegyzése</string>
-    <string name="settings_advanced_remember_last_profile_description">Az utoljára kiválasztott profil megjegyzése indításkor</string>
+    <string name="settings_advanced_remember_last_profile_description">Indításkor a legutóbb kiválasztott profilt nyitja meg. A zárolt profil továbbra is kéri a PIN-kódját.</string>
     <string name="settings_advanced_clear_cw_cache">„Nézés folytatása” gyorsítótár törlése</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">A gyorsítótárazott „Nézés folytatása” adatok eltávolítása és a lejátszási folyamat frissítése</string>
     <string name="settings_advanced_clear_cw_cache_done">Gyorsítótár törölve</string>

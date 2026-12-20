@@ -74,17 +74,16 @@ object TmdbMetadataService {
     private val entityBrowseCache = SyncedBoundedMap<String, TmdbEntityBrowseData>(64)
     private val entityHeaderCache = SyncedBoundedMap<String, TmdbEntityHeader>(64)
     private val entityRailCache = SyncedBoundedMap<String, List<MetaPreview>>(128)
-    private data class Top10CacheEntry(
-        val items: List<MetaPreview>,
-        val fetchedAt: TimeMark,
-    )
-    private val top10Cache = SyncedBoundedMap<String, Top10CacheEntry>(24)
+    private val top10Cache = RankingCache<MetaPreview>()
     internal data class LocalizedArtwork(
         val backdrop: String?,
         val poster: String?,
         val localizedOrNeutralPoster: String?,
         val rating: Double?,
         val includesRating: Boolean,
+        /** A poster with no title printed on it, for the Notflix hero that writes its own title. */
+        val textlessPoster: String? = null,
+        val logo: String? = null,
     )
     private data class ArtworkKey(val id: String, val mediaType: String, val language: String)
     private data class ArtworkCacheEntry(
@@ -167,7 +166,8 @@ object TmdbMetadataService {
     private suspend fun loadArtwork(key: ArtworkKey, includeRating: Boolean): LocalizedArtwork? {
         val tmdbId = TmdbService.ensureTmdbIdForArtwork(key.id, key.mediaType) ?: return null
         val endpoint = "${key.mediaType}/$tmdbId"
-        val query = mapOf("include_image_language" to tmdbImageLanguages(key.language))
+        // "xx" is TMDB's "no language" tag, used by some textless posters next to null.
+        val query = mapOf("include_image_language" to tmdbImageLanguages(key.language) + ",xx")
         val details = if (includeRating) {
             fetch<TmdbArtworkDetails>(
                 endpoint = endpoint,
@@ -185,6 +185,8 @@ object TmdbMetadataService {
             localizedOrNeutralPoster = buildImageUrl(images.posters.selectLocalizedOrNeutralPoster(key.language), "w500"),
             rating = details?.takeIf { it.voteCount > 0 }?.voteAverage?.takeIf { it in 0.1..10.0 },
             includesRating = includeRating,
+            textlessPoster = buildImageUrl(images.posters.selectTextlessPoster(), "w780"),
+            logo = buildImageUrl(images.logos.selectBestLocalizedImagePath(key.language), "w500"),
         )
     }
 
@@ -614,8 +616,6 @@ object TmdbMetadataService {
         }
         val cacheKey = "${mediaType.value}:$region:$normalizedLang:$kidsOnly"
         return top10Cache[cacheKey]
-            ?.takeIf { it.fetchedAt.elapsedNow() < kotlin.time.Duration.parse("60m") }
-            ?.items
     }
 
     suspend fun fetchTop10ByCountry(
@@ -637,12 +637,12 @@ object TmdbMetadataService {
             else -> rawNormalized
         }
         val cacheKey = "${mediaType.value}:$region:$normalizedLang:$kidsOnly"
-        top10Cache[cacheKey]?.let { entry ->
-            if (entry.fetchedAt.elapsedNow() < kotlin.time.Duration.parse("60m")) {
-                return@withContext entry.items
-            }
-        }
+        top10Cache.load(cacheKey) { loadTop10(mediaType, region, normalizedLang, kidsOnly) }
+    }
 
+    private suspend fun loadTop10(
+        mediaType: TmdbEntityMediaType, region: String, normalizedLang: String, kidsOnly: Boolean
+    ): List<MetaPreview> {
         val rankedMapped = if (!kidsOnly) {
             val rankedIds = NotflixTop10Ranker.fetchRankedTmdbIds(
                 mediaType = mediaType,
@@ -761,10 +761,7 @@ object TmdbMetadataService {
                 }
                 .take(10)
         }
-        if (mapped.isNotEmpty()) {
-            top10Cache[cacheKey] = Top10CacheEntry(items = mapped, fetchedAt = TimeSource.Monotonic.markNow())
-        }
-        mapped
+        return mapped
     }
 
     /** Notflix trailer feed: what is trending this week, movies and series taking turns, in [language]. */
@@ -804,8 +801,35 @@ object TmdbMetadataService {
             .distinctBy { "${it.type}:${it.id}" }
     }
 
-    /** YouTube address of the best trailer of one TMDB title in [language]; null when it has none. */
-    suspend fun fetchFeedTrailerUrl(id: String, type: String, language: String): String? = withContext(Dispatchers.Default) {
+    /** Trailers tab search (M1): movies and series matching [query], taking turns, most popular first. */
+    suspend fun searchFeedPreviews(query: String, language: String): List<MetaPreview> = withContext(Dispatchers.Default) {
+        if (query.isBlank() || TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
+        val lang = normalizeTmdbLanguage(language.ifBlank { TmdbSettingsRepository.snapshot().language })
+        val lists = coroutineScope {
+            listOf(TmdbEntityMediaType.MOVIE to "search/movie", TmdbEntityMediaType.TV to "search/tv").map { (mediaType, endpoint) ->
+                async {
+                    fetch<TmdbDiscoverResponse>(endpoint = endpoint, query = mapOf("language" to lang, "query" to query.trim()))
+                        ?.results.orEmpty()
+                        .filter { it.id > 0 }
+                        .mapNotNull { mapEntityDiscoverResult(it, mediaType, lang, emptyMap()) }
+                }
+            }.awaitAll()
+        }
+        (0 until (lists.maxOfOrNull { it.size } ?: 0))
+            .flatMap { index -> lists.mapNotNull { it.getOrNull(index) } }
+            .distinctBy { "${it.type}:${it.id}" }
+    }
+
+    /**
+     * YouTube address of the best trailer of one TMDB title in [language]; null when it has none.
+     * With [anyLanguageFallback] (a title the user searched for) a trailer in another language is used when there is none in [language].
+     */
+    suspend fun fetchFeedTrailerUrl(
+        id: String,
+        type: String,
+        language: String,
+        anyLanguageFallback: Boolean = false,
+    ): String? = withContext(Dispatchers.Default) {
         val tmdbId = id.removePrefix("tmdb:").toIntOrNull() ?: return@withContext null
         val media = if (type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)) "tv" else "movie"
         // Only trailers in the app language, any country (es finds Spain's and Latin America's); titles without
@@ -813,6 +837,7 @@ object TmdbMetadataService {
         val lang = normalizeTmdbLanguage(language.ifBlank { TmdbSettingsRepository.snapshot().language }).substringBefore('-')
         val videos = fetchTmdbVideos("$media/$tmdbId/videos", lang)
             .filter { it.iso6391.equals(lang, ignoreCase = true) }
+            .ifEmpty { if (anyLanguageFallback && lang != "en") fetchTmdbVideos("$media/$tmdbId/videos", "en") else emptyList() }
         com.nuvio.app.features.details.selectHeroTrailer(
             videos.map { it.toMetaTrailer(seasonNumber = null, displayName = it.name) },
         )?.youtubePlaybackUrl()
@@ -820,7 +845,7 @@ object TmdbMetadataService {
 
     private data class LocalizedBrief(val title: String?, val overview: String?)
     private val localizedBriefLock = SynchronizedObject()
-    private val localizedBriefCache = mutableMapOf<String, LocalizedBrief>()
+    private val localizedBriefCache = linkedMapOf<String, LocalizedBrief>()
 
     /**
      * Localizes My List titles and descriptions (which Trakt returns in English) into the active app language
@@ -867,8 +892,9 @@ object TmdbMetadataService {
                             overview = dto.overview?.takeIf { it.isNotBlank() },
                         ).also { result ->
                             synchronized(localizedBriefLock) {
-                                if (localizedBriefCache.size > 400) localizedBriefCache.clear()
+                                localizedBriefCache.remove(cacheKey)
                                 localizedBriefCache[cacheKey] = result
+                                if (localizedBriefCache.size > 400) localizedBriefCache.remove(localizedBriefCache.keys.first())
                             }
                         }
                     }

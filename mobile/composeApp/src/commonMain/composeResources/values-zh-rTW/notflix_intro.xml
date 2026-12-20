@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">啟動時播放片頭</string>
+    <string name="notflix_intro_sound">片頭音效</string>
+    <string name="notflix_intro_skip">略過片頭</string>
+</resources>

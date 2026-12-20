@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Hapësira e brendshme</string>
     <string name="extras_download_location_sd">Karta SD</string>
     <string name="extras_download_location_free">%1$s të lira</string>
+    <string name="extras_smart_downloads_addons">Shtojcat për shkarkimet automatike</string>
+    <string name="extras_smart_downloads_addons_all">Të gjitha</string>
+    <string name="extras_bug_report_title">Raporto një gabim</string>
+    <string name="extras_bug_report_desc">Hap një postim në r/NotflixTV me pajisjen dhe versionin të plotësuara</string>
+    <string name="extras_bug_report_post_body">Çfarë ndodhi:\n\n\nSi përsëritet:\n\n\n---\n%1$s</string>
 </resources>

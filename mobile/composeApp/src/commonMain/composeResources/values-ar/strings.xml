@@ -556,7 +556,7 @@
     <string name="settings_advanced_section_diagnostics">التشخيصات</string>
     <string name="settings_advanced_section_cache">ذاكرة التخزين المؤقت</string>
     <string name="settings_advanced_remember_last_profile">تذكر آخر مستخدم</string>
-    <string name="settings_advanced_remember_last_profile_description">تذكر آخر ملف مستخدم تم اختياره عند بدء التشغيل</string>
+    <string name="settings_advanced_remember_last_profile_description">افتح آخر ملف شخصي محدد عند البدء. الملف الشخصي المقفل يطلب رمز PIN الخاص به.</string>
     <string name="settings_advanced_sentry_reports">تقارير الأعطال عبر Sentry</string>
     <string name="settings_advanced_sentry_reports_subtitle">إرسال تقارير الأعطال وANR مع سياق آمن. مفعّل افتراضيًا.</string>
     <string name="sentry_enable_dialog_title">تفعيل تقارير الأعطال؟</string>

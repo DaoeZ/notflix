@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Pas encore de sources</string>
+    <string name="no_sources_body">Notflix ne contient ni films ni séries. Pour les lire, ajoute des add-ons de sources (environ 5 minutes), puis connecte-toi avec ce compte Nuvio dans Paramètres › Profil et compte.</string>
+    <string name="no_sources_guide">Ouvrir le guide pas à pas</string>
+    <string name="no_sources_ok">Compris</string>
+</resources>

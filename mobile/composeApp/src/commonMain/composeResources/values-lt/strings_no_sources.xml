@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Šaltinių dar nėra</string>
+    <string name="no_sources_body">Notflix neturi savų filmų ar serialų. Kad galėtumėte juos žiūrėti, pridėkite šaltinių priedų (užtrunka apie 5 minutes), tada prisijunkite ta Nuvio paskyra skiltyje Nustatymai › Profilis ir paskyra.</string>
+    <string name="no_sources_guide">Atidaryti žingsnis po žingsnio vadovą</string>
+    <string name="no_sources_ok">Supratau</string>
+</resources>

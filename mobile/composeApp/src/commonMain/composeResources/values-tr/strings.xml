@@ -471,7 +471,7 @@
     <string name="settings_advanced_section_diagnostics">TANILAMA</string>
     <string name="settings_advanced_section_cache">ÖNBELLEK</string>
     <string name="settings_advanced_remember_last_profile">Son Profili Hatırla</string>
-    <string name="settings_advanced_remember_last_profile_description">Başlangıçta son seçilen profili hatırla</string>
+    <string name="settings_advanced_remember_last_profile_description">Başlangıçta son seçilen profili açar. Kilitli bir profil yine de PIN kodunu ister.</string>
     <string name="settings_advanced_sentry_reports">Sentry Hata Raporları</string>
     <string name="settings_advanced_sentry_reports_subtitle">Çökme ve ANR raporlarını güvenli bağlamla gönderin. Varsayılan olarak açıktır.</string>
     <string name="sentry_enable_dialog_title">Hata raporları açılsın mı?</string>

@@ -546,7 +546,7 @@
     <string name="settings_advanced_section_diagnostics">ДИАГНОСТИКА</string>
     <string name="settings_advanced_section_cache">КЭШ</string>
     <string name="settings_advanced_remember_last_profile">Запомнить последний профиль</string>
-    <string name="settings_advanced_remember_last_profile_description">Запоминать последний выбранный профиль при запуске</string>
+    <string name="settings_advanced_remember_last_profile_description">Открывает последний выбранный профиль при запуске. Заблокированный профиль всё равно запросит PIN-код.</string>
     <string name="settings_advanced_sentry_reports">Sentry Отчеты о сбоях</string>
     <string name="settings_advanced_sentry_reports_subtitle">Отправляйте отчеты о сбоях и ANR в безопасном контексте. Включено по умолчанию.</string>
     <string name="sentry_enable_dialog_title">Включить отчеты о сбоях?</string>

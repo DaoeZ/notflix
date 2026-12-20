@@ -956,7 +956,7 @@
     <string name="compose_settings_root_trakt_description">פתיחת מסך החיבור ל-Trakt</string>
     <string name="compose_settings_root_tracking_description">יש לחבר ספקי מעקב ולבחור איזה מהם מפעיל את הספרייה והמשך הצפייה שלך.</string>
     <string name="settings_advanced_remember_last_profile">זכירת הפרופיל האחרון</string>
-    <string name="settings_advanced_remember_last_profile_description">זכירת הפרופיל האחרון שנבחר</string>
+    <string name="settings_advanced_remember_last_profile_description">פותח את הפרופיל האחרון שנבחר בהפעלה. פרופיל נעול עדיין יבקש את קוד ה-PIN שלו.</string>
     <string name="settings_advanced_sentry_reports_subtitle">שליחת דוחות קריסה ו-ANR עם הקשר בטוח. מופעל כברירת מחדל.</string>
     <string name="sentry_enable_dialog_title">להפעיל דוחות קריסה?</string>
     <string name="sentry_enable_dialog_subtitle">דוחות קריסה מסייעים לזהות תקלות ספציפיות למכשיר בלי לבקש ממך לשחזר את הבעיה עם לוגים של ADB.</string>

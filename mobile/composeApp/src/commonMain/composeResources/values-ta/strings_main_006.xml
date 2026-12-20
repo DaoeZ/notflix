@@ -57,7 +57,7 @@
     <string name="settings_advanced_section_diagnostics">கண்டறிதல்</string>
     <string name="settings_advanced_section_cache">தற்காலிக சேமிப்பு</string>
     <string name="settings_advanced_remember_last_profile">கடைசி சுயவிவரத்தை நினைவில் கொள்</string>
-    <string name="settings_advanced_remember_last_profile_description">தொடக்கத்தில் கடைசியாகத் தேர்ந்தெடுத்த சுயவிவரத்தை நினைவில் கொள்</string>
+    <string name="settings_advanced_remember_last_profile_description">தொடங்கும்போது கடைசியாகத் தேர்ந்தெடுத்த சுயவிவரத்தைத் திறக்கும். பூட்டிய சுயவிவரம் அதன் PIN-ஐக் கேட்கும்.</string>
     <string name="settings_advanced_sentry_reports">Sentry செயலிழப்பு அறிக்கைகள்</string>
     <string name="settings_advanced_sentry_reports_subtitle">பாதுகாப்பான சூழல் விவரங்களுடன் செயலிழப்பு மற்றும் ANR அறிக்கைகளை அனுப்பு. இயல்பாக இயக்கப்பட்டுள்ளது.</string>
     <string name="sentry_enable_dialog_title">செயலிழப்பு அறிக்கைகளை இயக்கவா?</string>

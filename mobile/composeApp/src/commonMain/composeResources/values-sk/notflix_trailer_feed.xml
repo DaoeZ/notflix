@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Stlmené</string>
     <string name="notflix_floating_nav_bar_title">Plávajúca navigačná lišta</string>
     <string name="notflix_floating_nav_bar_desc">Priesvitná plávajúca sklenená lišta dole v štýle Netflixu</string>
+    <string name="notflix_trailers_search">Hľadať trailery</string>
+    <string name="notflix_trailers_fullscreen">Celá obrazovka</string>
 </resources>

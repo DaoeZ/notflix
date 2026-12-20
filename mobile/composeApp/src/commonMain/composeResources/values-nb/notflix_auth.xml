@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in tagline (same text as the TV app) -->
+    <string name="notflix_auth_tagline">Logg inn for å synkronisere biblioteket og fremgangen din på alle skjermer.</string>
+</resources>

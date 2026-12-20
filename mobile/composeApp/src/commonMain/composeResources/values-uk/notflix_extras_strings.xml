@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Внутрішня пам'ять</string>
     <string name="extras_download_location_sd">SD-карта</string>
     <string name="extras_download_location_free">Вільно: %1$s</string>
+    <string name="extras_smart_downloads_addons">Доповнення для автоматичних завантажень</string>
+    <string name="extras_smart_downloads_addons_all">Усі</string>
+    <string name="extras_bug_report_title">Повідомити про помилку</string>
+    <string name="extras_bug_report_desc">Відкриває допис у r/NotflixTV з уже вказаними пристроєм і версією</string>
+    <string name="extras_bug_report_post_body">Що сталося:\n\n\nЯк повторити:\n\n\n---\n%1$s</string>
 </resources>

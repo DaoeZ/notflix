@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">உள் சேமிப்பகம்</string>
     <string name="extras_download_location_sd">SD கார்டு</string>
     <string name="extras_download_location_free">%1$s காலி</string>
+    <string name="extras_smart_downloads_addons">தானியங்கி பதிவிறக்கங்களுக்கான செருகுநிரல்கள்</string>
+    <string name="extras_smart_downloads_addons_all">அனைத்தும்</string>
+    <string name="extras_bug_report_title">பிழையைப் புகாரளி</string>
+    <string name="extras_bug_report_desc">உங்கள் சாதனமும் பதிப்பும் நிரப்பப்பட்டு r/NotflixTV-ல் ஒரு இடுகையைத் திறக்கும்</string>
+    <string name="extras_bug_report_post_body">என்ன நடந்தது:\n\n\nமீண்டும் நிகழ்த்துவது எப்படி:\n\n\n---\n%1$s</string>
 </resources>

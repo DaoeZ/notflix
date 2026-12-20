@@ -298,8 +298,9 @@ internal fun subtitleTrackMatchesSelectedAudioLanguage(
 }
 
 internal fun addonSubtitleIsForced(subtitle: AddonSubtitle): Boolean {
-    return listOfNotNull(subtitle.id, subtitle.url, subtitle.addonName)
-        .any { value -> value.contains("forced", ignoreCase = true) }
+    return listOfNotNull(
+        subtitle.id, subtitle.url, subtitle.addonName, subtitle.label, subtitle.title, subtitle.display
+    ).any(::hasForcedSubtitleHint)
 }
 
 internal fun addonSubtitleMatchesLanguage(subtitle: AddonSubtitle, target: String): Boolean {
@@ -447,7 +448,8 @@ internal fun filterAddonSubtitlesForSettings(
     if (!shouldFilter) return subtitles
 
     val targets = preferredSubtitleTargetsForSettings(settings)
-    if (targets.isEmpty()) return emptyList()
+    // Reddit (LazzyEviil): no preferred language chosen means nothing to filter by, so show everything.
+    if (targets.isEmpty()) return subtitles
 
     return subtitles.filter { subtitle ->
         targets.any { target ->

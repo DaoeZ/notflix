@@ -103,6 +103,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -209,4 +210,6 @@
     <string name="notflix_kids_folder_family_series">Сімейні серіали</string>
     <string name="notflix_postplay_watch_credits">Дивитися титри</string>
     <string name="notflix_no_stream_addons_title">Жодне з ваших доповнень не надає відео</string>
+    <string name="notflix_sync_stream_priority">Синхронізувати пріоритет з іншими пристроями</string>
+    <string name="notflix_sync_stream_priority_sub">Вимк.: цей пристрій зберігає власний пріоритет доповнень і якості</string>
 </resources>

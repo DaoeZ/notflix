@@ -1314,7 +1314,7 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="settings_advanced_clear_cw_cache_done">Cache tømt</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Fjern bufrede Fortsett å se-data og oppdater seerfremgang</string>
     <string name="settings_advanced_remember_last_profile">Husk siste profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Husk sist valgte profil ved oppstart</string>
+    <string name="settings_advanced_remember_last_profile_description">Åpner den sist valgte profilen ved oppstart. En låst profil ber fortsatt om PIN-koden sin.</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_section_diagnostics">DIAGNOSTIKK</string>
     <string name="settings_advanced_section_startup">OPPSTART</string>

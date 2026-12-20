@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">முடக்கப்பட்டது</string>
     <string name="notflix_floating_nav_bar_title">மிதக்கும் வழிசெலுத்தல் பட்டி</string>
     <string name="notflix_floating_nav_bar_desc">கீழே Netflix பாணியிலான ஒளிபுகும் மிதக்கும் கண்ணாடிப் பட்டி</string>
+    <string name="notflix_trailers_search">டிரெய்லர்களைத் தேடு</string>
+    <string name="notflix_trailers_fullscreen">முழுத்திரை</string>
 </resources>

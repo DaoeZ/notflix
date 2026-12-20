@@ -101,6 +101,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -207,4 +208,6 @@
     <string name="notflix_kids_folder_family_series">خاندانی سیریز</string>
     <string name="notflix_postplay_watch_credits">کریڈٹس دیکھیں</string>
     <string name="notflix_no_stream_addons_title">آپ کا کوئی بھی ایڈ آن ویڈیوز فراہم نہیں کرتا</string>
+    <string name="notflix_sync_stream_priority">دوسرے آلات کے ساتھ ترجیح ہم آہنگ کریں</string>
+    <string name="notflix_sync_stream_priority_sub">بند: یہ آلہ اپنی ایڈ آن اور کوالٹی کی ترجیح رکھتا ہے</string>
 </resources>

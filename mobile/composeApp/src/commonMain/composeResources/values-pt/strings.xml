@@ -466,7 +466,7 @@
     <string name="settings_advanced_section_startup">ARRANQUE</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_remember_last_profile">Lembrar último perfil</string>
-    <string name="settings_advanced_remember_last_profile_description">Lembra o último perfil selecionado ao iniciar.</string>
+    <string name="settings_advanced_remember_last_profile_description">Abre o último perfil selecionado ao iniciar. Um perfil bloqueado continua a pedir o seu PIN.</string>
     <string name="settings_advanced_clear_cw_cache">Limpar cache do Continuar a Ver</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Remove os dados em cache do Continuar a Ver e atualiza o progresso de visualização.</string>
     <string name="settings_advanced_clear_cw_cache_done">Cache limpa</string>

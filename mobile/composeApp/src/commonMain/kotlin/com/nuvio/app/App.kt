@@ -46,6 +46,7 @@ fun App(
     appGateController: AppGateController? = null,
 ) {
     AppEnvironment {
+      androidx.compose.foundation.layout.Box {
         AppGate(
             initialTab = initialTab,
             initialRoute = initialRoute,
@@ -66,6 +67,9 @@ fun App(
             nativeProfileSwitcherController = nativeProfileSwitcherController,
             appGateController = appGateController,
         )
+        // Notflix: startup intro on top of everything, once per app start (Settings › Home).
+        com.notflix.mobile.appearance.NotflixIntroOverlay()
+      }
     }
 }
 

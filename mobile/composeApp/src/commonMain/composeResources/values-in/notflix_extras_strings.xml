@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Penyimpanan internal</string>
     <string name="extras_download_location_sd">Kartu SD</string>
     <string name="extras_download_location_free">%1$s tersisa</string>
+    <string name="extras_smart_downloads_addons">Add-on untuk unduhan otomatis</string>
+    <string name="extras_smart_downloads_addons_all">Semua</string>
+    <string name="extras_bug_report_title">Laporkan bug</string>
+    <string name="extras_bug_report_desc">Membuka postingan di r/NotflixTV dengan perangkat dan versimu sudah terisi</string>
+    <string name="extras_bug_report_post_body">Apa yang terjadi:\n\n\nCara mengulanginya:\n\n\n---\n%1$s</string>
 </resources>

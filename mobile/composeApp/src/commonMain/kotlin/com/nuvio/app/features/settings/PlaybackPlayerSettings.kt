@@ -5,6 +5,9 @@ package com.nuvio.app.features.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.nuvio.app.core.ui.DialogButton
 import com.nuvio.app.core.ui.DialogButtons
 import com.nuvio.app.core.ui.DialogOption
@@ -37,7 +40,7 @@ internal fun PlaybackPlayerSettings(
     var showExternalPlayerDialog by com.notflix.mobile.settings.rememberNotflixSettingFlag()
     var showExternalPlayerAppDialog by com.notflix.mobile.settings.rememberNotflixSettingFlag()
     var showPlaybackEngineDialog by com.notflix.mobile.settings.rememberNotflixSettingFlag()
-    val availableExternalPlayers = ExternalPlayerPlatform.availablePlayers()
+    val availableExternalPlayers = androidx.compose.runtime.remember { ExternalPlayerPlatform.availablePlayers() }
     val selectedExternalPlayer = availableExternalPlayers.firstOrNull { it.id == settings.externalPlayerId }
     Column(verticalArrangement = Arrangement.spacedBy(if (isTablet) 18.dp else 12.dp)) {
         SettingsSection(
@@ -56,7 +59,7 @@ internal fun PlaybackPlayerSettings(
                     isTablet = isTablet,
                     onClick = { showExternalPlayerDialog = true },
                 )
-                if (isIos && settings.externalPlayerEnabled) {
+                if (settings.externalPlayerEnabled) { // F4: Android lists installed players too
                     SettingsGroupDivider(isTablet = isTablet)
                     SettingsNavigationRow(
                         settingId = "PlaybackPlayerSettings.settings_playback_external_player_app",
@@ -231,7 +234,10 @@ private fun ExternalPlayerSelectionDialog(
             )
         } else {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 360.dp)
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 players.forEach { player ->

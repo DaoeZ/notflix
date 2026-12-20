@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">ミュート</string>
     <string name="notflix_floating_nav_bar_title">フローティングナビゲーションバー</string>
     <string name="notflix_floating_nav_bar_desc">画面下部に浮かぶ Netflix 風の半透明ガラスバー</string>
+    <string name="notflix_trailers_search">予告編を検索</string>
+    <string name="notflix_trailers_fullscreen">全画面</string>
 </resources>

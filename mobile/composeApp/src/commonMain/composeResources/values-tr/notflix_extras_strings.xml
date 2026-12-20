@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Dahili depolama</string>
     <string name="extras_download_location_sd">SD kart</string>
     <string name="extras_download_location_free">%1$s boş</string>
+    <string name="extras_smart_downloads_addons">Otomatik indirmeler için eklentiler</string>
+    <string name="extras_smart_downloads_addons_all">Tümü</string>
+    <string name="extras_bug_report_title">Hata bildir</string>
+    <string name="extras_bug_report_desc">Cihazın ve sürümün doldurulmuş olarak r/NotflixTV\'de bir gönderi açar</string>
+    <string name="extras_bug_report_post_body">Ne oldu:\n\n\nNasıl tekrarlanır:\n\n\n---\n%1$s</string>
 </resources>

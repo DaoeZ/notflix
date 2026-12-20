@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">Intro ved start</string>
+    <string name="notflix_intro_sound">Intro-lyd</string>
+    <string name="notflix_intro_skip">Hopp over intro</string>
+</resources>

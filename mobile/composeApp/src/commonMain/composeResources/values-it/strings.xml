@@ -1283,7 +1283,7 @@
   <string name="settings_search_results_section">RISULTATI</string>
   <string name="settings_advanced_section_startup">AVVIO</string>
   <string name="settings_advanced_remember_last_profile">Ricorda Ultimo Profilo</string>
-  <string name="settings_advanced_remember_last_profile_description">Ricorda l'ultimo profilo usato all'avvio</string>
+  <string name="settings_advanced_remember_last_profile_description">Apre l'ultimo profilo selezionato all'avvio. Un profilo bloccato chiede comunque il suo PIN.</string>
   <string name="settings_advanced_clear_cw_cache">Pulisci la cache del Continua a Guardare</string>
   <string name="settings_advanced_clear_cw_cache_subtitle">Pulisci i dati in cache del Continua a Guardare e aggiorna i progressi di visione</string>
   <string name="settings_licenses_attributions_section_app">LICENZA APP</string>

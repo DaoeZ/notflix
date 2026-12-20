@@ -34,10 +34,13 @@ internal object NotflixTitleFeedbackStore {
         .take(6)
         .joinToString(",")
 
-    private fun encode(type: String, id: String, genres: List<String>): String =
-        "${normalizeType(type)}|${normalizeId(id)}|${normalizeGenres(genres)}"
+    private fun normalizeName(name: String): String = name.trim().lowercase().replace("|", " ")
 
-    private data class Entry(val type: String, val id: String, val genres: Set<String>)
+    // Name is the 4th field: rows carry tmdb:… ids while the detail page may store tt…, so the name still matches.
+    private fun encode(type: String, id: String, genres: List<String>, name: String = ""): String =
+        "${normalizeType(type)}|${normalizeId(id)}|${normalizeGenres(genres)}|${normalizeName(name)}"
+
+    private data class Entry(val type: String, val id: String, val genres: Set<String>, val name: String = "")
 
     private fun decode(raw: String): Entry? {
         val parts = raw.split('|')
@@ -49,7 +52,7 @@ internal object NotflixTitleFeedbackStore {
             .map { it.trim().lowercase() }
             .filter { it.isNotEmpty() }
             .toSet()
-        return Entry(type, id, genres)
+        return Entry(type, id, genres, parts.getOrNull(3).orEmpty().trim())
     }
 
     private fun readSet(profileId: Int, key: String): Set<String> =
@@ -88,7 +91,7 @@ internal object NotflixTitleFeedbackStore {
         writeSets(profileId, likes, dislikes)
     }
 
-    fun toggleDislike(profileId: Int, type: String, id: String, genres: List<String> = emptyList()) {
+    fun toggleDislike(profileId: Int, type: String, id: String, genres: List<String> = emptyList(), name: String = "") {
         val normType = normalizeType(type)
         val normId = normalizeId(id)
         if (normId.isEmpty()) return
@@ -97,7 +100,7 @@ internal object NotflixTitleFeedbackStore {
         likes.removeAll { decode(it)?.let { e -> e.type == normType && e.id == normId } == true }
         val wasDisliked = dislikes.removeAll { decode(it)?.let { e -> e.type == normType && e.id == normId } == true }
         if (!wasDisliked) {
-            dislikes += encode(normType, normId, genres)
+            dislikes += encode(normType, normId, genres, name)
         }
         writeSets(profileId, likes, dislikes)
     }
@@ -110,6 +113,14 @@ internal object NotflixTitleFeedbackStore {
 
     fun dislikedIds(profileId: Int): Set<String> =
         readSet(profileId, DISLIKES_KEY).mapNotNullTo(mutableSetOf()) { decode(it)?.id }
+
+    /** "type|name" of disliked titles, to hide them where the row uses another id for the same title. */
+    fun dislikedNameKeys(profileId: Int): Set<String> =
+        readSet(profileId, DISLIKES_KEY).mapNotNullTo(mutableSetOf()) { raw ->
+            decode(raw)?.takeIf { it.name.isNotEmpty() }?.let { "${it.type}|${it.name}" }
+        }
+
+    fun nameKey(type: String, name: String): String = "${normalizeType(type)}|${normalizeName(name)}"
 
     fun likedGenres(profileId: Int): Map<String, Int> {
         val counts = mutableMapOf<String, Int>()

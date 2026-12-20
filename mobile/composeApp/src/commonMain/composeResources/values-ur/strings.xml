@@ -551,7 +551,7 @@
     <string name="settings_advanced_section_diagnostics">تشخیصی معلومات</string>
     <string name="settings_advanced_section_cache">Cache</string>
     <string name="settings_advanced_remember_last_profile">آخری پروفائل یاد رکھیں</string>
-    <string name="settings_advanced_remember_last_profile_description">ایپ شروع ہونے پر آخری منتخب پروفائل یاد رکھیں</string>
+    <string name="settings_advanced_remember_last_profile_description">شروع ہونے پر آخری منتخب پروفائل کھولتا ہے۔ مقفل پروفائل پھر بھی اپنا PIN مانگے گا۔</string>
     <string name="settings_advanced_sentry_reports">Sentry کریش رپورٹس</string>
     <string name="settings_advanced_sentry_reports_subtitle">محفوظ context کے ساتھ crash اور ANR reports بھیجیں۔ یہ بطور ڈیفالٹ فعال ہے۔</string>
     <string name="sentry_enable_dialog_title">کریش رپورٹس فعال کریں؟</string>

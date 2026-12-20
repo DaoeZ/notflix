@@ -555,7 +555,7 @@
     <string name="settings_advanced_section_diagnostics">DIAGNÓSTICO</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_remember_last_profile">Recordar último perfil</string>
-    <string name="settings_advanced_remember_last_profile_description">Recordar el último perfil seleccionado al inicio</string>
+    <string name="settings_advanced_remember_last_profile_description">Abre el último perfil seleccionado al iniciar. Un perfil bloqueado sigue pidiendo su PIN.</string>
     <string name="settings_advanced_sentry_reports">Informes de fallos de Sentry</string>
     <string name="settings_advanced_sentry_reports_subtitle">Envía informes de fallos y ANR con contexto seguro. Activado por defecto.</string>
     <string name="sentry_enable_dialog_title">¿Activar informes de fallos?</string>

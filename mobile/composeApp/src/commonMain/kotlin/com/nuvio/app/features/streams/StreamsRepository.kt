@@ -378,9 +378,17 @@ object StreamsRepository {
                 }
             }
 
+            // Notflix (#8): a series' episodes can name the year they aired, so for series only
+            // sources from before it started (an older show of the same name) are dropped.
+            val yearMeta = MetaDetailsRepository.peek(type, parentMetaId ?: videoId)
+            val yearRange = com.notflix.mobile.streams.NotflixStreamYearFilter.yearRange(yearMeta?.releaseInfo)
+                ?.let { if (type == "movie") it else it.first..Int.MAX_VALUE }
+            fun sameTitleYear(streams: List<StreamItem>) =
+                com.notflix.mobile.streams.NotflixStreamYearFilter.filter(streams, yearRange, yearMeta?.name)
+
             fun presentStreamGroup(group: AddonStreamGroup): AddonStreamGroup {
                 val badgeGroup = StreamBadgePresentation.apply(
-                    groups = listOf(group),
+                    groups = listOf(group.copy(streams = sameTitleYear(group.streams))),
                     rules = streamBadgeRules,
                 ).firstOrNull() ?: group
                 return DebridStreamPresentation.apply(
@@ -473,7 +481,7 @@ object StreamsRepository {
                                         val mergedStreams = if (completion.streams.isEmpty()) {
                                             group.streams
                                         } else {
-                                            (group.streams + completion.streams).sortedForGroupedDisplay()
+                                            (group.streams + sameTitleYear(completion.streams)).sortedForGroupedDisplay()
                                         }
                                         val stillLoading = remaining > 0
                                         val finalError = if (mergedStreams.isEmpty() && !stillLoading) {

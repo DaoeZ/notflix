@@ -235,4 +235,17 @@ object NotflixStreamPriorityRepository {
     internal fun notifyChanged() {
         _revision.value++
     }
+
+    /** Reddit (xpoiled7): device-only switch (never synced); off keeps this device's priority out of the TV-phone sync. */
+    const val SYNC_KEY = "notflix_sync_stream_priority"
+
+    fun syncEnabled(profileId: Int = ProfileRepository.activeProfileId): Boolean =
+        runCatching { NotflixProfileStorage.loadBoolean(profileId, SYNC_KEY) }.getOrNull() ?: true
+
+    fun setSyncEnabled(enabled: Boolean, profileId: Int = ProfileRepository.activeProfileId) {
+        runCatching { NotflixProfileStorage.saveBoolean(profileId, SYNC_KEY, enabled) }
+        notifyChanged()
+        // Turning it back on adopts the shared priority on the next sync.
+        if (enabled) com.notflix.mobile.sync.NotflixSettingsSync.localChanged(profileId)
+    }
 }

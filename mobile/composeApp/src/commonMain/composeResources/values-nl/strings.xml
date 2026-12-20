@@ -559,7 +559,7 @@
     <string name="settings_advanced_section_diagnostics">DIAGNOSTIEK</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_remember_last_profile">Laatste profiel onthouden</string>
-    <string name="settings_advanced_remember_last_profile_description">Onthoud het laatst geselecteerde profiel bij opstarten</string>
+    <string name="settings_advanced_remember_last_profile_description">Opent bij het starten het laatst gekozen profiel. Een vergrendeld profiel vraagt nog steeds om de pincode.</string>
     <string name="settings_advanced_sentry_reports">Crashrapporten (Sentry)</string>
     <string name="settings_advanced_sentry_reports_subtitle">Verstuur crash- en ANR-rapporten met veilige context. Standaard ingeschakeld.</string>
     <string name="sentry_enable_dialog_title">Crashrapporten inschakelen?</string>

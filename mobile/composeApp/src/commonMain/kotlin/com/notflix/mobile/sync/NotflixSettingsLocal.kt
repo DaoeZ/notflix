@@ -145,7 +145,10 @@ internal object NotflixSettingsLocal {
         var priorityChanged = false
         var buttonsChanged = false
         var personalChanged = false
+        val prioritySynced = com.notflix.mobile.streams.NotflixStreamPriorityRepository.syncEnabled(profile)
         for (key in ownPlayerStrings) {
+            // Priority sync off: this device keeps its own addon and quality priority.
+            if (!prioritySynced && key in streamPriorityKeys) continue
             val raw = wire.string(key)
             if (raw == null && key in wire) continue
             if (NotflixProfileStorage.load(profile, key) == raw) continue

@@ -1713,7 +1713,7 @@
     <string name="settings_advanced_clear_cw_cache_done">Pamięć wyczyszczona</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Usuń dane Kontynuuj oglądanie i odśwież postęp</string>
     <string name="settings_advanced_remember_last_profile">Zapamiętaj ostatni profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Zapamiętaj ostatnio wybrany profil przy uruchomieniu</string>
+    <string name="settings_advanced_remember_last_profile_description">Otwiera ostatnio wybrany profil przy uruchomieniu. Zablokowany profil nadal prosi o swój PIN.</string>
     <string name="settings_advanced_section_cache">PAMIĘĆ PODRĘCZNA</string>
     <string name="settings_advanced_section_startup">URUCHAMIANIE</string>
     <string name="settings_continue_watching_style_card">Karta</string>

@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Interner Speicher</string>
     <string name="extras_download_location_sd">SD-Karte</string>
     <string name="extras_download_location_free">%1$s frei</string>
+    <string name="extras_smart_downloads_addons">Add-ons für automatische Downloads</string>
+    <string name="extras_smart_downloads_addons_all">Alle</string>
+    <string name="extras_bug_report_title">Fehler melden</string>
+    <string name="extras_bug_report_desc">Öffnet einen Beitrag in r/NotflixTV mit Gerät und Version bereits ausgefüllt</string>
+    <string name="extras_bug_report_post_body">Was ist passiert:\n\n\nSo lässt es sich wiederholen:\n\n\n---\n%1$s</string>
 </resources>

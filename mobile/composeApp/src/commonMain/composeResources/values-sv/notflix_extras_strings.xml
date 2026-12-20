@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Intern lagring</string>
     <string name="extras_download_location_sd">SD-kort</string>
     <string name="extras_download_location_free">%1$s ledigt</string>
+    <string name="extras_smart_downloads_addons">Tillägg för automatiska nedladdningar</string>
+    <string name="extras_smart_downloads_addons_all">Alla</string>
+    <string name="extras_bug_report_title">Rapportera ett fel</string>
+    <string name="extras_bug_report_desc">Öppnar ett inlägg i r/NotflixTV med din enhet och version ifyllda</string>
+    <string name="extras_bug_report_post_body">Vad hände:\n\n\nSå upprepas det:\n\n\n---\n%1$s</string>
 </resources>

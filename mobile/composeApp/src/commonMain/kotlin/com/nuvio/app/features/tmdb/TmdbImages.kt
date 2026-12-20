@@ -31,6 +31,10 @@ internal fun List<TmdbImage>.selectLocalizedOrNeutralPoster(normalizedLanguage: 
         .selectBestLocalizedImagePath(normalizedLanguage)
 }
 
+/** TMDB lists images best first; a poster tagged with no language has no title printed on it. */
+internal fun List<TmdbImage>.selectTextlessPoster(): String? =
+    firstOrNull { !it.filePath.isNullOrBlank() && (it.iso6391 == null || it.iso6391 == "xx") }?.filePath?.trim()
+
 private val defaultLanguageRegions = mapOf(
     "pt" to "PT",
     "es" to "ES",

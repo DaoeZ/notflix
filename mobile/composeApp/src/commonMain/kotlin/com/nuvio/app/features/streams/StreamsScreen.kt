@@ -703,7 +703,38 @@ internal fun StreamList(
     onAddAddons: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val filteredGroups = uiState.filteredGroups
+    // F2: sources in the preferred audio language go first (in each add-on, and their source block too).
+    val audioSettings by remember {
+        PlayerSettingsRepository.ensureLoaded()
+        PlayerSettingsRepository.uiState
+    }.collectAsStateWithLifecycle()
+    val deviceLanguage = androidx.compose.ui.text.intl.Locale.current.language
+    val preferredAudioCodes = remember(audioSettings.preferredAudioLanguage, audioSettings.secondaryPreferredAudioLanguage, deviceLanguage) {
+        listOf(audioSettings.preferredAudioLanguage, audioSettings.secondaryPreferredAudioLanguage)
+            .mapNotNull { code ->
+                when (code) {
+                    null, "", com.nuvio.app.features.player.AudioLanguageOption.DEFAULT,
+                    com.nuvio.app.features.player.AudioLanguageOption.ORIGINAL -> null
+                    com.nuvio.app.features.player.AudioLanguageOption.DEVICE -> deviceLanguage
+                    else -> code
+                }
+            }
+            .toSet()
+    }
+    val (filteredGroups, preferredStreams) = remember(uiState.filteredGroups, preferredAudioCodes) {
+        if (preferredAudioCodes.isEmpty()) {
+            uiState.filteredGroups to emptySet<StreamItem>()
+        } else {
+            val wanted = normalizeAudioLanguageCodes(preferredAudioCodes)
+            val preferred = uiState.filteredGroups.asSequence().flatMap { it.streams }
+                .filter { stream -> streamAudioLanguages(stream).any { it in wanted } }
+                .toHashSet()
+            uiState.filteredGroups.map { group ->
+                val (first, rest) = group.streams.partition { it in preferred }
+                if (first.isEmpty() || rest.isEmpty()) group else group.copy(streams = first + rest)
+            } to preferred
+        }
+    }
     val hasGroups = filteredGroups.isNotEmpty()
     val hasAnyStreams = filteredGroups.any { it.streams.isNotEmpty() }
     val anyLoading = filteredGroups.any { it.isLoading }
@@ -790,6 +821,7 @@ internal fun StreamList(
                         onStreamLongPress = onStreamLongPress,
                         resumePositionMs = resumePositionMs,
                         resumeProgressFraction = resumeProgressFraction,
+                        preferredStreams = preferredStreams,
                     )
                 }
                 if (anyLoading) {
@@ -821,6 +853,7 @@ private fun LazyListScope.streamSection(
     onStreamLongPress: (StreamItem) -> Unit,
     resumePositionMs: Long?,
     resumeProgressFraction: Float?,
+    preferredStreams: Set<StreamItem> = emptySet(),
 ) {
     if (group.streams.isEmpty() && !group.isLoading) return
 
@@ -837,7 +870,9 @@ private fun LazyListScope.streamSection(
     val streamsBySource = group.streams.groupBy { stream ->
         stream.sourceName?.takeIf { it.isNotBlank() } ?: stream.addonName
     }
-    val sortedSources = streamsBySource.keys.sortedBy { it.lowercase() }
+    val sortedSources = streamsBySource.keys.sortedWith(
+        compareBy<String>({ source -> streamsBySource[source].orEmpty().none { it in preferredStreams } }, { it.lowercase() }),
+    )
     val showSourceHeaders = sortedSources.size > 1
 
     sortedSources.forEachIndexed { sourceIndex, sourceName ->

@@ -283,7 +283,7 @@
     <string name="compose_settings_root_integrations_description">Керування доступними інтеграціями</string>
     <string name="compose_settings_root_trakt_description">Налаштування підключення до Trakt</string>
     <string name="settings_advanced_remember_last_profile">Запам'ятати останній профіль</string>
-    <string name="settings_advanced_remember_last_profile_description">Запам'ятовувати останній обраний профіль при запуску</string>
+    <string name="settings_advanced_remember_last_profile_description">Відкриває останній вибраний профіль під час запуску. Заблокований профіль усе одно запитає PIN-код.</string>
     <string name="sentry_sent_title">Надіслано</string>
     <string name="settings_advanced_clear_cw_cache">Очистити кеш «Продовжити перегляд»</string>
     <string name="settings_advanced_clear_cw_cache_done">Кеш очищено</string>

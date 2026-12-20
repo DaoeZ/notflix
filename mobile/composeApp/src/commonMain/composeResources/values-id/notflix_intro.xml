@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">Intro saat mulai</string>
+    <string name="notflix_intro_sound">Suara intro</string>
+    <string name="notflix_intro_skip">Lewati intro</string>
+</resources>

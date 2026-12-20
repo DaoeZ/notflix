@@ -105,6 +105,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -211,4 +212,6 @@
     <string name="notflix_kids_folder_family_series">مسلسلات عائلية</string>
     <string name="notflix_postplay_watch_credits">مشاهدة الاعتمادات</string>
     <string name="notflix_no_stream_addons_title">لا توجد إضافة من إضافاتك توفر مقاطع فيديو</string>
+    <string name="notflix_sync_stream_priority">مزامنة الأولوية مع الأجهزة الأخرى</string>
+    <string name="notflix_sync_stream_priority_sub">عند الإيقاف: يحتفظ هذا الجهاز بأولوية الإضافات والجودة الخاصة به</string>
 </resources>

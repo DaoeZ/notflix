@@ -47,6 +47,8 @@ import com.nuvio.app.core.ui.nuvioConsumePointerEvents
 import com.nuvio.app.features.auth.AuthScreen
 import com.nuvio.app.features.membership.MemberAccessRepository
 import com.nuvio.app.features.profiles.AvatarRepository
+import com.nuvio.app.features.profiles.RememberedStartup
+import com.nuvio.app.features.profiles.rememberedStartup
 import com.nuvio.app.features.profiles.NuvioProfile
 import com.nuvio.app.features.profiles.ProfileEditScreen
 import com.nuvio.app.features.profiles.ProfileRepository
@@ -161,8 +163,12 @@ internal fun AppGate(
         )
     }
 
+    val startupClock = remember {
+        if (com.nuvio.app.features.updater.AppUpdaterPlatform.isDebugBuild) GateTimings() else null
+    }
     var gateScreen by rememberSaveable { mutableStateOf(AppGateScreen.Loading.name) }
     var editingProfile by remember { mutableStateOf<NuvioProfile?>(null) }
+    var startupUnlockProfileIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var retainMainContent by rememberSaveable { mutableStateOf(false) }
     var localProfileGeneration by rememberSaveable { mutableStateOf(0) }
     val isNotflix = com.notflix.mobile.appearance.isNotflixAppearance
@@ -180,6 +186,7 @@ internal fun AppGate(
     }
 
     fun reportAppReady(ready: Boolean) {
+        if (ready) startupClock?.mainReady()
         appGateController?.reportAppReady(ready)
         onAppReady?.invoke(ready)
     }
@@ -264,20 +271,6 @@ internal fun AppGate(
         }
     }
 
-    fun rememberedStartupProfile(profiles: List<NuvioProfile>): NuvioProfile? {
-        val currentProfileState = ProfileRepository.state.value
-        if (
-            !currentProfileState.rememberLastProfileEnabled ||
-            !currentProfileState.hasEverSelectedProfile
-        ) {
-            return null
-        }
-
-        return profiles
-            .find { it.profileIndex == ProfileRepository.activeProfileId }
-            ?.takeUnless { it.pinEnabled }
-    }
-
     fun selectProfile(profile: NuvioProfile, sync: Boolean) {
         if (!renderMainContent) {
             appGateController?.beginContentReload()
@@ -286,6 +279,31 @@ internal fun AppGate(
         if (sync) {
             SyncManager.pullAllForProfile(profile.profileIndex)
         }
+    }
+
+    fun handleRememberedStartup(profiles: List<NuvioProfile>, sync: Boolean): Boolean {
+        val state = ProfileRepository.state.value
+        when (val startup = rememberedStartup(
+            profiles, state.rememberLastProfileEnabled, state.hasEverSelectedProfile, ProfileRepository.activeProfileId,
+        )) {
+            RememberedStartup.None -> {
+                startupUnlockProfileIndex = null
+                return false
+            }
+            is RememberedStartup.Enter -> {
+                startupUnlockProfileIndex = null
+                startupClock?.enterMain()
+                selectProfile(startup.profile, sync)
+                gateScreen = AppGateScreen.Main.name
+                autoSkipProfileSelection = false
+            }
+            is RememberedStartup.Unlock -> {
+                startupUnlockProfileIndex = startup.profile.profileIndex
+                autoSkipProfileSelection = true
+                gateScreen = AppGateScreen.ProfileSelection.name
+            }
+        }
+        return true
     }
 
     fun enterProfileGate(profiles: List<NuvioProfile>, syncOnEnter: Boolean) {
@@ -297,26 +315,11 @@ internal fun AppGate(
             return
         }
 
-        rememberedStartupProfile(profiles)?.let { profile ->
-            selectProfile(profile, sync = syncOnEnter)
-            gateScreen = AppGateScreen.Main.name
-            autoSkipProfileSelection = false
-            return
-        }
+        if (handleRememberedStartup(profiles, syncOnEnter)) return
 
+        // Even a single profile needs a choice unless remembering it was explicitly enabled.
         autoSkipProfileSelection = true
-        if (profiles.size == 1) {
-            val onlyProfile = profiles.first()
-            if (onlyProfile.pinEnabled) {
-                gateScreen = AppGateScreen.ProfileSelection.name
-                return
-            }
-            selectProfile(onlyProfile, sync = syncOnEnter)
-            gateScreen = AppGateScreen.Main.name
-            autoSkipProfileSelection = false
-        } else {
-            gateScreen = AppGateScreen.ProfileSelection.name
-        }
+        gateScreen = AppGateScreen.ProfileSelection.name
     }
 
     LaunchedEffect(authState, networkStatusUiState.condition, profileState.profiles) {
@@ -379,21 +382,7 @@ internal fun AppGate(
             autoSkipProfileSelection &&
             gateScreen == AppGateScreen.ProfileSelection.name
         ) {
-            rememberedStartupProfile(profileState.profiles)?.let { profile ->
-                selectProfile(profile, sync = true)
-                gateScreen = AppGateScreen.Main.name
-                autoSkipProfileSelection = false
-                return@LaunchedEffect
-            }
-
-            if (profileState.profiles.size != 1) return@LaunchedEffect
-
-            val onlyProfile = profileState.profiles.first()
-            if (onlyProfile.pinEnabled) return@LaunchedEffect
-
-            selectProfile(onlyProfile, sync = true)
-            gateScreen = AppGateScreen.Main.name
-            autoSkipProfileSelection = false
+            handleRememberedStartup(profileState.profiles, sync = true)
         }
     }
 
@@ -403,6 +392,13 @@ internal fun AppGate(
         MutableTransitionState(profileOverlayVisible)
     }
     profileOverlayState.targetState = profileOverlayVisible
+    if (startupClock != null && gateScreen == AppGateScreen.ProfileSelection.name &&
+        profileState.profiles.isNotEmpty() && profileOverlayState.isIdle &&
+        profileOverlayState.currentState && !profileSelectionLoading) {
+        LaunchedEffect(startupClock) {
+            androidx.compose.runtime.withFrameNanos { startupClock.selectorReady() }
+        }
+    }
     val launchOverlayVisible =
         !renderMainContent &&
             gateScreen == AppGateScreen.Main.name &&
@@ -521,6 +517,7 @@ internal fun AppGate(
                                         appGateController = appGateController,
                                         onRootContentReady = { ready ->
                                             if (ready) {
+                                                if (gateScreen == AppGateScreen.Main.name) startupClock?.mainReady()
                                                 profileSelectionLoading = false
                                             }
                                             onAppReady?.invoke(
@@ -606,8 +603,10 @@ internal fun AppGate(
                                 profileSelectionLoading = true
                                 profileSelectionTransitionActive = true
                                 skipProfileSelectionEnterAnimation = false
+                                startupUnlockProfileIndex = null
                                 if (profileOverlayCoversMain) localProfileGeneration++
                                 retainMainContent = false
+                                startupClock?.enterMain()
                                 selectProfile(profile = profile, sync = authState is AuthState.Authenticated)
                                 gateScreen = AppGateScreen.Main.name
                                 if (!renderMainContent) onActivate?.invoke(AppScreenTab.Home)
@@ -628,6 +627,7 @@ internal fun AppGate(
                             gateScreen = AppGateScreen.ProfileEdit.name
                         }
                     },
+                    startupUnlockProfileIndex = startupUnlockProfileIndex,
                     interactionEnabled = !profileSelectionLoading,
                     onBack = onBack,
                     activeProfileIndex = if (autoSkipProfileSelection) null else profileState.activeProfile?.profileIndex,

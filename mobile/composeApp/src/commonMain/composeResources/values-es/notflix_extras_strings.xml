@@ -120,4 +120,9 @@
     <string name="notflix_show_for_you_desc">Recomendaciones según lo que ves, en Inicio</string>
     <string name="notflix_custom_poster_title">Fuente de pósters propia</string>
     <string name="parental_age_rating">Clasificación por edad</string>
+    <string name="extras_smart_downloads_addons">Complementos para descargas automáticas</string>
+    <string name="extras_smart_downloads_addons_all">Todos</string>
+    <string name="extras_bug_report_title">Informar de un fallo</string>
+    <string name="extras_bug_report_desc">Abre un post en r/NotflixTV con tu aparato y tu versión ya puestos</string>
+    <string name="extras_bug_report_post_body">Qué pasó:\n\n\nCómo repetirlo:\n\n\n---\n%1$s</string>
 </resources>

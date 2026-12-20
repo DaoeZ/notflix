@@ -348,7 +348,7 @@
     <string name="compose_settings_root_trakt_description">開啟 Trakt 連線畫面</string>
     <string name="compose_settings_root_tracking_description">連接追蹤提供者，並選擇由哪一個為您提供媒體庫和繼續觀看資料。</string>
     <string name="settings_advanced_remember_last_profile">記住上次使用的個人資料</string>
-    <string name="settings_advanced_remember_last_profile_description">在啟動時記住上次選擇的個人資料</string>
+    <string name="settings_advanced_remember_last_profile_description">啟動時開啟上次選擇的個人檔案。已鎖定的個人檔案仍會要求輸入 PIN。</string>
     <string name="settings_advanced_sentry_reports_subtitle">傳送包含安全內容的崩潰和 ANR 報告。預設開啟。</string>
     <string name="sentry_enable_dialog_title">開啟崩潰報告？</string>
     <string name="sentry_enable_dialog_subtitle">崩潰報告有助於識別特定於裝置的故障，無需您透過 ADB 日誌重現問題。</string>

@@ -71,6 +71,8 @@ internal val playerNames = listOf(
 )
 
 internal val ownPlayerStrings = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list", "notflix_player_buttons")
+/** Addon and quality priority: the keys a device with priority sync off neither sends nor takes. */
+internal val streamPriorityKeys = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list")
 internal val ownPlayerBooleans = setOf("still_watching_enabled", "post_play_recommendations_enabled")
 internal const val STILL_WATCHING_THRESHOLD = "still_watching_episode_threshold"
 
@@ -121,6 +123,8 @@ internal fun reconcileSettings(
     local: JsonObject,
     now: Long,
     pendingAgeLimit: Boolean = false,
+    /** Player keys whose server value always stays (this device's priority sync is off). */
+    keepRemotePlayer: Set<String> = emptySet(),
 ): JsonObject {
     val features = requireNotNull(remote.fields("features"))
     val merged = features.toMutableMap()
@@ -132,6 +136,7 @@ internal fun reconcileSettings(
         val pendingKey = NotflixAgeLimit.KEY.takeIf { section == AGE && pendingAgeLimit }
         for (key in before.keys + after.keys + listOfNotNull(pendingKey)) {
             if (key != pendingKey && before[key] == after[key]) continue
+            if (section == PLAYER && key in keepRemotePlayer) continue
             val edited = after[key]
             if (edited == null) replacements.remove(key) else replacements[key] = edited
         }

@@ -58,6 +58,7 @@ import com.nuvio.app.features.party.matches
 import com.nuvio.app.features.party.partyMediaKey
 import com.nuvio.app.features.streams.LocalSharedStream
 import com.nuvio.app.features.streams.LocalStreamHighlight
+import com.nuvio.app.features.party.PartySource
 import com.nuvio.app.features.streams.SharedStream
 
 private data class PendingP2pStreamOpen(
@@ -807,8 +808,30 @@ internal fun StreamDestination(
     )
     val partySource = party?.media?.takeIf { it.key == contentKey }?.source
     val partySourceLabel = stringResource(Res.string.party_source)
-    val streamHighlight: (StreamItem) -> String? = remember(partySource, partySourceLabel) {
-        { stream -> if (partySource?.matches(stream) == true) partySourceLabel else null }
+    // F3: mark the source used last time for this title (up to 30 days, independent of link reuse).
+    val lastUsedLabel = stringResource(Res.string.stream_last_used)
+    val lastUsed = remember(launch.type, effectiveVideoId, launch.parentMetaId, launch.seasonNumber, launch.episodeNumber) {
+        val key = StreamLinkCacheRepository.contentKey(
+            type = launch.type,
+            videoId = effectiveVideoId,
+            parentMetaId = launch.parentMetaId,
+            season = launch.seasonNumber,
+            episode = launch.episodeNumber,
+        )
+        runCatching { StreamLinkCacheRepository.getValid(key, 30L * 24 * 60 * 60 * 1000) }.getOrNull()
+    }
+    val lastUsedMatch = remember(lastUsed) {
+        lastUsed?.let { PartySource(infoHash = it.infoHash, fileIdx = it.fileIdx, filename = it.filename) }
+    }
+    val streamHighlight: (StreamItem) -> String? = remember(partySource, partySourceLabel, lastUsed, lastUsedLabel) {
+        { stream ->
+            when {
+                partySource?.matches(stream) == true -> partySourceLabel
+                lastUsed != null && ((lastUsed.url.isNotBlank() && stream.url == lastUsed.url) ||
+                    lastUsedMatch?.matches(stream) == true) -> lastUsedLabel
+                else -> null
+            }
+        }
     }
     val sharedLabel = stringResource(Res.string.party_shared_by, party?.member(party.hostMemberId)?.displayName.orEmpty())
     val isHost = party?.isHost == true

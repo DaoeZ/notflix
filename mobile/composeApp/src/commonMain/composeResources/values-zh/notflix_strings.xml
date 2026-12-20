@@ -100,6 +100,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -206,4 +207,6 @@
     <string name="notflix_kids_folder_family_series">家庭剧集</string>
     <string name="notflix_postplay_watch_credits">观看片尾字幕</string>
     <string name="notflix_no_stream_addons_title">你的插件都不提供视频</string>
+    <string name="notflix_sync_stream_priority">与其他设备同步优先级</string>
+    <string name="notflix_sync_stream_priority_sub">关闭：此设备保留自己的插件和画质优先级</string>
 </resources>

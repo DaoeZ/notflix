@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Notranji pomnilnik</string>
     <string name="extras_download_location_sd">Kartica SD</string>
     <string name="extras_download_location_free">Prosto: %1$s</string>
+    <string name="extras_smart_downloads_addons">Dodatki za samodejne prenose</string>
+    <string name="extras_smart_downloads_addons_all">Vsi</string>
+    <string name="extras_bug_report_title">Prijavi napako</string>
+    <string name="extras_bug_report_desc">Odpre objavo na r/NotflixTV z že vpisano napravo in različico</string>
+    <string name="extras_bug_report_post_body">Kaj se je zgodilo:\n\n\nKako to ponoviti:\n\n\n---\n%1$s</string>
 </resources>

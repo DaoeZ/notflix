@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">ابھی کوئی سورس نہیں</string>
+    <string name="no_sources_body">Notflix میں اپنی کوئی فلم یا سیریز نہیں ہے۔ انہیں چلانے کے لیے سورس ایڈ آنز شامل کریں (تقریباً 5 منٹ لگتے ہیں)، پھر ترتیبات › پروفائل اور اکاؤنٹ میں اسی Nuvio اکاؤنٹ سے سائن ان کریں۔</string>
+    <string name="no_sources_guide">مرحلہ وار گائیڈ کھولیں</string>
+    <string name="no_sources_ok">سمجھ گیا</string>
+</resources>

@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">নিঃশব্দ</string>
     <string name="notflix_floating_nav_bar_title">ভাসমান নেভিগেশন বার</string>
     <string name="notflix_floating_nav_bar_desc">নিচে Netflix-ধাঁচের স্বচ্ছ ভাসমান কাচের বার</string>
+    <string name="notflix_trailers_search">ট্রেলার খুঁজুন</string>
+    <string name="notflix_trailers_fullscreen">ফুলস্ক্রিন</string>
 </resources>

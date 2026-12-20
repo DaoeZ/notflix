@@ -26,7 +26,11 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -87,6 +91,8 @@ import nuvio.composeapp.generated.resources.notflix_in_my_list
 import nuvio.composeapp.generated.resources.notflix_my_list
 import nuvio.composeapp.generated.resources.notflix_nav_trailers
 import nuvio.composeapp.generated.resources.notflix_trailers_empty
+import nuvio.composeapp.generated.resources.notflix_trailers_fullscreen
+import nuvio.composeapp.generated.resources.notflix_trailers_search
 import nuvio.composeapp.generated.resources.notflix_trailers_sound_off
 import nuvio.composeapp.generated.resources.notflix_trailers_sound_on
 import org.jetbrains.compose.resources.stringResource
@@ -131,19 +137,33 @@ object NotflixTrailerFeed {
         val trending = async {
             runCatching { TmdbMetadataService.fetchTrendingPreviews(language, page = page) }.getOrDefault(emptyList())
         }
-        val hidden = NotflixHiddenTitles.dataFor(profileId)
         // Shuffled on every visit (promoter 01-12: "always the same list").
-        val ordered = order(movies.await(), series.await(), trending.await()) { hidden.isHidden(it.type, it.id) }.shuffled()
-        val limit = NotflixAgeLimit.limit(profileId) ?: return@coroutineScope ordered
-        // A profile with an age limit only sees titles whose rating is known and inside it.
-        ordered.map { item -> async { item.takeIf { isAllowed(limit, NotflixAgeRatings.resolve(item.type, item.id)) } } }
+        allowedFor(profileId, order(movies.await(), series.await(), trending.await()) { false }.shuffled())
+    }
+
+    /** Search results for the Trailers tab (M1), in TMDB's order. */
+    internal suspend fun search(query: String, language: String, profileId: Int): List<MetaPreview> =
+        allowedFor(profileId, order(emptyList(), emptyList(), runCatching { TmdbMetadataService.searchFeedPreviews(query, language) }.getOrDefault(emptyList())) { false })
+
+    /** Drops hidden titles and, for a profile with an age limit, titles whose rating is unknown or above it. */
+    private suspend fun allowedFor(profileId: Int, items: List<MetaPreview>): List<MetaPreview> = coroutineScope {
+        val hidden = NotflixHiddenTitles.dataFor(profileId)
+        val visible = items.filterNot { hidden.isHidden(it.type, it.id) }
+        val limit = NotflixAgeLimit.limit(profileId) ?: return@coroutineScope visible
+        visible.map { item -> async { item.takeIf { isAllowed(limit, NotflixAgeRatings.resolve(item.type, item.id)) } } }
             .awaitAll()
             .filterNotNull()
     }
 }
 
 /** The feed's titles, one TMDB page at a time; it starts on a random page so each visit differs. */
-private class FeedPages(val countryCode: String, val language: String, val profileId: Int) {
+private class FeedPages(
+    val countryCode: String,
+    val language: String,
+    val profileId: Int,
+    /** Non-null: the feed holds only this search's results, loaded once. */
+    val search: String? = null,
+) {
     val items = mutableStateListOf<MetaPreview>()
     var exhausted by mutableStateOf(false)
         private set
@@ -157,6 +177,11 @@ private class FeedPages(val countryCode: String, val language: String, val profi
         if (loading || exhausted) return
         loading = true
         try {
+            if (search != null) {
+                items += NotflixTrailerFeed.search(search, language, profileId)
+                exhausted = true
+                return
+            }
             // Pages whose titles were all seen already are skipped; three empty pages in a row (or TMDB's
             // page limit) end the feed, so being offline shows the empty message instead of spinning.
             while (!exhausted) {
@@ -205,20 +230,82 @@ fun NotflixTrailerFeedScreen(
     }
     val profileState by ProfileRepository.state.collectAsStateWithLifecycle()
     val profileId = remember(profileState) { ProfileRepository.activeProfileId }
-    val feed = remember(countryCode, language, profileId) { FeedPages(countryCode, language, profileId) }
+    var searchOpen by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    var search by remember { mutableStateOf<String?>(null) }
+    // Searches once typing pauses, not on every letter.
+    LaunchedEffect(query, searchOpen) {
+        val trimmed = query.trim()
+        if (!searchOpen || trimmed.length < 2) {
+            search = null
+            return@LaunchedEffect
+        }
+        kotlinx.coroutines.delay(450)
+        search = trimmed
+    }
+    val feed = remember(countryCode, language, profileId, search) { FeedPages(countryCode, language, profileId, search) }
     val scope = rememberCoroutineScope()
 
     Box(modifier.fillMaxSize().background(Color.Black).testTag("notflix-trailer-feed")) {
-        TrailerPager(feed, language, playing, onOpenDetails, onNeedMore = { scope.launch { feed.loadMore() } })
-        Text(
-            text = stringResource(Res.string.notflix_nav_trailers),
-            color = Color.White,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+        // Keyed so a new search starts at its first result.
+        androidx.compose.runtime.key(feed) {
+            TrailerPager(feed, language, playing, onOpenDetails, onNeedMore = { scope.launch { feed.loadMore() } })
+        }
+        androidx.compose.foundation.layout.Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .align(Alignment.TopStart)
+                .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+        ) {
+            if (searchOpen) {
+                TrailerSearchField(query = query, onQueryChange = { query = it }, modifier = Modifier.weight(1f))
+            } else {
+                Text(
+                    text = stringResource(Res.string.notflix_nav_trailers),
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            androidx.compose.material3.IconButton(onClick = {
+                searchOpen = !searchOpen
+                if (!searchOpen) query = ""
+            }) {
+                Icon(
+                    imageVector = if (searchOpen) androidx.compose.material.icons.Icons.Filled.Close
+                    else androidx.compose.material.icons.Icons.Filled.Search,
+                    contentDescription = stringResource(Res.string.notflix_trailers_search),
+                    tint = Color.White,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrailerSearchField(query: String, onQueryChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    val focusRequester = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    Box(
+        modifier
+            .clip(CircleShape)
+            .background(Color.White.copy(alpha = 0.16f))
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    ) {
+        if (query.isEmpty()) {
+            Text(stringResource(Res.string.notflix_trailers_search), color = Color.White.copy(alpha = 0.6f))
+        }
+        androidx.compose.foundation.text.BasicTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.White),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+            modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
         )
     }
 }
@@ -276,7 +363,7 @@ private fun TrailerPager(
                 // Not this effect's scope: a swipe restarts the effect and must not leave the lookup half done.
                 scope.launch {
                     val source = runCatching {
-                        TmdbMetadataService.fetchFeedTrailerUrl(item.id, item.type, language)
+                        TmdbMetadataService.fetchFeedTrailerUrl(item.id, item.type, language, anyLanguageFallback = feed.search != null)
                             ?.let { TrailerPlaybackResolver.resolveFromYouTubeUrl(it) }
                     }.getOrNull()
                     if (source != null) trailers[item.feedKey] = FeedTrailer.Ready(source) else missing[item.feedKey] = true
@@ -339,6 +426,9 @@ private fun TrailerPage(
     onError: () -> Unit,
 ) {
     var ready by remember(item.id) { mutableStateOf(false) }
+    // GitHub #9: the feed's 16:9 frame can be opened in the detail's landscape full-screen trailer player.
+    var fullscreen by remember(item.feedKey) { mutableStateOf(false) }
+    val source = (trailer as? FeedTrailer.Ready)?.source
     // The player is released when neither on screen nor next; coming back, a new one has to load again.
     LaunchedEffect(active, preload) { if (!active && !preload) ready = false }
     val videoAlpha by animateFloatAsState(if (ready && active) 1f else 0f, label = "feedTrailerAlpha")
@@ -368,14 +458,13 @@ private fun TrailerPage(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
-            val source = (trailer as? FeedTrailer.Ready)?.source
             // The settled page plays and the next one buffers paused and silent (promoter 01-12: "like TikTok");
             // at most two decoders, none for pages swiped past.
             if ((active || preload) && source != null) {
                 HeroTrailerPlayerSurface(
                     sourceUrl = source.videoUrl,
                     sourceAudioUrl = source.audioUrl,
-                    playWhenReady = active,
+                    playWhenReady = active && !fullscreen,
                     muted = muted || !active,
                     modifier = Modifier.fillMaxSize().alpha(videoAlpha),
                     onReady = { ready = true },
@@ -432,6 +521,9 @@ private fun TrailerPage(
                 onClick = onToggleSaved,
             )
             FeedAction(Icons.Filled.Info, stringResource(Res.string.notflix_details), onOpenDetails)
+            if (source != null) {
+                FeedAction(Icons.Filled.Fullscreen, stringResource(Res.string.notflix_trailers_fullscreen)) { fullscreen = true }
+            }
             FeedAction(
                 icon = if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
                 label = stringResource(if (muted) Res.string.notflix_trailers_sound_off else Res.string.notflix_trailers_sound_on),
@@ -439,6 +531,17 @@ private fun TrailerPage(
             )
         }
     }
+    com.nuvio.app.features.details.components.TrailerPlayerPopup(
+        visible = fullscreen && source != null,
+        trailerTitle = "",
+        trailerType = "",
+        contentTitle = item.name,
+        playbackSource = source,
+        isLoading = false,
+        errorMessage = null,
+        onDismiss = { fullscreen = false },
+        startFullscreen = true,
+    )
 }
 
 @Composable

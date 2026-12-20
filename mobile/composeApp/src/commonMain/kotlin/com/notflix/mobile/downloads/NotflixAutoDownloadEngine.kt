@@ -103,7 +103,10 @@ internal object NotflixAutoDownloadEngine {
         videoId: String,
         season: Int?,
         episode: Int?,
+        /** Automatic downloads only search the add-ons chosen in Smart Downloads (M5). */
+        onlySmartDownloadAddons: Boolean = false,
     ): List<StreamItem> {
+        val smartAddonIds = if (onlySmartDownloadAddons) NotflixSmartDownloads.ensureLoaded().addonIds else emptySet()
         val activeProviderId = DebridSettingsRepository.snapshot().activeResolverProviderId
         val embedded = MetaDetailsRepository.findEmbeddedStreams(videoId)
         if (embedded.isNotEmpty()) {
@@ -120,6 +123,7 @@ internal object NotflixAutoDownloadEngine {
         val streamAddons = installedAddons.mapNotNull { addon ->
             val manifest = addon.manifest ?: return@mapNotNull null
             if (!manifest.supportsStream(type, videoId)) return@mapNotNull null
+            if (smartAddonIds.isNotEmpty() && manifest.id !in smartAddonIds) return@mapNotNull null
             InstalledStreamAddonTarget(
                 addonName = addon.displayTitle.ifBlank { manifest.name },
                 addonId = addon.streamAddonInstanceId(manifest.id),
@@ -264,6 +268,7 @@ internal object NotflixAutoDownloadEngine {
         preference: DownloadSourcePreference?,
         wifiOnly: Boolean,
         preResolvedStream: StreamItem? = null,
+        onlySmartDownloadAddons: Boolean = false,
     ): DownloadEnqueueResult? {
         val seasonNum = episode.season ?: return null
         val episodeNum = episode.episode ?: return null
@@ -279,6 +284,7 @@ internal object NotflixAutoDownloadEngine {
                 videoId = videoId,
                 season = seasonNum,
                 episode = episodeNum,
+                onlySmartDownloadAddons = onlySmartDownloadAddons,
             )
             selectBestDownloadableStream(candidates, preference)
         } ?: return null
@@ -406,6 +412,7 @@ internal object NotflixAutoDownloadEngine {
                     episode = nextEp,
                     preference = preference,
                     wifiOnly = settings.wifiOnly,
+                    onlySmartDownloadAddons = true,
                 )
                 if (result == DownloadEnqueueResult.Started || result == DownloadEnqueueResult.Replaced) {
                     DownloadsRepository.enforceSmartStorageCap(

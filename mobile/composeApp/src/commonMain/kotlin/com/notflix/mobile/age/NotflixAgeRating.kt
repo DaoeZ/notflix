@@ -2,7 +2,8 @@ package com.notflix.mobile.age
 
 
 // Escala española de 2026 sin confirmar oficialmente; cambiar solo aquí.
-enum class AgeLevel { TP, A7, A12, A16, A18, X }
+// Stored and synced by name, never by position, so A14 (19-12) could go between 12 and 16.
+enum class AgeLevel { TP, A7, A12, A14, A16, A18, X }
 
 /**
  * Único mapa de cadenas a niveles. Prioridad España; alias internacionales
@@ -17,6 +18,7 @@ fun ageLevelOf(rating: String?): AgeLevel? {
         numeric == 0 -> AgeLevel.TP
         numeric <= 7 -> AgeLevel.A7
         numeric <= 12 -> AgeLevel.A12
+        numeric <= 14 -> AgeLevel.A14
         numeric <= 16 -> AgeLevel.A16
         numeric <= 18 -> AgeLevel.A18
         else -> AgeLevel.X
@@ -28,6 +30,7 @@ fun AgeLevel.displayRating(): String = when (this) {
     AgeLevel.TP -> "TP"
     AgeLevel.A7 -> "7"
     AgeLevel.A12 -> "12"
+    AgeLevel.A14 -> "14"
     AgeLevel.A16 -> "16"
     AgeLevel.A18 -> "18"
     AgeLevel.X -> "X"
@@ -49,6 +52,7 @@ private val aliases: Map<String, AgeLevel> = mapOf(
     "ALL" to AgeLevel.TP,
     "7" to AgeLevel.A7,
     "12" to AgeLevel.A12,
+    "14" to AgeLevel.A14,
     "16" to AgeLevel.A16,
     "18" to AgeLevel.A18,
     "X" to AgeLevel.X,
@@ -64,7 +68,7 @@ private val aliases: Map<String, AgeLevel> = mapOf(
     "TV-Y7" to AgeLevel.A7,
     "TV-Y7-FV" to AgeLevel.A7,
     "TV-PG" to AgeLevel.A7,
-    "TV-14" to AgeLevel.A12,
+    "TV-14" to AgeLevel.A14,
     "TV-MA" to AgeLevel.A16,
     // Reino Unido
     "U" to AgeLevel.TP,
@@ -81,7 +85,7 @@ private val aliases: Map<String, AgeLevel> = mapOf(
     "FSK18" to AgeLevel.A18,
     // Italia: T (tutti) y las dos calificaciones por edad vigentes.
     "T" to AgeLevel.TP,
-    "VM14" to AgeLevel.A16,
+    "VM14" to AgeLevel.A14,
     "VM18" to AgeLevel.A18,
     // Brasil: L (livre). El resto son números y ya pasan por la escala numérica.
     "L" to AgeLevel.TP,

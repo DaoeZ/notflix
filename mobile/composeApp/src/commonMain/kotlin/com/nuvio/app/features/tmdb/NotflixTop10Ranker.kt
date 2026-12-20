@@ -62,7 +62,7 @@ internal object NotflixTop10Ranker {
     private val TUDUM_TITLE_REGEX = Regex("\"title\":\"([^\"]+)\"")
 
     private val tudumLock = SynchronizedObject()
-    private val tudumCache = mutableMapOf<String, MobileTudumWeeklyLists>()
+    private val tudumCache = linkedMapOf<String, MobileTudumWeeklyLists>()
 
     private val TUDUM_COUNTRY_SLUGS: Map<String, String> = mapOf(
         "ES" to "spain", "MX" to "mexico", "AR" to "argentina", "CO" to "colombia",
@@ -307,8 +307,9 @@ internal object NotflixTop10Ranker {
             val parsed = parseNetflixTudumHtml(html)
             if (parsed.movies.isNotEmpty() || parsed.series.isNotEmpty()) {
                 synchronized(tudumLock) {
-                    if (tudumCache.size >= 16) tudumCache.clear()
+                    tudumCache.remove(region)
                     tudumCache[region] = parsed
+                    if (tudumCache.size > 16) tudumCache.remove(tudumCache.keys.first())
                 }
                 parsed
             } else null

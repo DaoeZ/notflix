@@ -10,6 +10,26 @@ import kotlin.test.*
 class NotflixSettingsWireTest {
 
     @Test
+    fun aDeviceWithPrioritySyncOffNeverReplacesOrErasesTheSharedPriority() {
+        val list = "stream_auto_play_priority_list"
+        val remote = settingsEnvelope(JsonObject(mapOf(PLAYER to JsonObject(mapOf(
+            list to encodeSyncString("4k"), "stream_auto_play_regex" to encodeSyncString("old"),
+        )))))
+        val before = JsonObject(mapOf(PLAYER to JsonObject(mapOf(list to encodeSyncString("1080p")))))
+        val edited = JsonObject(mapOf(PLAYER to JsonObject(mapOf(
+            list to encodeSyncString("720p"), "stream_auto_play_regex" to encodeSyncString("new"),
+        ))))
+        val off = reconcileSettings(remote, before, edited, 100, keepRemotePlayer = streamPriorityKeys)
+        assertEquals("4k", off.fields("features")?.fields(PLAYER)?.string(list))
+        assertEquals("new", off.fields("features")?.fields(PLAYER)?.string("stream_auto_play_regex"))
+        val erased = JsonObject(mapOf(PLAYER to JsonObject(emptyMap())))
+        val offErase = reconcileSettings(remote, before, erased, 100, keepRemotePlayer = streamPriorityKeys)
+        assertEquals("4k", offErase.fields("features")?.fields(PLAYER)?.string(list))
+        // With the switch on, the local edit travels as before.
+        assertEquals("720p", reconcileSettings(remote, before, edited, 100).fields("features")?.fields(PLAYER)?.string(list))
+    }
+
+    @Test
     fun inactiveProfilesAgeEditWinsOnItsFirstSynchronization() {
         val remote = settingsEnvelope(JsonObject(mapOf(AGE to JsonObject(mapOf(
             "level" to encodeSyncString("A16"), "future" to encodeSyncString("kept"),

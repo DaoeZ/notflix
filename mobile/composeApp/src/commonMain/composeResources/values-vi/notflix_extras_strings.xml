@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Bộ nhớ trong</string>
     <string name="extras_download_location_sd">Thẻ SD</string>
     <string name="extras_download_location_free">Còn trống %1$s</string>
+    <string name="extras_smart_downloads_addons">Tiện ích cho tải xuống tự động</string>
+    <string name="extras_smart_downloads_addons_all">Tất cả</string>
+    <string name="extras_bug_report_title">Báo lỗi</string>
+    <string name="extras_bug_report_desc">Mở bài đăng trong r/NotflixTV với thiết bị và phiên bản đã điền sẵn</string>
+    <string name="extras_bug_report_post_body">Điều đã xảy ra:\n\n\nCách lặp lại:\n\n\n---\n%1$s</string>
 </resources>

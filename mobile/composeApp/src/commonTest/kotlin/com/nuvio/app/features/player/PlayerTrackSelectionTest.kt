@@ -316,6 +316,23 @@ class PlayerTrackSelectionTest {
     }
 
     @Test
+    fun preferredOnlyWithoutPreferredLanguageKeepsAllAddons() {
+        val subtitles = listOf(
+            addonSubtitle(id = "english", language = "en"),
+            addonSubtitle(id = "japanese", language = "ja"),
+        )
+        val settings = PlayerSettingsUiState(
+            preferredSubtitleLanguage = SubtitleLanguageOption.NONE,
+            secondaryPreferredSubtitleLanguage = null,
+            subtitleStyle = SubtitleStyleState.DEFAULT.copy(showOnlyPreferredLanguages = true),
+        )
+
+        val visibleSubtitles = filterAddonSubtitlesForSettings(subtitles = subtitles, settings = settings)
+
+        assertEquals(listOf("english", "japanese"), visibleSubtitles.map { it.id })
+    }
+
+    @Test
     fun forcedToggleKeepsPreferredLanguagesForAddonFiltering() {
         val subtitles = listOf(
             addonSubtitle(id = "japanese", language = "ja"),

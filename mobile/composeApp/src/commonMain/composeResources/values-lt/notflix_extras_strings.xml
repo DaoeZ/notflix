@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Vidinė atmintis</string>
     <string name="extras_download_location_sd">SD kortelė</string>
     <string name="extras_download_location_free">Laisva: %1$s</string>
+    <string name="extras_smart_downloads_addons">Priedai automatiniams atsisiuntimams</string>
+    <string name="extras_smart_downloads_addons_all">Visi</string>
+    <string name="extras_bug_report_title">Pranešti apie klaidą</string>
+    <string name="extras_bug_report_desc">Atidaro įrašą r/NotflixTV su jau įrašytu įrenginiu ir versija</string>
+    <string name="extras_bug_report_post_body">Kas nutiko:\n\n\nKaip pakartoti:\n\n\n---\n%1$s</string>
 </resources>

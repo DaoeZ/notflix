@@ -331,7 +331,7 @@
     <string name="compose_settings_root_trakt_description">Hap ekranin e lidhjes me Trakt</string>
     <string name="compose_settings_root_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
     <string name="settings_advanced_remember_last_profile">Mbaj mend profilin e fundit</string>
-    <string name="settings_advanced_remember_last_profile_description">Mbaj mend profilin e fundit të zgjedhur gjatë nisjes</string>
+    <string name="settings_advanced_remember_last_profile_description">Hap profilin e fundit të zgjedhur në nisje. Një profil i kyçur kërkon përsëri PIN-in e tij.</string>
     <string name="settings_advanced_sentry_reports_subtitle">Dërgo raporte për dështime dhe ANR me kontekst të sigurt. Aktivizuar si parazgjedhje.</string>
     <string name="sentry_enable_dialog_title">Të aktivizohen raportet e dështimeve?</string>
     <string name="sentry_enable_dialog_subtitle">Raportet e dështimeve ndihmojnë në identifikimin e problemeve specifike të pajisjes pa ju kërkuar ta riprodhoni problemin me regjistrat ADB.</string>

@@ -23,6 +23,8 @@ internal object NotflixCountryPreference {
         "NL", "BE", "CH", "AT", "PL", "SE", "NO", "DK", "FI", "IE", "GR",
         "TR", "RO", "CZ", "HU", "UA", "RU",
         "JP", "KR", "IN", "PH", "AU", "NZ", "ZA", "SA", "AE", "EG",
+        // Reddit (Loud_Extent7148, Singapore): more of Asia; JustWatch covers all of them.
+        "SG", "MY", "TH", "ID", "TW", "HK", "IL",
     )
 
     private val _selectedCountry = MutableStateFlow(AUTO)

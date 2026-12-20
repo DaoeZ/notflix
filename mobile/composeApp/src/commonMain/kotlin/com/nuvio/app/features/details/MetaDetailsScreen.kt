@@ -1316,6 +1316,7 @@ fun MetaDetailsScreen(
                                     onShuffleClick = onShuffleClick,
                                     shuffleActive = shuffleSettings.enabled,
                                     onSeasonLongPress = { season -> selectedSeasonForActions = season },
+                                    episodeRatings = episodeImdbRatings,
                                     episodeWatched = { video ->
                                         isEpisodeWatchedForActions(meta, video, watchedUiState.watchedKeys, progressByVideoId)
                                     },

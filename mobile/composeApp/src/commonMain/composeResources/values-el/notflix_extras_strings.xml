@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Εσωτερικός χώρος αποθήκευσης</string>
     <string name="extras_download_location_sd">Κάρτα SD</string>
     <string name="extras_download_location_free">%1$s ελεύθερα</string>
+    <string name="extras_smart_downloads_addons">Πρόσθετα για αυτόματες λήψεις</string>
+    <string name="extras_smart_downloads_addons_all">Όλα</string>
+    <string name="extras_bug_report_title">Αναφορά σφάλματος</string>
+    <string name="extras_bug_report_desc">Ανοίγει ανάρτηση στο r/NotflixTV με τη συσκευή και την έκδοσή σου συμπληρωμένες</string>
+    <string name="extras_bug_report_post_body">Τι έγινε:\n\n\nΠώς επαναλαμβάνεται:\n\n\n---\n%1$s</string>
 </resources>

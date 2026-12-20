@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">தொடக்கத்தில் முன்னுரை</string>
+    <string name="notflix_intro_sound">முன்னுரை ஒலி</string>
+    <string name="notflix_intro_skip">முன்னுரையைத் தவிர்</string>
+</resources>

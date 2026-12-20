@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in tagline (same text as the TV app) -->
+    <string name="notflix_auth_tagline">登入以在所有螢幕上同步你的媒體庫與進度。</string>
+</resources>

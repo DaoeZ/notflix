@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">内部ストレージ</string>
     <string name="extras_download_location_sd">SDカード</string>
     <string name="extras_download_location_free">空き %1$s</string>
+    <string name="extras_smart_downloads_addons">自動ダウンロードに使うアドオン</string>
+    <string name="extras_smart_downloads_addons_all">すべて</string>
+    <string name="extras_bug_report_title">不具合を報告</string>
+    <string name="extras_bug_report_desc">端末とバージョンが入力された状態で r/NotflixTV の投稿を開きます</string>
+    <string name="extras_bug_report_post_body">何が起きたか:\n\n\n再現方法:\n\n\n---\n%1$s</string>
 </resources>

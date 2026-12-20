@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">وحدة التخزين الداخلية</string>
     <string name="extras_download_location_sd">بطاقة SD</string>
     <string name="extras_download_location_free">%1$s متاح</string>
+    <string name="extras_smart_downloads_addons">الإضافات للتنزيلات التلقائية</string>
+    <string name="extras_smart_downloads_addons_all">الكل</string>
+    <string name="extras_bug_report_title">الإبلاغ عن خطأ</string>
+    <string name="extras_bug_report_desc">يفتح منشورًا في r/NotflixTV مع جهازك وإصدارك مُعبّأين</string>
+    <string name="extras_bug_report_post_body">ما الذي حدث:\n\n\nكيف تكرّره:\n\n\n---\n%1$s</string>
 </resources>

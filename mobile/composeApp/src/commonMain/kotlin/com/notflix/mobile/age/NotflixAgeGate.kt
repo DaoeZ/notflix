@@ -135,7 +135,8 @@ object NotflixAgeLimit {
 /** Lookups for titles whose catalog entry has no rating, through the title's own detail (add-on or TMDB). */
 object NotflixAgeRatings {
     private const val PERSISTENT_CACHE_PROFILE_ID = 0
-    private const val PERSISTENT_KEY_PREFIX = "age_cert_v1_"
+    // v2 (19-12): the 14 level re-sorted TV-14, VM14 and numeric 13-14, so levels cached by v1 are read again.
+    private const val PERSISTENT_KEY_PREFIX = "age_cert_v2_"
 
     private fun loadPersisted(key: String): Pair<Boolean, AgeLevel?> {
         val raw = runCatching {

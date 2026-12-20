@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in tagline (same text as the TV app) -->
+    <string name="notflix_auth_tagline">Sign in to sync your library and your progress across all your screens.</string>
+</resources>

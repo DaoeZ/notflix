@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Brak źródeł</string>
+    <string name="no_sources_body">Notflix nie ma własnych filmów ani seriali. Aby je odtwarzać, dodaj dodatki ze źródłami (zajmuje to około 5 minut), a potem zaloguj się tym kontem Nuvio w Ustawienia › Profil i konto.</string>
+    <string name="no_sources_guide">Otwórz poradnik krok po kroku</string>
+    <string name="no_sources_ok">Rozumiem</string>
+</resources>

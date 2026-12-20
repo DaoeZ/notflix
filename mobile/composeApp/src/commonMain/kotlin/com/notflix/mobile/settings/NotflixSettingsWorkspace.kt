@@ -259,6 +259,7 @@ private fun NotflixSettingsBody(
                                     // 1. Visual look
                                     item("notflix_accent") { NotflixAccentSettings() }
                                     item { NotflixPosterSettings() }
+                                    item("notflix_intro") { NotflixIntroSettings() }
                                     item("notflix_custom_poster") {
                                         // Inside Notflix settings Nuvio's section labels are hidden, so the block gets its own title.
                                         androidx.compose.foundation.layout.Column {

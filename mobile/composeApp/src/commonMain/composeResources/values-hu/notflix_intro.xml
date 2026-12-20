@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">Intro indításkor</string>
+    <string name="notflix_intro_sound">Intro hangja</string>
+    <string name="notflix_intro_skip">Intro átugrása</string>
+</resources>

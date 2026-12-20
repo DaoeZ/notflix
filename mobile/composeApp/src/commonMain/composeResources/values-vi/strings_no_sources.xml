@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Chưa có nguồn</string>
+    <string name="no_sources_body">Notflix không có sẵn phim hay series nào. Để xem, hãy thêm tiện ích nguồn (mất khoảng 5 phút), rồi đăng nhập bằng tài khoản Nuvio đó trong Cài đặt › Hồ sơ và tài khoản.</string>
+    <string name="no_sources_guide">Mở hướng dẫn từng bước</string>
+    <string name="no_sources_ok">Đã hiểu</string>
+</resources>

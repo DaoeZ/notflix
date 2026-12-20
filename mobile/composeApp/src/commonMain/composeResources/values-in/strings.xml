@@ -1501,7 +1501,7 @@
     <string name="compose_settings_page_privacy_policy">Kebijakan Privasi</string>
     <string name="compose_settings_page_streams">Stream</string>
     <string name="settings_advanced_remember_last_profile">Ingat Profil Terakhir</string>
-    <string name="settings_advanced_remember_last_profile_description">Ingat profil terakhir yang dipilih saat startup</string>
+    <string name="settings_advanced_remember_last_profile_description">Buka profil terakhir yang dipilih saat memulai. Profil yang terkunci tetap meminta PIN-nya.</string>
     <string name="sentry_sent_title">Terkirim</string>
     <string name="settings_advanced_clear_cw_cache">Hapus Cache Lanjutkan Menonton</string>
     <string name="settings_advanced_clear_cw_cache_done">Cache dihapus</string>

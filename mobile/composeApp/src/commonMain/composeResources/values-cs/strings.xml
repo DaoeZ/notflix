@@ -463,7 +463,7 @@
     <string name="settings_advanced_section_startup">SPUŠTĚNÍ</string>
     <string name="settings_advanced_section_cache">MEZIPAMĚŤ (CACHE)</string>
     <string name="settings_advanced_remember_last_profile">Pamatovat si poslední profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Pamatovat si naposledy vybraný profil při spuštění</string>
+    <string name="settings_advanced_remember_last_profile_description">Při spuštění otevře naposledy vybraný profil. Zamčený profil se stále zeptá na svůj PIN.</string>
     <string name="settings_advanced_clear_cw_cache">Vymazat mezipaměť Pokračovat ve sledování</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Odstranit data v mezipaměti u Pokračovat ve sledování a obnovit postup</string>
     <string name="settings_advanced_clear_cw_cache_done">Mezipaměť vymazána</string>

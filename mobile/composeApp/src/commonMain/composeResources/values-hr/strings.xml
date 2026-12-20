@@ -551,7 +551,7 @@
     <string name="settings_advanced_section_diagnostics">DIJAGNOSTIKA</string>
     <string name="settings_advanced_section_cache">PREDMEMORIJA</string>
     <string name="settings_advanced_remember_last_profile">Zapamti zadnji profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Zapamti zadnji odabrani profil pri pokretanju</string>
+    <string name="settings_advanced_remember_last_profile_description">Pri pokretanju otvara zadnji odabrani profil. Zaključani profil i dalje traži svoj PIN.</string>
     <string name="settings_advanced_sentry_reports">Sentry izvješća o rušenju</string>
     <string name="settings_advanced_sentry_reports_subtitle">Šalji izvješća o rušenjima i ANR-ovima uz siguran kontekst. Uključeno prema zadanim postavkama.</string>
     <string name="sentry_enable_dialog_title">Uključiti izvješća o rušenju?</string>

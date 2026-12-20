@@ -8,4 +8,6 @@
     <string name="notflix_trailers_empty">No trailers right now. Try again later.</string>
     <string name="notflix_trailers_sound_on">Sound</string>
     <string name="notflix_trailers_sound_off">Muted</string>
+    <string name="notflix_trailers_search">Search trailers</string>
+    <string name="notflix_trailers_fullscreen">Full screen</string>
 </resources>

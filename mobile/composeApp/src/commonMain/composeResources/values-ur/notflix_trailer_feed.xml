@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">خاموش</string>
     <string name="notflix_floating_nav_bar_title">تیرتی نیویگیشن بار</string>
     <string name="notflix_floating_nav_bar_desc">نیچے Netflix طرز کی شفاف تیرتی شیشے کی بار</string>
+    <string name="notflix_trailers_search">ٹریلرز تلاش کریں</string>
+    <string name="notflix_trailers_fullscreen">فل اسکرین</string>
 </resources>

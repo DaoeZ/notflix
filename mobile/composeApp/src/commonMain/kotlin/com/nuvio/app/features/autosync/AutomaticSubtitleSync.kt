@@ -1922,7 +1922,7 @@ internal object AutomaticSubtitleSync {
     private fun isForcedReferenceTrack(track: ReferenceTrack): Boolean {
         if ((track.selectionFlags and AutoSyncTrackFlags.SELECTION_FLAG_FORCED) != 0) return true
         val label = track.label.orEmpty().lowercase()
-        return label.contains("forced") ||
+        return com.nuvio.app.features.player.hasForcedSubtitleHint(label) ||
             label.contains("foreign only") ||
             label.contains("signs only") ||
             label.contains("songs only")

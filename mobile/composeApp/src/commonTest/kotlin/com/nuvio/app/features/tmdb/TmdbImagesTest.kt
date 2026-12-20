@@ -69,6 +69,14 @@ class TmdbImagesTest {
     }
 
     @Test
+    fun heroTextlessPosterTakesTheFirstPosterWithNoLanguage() {
+        val english = TmdbImage("/english.jpg", "en")
+        assertEquals("/clean.jpg", listOf(english, TmdbImage("/clean.jpg"), TmdbImage("/second.jpg")).selectTextlessPoster())
+        assertEquals("/xx.jpg", listOf(english, TmdbImage("/xx.jpg", "xx")).selectTextlessPoster())
+        assertNull(listOf(english, TmdbImage(" ", null)).selectTextlessPoster())
+    }
+
+    @Test
     fun imageLanguageQueryIncludesConfiguredLanguageAndFallbacks() {
         assertEquals("ml,en,null", tmdbImageLanguages("ml"))
         assertEquals("pt,pt-BR,en,null", tmdbImageLanguages("pt_BR"))

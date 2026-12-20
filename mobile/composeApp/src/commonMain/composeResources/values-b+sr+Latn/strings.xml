@@ -341,7 +341,7 @@
     <string name="compose_settings_root_trakt_description">Otvori ekran za povezivanje sa Trakt-om</string>
     <string name="compose_settings_root_tracking_description">Povežite provajdere praćenja i izaberite koji pokreće vašu biblioteku i Nastavak gledanja.</string>
     <string name="settings_advanced_remember_last_profile">Zapamti poslednji profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Zapamti poslednji izabrani profil pri pokretanju</string>
+    <string name="settings_advanced_remember_last_profile_description">Otvori poslednji izabrani profil pri pokretanju. Zaključan profil i dalje traži svoj PIN.</string>
     <string name="settings_advanced_sentry_reports_subtitle">Šaljite izveštaje o rušenju i ANR-u sa bezbednim kontekstom. Uključeno po podrazumevanoj vrednosti.</string>
     <string name="sentry_enable_dialog_title">Uključiti izveštaje o rušenju?</string>
     <string name="sentry_enable_dialog_subtitle">Izveštaji o rušenju pomažu u identifikaciji otkazivanja specifičnih za uređaj bez traženja od vas da reprodukujete problem sa ADB dnevnicima.</string>

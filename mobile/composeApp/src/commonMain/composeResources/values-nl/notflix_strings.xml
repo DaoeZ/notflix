@@ -101,6 +101,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -207,4 +208,6 @@
     <string name="notflix_kids_folder_family_series">Familieseries</string>
     <string name="notflix_postplay_watch_credits">Aftiteling bekijken</string>
     <string name="notflix_no_stream_addons_title">Geen van je add-ons levert video's</string>
+    <string name="notflix_sync_stream_priority">Prioriteit synchroniseren met andere apparaten</string>
+    <string name="notflix_sync_stream_priority_sub">Uit: dit apparaat houdt zijn eigen add-on- en kwaliteitsprioriteit</string>
 </resources>

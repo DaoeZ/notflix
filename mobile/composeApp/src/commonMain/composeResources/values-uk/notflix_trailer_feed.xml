@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Без звуку</string>
     <string name="notflix_floating_nav_bar_title">Плаваюча панель навігації</string>
     <string name="notflix_floating_nav_bar_desc">Напівпрозора плаваюча скляна панель унизу в стилі Netflix</string>
+    <string name="notflix_trailers_search">Пошук трейлерів</string>
+    <string name="notflix_trailers_fullscreen">На весь екран</string>
 </resources>

@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Bisu</string>
     <string name="notflix_floating_nav_bar_title">Bilah navigasi melayang</string>
     <string name="notflix_floating_nav_bar_desc">Bilah kaca transparan melayang di bagian bawah, ala Netflix</string>
+    <string name="notflix_trailers_search">Cari trailer</string>
+    <string name="notflix_trailers_fullscreen">Layar penuh</string>
 </resources>

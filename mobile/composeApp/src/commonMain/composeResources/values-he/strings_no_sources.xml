@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">עדיין אין מקורות</string>
+    <string name="no_sources_body">ל־Notflix אין סרטים או סדרות משלו. כדי לצפות, הוסיפו תוספי מקורות (זה לוקח כ־5 דקות), ואז התחברו עם אותו חשבון Nuvio בהגדרות › פרופיל וחשבון.</string>
+    <string name="no_sources_guide">פתיחת המדריך שלב אחר שלב</string>
+    <string name="no_sources_ok">הבנתי</string>
+</resources>

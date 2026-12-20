@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Interne opslag</string>
     <string name="extras_download_location_sd">SD-kaart</string>
     <string name="extras_download_location_free">%1$s vrij</string>
+    <string name="extras_smart_downloads_addons">Add-ons voor automatische downloads</string>
+    <string name="extras_smart_downloads_addons_all">Alle</string>
+    <string name="extras_bug_report_title">Een fout melden</string>
+    <string name="extras_bug_report_desc">Opent een bericht in r/NotflixTV met je apparaat en versie al ingevuld</string>
+    <string name="extras_bug_report_post_body">Wat er gebeurde:\n\n\nZo herhaal je het:\n\n\n---\n%1$s</string>
 </resources>

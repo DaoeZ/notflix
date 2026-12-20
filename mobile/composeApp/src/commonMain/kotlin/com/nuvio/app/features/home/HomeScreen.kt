@@ -1025,7 +1025,9 @@ fun HomeScreen(
                 onContinueWatchingClick = onContinueWatchingClick,
                 onContinueWatchingLongPress = onContinueWatchingLongPress,
                 // Notflix: the TV's «Airing this week» comes from the same upcoming episodes.
-                upcoming = upcomingItems,
+                // upcomingItems is only filled in SPLIT_UPCOMING mode (not the default), so both lists go
+                // (as on the TV); the calendar and «Airing this week» keep only future next-up episodes.
+                upcoming = continueWatchingItems + upcomingItems,
                 // Notflix: collections keep their place among the rows (number of catalogue rows before each).
                 collections = notflixCollections,
                 onFolderClick = onFolderClick,

@@ -559,7 +559,7 @@
     <string name="settings_advanced_section_diagnostics">診断</string>
     <string name="settings_advanced_section_cache">キャッシュ</string>
     <string name="settings_advanced_remember_last_profile">最後のプロフィールを記憶</string>
-    <string name="settings_advanced_remember_last_profile_description">起動時に最後に選択したプロフィールを記憶する</string>
+    <string name="settings_advanced_remember_last_profile_description">起動時に最後に選択したプロフィールを開きます。ロックされたプロフィールは引き続き PIN を求めます。</string>
     <string name="settings_advanced_sentry_reports">Sentryクラッシュレポート</string>
     <string name="settings_advanced_sentry_reports_subtitle">安全な情報とともにクラッシュとANRのレポートを送信します。デフォルトでオンです。</string>
     <string name="sentry_enable_dialog_title">クラッシュレポートをオンにしますか？</string>

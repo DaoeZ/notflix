@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Σίγαση</string>
     <string name="notflix_floating_nav_bar_title">Αιωρούμενη γραμμή πλοήγησης</string>
     <string name="notflix_floating_nav_bar_desc">Ημιδιαφανής αιωρούμενη γυάλινη γραμμή στο κάτω μέρος, σε στιλ Netflix</string>
+    <string name="notflix_trailers_search">Αναζήτηση τρέιλερ</string>
+    <string name="notflix_trailers_fullscreen">Πλήρης οθόνη</string>
 </resources>

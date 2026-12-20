@@ -18,6 +18,8 @@ import nuvio.composeapp.generated.resources.extras_download_location_free
 import nuvio.composeapp.generated.resources.extras_download_location_internal
 import nuvio.composeapp.generated.resources.extras_download_location_sd
 import nuvio.composeapp.generated.resources.extras_download_location_title
+import nuvio.composeapp.generated.resources.extras_smart_downloads_addons
+import nuvio.composeapp.generated.resources.extras_smart_downloads_addons_all
 import nuvio.composeapp.generated.resources.extras_smart_downloads_auto_delete
 import nuvio.composeapp.generated.resources.extras_smart_downloads_cap
 import nuvio.composeapp.generated.resources.extras_smart_downloads_cap_unlimited
@@ -84,6 +86,43 @@ internal fun NotflixDownloadsSettings() {
                     if (settings.enabled) DownloadsRepository.enforceSmartStorageCap()
                 },
             )
+        }
+    }
+
+    // M5: which add-ons automatic downloads search; nothing chosen means all of them.
+    val addonState by com.nuvio.app.features.addons.AddonRepository.uiState.collectAsStateWithLifecycle()
+    val streamAddons = remember(addonState.addons) {
+        addonState.addons
+            .filter { it.enabled }
+            .mapNotNull { addon ->
+                val manifest = addon.manifest ?: return@mapNotNull null
+                if (manifest.resources.none { it.name == "stream" }) return@mapNotNull null
+                manifest.id to addon.displayTitle.ifBlank { manifest.name }
+            }
+            .distinctBy { it.first }
+    }
+    if (streamAddons.size > 1) {
+        SettingsChipRow(
+            title = stringResource(Res.string.extras_smart_downloads_addons),
+            description = "",
+            isTablet = false,
+        ) {
+            Chip(
+                label = stringResource(Res.string.extras_smart_downloads_addons_all),
+                selected = settings.addonIds.isEmpty(),
+                onClick = { NotflixSmartDownloads.update { it.copy(addonIds = emptySet()) } },
+            )
+            streamAddons.forEach { (id, name) ->
+                Chip(
+                    label = name,
+                    selected = id in settings.addonIds,
+                    onClick = {
+                        NotflixSmartDownloads.update {
+                            it.copy(addonIds = if (id in it.addonIds) it.addonIds - id else it.addonIds + id)
+                        }
+                    },
+                )
+            }
         }
     }
 

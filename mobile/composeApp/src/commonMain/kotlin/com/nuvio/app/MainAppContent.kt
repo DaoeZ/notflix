@@ -347,7 +347,6 @@ internal fun MainAppContent(
     }.collectMappedAsState { it.completedItems }
     val networkCondition by NetworkStatusRepository.uiState.collectMappedAsState { it.condition }
     val playbackAvailability = rememberPlaybackAvailability()
-    val playbackUnavailableMessage = stringResource(Res.string.playback_unavailable_message)
     val downloadedProviderLabel = stringResource(Res.string.provider_downloaded)
     val externalPlayerNotConfiguredText = stringResource(Res.string.external_player_not_configured)
     val externalPlayerUnavailableText = stringResource(Res.string.external_player_unavailable)
@@ -1023,7 +1022,7 @@ internal fun MainAppContent(
             }
 
             if (!PlaybackAvailability.current().canStream(type, videoId)) {
-                NuvioToastController.show(playbackUnavailableMessage)
+                com.nuvio.app.features.streams.NoSourcesHelp.show()
                 return
             }
 
@@ -2162,6 +2161,8 @@ internal fun MainAppContent(
                     .align(Alignment.TopCenter)
                     .zIndex(20f),
             )
+
+            com.nuvio.app.features.streams.NoSourcesHelp.Host()
 
             }
         }

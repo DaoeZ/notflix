@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Još nema izvora</string>
+    <string name="no_sources_body">Notflix nema vlastite filmove ni serije. Da ih gledaš, dodaj dodatke za izvore (traje oko 5 minuta), pa se prijavi tim Nuvio računom u Postavke › Profil i račun.</string>
+    <string name="no_sources_guide">Otvori vodič korak po korak</string>
+    <string name="no_sources_ok">Razumijem</string>
+</resources>

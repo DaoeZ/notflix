@@ -23,6 +23,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -102,13 +104,31 @@ object HomeRepository {
 
             prioritizedRequests.chunked(HOME_CATALOG_FETCH_BATCH_SIZE).forEach { batch ->
                 if (activeRequestKey != requestKey) return@launch
-                val results = batch.map { request ->
+                val requestsInFlight = batch.map { request ->
                     async {
                         request to runCatching {
                             request.toSection(forceRefresh = force)
                         }
                     }
-                }.awaitAll()
+                }
+                if (batchIndex == 0 && loadedSections.isEmpty() && _uiState.value.sections.isEmpty()) {
+                    val today = if (settingsSnapshot.hideUnreleasedContent) CurrentDateProvider.todayIsoDate() else null
+                    val visible = requestsInFlight.filterIndexed { index, _ ->
+                        settingsSnapshot.preferences[batch[index].key]?.enabled != false
+                    }
+                    val first = firstUsefulInOrder(visible) { (_, result) ->
+                        val section = result.getOrNull() ?: return@firstUsefulInOrder false
+                        (if (today == null) section else section.filterReleasedItems(today)).items.isNotEmpty()
+                    }
+                    currentCoroutineContext().ensureActive()
+                    if (activeRequestKey != requestKey) return@launch
+                    if (first != null && requestsInFlight.any { !it.isCompleted }) {
+                        cachedSections = mapOf(first.first.cacheKey to first.second.getOrThrow())
+                        publishCurrentState(isLoading = true, requestKey = requestKey, heroSourcesResolved = false)
+                    }
+                }
+                val results = requestsInFlight.awaitAll()
+                currentCoroutineContext().ensureActive()
 
                 if (activeRequestKey != requestKey) return@launch
 

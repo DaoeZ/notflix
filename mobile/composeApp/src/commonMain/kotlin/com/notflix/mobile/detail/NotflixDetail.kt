@@ -169,6 +169,7 @@ fun NotflixDetailContent(
     onShuffleClick: (() -> Unit)? = null,
     shuffleActive: Boolean = false,
     onSeasonLongPress: ((Int) -> Unit)? = null,
+    episodeRatings: Map<Pair<Int, Int>, Double> = emptyMap(),
     episodeWatched: (MetaVideo) -> Boolean = { false },
 ) {
     // A title above the profile's age limit is not shown; related titles are filtered like any list.
@@ -334,6 +335,28 @@ fun NotflixDetailContent(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             SeasonPicker(seasons, season, onSeasonLongPress) { savedSeason = it }
+                            // W4: every season's IMDb ratings at a glance; only when ratings exist.
+                            if (episodeRatings.isNotEmpty()) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(5.dp))
+                                        .background(NotflixColors.Card)
+                                        .clickable(role = Role.Button) { com.notflix.mobile.shell.NotflixOpenScreens.ratingsGrid = true }
+                                        .padding(horizontal = 10.dp, vertical = 7.dp)
+                                        .testTag("notflix-detail-ratings-grid"),
+                                ) {
+                                    Text("IMDb", color = NotflixColors.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                }
+                                if (com.notflix.mobile.shell.NotflixOpenScreens.ratingsGrid) {
+                                    NotflixEpisodeRatingsGrid(
+                                        title = meta.name,
+                                        seasons = seasons.filter { it > 0 },
+                                        episodesBySeason = episodesBySeason,
+                                        ratings = episodeRatings,
+                                        onBack = { com.notflix.mobile.shell.NotflixOpenScreens.ratingsGrid = false },
+                                    )
+                                }
+                            }
                             if (season != null && season > 1) {
                                 val prevSeason = season - 1
                                 val recapLabel = stringResource(
@@ -787,6 +810,7 @@ private fun DetailHeader(
                             type = meta.type,
                             id = meta.id,
                             genres = meta.genres,
+                            name = meta.name,
                         )
                     },
                     onLongClick = null,

@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">內部儲存空間</string>
     <string name="extras_download_location_sd">SD 卡</string>
     <string name="extras_download_location_free">可用 %1$s</string>
+    <string name="extras_smart_downloads_addons">自動下載使用的外掛</string>
+    <string name="extras_smart_downloads_addons_all">全部</string>
+    <string name="extras_bug_report_title">回報問題</string>
+    <string name="extras_bug_report_desc">在 r/NotflixTV 開啟貼文，並已填好你的裝置和版本</string>
+    <string name="extras_bug_report_post_body">發生了什麼：\n\n\n如何重現：\n\n\n---\n%1$s</string>
 </resources>

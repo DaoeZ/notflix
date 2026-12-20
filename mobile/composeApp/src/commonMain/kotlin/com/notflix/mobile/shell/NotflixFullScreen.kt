@@ -247,6 +247,7 @@ object NotflixOpenScreens {
         categories = false
         seasons = false
         calendar = false
+        ratingsGrid = false
         priorityDraft = null
         buttonsDraft = null
     }
@@ -259,4 +260,5 @@ object NotflixOpenScreens {
     var categories by androidx.compose.runtime.mutableStateOf(false)
     var seasons by androidx.compose.runtime.mutableStateOf(false)
     var calendar by androidx.compose.runtime.mutableStateOf(false)
+    var ratingsGrid by androidx.compose.runtime.mutableStateOf(false)
 }

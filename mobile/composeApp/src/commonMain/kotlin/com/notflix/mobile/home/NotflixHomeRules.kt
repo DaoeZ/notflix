@@ -183,6 +183,13 @@ object NotflixHomeRules {
     /** As the TV's `notflixBillboardRotates`: only with more than one title, untouched, and the app in front. */
     fun billboardRotates(resumed: Boolean, touching: Boolean, count: Int): Boolean = resumed && !touching && count > 1
 
+    /**
+     * Continue watching: Card and Wide show landscape cards with the episode image; only Poster keeps
+     * the vertical poster (Reddit xpoiled7, vlad_skz: Card looked identical to Poster).
+     */
+    fun wideContinueCards(style: com.nuvio.app.features.watchprogress.ContinueWatchingSectionStyle): Boolean =
+        style != com.nuvio.app.features.watchprogress.ContinueWatchingSectionStyle.Poster
+
     fun progressLabel(item: ContinueWatchingItem): NotflixProgressLabel {
         val season = item.seasonNumber
         val episode = item.episodeNumber

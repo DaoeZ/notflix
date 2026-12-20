@@ -45,6 +45,8 @@ import nuvio.composeapp.generated.resources.notflix_autoplay_priority_cached_onl
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_down
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_count
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_empty
+import nuvio.composeapp.generated.resources.notflix_sync_stream_priority
+import nuvio.composeapp.generated.resources.notflix_sync_stream_priority_sub
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_title
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_priority_desc
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_priority_language
@@ -251,14 +253,25 @@ internal fun NotflixPriorityRow(isTablet: Boolean, onClick: () -> Unit) {
     val revision by NotflixStreamPriorityRepository.revision.collectAsStateWithLifecycle()
     val profile by ProfileRepository.state.collectAsStateWithLifecycle()
     val count = remember(revision, profile) { NotflixStreamPriorityRepository.rules().size }
-    com.nuvio.app.features.settings.SettingsNavigationRow(
-        title = stringResource(Res.string.notflix_autoplay_priority_list_title),
-        description = if (count == 0) {
-            stringResource(Res.string.notflix_autoplay_priority_list_empty)
-        } else {
-            stringResource(Res.string.notflix_autoplay_priority_list_count, count)
-        },
-        isTablet = isTablet,
-        onClick = onClick,
-    )
+    val synced = remember(revision, profile) { NotflixStreamPriorityRepository.syncEnabled() }
+    Column {
+        com.nuvio.app.features.settings.SettingsNavigationRow(
+            title = stringResource(Res.string.notflix_autoplay_priority_list_title),
+            description = if (count == 0) {
+                stringResource(Res.string.notflix_autoplay_priority_list_empty)
+            } else {
+                stringResource(Res.string.notflix_autoplay_priority_list_count, count)
+            },
+            isTablet = isTablet,
+            onClick = onClick,
+        )
+        // Reddit (xpoiled7): a 1080p tablet and a 4K TV may want different priorities.
+        com.nuvio.app.features.settings.SettingsSwitchRow(
+            title = stringResource(Res.string.notflix_sync_stream_priority),
+            description = stringResource(Res.string.notflix_sync_stream_priority_sub),
+            checked = synced,
+            isTablet = isTablet,
+            onCheckedChange = { NotflixStreamPriorityRepository.setSyncEnabled(it) },
+        )
+    }
 }

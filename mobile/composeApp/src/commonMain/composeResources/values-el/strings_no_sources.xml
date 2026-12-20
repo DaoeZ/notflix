@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Δεν υπάρχουν ακόμη πηγές</string>
+    <string name="no_sources_body">Το Notflix δεν έχει δικές του ταινίες ή σειρές. Για να τις δεις, πρόσθεσε πρόσθετα πηγών (χρειάζονται περίπου 5 λεπτά) και μετά συνδέσου με αυτόν τον λογαριασμό Nuvio στις Ρυθμίσεις › Προφίλ και λογαριασμός.</string>
+    <string name="no_sources_guide">Άνοιγμα οδηγού βήμα προς βήμα</string>
+    <string name="no_sources_ok">Εντάξει</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">Başlangıçta intro</string>
+    <string name="notflix_intro_sound">İntro sesi</string>
+    <string name="notflix_intro_skip">İntroyu atla</string>
+</resources>

@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Interní úložiště</string>
     <string name="extras_download_location_sd">SD karta</string>
     <string name="extras_download_location_free">Volno: %1$s</string>
+    <string name="extras_smart_downloads_addons">Doplňky pro automatická stahování</string>
+    <string name="extras_smart_downloads_addons_all">Vše</string>
+    <string name="extras_bug_report_title">Nahlásit chybu</string>
+    <string name="extras_bug_report_desc">Otevře příspěvek v r/NotflixTV s vyplněným zařízením a verzí</string>
+    <string name="extras_bug_report_post_body">Co se stalo:\n\n\nJak to zopakovat:\n\n\n---\n%1$s</string>
 </resources>

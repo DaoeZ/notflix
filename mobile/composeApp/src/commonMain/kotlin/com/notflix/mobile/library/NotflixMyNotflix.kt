@@ -61,6 +61,7 @@ import com.notflix.mobile.home.ContinueCard
 import com.notflix.mobile.home.PosterFallbackTitle
 import com.notflix.mobile.home.ProfileAvatar
 import com.notflix.mobile.home.RowTitle
+import com.notflix.mobile.home.isFinishedForMyList
 import com.notflix.mobile.home.toPreview
 import com.notflix.mobile.shell.LocalNotflixOpenSettings
 import com.notflix.mobile.shell.LocalNotflixSwitchProfile
@@ -118,9 +119,13 @@ fun NotflixMyNotflixContent(
 ) {
     val titleFilter = rememberTitleFilter()
     val publishedResume by NotflixMyNotflixState.continueWatching.collectAsStateWithLifecycle()
-    val myList = remember(items, titleFilter) {
-        val allowed = titleFilter.items(items.map { it.toPreview() }).map { it.stableKey() }.toSet()
-        items.filter { it.toPreview().stableKey() in allowed }
+    // A1/M2: My list shows only what is still to watch.
+    val watched by com.nuvio.app.features.watched.WatchedRepository.uiState.collectAsStateWithLifecycle()
+    val finishedSeries by com.nuvio.app.features.watched.WatchedRepository.fullyWatchedSeriesKeys.collectAsStateWithLifecycle()
+    val myList = remember(items, titleFilter, watched.watchedKeys, finishedSeries) {
+        val pending = items.filterNot { it.isFinishedForMyList() }
+        val allowed = titleFilter.items(pending.map { it.toPreview() }).map { it.stableKey() }.toSet()
+        pending.filter { it.toPreview().stableKey() in allowed }
     }
     val profile by ProfileRepository.state.collectAsStateWithLifecycle()
     val account by AuthRepository.state.collectAsStateWithLifecycle()

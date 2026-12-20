@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Lydløs</string>
     <string name="notflix_floating_nav_bar_title">Flytende navigasjonslinje</string>
     <string name="notflix_floating_nav_bar_desc">Gjennomsiktig flytende glasslinje nederst i Netflix-stil</string>
+    <string name="notflix_trailers_search">Søk etter trailere</string>
+    <string name="notflix_trailers_fullscreen">Fullskjerm</string>
 </resources>

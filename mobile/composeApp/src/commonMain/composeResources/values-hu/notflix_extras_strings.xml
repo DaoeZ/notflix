@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Belső tárhely</string>
     <string name="extras_download_location_sd">SD-kártya</string>
     <string name="extras_download_location_free">%1$s szabad</string>
+    <string name="extras_smart_downloads_addons">Kiegészítők az automatikus letöltésekhez</string>
+    <string name="extras_smart_downloads_addons_all">Összes</string>
+    <string name="extras_bug_report_title">Hiba bejelentése</string>
+    <string name="extras_bug_report_desc">Megnyit egy bejegyzést az r/NotflixTV-n kitöltött eszközzel és verzióval</string>
+    <string name="extras_bug_report_post_body">Mi történt:\n\n\nHogyan ismételhető meg:\n\n\n---\n%1$s</string>
 </resources>

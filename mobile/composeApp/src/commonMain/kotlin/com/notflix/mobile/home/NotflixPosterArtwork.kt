@@ -50,6 +50,8 @@ internal data class NotflixPosterArt(
     val fallbackUrl: String? = null,
     val rating: Double? = null,
     val pending: Boolean = false,
+    /** TMDB title logo, only looked up for the textless hero poster. */
+    val logo: String? = null,
 )
 
 private const val POSTER_ARTWORK_TIMEOUT_MS = 1_200L
@@ -103,8 +105,13 @@ internal fun rememberNotflixPoster(
     catalogPoster: String? = item.poster?.takeIf(String::isNotBlank) ?: item.rawPosterUrl?.takeIf(String::isNotBlank),
     showRating: Boolean = false,
     resolveArtwork: Boolean = true,
+    /** The hero writes its own title, so it prefers TMDB's poster with nothing printed on it. */
+    textless: Boolean = false,
 ): NotflixPosterArt {
-    val localize = resolveArtwork && options.localizes(item)
+    val localizeNormal = resolveArtwork && options.localizes(item)
+    val wantTextless = textless && resolveArtwork && options.tmdbEnabled && options.useArtwork &&
+        item.posterShape == PosterShape.Poster
+    val localize = localizeNormal || wantTextless
     val catalogRating = if (showRating) item.notflixPosterRating() else null
     val fetchRating = options.tmdbEnabled && item.posterShape == PosterShape.Poster &&
         showRating && catalogRating == null
@@ -132,13 +139,17 @@ internal fun rememberNotflixPoster(
     val cleanCatalog = if (options.explore) remember(item.poster, item.rawPosterUrl) { cleanExplorePosterUrl(item) }
     else catalogPoster
     val artwork = lookup.artwork?.takeIf { localize }
-    val poster = chooseNotflixPoster(cleanCatalog, artwork?.localizedOrNeutralPoster, artwork?.poster, lookup.pending)
+    // Without a textless poster the hero keeps exactly what the rows would choose.
+    val normalArtwork = artwork?.takeIf { localizeNormal }
+    val poster = artwork?.textlessPoster?.takeIf { wantTextless && !lookup.pending }
+        ?: chooseNotflixPoster(cleanCatalog, normalArtwork?.localizedOrNeutralPoster, normalArtwork?.poster, lookup.pending)
     return NotflixPosterArt(
         url = poster,
         // A custom poster (BetterPoster…) that fails, e.g. a title without an IMDb id, falls back to the catalog's own.
         fallbackUrl = (item.rawPosterUrl?.takeIf { it.isNotBlank() } ?: cleanCatalog)?.takeIf { poster != null && it != poster },
         rating = if (showRating) catalogRating ?: lookup.artwork?.rating else null,
         pending = lookup.pending,
+        logo = artwork?.logo?.takeIf { wantTextless },
     )
 }
 
@@ -184,6 +195,7 @@ internal fun PrefetchNotflixRowPosters(
     LaunchedEffect(homeListState, state, items, options, widthPx, heightPx, context) {
         val loader = SingletonImageLoader.get(context)
         val prefetched = mutableSetOf<String>()
+        val readyIndices = mutableSetOf<Int>()
         snapshotFlow {
             if (homeListState.isScrollInProgress || state.isScrollInProgress) null
             else state.layoutInfo.visibleItemsInfo.lastOrNull()?.index
@@ -191,6 +203,7 @@ internal fun PrefetchNotflixRowPosters(
             if (lastVisible == null) return@collectLatest
             delay(50)
             for (index in nearbyPosters(lastVisible, items.size)) {
+                if (index in readyIndices) continue
                 val item = items[index]
                 posterPrefetchSlots.withPermit {
                     val artwork = if (options.localizes(item)) {
@@ -216,6 +229,7 @@ internal fun PrefetchNotflixRowPosters(
                         )
                         if (result is coil3.request.SuccessResult) prefetched.add(url)
                     }
+                    if (url != null && url in prefetched) readyIndices.add(index)
                 }
             }
         }

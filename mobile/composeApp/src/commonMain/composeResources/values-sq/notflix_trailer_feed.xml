@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Pa zë</string>
     <string name="notflix_floating_nav_bar_title">Shirit lundrimi pluskues</string>
     <string name="notflix_floating_nav_bar_desc">Shirit xhami i tejdukshëm dhe pluskues në fund, në stilin e Netflix</string>
+    <string name="notflix_trailers_search">Kërko trailera</string>
+    <string name="notflix_trailers_fullscreen">Ekran i plotë</string>
 </resources>

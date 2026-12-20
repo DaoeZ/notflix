@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Sem som</string>
     <string name="notflix_floating_nav_bar_title">Barra de navegação flutuante</string>
     <string name="notflix_floating_nav_bar_desc">Barra de vidro translúcida e flutuante na parte de baixo, no estilo Netflix</string>
+    <string name="notflix_trailers_search">Buscar trailers</string>
+    <string name="notflix_trailers_fullscreen">Tela cheia</string>
 </resources>

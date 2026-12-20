@@ -102,6 +102,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -208,4 +209,6 @@
     <string name="notflix_kids_folder_family_series">Séries para a família</string>
     <string name="notflix_postplay_watch_credits">Ver genérico</string>
     <string name="notflix_no_stream_addons_title">Nenhum dos teus complementos fornece vídeos</string>
+    <string name="notflix_sync_stream_priority">Sincronizar prioridade com outros dispositivos</string>
+    <string name="notflix_sync_stream_priority_sub">Desligado: este dispositivo mantém a sua própria prioridade de extras e qualidade</string>
 </resources>

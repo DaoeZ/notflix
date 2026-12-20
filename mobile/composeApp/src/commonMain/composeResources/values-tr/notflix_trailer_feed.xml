@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Sessiz</string>
     <string name="notflix_floating_nav_bar_title">Yüzen gezinme çubuğu</string>
     <string name="notflix_floating_nav_bar_desc">Altta Netflix tarzı yarı saydam yüzen cam çubuk</string>
+    <string name="notflix_trailers_search">Fragman ara</string>
+    <string name="notflix_trailers_fullscreen">Tam ekran</string>
 </resources>

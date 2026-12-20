@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Unutarnja pohrana</string>
     <string name="extras_download_location_sd">SD kartica</string>
     <string name="extras_download_location_free">Slobodno: %1$s</string>
+    <string name="extras_smart_downloads_addons">Dodaci za automatska preuzimanja</string>
+    <string name="extras_smart_downloads_addons_all">Svi</string>
+    <string name="extras_bug_report_title">Prijavi pogrešku</string>
+    <string name="extras_bug_report_desc">Otvara objavu na r/NotflixTV s već upisanim uređajem i verzijom</string>
+    <string name="extras_bug_report_post_body">Što se dogodilo:\n\n\nKako to ponoviti:\n\n\n---\n%1$s</string>
 </resources>

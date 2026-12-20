@@ -888,7 +888,7 @@
     <string name="settings_advanced_section_diagnostics">डायग्नोस्टिक्स</string>
     <string name="settings_advanced_section_cache">कैश</string>
     <string name="settings_advanced_remember_last_profile">पिछली प्रोफ़ाइल याद रखें</string>
-    <string name="settings_advanced_remember_last_profile_description">स्टार्टअप पर पिछली चुनी हुई प्रोफ़ाइल याद रखें</string>
+    <string name="settings_advanced_remember_last_profile_description">शुरू होने पर पिछली बार चुनी गई प्रोफ़ाइल खोलता है। लॉक की गई प्रोफ़ाइल फिर भी अपना PIN मांगेगी।</string>
     <string name="settings_advanced_sentry_reports">Sentry क्रैश रिपोर्ट</string>
     <string name="settings_advanced_sentry_reports_subtitle">सुरक्षित कॉन्टेक्स्ट के साथ क्रैश और ANR रिपोर्ट भेजें। डिफ़ॉल्ट रूप से चालू।</string>
     <string name="sentry_enable_dialog_title">क्रैश रिपोर्ट चालू करें?</string>

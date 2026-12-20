@@ -1564,7 +1564,7 @@
     <string name="settings_advanced_section_diagnostics">DIAGNOSE</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_remember_last_profile">Letztes Profil merken</string>
-    <string name="settings_advanced_remember_last_profile_description">Beim Start das zuletzt gewählte Profil merken</string>
+    <string name="settings_advanced_remember_last_profile_description">Öffnet beim Start das zuletzt gewählte Profil. Ein gesperrtes Profil fragt weiterhin nach seiner PIN.</string>
     <string name="settings_advanced_sentry_reports">Sentry-Absturzberichte</string>
     <string name="settings_advanced_sentry_reports_subtitle">Absturz- und ANR-Berichte mit unbedenklichem Kontext senden. Standardmäßig aktiviert.</string>
     <string name="sentry_enable_dialog_title">Absturzberichte aktivieren?</string>

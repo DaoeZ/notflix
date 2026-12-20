@@ -1972,7 +1972,7 @@
     <string name="settings_advanced_clear_cw_cache_done">Η προσωρινή μνήμη εκκαθαρίστηκε</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Κατάργηση αποθηκευμένων δεδομένων Συνέχειας παρακολούθησης και ανανέωση προόδου παρακολούθησης</string>
     <string name="settings_advanced_remember_last_profile">Απομνημόνευση τελευταίου προφίλ</string>
-    <string name="settings_advanced_remember_last_profile_description">Απομνημόνευση του τελευταίου επιλεγμένου προφίλ κατά την εκκίνηση</string>
+    <string name="settings_advanced_remember_last_profile_description">Ανοίγει το τελευταίο επιλεγμένο προφίλ κατά την εκκίνηση. Ένα κλειδωμένο προφίλ ζητά ακόμα το PIN του.</string>
     <string name="settings_advanced_section_cache">ΠΡΟΣΩΡΙΝΗ ΜΝΗΜΗ</string>
     <string name="settings_advanced_section_startup">ΕΚΚΙΝΗΣΗ</string>
     <string name="settings_appearance_app_language_device">Γλώσσα συσκευής</string>

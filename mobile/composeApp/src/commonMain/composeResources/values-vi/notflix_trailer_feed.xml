@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Tắt tiếng</string>
     <string name="notflix_floating_nav_bar_title">Thanh điều hướng nổi</string>
     <string name="notflix_floating_nav_bar_desc">Thanh kính mờ nổi ở cuối màn hình, kiểu Netflix</string>
+    <string name="notflix_trailers_search">Tìm trailer</string>
+    <string name="notflix_trailers_fullscreen">Toàn màn hình</string>
 </resources>

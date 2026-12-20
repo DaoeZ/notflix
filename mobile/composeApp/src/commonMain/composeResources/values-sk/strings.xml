@@ -454,7 +454,7 @@
     <string name="settings_advanced_section_startup">SPUSTENIE</string>
     <string name="settings_advanced_section_cache">VYROVNÁVACIA PAMÄŤ</string>
     <string name="settings_advanced_remember_last_profile">Zapamätať posledný profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Zapamätať naposledy vybraný profil pri spustení</string>
+    <string name="settings_advanced_remember_last_profile_description">Pri spustení otvorí naposledy vybraný profil. Zamknutý profil sa stále opýta na svoj PIN.</string>
     <string name="settings_advanced_clear_cw_cache">Vymazať vyrovnávaciu pamäť Pokračovať v sledovaní</string>
     <string name="settings_advanced_clear_cw_cache_subtitle">Odstrániť uložené dáta Pokračovať v sledovaní a obnoviť postup sledovania</string>
     <string name="settings_advanced_clear_cw_cache_done">Vyrovnávacia pamäť vymazaná</string>

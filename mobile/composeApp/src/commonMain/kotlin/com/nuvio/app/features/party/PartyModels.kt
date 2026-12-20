@@ -253,3 +253,35 @@ data class PartyNotice(
     val positionMs: Long,
     val rate: Float,
 )
+
+
+/** Notflix invite page. It opens notflix://party/CODE and shows a ticket built from this snapshot. */
+const val PARTY_WEB_INVITE = "https://daoez.github.io/party/"
+
+fun ActiveParty.webInviteLink(): String {
+    val params = buildList {
+        media.title.takeIf { it.isNotBlank() }?.let { add("t" to it.take(120)) }
+        member(hostMemberId)?.displayName?.takeIf { it.isNotBlank() }?.let { add("h" to it.take(40)) }
+        media.background?.takeIf { it.startsWith("https://") }?.let { add("b" to it) }
+        media.logo?.takeIf { it.startsWith("https://") }?.let { add("l" to it) }
+        if (maxMembers > 0) {
+            add("n" to members.size.coerceAtLeast(1).toString())
+            add("m" to maxMembers.toString())
+        }
+    }
+    val query = params.joinToString("&") { (key, value) -> "$key=${percentEncode(value)}" }
+    return "$PARTY_WEB_INVITE#$code" + if (query.isEmpty()) "" else "?$query"
+}
+
+internal fun percentEncode(value: String): String = buildString {
+    for (byte in value.encodeToByteArray()) {
+        val c = byte.toInt() and 0xFF
+        if ((c in 0x30..0x39) || (c in 0x41..0x5A) || (c in 0x61..0x7A) || c.toChar() in "-._~") {
+            append(c.toChar())
+        } else {
+            append('%')
+            append("0123456789ABCDEF"[c shr 4])
+            append("0123456789ABCDEF"[c and 15])
+        }
+    }
+}

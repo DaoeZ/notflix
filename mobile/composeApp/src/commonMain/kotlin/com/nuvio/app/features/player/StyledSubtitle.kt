@@ -25,9 +25,11 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -59,6 +61,7 @@ internal fun StyledSubtitleText(
 ) {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
+    val lineHeightEm = rememberSubtitleLineHeightEm(style.appearance.fontId)
     BoxWithConstraints(modifier) {
         val paddingX = with(density) { (8.dp * scale).toPx() }
         val paddingY = with(density) { (4.dp * scale).toPx() }
@@ -69,6 +72,8 @@ internal fun StyledSubtitleText(
                 fontFamily = fontFamily,
                 fontSize = (style.fontSizeSp * scale).sp,
                 fontWeight = if (style.bold) FontWeight.Bold else FontWeight.Normal,
+                lineHeight = lineHeightEm?.let { (style.fontSizeSp * scale * it).sp } ?: TextUnit.Unspecified,
+                lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.None),
                 textAlign = TextAlign.Center,
                 textDirection = TextDirection.ContentOrLtr,
             ),
@@ -84,12 +89,20 @@ internal fun StyledSubtitleText(
             val boxWidth = layout.size.width + paddingX * 2
             val left = (size.width - boxWidth) / 2f
             val origin = Offset(left + paddingX, paddingY)
-            drawRoundRect(
-                color = style.backgroundColor,
-                topLeft = Offset(left, 0f),
-                size = androidx.compose.ui.geometry.Size(boxWidth, size.height),
-                cornerRadius = CornerRadius(radius),
-            )
+            // One box per line, hugging each line, like TV captions (M4); one tall box left gaps beside short lines.
+            if (style.backgroundColor.alpha > 0f) for (line in 0 until layout.lineCount) {
+                val lineLeft = layout.getLineLeft(line)
+                val lineRight = layout.getLineRight(line)
+                if (lineRight <= lineLeft) continue
+                val top = if (line == 0) 0f else origin.y + layout.getLineTop(line)
+                val bottom = if (line == layout.lineCount - 1) size.height else origin.y + layout.getLineBottom(line)
+                drawRoundRect(
+                    color = style.backgroundColor,
+                    topLeft = Offset(origin.x + lineLeft - paddingX, top),
+                    size = androidx.compose.ui.geometry.Size(lineRight - lineLeft + paddingX * 2, bottom - top),
+                    cornerRadius = CornerRadius(radius),
+                )
+            }
             if (style.outlineEnabled && outline > 0) {
                 drawText(
                     layout, color = style.outlineColor.copy(alpha = style.outlineColor.alpha * style.textColor.alpha),

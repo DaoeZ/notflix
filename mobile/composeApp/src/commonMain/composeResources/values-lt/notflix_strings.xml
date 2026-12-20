@@ -103,6 +103,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -209,4 +210,6 @@
     <string name="notflix_kids_folder_family_series">Šeimos serialai</string>
     <string name="notflix_postplay_watch_credits">Žiūrėti titrus</string>
     <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
+    <string name="notflix_sync_stream_priority">Sinchronizuoti prioritetą su kitais įrenginiais</string>
+    <string name="notflix_sync_stream_priority_sub">Išjungta: šis įrenginys išlaiko savo priedų ir kokybės prioritetą</string>
 </resources>

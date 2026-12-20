@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Némítva</string>
     <string name="notflix_floating_nav_bar_title">Lebegő navigációs sáv</string>
     <string name="notflix_floating_nav_bar_desc">Áttetsző, lebegő üvegsáv alul, Netflix-stílusban</string>
+    <string name="notflix_trailers_search">Előzetesek keresése</string>
+    <string name="notflix_trailers_fullscreen">Teljes képernyő</string>
 </resources>

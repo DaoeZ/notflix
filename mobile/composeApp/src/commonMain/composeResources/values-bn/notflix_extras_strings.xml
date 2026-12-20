@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">অভ্যন্তরীণ স্টোরেজ</string>
     <string name="extras_download_location_sd">SD কার্ড</string>
     <string name="extras_download_location_free">%1$s খালি</string>
+    <string name="extras_smart_downloads_addons">স্বয়ংক্রিয় ডাউনলোডের অ্যাড-অন</string>
+    <string name="extras_smart_downloads_addons_all">সব</string>
+    <string name="extras_bug_report_title">ত্রুটি জানান</string>
+    <string name="extras_bug_report_desc">আপনার ডিভাইস ও সংস্করণসহ r/NotflixTV-তে একটি পোস্ট খোলে</string>
+    <string name="extras_bug_report_post_body">কী হয়েছে:\n\n\nকীভাবে আবার ঘটানো যায়:\n\n\n---\n%1$s</string>
 </resources>

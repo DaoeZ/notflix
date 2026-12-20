@@ -269,7 +269,7 @@
     <string name="compose_settings_root_integrations_description">Izberite nastavitve za TMDB ali MDBList</string>
     <string name="compose_settings_root_trakt_description">Odpri zaslon za povezavo s Trakt.</string>
     <string name="settings_advanced_remember_last_profile">Zapomni si zadnji profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Zapomni si nazadnje izbrani profil ob zagonu</string>
+    <string name="settings_advanced_remember_last_profile_description">Ob zagonu odpre nazadnje izbrani profil. Zaklenjen profil še vedno zahteva svoj PIN.</string>
     <string name="sentry_sent_title">Poslano</string>
     <string name="settings_advanced_clear_cw_cache">Počisti predpomnilnik za Nadaljuj z ogledom</string>
     <string name="settings_advanced_clear_cw_cache_done">Predpomnilnik je počiščen</string>

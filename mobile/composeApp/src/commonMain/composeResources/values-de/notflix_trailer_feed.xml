@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Stumm</string>
     <string name="notflix_floating_nav_bar_title">Schwebende Navigationsleiste</string>
     <string name="notflix_floating_nav_bar_desc">Durchscheinende schwebende Glasleiste unten im Netflix-Stil</string>
+    <string name="notflix_trailers_search">Trailer suchen</string>
+    <string name="notflix_trailers_fullscreen">Vollbild</string>
 </resources>

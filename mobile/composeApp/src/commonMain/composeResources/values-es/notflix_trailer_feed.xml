@@ -8,4 +8,6 @@
     <string name="notflix_trailers_empty">Ahora mismo no hay tráileres. Vuelve a intentarlo más tarde.</string>
     <string name="notflix_trailers_sound_on">Sonido</string>
     <string name="notflix_trailers_sound_off">Silencio</string>
+    <string name="notflix_trailers_search">Buscar tráileres</string>
+    <string name="notflix_trailers_fullscreen">Pantalla completa</string>
 </resources>

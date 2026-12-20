@@ -124,6 +124,7 @@ internal fun PlayerScreenRuntime.showHorizontalSeekPreview(previewPositionMs: Lo
         } else {
             Color(0xFFFF9A76)
         },
+        previewPositionMs = previewPositionMs,
     )
 }
 

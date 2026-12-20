@@ -106,7 +106,7 @@ import nuvio.composeapp.generated.resources.compose_auth_sign_in_subtitle
 import nuvio.composeapp.generated.resources.compose_auth_sign_up
 import nuvio.composeapp.generated.resources.compose_auth_sign_up_subtitle
 import nuvio.composeapp.generated.resources.compose_auth_store_locally
-import nuvio.composeapp.generated.resources.compose_auth_tagline
+import nuvio.composeapp.generated.resources.notflix_auth_tagline
 import nuvio.composeapp.generated.resources.compose_auth_terms_link
 import nuvio.composeapp.generated.resources.compose_auth_terms_prefix
 import nuvio.composeapp.generated.resources.compose_auth_welcome_back
@@ -115,12 +115,13 @@ import org.jetbrains.compose.resources.stringResource
 internal val AuthTextPrimary = Color(0xFFF5F7F8)
 internal val AuthTextSecondary = Color(0xFF969CA3)
 private val AuthTextMuted = Color(0xFF6E7178)
-private val AuthPrimaryButtonBackground = Color(0xFFF5F5F5)
-private val AuthPrimaryButtonText = Color(0xFF111111)
+// Notflix: red primary button, white text.
+private val AuthPrimaryButtonBackground = Color(0xFFE50914)
+private val AuthPrimaryButtonText = Color.White
 internal val AuthFieldBackground = Color.White.copy(alpha = 0.04f)
 private val AuthFieldBackgroundMobile = Color.White.copy(alpha = 0.035f)
 internal val AuthFieldBorder = Color.White.copy(alpha = 0.08f)
-private val AuthPaneBackground = Color.White.copy(alpha = 0.022f)
+private val AuthPaneBackground = Color.Black.copy(alpha = 0.78f)
 private val AuthPaneBorder = Color.White.copy(alpha = 0.07f)
 private val AuthDividerColor = Color.White.copy(alpha = 0.10f)
 private val AuthSecondaryButtonBackground = Color.White.copy(alpha = 0.05f)
@@ -267,10 +268,13 @@ fun AuthScreen(
             val compactLargeScreen = screenWidth < 1100.dp
 
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .authGradientBackground(largeScreen = largeScreen),
+                modifier = Modifier.fillMaxSize(),
             ) {
+                // Notflix: this week's posters behind the sign-in (black when offline).
+                com.notflix.mobile.appearance.NotflixPosterWall(
+                    columns = if (largeScreen) 9 else 4,
+                    rows = if (largeScreen) 4 else 7,
+                )
                 if (largeScreen) {
                     val largeScale = largeAuthScale(screenWidth)
                     val formPaneWidth = (screenWidth * 0.30f).coerceIn(460.dp * largeScale, 720.dp * largeScale)
@@ -445,15 +449,19 @@ private fun AuthMobileLayout(
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        AuthBrandLockup(logoHeight = 38.dp)
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Notflix: heading and form in one dark card over the posters.
         Column(
             modifier = Modifier
-                .widthIn(max = 342.dp)
-                .fillMaxWidth(),
+                .widthIn(max = 380.dp)
+                .fillMaxWidth()
+                .background(AuthPaneBackground, RoundedCornerShape(6.dp))
+                .padding(horizontal = 22.dp, vertical = 30.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AuthBrandLockup(logoHeight = 38.dp)
-
-            Spacer(modifier = Modifier.height(64.dp))
 
             AuthHeading(
                 isSignUp = isSignUp,
@@ -542,7 +550,7 @@ private fun AuthLargeLayout(
             )
             Spacer(modifier = Modifier.height(32.dp * scale))
             Text(
-                text = stringResource(Res.string.compose_auth_tagline),
+                text = stringResource(Res.string.notflix_auth_tagline),
                 modifier = Modifier.widthIn(max = 440.dp * scale),
                 style = MaterialTheme.typography.displayLarge.copy(
                     color = AuthTextPrimary,
@@ -642,7 +650,7 @@ private fun AuthBrandLockup(
         )
         Spacer(modifier = Modifier.height(14.dp))
         Text(
-            text = stringResource(Res.string.compose_auth_tagline),
+            text = stringResource(Res.string.notflix_auth_tagline),
             style = MaterialTheme.typography.bodyMedium.copy(
                 color = AuthTextSecondary,
                 fontSize = 14.sp,
@@ -982,7 +990,7 @@ internal fun AuthPrimaryButton(
             .fillMaxWidth()
             .height(height),
         enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(4.dp),
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = AuthPrimaryButtonBackground,

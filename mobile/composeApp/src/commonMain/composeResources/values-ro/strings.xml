@@ -464,7 +464,7 @@
     <string name="settings_advanced_section_diagnostics">DIAGNOSTIC</string>
     <string name="settings_advanced_section_cache">CACHE</string>
     <string name="settings_advanced_remember_last_profile">Reține ultimul profil</string>
-    <string name="settings_advanced_remember_last_profile_description">Reține ultimul profil selectat la pornire</string>
+    <string name="settings_advanced_remember_last_profile_description">Deschide ultimul profil selectat la pornire. Un profil blocat cere în continuare codul PIN.</string>
     <string name="settings_advanced_sentry_reports">Rapoarte de eroare Sentry</string>
     <string name="settings_advanced_sentry_reports_subtitle">Trimite rapoarte de blocare și ANR în condiții de siguranță. Activat implicit.</string>
     <string name="sentry_enable_dialog_title">Activezi rapoartele de eroare?</string>

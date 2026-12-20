@@ -13,6 +13,8 @@ data class SmartDownloadsSettings(
     val wifiOnly: Boolean = true,
     // 0 means Unlimited; default 16 GB so episodes + next episode fit comfortably.
     val maxStorageGb: Int = 16,
+    /** Manifest ids of the add-ons automatic downloads search; empty means all of them. */
+    val addonIds: Set<String> = emptySet(),
 ) {
     val isUnlimited: Boolean get() = maxStorageGb <= 0
     val maxStorageBytes: Long
@@ -28,6 +30,7 @@ object NotflixSmartDownloads {
     private const val KEY_AUTO_DELETE = "smart_dl_auto_delete"
     private const val KEY_WIFI_ONLY = "smart_dl_wifi_only"
     private const val KEY_MAX_GB = "smart_dl_max_gb"
+    private const val KEY_ADDONS = "smart_dl_addons"
 
     private val _settings = MutableStateFlow(SmartDownloadsSettings())
     val settings: StateFlow<SmartDownloadsSettings> = _settings.asStateFlow()
@@ -47,6 +50,8 @@ object NotflixSmartDownloads {
                 parsedGb <= 0 -> 0
                 else -> parsedGb.coerceIn(4, 256)
             },
+            addonIds = runCatching { NotflixProfileStorage.load(profileId, KEY_ADDONS) }.getOrNull()
+                ?.lines()?.filter { it.isNotBlank() }?.toSet().orEmpty(),
         )
         _settings.value = loaded
         return loaded
@@ -60,6 +65,7 @@ object NotflixSmartDownloads {
             NotflixProfileStorage.saveBoolean(profileId, KEY_AUTO_DELETE, next.autoDeleteWatched)
             NotflixProfileStorage.saveBoolean(profileId, KEY_WIFI_ONLY, next.wifiOnly)
             NotflixProfileStorage.save(profileId, KEY_MAX_GB, next.maxStorageGb.toString())
+            NotflixProfileStorage.save(profileId, KEY_ADDONS, next.addonIds.joinToString("\n"))
         }
     }
 

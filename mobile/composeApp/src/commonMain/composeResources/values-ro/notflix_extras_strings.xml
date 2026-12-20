@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Memorie internă</string>
     <string name="extras_download_location_sd">Card SD</string>
     <string name="extras_download_location_free">%1$s liberi</string>
+    <string name="extras_smart_downloads_addons">Suplimente pentru descărcări automate</string>
+    <string name="extras_smart_downloads_addons_all">Toate</string>
+    <string name="extras_bug_report_title">Raportează o eroare</string>
+    <string name="extras_bug_report_desc">Deschide o postare pe r/NotflixTV cu dispozitivul și versiunea deja completate</string>
+    <string name="extras_bug_report_post_body">Ce s-a întâmplat:\n\n\nCum se repetă:\n\n\n---\n%1$s</string>
 </resources>

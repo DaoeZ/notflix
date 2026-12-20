@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Ainda não há fontes</string>
+    <string name="no_sources_body">O Notflix não tem filmes nem séries próprios. Para assistir, adicione complementos de fontes (leva uns 5 minutos) e depois entre com essa conta Nuvio em Configurações › Perfil e conta.</string>
+    <string name="no_sources_guide">Abrir o guia passo a passo</string>
+    <string name="no_sources_ok">Entendi</string>
+</resources>

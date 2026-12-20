@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup intro (same texts as the TV app) -->
+    <string name="notflix_intro_enabled">Phần mở đầu khi khởi động</string>
+    <string name="notflix_intro_sound">Âm thanh phần mở đầu</string>
+    <string name="notflix_intro_skip">Bỏ qua phần mở đầu</string>
+</resources>

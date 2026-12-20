@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">靜音</string>
     <string name="notflix_floating_nav_bar_title">懸浮導覽列</string>
     <string name="notflix_floating_nav_bar_desc">底部的 Netflix 風格半透明懸浮玻璃列</string>
+    <string name="notflix_trailers_search">搜尋預告片</string>
+    <string name="notflix_trailers_fullscreen">全螢幕</string>
 </resources>

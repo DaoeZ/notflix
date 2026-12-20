@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">Stockage interne</string>
     <string name="extras_download_location_sd">Carte SD</string>
     <string name="extras_download_location_free">%1$s libres</string>
+    <string name="extras_smart_downloads_addons">Extensions pour les téléchargements automatiques</string>
+    <string name="extras_smart_downloads_addons_all">Toutes</string>
+    <string name="extras_bug_report_title">Signaler un bug</string>
+    <string name="extras_bug_report_desc">Ouvre un post sur r/NotflixTV avec ton appareil et ta version déjà remplis</string>
+    <string name="extras_bug_report_post_body">Ce qui s\'est passé :\n\n\nComment le reproduire :\n\n\n---\n%1$s</string>
 </resources>

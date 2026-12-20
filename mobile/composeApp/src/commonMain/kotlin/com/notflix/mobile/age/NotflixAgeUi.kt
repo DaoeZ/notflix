@@ -33,6 +33,7 @@ import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.notflix_age_blocked
 import nuvio.composeapp.generated.resources.notflix_detail_back
 import nuvio.composeapp.generated.resources.notflix_tv_profile_age_limit_12
+import nuvio.composeapp.generated.resources.notflix_tv_profile_age_limit_14
 import nuvio.composeapp.generated.resources.notflix_tv_profile_age_limit_16
 import nuvio.composeapp.generated.resources.notflix_tv_profile_age_limit_18
 import nuvio.composeapp.generated.resources.notflix_tv_profile_age_limit_7
@@ -51,6 +52,7 @@ internal val AgeLevel.labelRes: StringResource
         AgeLevel.TP -> Res.string.notflix_tv_profile_age_limit_tp
         AgeLevel.A7 -> Res.string.notflix_tv_profile_age_limit_7
         AgeLevel.A12 -> Res.string.notflix_tv_profile_age_limit_12
+        AgeLevel.A14 -> Res.string.notflix_tv_profile_age_limit_14
         AgeLevel.A16 -> Res.string.notflix_tv_profile_age_limit_16
         AgeLevel.A18 -> Res.string.notflix_tv_profile_age_limit_18
         AgeLevel.X -> Res.string.notflix_tv_profile_age_limit_x

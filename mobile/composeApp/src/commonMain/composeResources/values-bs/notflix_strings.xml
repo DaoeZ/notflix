@@ -102,6 +102,7 @@
     <string name="notflix_tv_profile_age_limit_tp">TP</string>
     <string name="notflix_tv_profile_age_limit_7">+7</string>
     <string name="notflix_tv_profile_age_limit_12">+12</string>
+    <string name="notflix_tv_profile_age_limit_14">+14</string>
     <string name="notflix_tv_profile_age_limit_16">+16</string>
     <string name="notflix_tv_profile_age_limit_18">+18</string>
     <string name="notflix_tv_profile_age_limit_x">X</string>
@@ -208,4 +209,6 @@
     <string name="notflix_kids_folder_family_series">Porodične serije</string>
     <string name="notflix_postplay_watch_credits">Pogledaj odjavnu špicu</string>
     <string name="notflix_no_stream_addons_title">Nijedan od tvojih dodataka ne daje videozapise</string>
+    <string name="notflix_sync_stream_priority">Sinhroniziraj prioritet s drugim uređajima</string>
+    <string name="notflix_sync_stream_priority_sub">Isključeno: ovaj uređaj zadržava vlastiti prioritet dodataka i kvaliteta</string>
 </resources>

@@ -27,6 +27,9 @@ import nuvio.composeapp.generated.resources.about_supporters_contributors_subtit
 import nuvio.composeapp.generated.resources.compose_about_made_with
 import nuvio.composeapp.generated.resources.compose_about_version_format
 import nuvio.composeapp.generated.resources.community_open_github
+import nuvio.composeapp.generated.resources.extras_bug_report_desc
+import nuvio.composeapp.generated.resources.extras_bug_report_post_body
+import nuvio.composeapp.generated.resources.extras_bug_report_title
 import nuvio.composeapp.generated.resources.notflix_app_mark
 import nuvio.composeapp.generated.resources.compose_settings_page_licenses_attributions
 import nuvio.composeapp.generated.resources.compose_settings_page_privacy_policy
@@ -78,6 +81,22 @@ internal fun LazyListScope.aboutSettingsContent(
                     onClick = { uriHandler.openUri(if (notflix) "https://github.com/DaoeZ/notflix" else PRIVACY_POLICY_URL) },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
+                if (notflix) {
+                    // U4: opens a prefilled post in r/NotflixTV (device and version only).
+                    val bugReportBody = stringResource(
+                        Res.string.extras_bug_report_post_body,
+                        com.notflix.mobile.settings.NotflixBugReport.deviceLine(),
+                    )
+                    SettingsNavigationRow(
+                        settingId = "AboutSettingsPage.extras_bug_report_title",
+                        title = stringResource(Res.string.extras_bug_report_title),
+                        description = stringResource(Res.string.extras_bug_report_desc),
+                        icon = Icons.Default.BugReport,
+                        isTablet = isTablet,
+                        onClick = { uriHandler.openUri(com.notflix.mobile.settings.NotflixBugReport.url(bugReportBody)) },
+                    )
+                    SettingsGroupDivider(isTablet = isTablet)
+                }
                 SettingsNavigationRow(
                     settingId = "AboutSettingsPage.compose_settings_page_licenses_attributions",
                     title = stringResource(Res.string.compose_settings_page_licenses_attributions),
@@ -151,7 +170,7 @@ internal fun LazyListScope.settingsFooterContent(isTablet: Boolean) {
                 text = stringResource(
                     Res.string.compose_about_version_format,
                     AppVersionConfig.VERSION_NAME,
-                    AppVersionConfig.VERSION_CODE,
+                    com.nuvio.app.core.build.platformBuildLabel(),
                 ),
                 modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.bodySmall,

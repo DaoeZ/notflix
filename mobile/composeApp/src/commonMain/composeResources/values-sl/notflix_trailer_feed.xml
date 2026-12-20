@@ -8,4 +8,6 @@
     <string name="notflix_trailers_sound_off">Utišano</string>
     <string name="notflix_floating_nav_bar_title">Plavajoča navigacijska vrstica</string>
     <string name="notflix_floating_nav_bar_desc">Prosojna plavajoča steklena vrstica na dnu, v slogu Netflixa</string>
+    <string name="notflix_trailers_search">Iskanje napovednikov</string>
+    <string name="notflix_trailers_fullscreen">Celoten zaslon</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">لا توجد مصادر بعد</string>
+    <string name="no_sources_body">لا يحتوي Notflix على أفلام أو مسلسلات خاصة به. لتشغيلها، أضف إضافات المصادر (يستغرق ذلك نحو 5 دقائق)، ثم سجّل الدخول بحساب Nuvio نفسه من الإعدادات › الملف الشخصي والحساب.</string>
+    <string name="no_sources_guide">فتح الدليل خطوة بخطوة</string>
+    <string name="no_sources_ok">حسنًا</string>
+</resources>

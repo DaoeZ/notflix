@@ -103,4 +103,9 @@
     <string name="extras_download_location_internal">אחסון פנימי</string>
     <string name="extras_download_location_sd">כרטיס SD</string>
     <string name="extras_download_location_free">%1$s פנויים</string>
+    <string name="extras_smart_downloads_addons">תוספים להורדות אוטומטיות</string>
+    <string name="extras_smart_downloads_addons_all">הכול</string>
+    <string name="extras_bug_report_title">דיווח על תקלה</string>
+    <string name="extras_bug_report_desc">פותח פוסט ב-r/NotflixTV עם המכשיר והגרסה שלכם כבר ממולאים</string>
+    <string name="extras_bug_report_post_body">מה קרה:\n\n\nאיך לשחזר:\n\n\n---\n%1$s</string>
 </resources>

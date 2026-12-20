@@ -29,7 +29,20 @@ internal actual object ExternalPlayerPlatform {
                 AndroidSystemPlayerId,
                 runBlocking { getString(Res.string.external_player_android_system) },
             ),
-        )
+        ) + installedVideoPlayers()
+
+    /** F4: every installed app that opens video links; its id is the package name. */
+    private fun installedVideoPlayers(): List<ExternalPlayerApp> {
+        val context = appContext ?: return emptyList()
+        val pm = context.packageManager
+        val probe = Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse("https://example.com/video.mp4"), "video/*")
+        return runCatching { pm.queryIntentActivities(probe, 0) }.getOrDefault(emptyList())
+            .mapNotNull { it.activityInfo?.packageName?.let { pkg -> pkg to it.loadLabel(pm).toString() } }
+            .filter { (pkg, _) -> pkg != context.packageName }
+            .distinctBy { it.first }
+            .sortedBy { it.second.lowercase() }
+            .map { (pkg, label) -> ExternalPlayerApp(pkg, label) }
+    }
 
     actual fun open(
         request: ExternalPlayerPlaybackRequest,
@@ -41,6 +54,7 @@ internal actual object ExternalPlayerPlatform {
         val intent = buildExternalPlayerIntent(context, request, uri).apply {
             // Required when launching from application context (fire-and-forget path)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            targetPlayerPackage(playerId)?.let { setPackage(it) }
         }
 
         return try {
@@ -61,7 +75,15 @@ internal actual object ExternalPlayerPlatform {
         val uri = request.sourceUrl.toExternalPlaybackUri(context)
             ?: return ExternalPlayerIntentResult.Failed
         val intent = buildExternalPlayerIntent(context, request, uri)
+        targetPlayerPackage(playerId)?.let(intent::setPackage)
         return ExternalPlayerIntentResult.Success(intent)
+    }
+
+    /** A chosen app, still installed; null keeps the system chooser. */
+    private fun targetPlayerPackage(playerId: String?): String? {
+        val pkg = playerId?.takeIf { it.isNotBlank() && it != AndroidSystemPlayerId } ?: return null
+        val pm = appContext?.packageManager ?: return null
+        return pkg.takeIf { runCatching { pm.getPackageInfo(it, 0) }.isSuccess }
     }
 
     private fun buildExternalPlayerIntent(
