@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">מיידי</string>
     <string name="notflix_card_open_normal">רגיל</string>
     <string name="notflix_card_open_slow">איטי</string>
+    <string name="notflix_card_open_never">אף פעם</string>
     <string name="notflix_card_size_title">גודל כרטיסים</string>
     <string name="notflix_card_size_help">חל רק על מסך הבית של Notflix. משנה את גודל הפוסטרים ו«המשך צפייה»; פרטי הכרטיס נשארים קריאים.</string>
     <string name="notflix_card_size_small">קטן</string>
@@ -203,4 +204,10 @@
     <string name="notflix_no_stream_addons_title">אף אחת מההרחבות שלך לא מספקת סרטונים</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">דיווח על תקלה</string>
+    <string name="notflix_bug_report_subtitle">שלחו אותה ל-r/NotflixTV מהטלפון</string>
+    <string name="notflix_bug_report_scan">סרקו את הקוד בטלפון. הפוסט ייפתח ב-r/NotflixTV עם המכשיר והגרסה שלכם כבר ממולאים: הוסיפו מה קרה ואיך לשחזר.</string>
+    <string name="notflix_bug_report_post_body">מה קרה:\n\n\nאיך לשחזר:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">סנכרון עדיפות עם מכשירים אחרים</string>
+    <string name="notflix_sync_stream_priority_sub">כבוי: המכשיר הזה שומר על עדיפות התוספים והאיכות שלו</string>
 </resources>

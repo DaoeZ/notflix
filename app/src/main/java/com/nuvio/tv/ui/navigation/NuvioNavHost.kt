@@ -96,6 +96,7 @@ private fun PlaybackNavHost(
     hideBuiltInHeaders: Boolean
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
+    val noSourcesHelp = com.nuvio.tv.ui.components.LocalNoSourcesHelp.current
     val context = LocalContext.current
     // M44: único punto para el sonido al abrir una pantalla nueva. La primera
     // composición no suena y el reproductor no suena (lo silencia videoPlaying).
@@ -285,14 +286,14 @@ private fun PlaybackNavHost(
                 },
                 onContinueWatchingClick = onContinueWatchingClick@{ item ->
                     if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@onContinueWatchingClick
                     }
                     navController.navigate(createContinueWatchingRoute(item))
                 },
                 onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning@{ item ->
                     if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@onContinueWatchingStartFromBeginning
                     }
                     navController.navigate(
@@ -301,7 +302,7 @@ private fun PlaybackNavHost(
                 },
                 onContinueWatchingPlayManually = onContinueWatchingPlayManually@{ item ->
                     if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@onContinueWatchingPlayManually
                     }
                     navController.navigate(

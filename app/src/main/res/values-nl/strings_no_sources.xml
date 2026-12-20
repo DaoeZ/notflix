@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Nog geen bronnen</string>
+    <string name="no_sources_body">Notflix heeft geen eigen films of series. Om ze af te spelen voeg je bron-add-ons toe (dat duurt ongeveer 5 minuten) en log je daarna met dat Nuvio-account in via Instellingen › Profiel en account.</string>
+    <string name="no_sources_scan">Scan de code met je telefoon voor de stapsgewijze handleiding.</string>
+    <string name="no_sources_ok">Begrepen</string>
+</resources>

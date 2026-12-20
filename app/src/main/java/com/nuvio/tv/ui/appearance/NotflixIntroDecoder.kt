@@ -107,7 +107,7 @@ internal object LocalIntroDecoderFactory : IntroDecoderFactory {
                 }
             })
             view.player = player
-            player.setMediaItem(MediaItem.fromUri(Uri.parse("android.resource://${context.packageName}/${R.raw.notflix_intro_v1}")))
+            player.setMediaItem(MediaItem.fromUri(Uri.parse("android.resource://${context.packageName}/${R.raw.notflix_intro_v2}")))
             player.prepare()
             player.playWhenReady = true
             Log.d("NotflixIntro", "start local_asset=true sound_preference=$sound requested_volume=$volume audio_focus=${volume > 0f} active=${active.get()}")

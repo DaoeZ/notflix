@@ -25,9 +25,15 @@ internal data class PlaybackAvailability(
     val addons: List<Addon> = emptyList(),
     val scrapers: List<ScraperInfo> = emptyList(),
     val isLoaded: Boolean = false,
+    val hasServers: Boolean = false,
     private val cachedMeta: (String, String) -> Meta? = { _, _ -> null },
     private val serverStreams: (String, String) -> Boolean = { _, _ -> false }
 ) {
+    /** False when nothing at all can give a stream: no source add-on, scraper or media server. */
+    val hasAnySource: Boolean
+        get() = hasServers || scrapers.any { it.enabled } ||
+            addons.any { addon -> addon.enabled && addon.resources.any { it.name == "stream" } }
+
     fun canStream(
         type: String,
         videoId: String,

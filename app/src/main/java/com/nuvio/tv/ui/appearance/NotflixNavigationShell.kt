@@ -113,7 +113,10 @@ fun rememberNotflixNavigationShell(
     }
     BackHandler(root) {
         if (longPressBackHeld.value) return@BackHandler
-        if (navigation.topFocused) onExit() else navigation.focusTop()
+        // Reddit (vlad_skz): from the bar of Settings, Search or My List Back goes Home; only Home exits.
+        if (!navigation.topFocused) navigation.focusTop()
+        else if (currentRoute != homeRoute) onNavigate(homeRoute)
+        else onExit()
     }
     return PresentationShell(
         rootModifier = Modifier.background(NotflixVisualSpec.Background).onPreviewKeyEvent { event ->

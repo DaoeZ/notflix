@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.stream
 
+import com.nuvio.tv.core.party.matches
+
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.SourceChipItem
@@ -38,7 +40,9 @@ data class StreamScreenUiState(
     val error: String? = null,
     // No enabled add-on, plugin or server can return videos for this title (catalog add-ons only).
     val noStreamAddons: Boolean = false,
-    val playbackErrorMessage: String? = null
+    val playbackErrorMessage: String? = null,
+    // F3: the source last played for this title, marked in the list.
+    val lastUsedSource: LastUsedSource? = null
 ) {
     val isEpisode: Boolean get() = season != null && episode != null
 }
@@ -57,3 +61,12 @@ data class SharedStream(
     val hostName: String,
     val stream: Stream
 )
+
+/** F3: the last played source for a title, read from the stream link cache. */
+data class LastUsedSource(
+    val url: String?,
+    val match: com.nuvio.tv.core.party.PartySource,
+) {
+    fun matches(stream: Stream): Boolean =
+        (!url.isNullOrBlank() && stream.url == url) || match.matches(stream)
+}

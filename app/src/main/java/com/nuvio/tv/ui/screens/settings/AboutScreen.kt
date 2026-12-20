@@ -92,6 +92,16 @@ fun AboutSettingsContent(
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
     var showNotflixPrivacy by remember { mutableStateOf(false) }
+    var showBugReport by remember { mutableStateOf(false) }
+    val bugReportFocus = remember { FocusRequester() }
+    var restoreBugReportFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(restoreBugReportFocus) {
+        if (restoreBugReportFocus) {
+            repeat(2) { withFrameNanos { } }
+            runCatching { bugReportFocus.requestFocus() }
+            restoreBugReportFocus = false
+        }
+    }
     var showWhatsNew by rememberSaveable { mutableStateOf(false) }
     val whatsNewFocus = remember { FocusRequester() }
     var restoreWhatsNewFocus by remember { mutableStateOf(false) }
@@ -162,7 +172,7 @@ fun AboutSettingsContent(
                             }
 
                             Text(
-                                text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+                                text = stringResource(R.string.about_version, "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"), // U5: build visible for bug reports
                                 style = MaterialTheme.typography.labelSmall,
                                 color = NuvioTheme.colors.TextSecondary,
                                 textAlign = TextAlign.Center
@@ -252,6 +262,17 @@ fun AboutSettingsContent(
                                 }
                             )
 
+                            if (notflix) {
+                                // U4: a QR code opens a prefilled post in r/NotflixTV.
+                                SettingsActionRow(
+                                    settingId = "AboutScreen.notflix_bug_report_title",
+                                    title = stringResource(R.string.notflix_bug_report_title),
+                                    subtitle = stringResource(R.string.notflix_bug_report_subtitle),
+                                    onClick = { showBugReport = true },
+                                    modifier = Modifier.focusRequester(bugReportFocus)
+                                )
+                            }
+
                             if (AppFeaturePolicy.supportNuvioEnabled && !notflix) {
                                 SettingsActionRow(
                                     settingId = "AboutScreen.support_nuvio_name",
@@ -284,6 +305,14 @@ fun AboutSettingsContent(
             onOpenNuvioPrivacy = {
                 showNotflixPrivacy = false
                 openUrl(NuvioPrivacyPolicyUrl)
+            }
+        )
+    }
+    if (notflix && showBugReport) {
+        NotflixBugReportPanel(
+            onDismiss = {
+                showBugReport = false
+                restoreBugReportFocus = true
             }
         )
     }

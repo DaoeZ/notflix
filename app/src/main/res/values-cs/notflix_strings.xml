@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Okamžité</string>
     <string name="notflix_card_open_normal">Normální</string>
     <string name="notflix_card_open_slow">Pomalé</string>
+    <string name="notflix_card_open_never">Nikdy</string>
     <string name="notflix_card_size_title">Velikost karet</string>
     <string name="notflix_card_size_help">Platí pouze pro domovskou obrazovku Notflix. Mění velikost plakátů a položky „Pokračovat ve sledování“; údaje na kartě zůstávají čitelné.</string>
     <string name="notflix_card_size_small">Malá</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">Žádný z tvých doplňků neposkytuje videa</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Nahlásit chybu</string>
+    <string name="notflix_bug_report_subtitle">Pošli ji do r/NotflixTV z telefonu</string>
+    <string name="notflix_bug_report_scan">Naskenuj kód telefonem. Příspěvek se otevře v r/NotflixTV s vyplněným zařízením a verzí: doplň, co se stalo a jak to zopakovat.</string>
+    <string name="notflix_bug_report_post_body">Co se stalo:\n\n\nJak to zopakovat:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Synchronizovat prioritu s ostatními zařízeními</string>
+    <string name="notflix_sync_stream_priority_sub">Vypnuto: toto zařízení si ponechá vlastní prioritu doplňků a kvality</string>
 </resources>

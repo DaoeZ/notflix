@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Seketika</string>
     <string name="notflix_card_open_normal">Normal</string>
     <string name="notflix_card_open_slow">Lambat</string>
+    <string name="notflix_card_open_never">Tidak pernah</string>
     <string name="notflix_card_size_title">Ukuran kartu</string>
     <string name="notflix_card_size_help">Hanya berlaku di Beranda Notflix. Mengubah ukuran poster dan «Lanjutkan menonton»; detail kartu tetap terbaca.</string>
     <string name="notflix_card_size_small">Kecil</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Laporkan bug</string>
+    <string name="notflix_bug_report_subtitle">Kirim ke r/NotflixTV dari ponselmu</string>
+    <string name="notflix_bug_report_scan">Pindai kode dengan ponselmu. Postingan terbuka di r/NotflixTV dengan perangkat dan versimu sudah terisi: tambahkan apa yang terjadi dan cara mengulanginya.</string>
+    <string name="notflix_bug_report_post_body">Apa yang terjadi:\n\n\nCara mengulanginya:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sinkronkan prioritas dengan perangkat lain</string>
+    <string name="notflix_sync_stream_priority_sub">Mati: perangkat ini menyimpan prioritas add-on dan kualitasnya sendiri</string>
 </resources>

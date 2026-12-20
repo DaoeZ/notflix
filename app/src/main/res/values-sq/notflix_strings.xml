@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">E menjëhershme</string>
     <string name="notflix_card_open_normal">Normale</string>
     <string name="notflix_card_open_slow">E ngadaltë</string>
+    <string name="notflix_card_open_never">Kurrë</string>
     <string name="notflix_card_size_title">Madhësia e kartave</string>
     <string name="notflix_card_size_help">Vlen vetëm për ekranin kryesor të Notflix. Ndryshon madhësinë e posterave dhe «Vazhdo shikimin»; detajet e kartës mbeten të lexueshme.</string>
     <string name="notflix_card_size_small">E vogël</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Asnjë nga shtesat e tua nuk jep video</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Raporto një gabim</string>
+    <string name="notflix_bug_report_subtitle">Dërgoje në r/NotflixTV nga telefoni</string>
+    <string name="notflix_bug_report_scan">Skano kodin me telefon. Postimi hapet në r/NotflixTV me pajisjen dhe versionin të plotësuara: shto çfarë ndodhi dhe si përsëritet.</string>
+    <string name="notflix_bug_report_post_body">Çfarë ndodhi:\n\n\nSi përsëritet:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sinkronizo përparësinë me pajisjet e tjera</string>
+    <string name="notflix_sync_stream_priority_sub">Joaktive: kjo pajisje ruan përparësinë e vet të shtesave dhe cilësisë</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">立即</string>
     <string name="notflix_card_open_normal">標準</string>
     <string name="notflix_card_open_slow">緩慢</string>
+    <string name="notflix_card_open_never">從不</string>
     <string name="notflix_card_size_title">卡片大小</string>
     <string name="notflix_card_size_help">僅適用於 Notflix 首頁。變更海報與「繼續觀看」的大小；卡片資訊仍保持清晰可讀。</string>
     <string name="notflix_card_size_small">小</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">你的外掛都不提供影片</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">回報問題</string>
+    <string name="notflix_bug_report_subtitle">用手機發到 r/NotflixTV</string>
+    <string name="notflix_bug_report_scan">用手機掃描 QR 碼。貼文會在 r/NotflixTV 開啟，並已填好你的裝置和版本：補充發生了什麼以及如何重現。</string>
+    <string name="notflix_bug_report_post_body">發生了什麼：\n\n\n如何重現：\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">與其他裝置同步優先順序</string>
+    <string name="notflix_sync_stream_priority_sub">關閉：此裝置保留自己的外掛程式與畫質優先順序</string>
 </resources>

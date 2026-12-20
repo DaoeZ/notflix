@@ -1106,6 +1106,9 @@ private fun PlayerRuntimeController.switchToTorrentSourceStream(
     nextEpisodeAutoPlayJob = null
     placeholderFallbackJob?.cancel()
     placeholderFallbackJob = null
+    // Same as the HTTP switch: hand the live position to the new stream. Reading the saved progress
+    // raced the asynchronous save of this snapshot and sometimes restarted the film from 0.
+    val resumePositionMs = currentPlaybackPositionMs()?.coerceAtLeast(0L) ?: 0L
     flushPlaybackSnapshotForSwitchOrExit()
     resetLoadingOverlayForNewStream()
     releasePlayer(flushPlaybackState = false)
@@ -1140,7 +1143,11 @@ private fun PlayerRuntimeController.switchToTorrentSourceStream(
     currentFilename = stream.behaviorHints?.filename
     showStreamSourceIndicator(stream)
     resetPostPlayOverlayState(clearEpisode = false)
-    launchTorrentSourceStream(stream, infoHash, loadSavedProgress = true)
+    if (resumePositionMs > 0L) {
+        pendingResumeProgress = null
+        _uiState.update { it.copy(pendingSeekPosition = resumePositionMs) }
+    }
+    launchTorrentSourceStream(stream, infoHash, loadSavedProgress = resumePositionMs <= 0L)
     persistTorrentStreamForReuse(stream)
 }
 

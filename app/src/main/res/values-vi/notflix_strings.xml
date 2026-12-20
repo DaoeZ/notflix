@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Tức thì</string>
     <string name="notflix_card_open_normal">Bình thường</string>
     <string name="notflix_card_open_slow">Chậm</string>
+    <string name="notflix_card_open_never">Không bao giờ</string>
     <string name="notflix_card_size_title">Kích thước thẻ</string>
     <string name="notflix_card_size_help">Chỉ áp dụng cho Trang chủ Notflix. Thay đổi kích thước áp phích và «Tiếp tục xem»; thông tin trên thẻ vẫn dễ đọc.</string>
     <string name="notflix_card_size_small">Nhỏ</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Không tiện ích nào của bạn cung cấp video</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Báo lỗi</string>
+    <string name="notflix_bug_report_subtitle">Gửi đến r/NotflixTV từ điện thoại</string>
+    <string name="notflix_bug_report_scan">Quét mã bằng điện thoại. Bài đăng sẽ mở trong r/NotflixTV với thiết bị và phiên bản đã điền sẵn: thêm điều đã xảy ra và cách lặp lại.</string>
+    <string name="notflix_bug_report_post_body">Điều đã xảy ra:\n\n\nCách lặp lại:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Đồng bộ ưu tiên với thiết bị khác</string>
+    <string name="notflix_sync_stream_priority_sub">Tắt: thiết bị này giữ ưu tiên tiện ích và chất lượng riêng</string>
 </resources>

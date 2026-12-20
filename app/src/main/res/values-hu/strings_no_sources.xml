@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Még nincsenek források</string>
+    <string name="no_sources_body">A Notflixnek nincsenek saját filmjei vagy sorozatai. A lejátszáshoz adj hozzá forrás-bővítményeket (kb. 5 perc), majd jelentkezz be ezzel a Nuvio-fiókkal a Beállítások › Profil és fiók menüben.</string>
+    <string name="no_sources_scan">Olvasd be a kódot a telefonoddal a lépésenkénti útmutatóhoz.</string>
+    <string name="no_sources_ok">Értem</string>
+</resources>

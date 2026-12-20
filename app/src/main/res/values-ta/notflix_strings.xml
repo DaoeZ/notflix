@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">உடனடி</string>
     <string name="notflix_card_open_normal">இயல்பு</string>
     <string name="notflix_card_open_slow">மெதுவாக</string>
+    <string name="notflix_card_open_never">ஒருபோதும் இல்லை</string>
     <string name="notflix_card_size_title">அட்டை அளவு</string>
     <string name="notflix_card_size_help">Notflix முகப்பில் மட்டும் பொருந்தும். போஸ்டர்கள் மற்றும் «பார்ப்பதைத் தொடரவும்» அளவை மாற்றுகிறது; அட்டை விவரங்கள் படிக்கக்கூடியதாக இருக்கும்.</string>
     <string name="notflix_card_size_small">சிறியது</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">உங்கள் எந்த துணை நிரலும் வீடியோக்களை வழங்கவில்லை</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">பிழையைப் புகாரளி</string>
+    <string name="notflix_bug_report_subtitle">தொலைபேசியிலிருந்து r/NotflixTV-க்கு அனுப்பு</string>
+    <string name="notflix_bug_report_scan">தொலைபேசியால் குறியீட்டை ஸ்கேன் செய்யுங்கள். உங்கள் சாதனமும் பதிப்பும் நிரப்பப்பட்டு r/NotflixTV-ல் இடுகை திறக்கும்: என்ன நடந்தது, எப்படி மீண்டும் நிகழ்த்துவது என்பதைச் சேர்க்கவும்.</string>
+    <string name="notflix_bug_report_post_body">என்ன நடந்தது:\n\n\nமீண்டும் நிகழ்த்துவது எப்படி:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">பிற சாதனங்களுடன் முன்னுரிமையை ஒத்திசை</string>
+    <string name="notflix_sync_stream_priority_sub">முடக்கம்: இந்தச் சாதனம் தனது சொந்த துணைநிரல் மற்றும் தர முன்னுரிமையை வைத்திருக்கும்</string>
 </resources>

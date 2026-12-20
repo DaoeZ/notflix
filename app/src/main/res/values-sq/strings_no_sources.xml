@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Ende nuk ka burime</string>
+    <string name="no_sources_body">Notflix nuk ka filma apo seriale të vetat. Për t\'i parë, shto shtesa burimesh (zgjat rreth 5 minuta), pastaj hyr me atë llogari Nuvio te Cilësimet › Profili dhe llogaria.</string>
+    <string name="no_sources_scan">Skano kodin me telefon për udhëzuesin hap pas hapi.</string>
+    <string name="no_sources_ok">E kuptova</string>
+</resources>

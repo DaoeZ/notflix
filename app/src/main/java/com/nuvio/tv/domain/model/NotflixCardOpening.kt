@@ -4,7 +4,9 @@ package com.nuvio.tv.domain.model
 enum class NotflixCardOpening(val delayMs: Int) {
     INSTANT(150),
     NORMAL(1200),
-    SLOW(2000);
+    SLOW(2000),
+    /** Reddit (vlad_skz): cards never grow on their own; stored as its sentinel, never waited on. */
+    NEVER(-1);
 
     val next: NotflixCardOpening get() = entries[(ordinal + 1) % entries.size]
 

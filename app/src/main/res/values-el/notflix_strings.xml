@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Άμεσο</string>
     <string name="notflix_card_open_normal">Κανονικό</string>
     <string name="notflix_card_open_slow">Αργό</string>
+    <string name="notflix_card_open_never">Ποτέ</string>
     <string name="notflix_card_size_title">Μέγεθος καρτελών</string>
     <string name="notflix_card_size_help">Ισχύει μόνο για την αρχική του Notflix. Αλλάζει το μέγεθος των αφισών και του «Συνέχεια παρακολούθησης»· οι λεπτομέρειες της καρτέλας παραμένουν ευανάγνωστες.</string>
     <string name="notflix_card_size_small">Μικρό</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Κανένα από τα πρόσθετά σου δεν παρέχει βίντεο</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Αναφορά σφάλματος</string>
+    <string name="notflix_bug_report_subtitle">Στείλ\' το στο r/NotflixTV από το κινητό σου</string>
+    <string name="notflix_bug_report_scan">Σάρωσε τον κωδικό με το κινητό σου. Η ανάρτηση ανοίγει στο r/NotflixTV με τη συσκευή και την έκδοσή σου συμπληρωμένες: πρόσθεσε τι έγινε και πώς επαναλαμβάνεται.</string>
+    <string name="notflix_bug_report_post_body">Τι έγινε:\n\n\nΠώς επαναλαμβάνεται:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Συγχρονισμός προτεραιότητας με άλλες συσκευές</string>
+    <string name="notflix_sync_stream_priority_sub">Ανενεργό: αυτή η συσκευή κρατά τη δική της προτεραιότητα πρόσθετων και ποιότητας</string>
 </resources>

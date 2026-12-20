@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Umiddelbar</string>
     <string name="notflix_card_open_normal">Normal</string>
     <string name="notflix_card_open_slow">Langsom</string>
+    <string name="notflix_card_open_never">Aldri</string>
     <string name="notflix_card_size_title">Kortstørrelse</string>
     <string name="notflix_card_size_help">Gjelder bare Notflix-forsiden. Endrer størrelsen på plakater og «Fortsett å se»; kortdetaljene forblir lesbare.</string>
     <string name="notflix_card_size_small">Liten</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Ingen av tilleggene dine gir videoer</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Rapporter en feil</string>
+    <string name="notflix_bug_report_subtitle">Send den til r/NotflixTV fra telefonen</string>
+    <string name="notflix_bug_report_scan">Skann koden med telefonen. Innlegget åpnes i r/NotflixTV med enheten og versjonen din fylt ut: legg til hva som skjedde og hvordan det gjentas.</string>
+    <string name="notflix_bug_report_post_body">Hva skjedde:\n\n\nSlik gjentas det:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Synkroniser prioritet med andre enheter</string>
+    <string name="notflix_sync_stream_priority_sub">Av: denne enheten beholder sin egen prioritet for tillegg og kvalitet</string>
 </resources>

@@ -250,6 +250,8 @@ private class NuvioAssTrackOutput(
             val boundedLimit = limit.coerceIn(offset, size)
             copyOfRange(offset, boundedLimit)
         }
+        // Most MKV lines are already UTF-8: skip the charset repair (upstream e448661e1).
+        if (SubtitleCharsetDetector.isFastValidUtf8(raw, 0, raw.size)) return raw
         return SubtitleCharsetDetector.normalizeToUtf8(raw)
     }
 

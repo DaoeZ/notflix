@@ -40,7 +40,8 @@ internal fun NotflixStreamStage(
         Row(Modifier.fillMaxSize().padding(start = if (isEpisode) 80.dp else 64.dp,
             end = 34.dp, top = 52.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             left(Modifier.weight(1f).fillMaxHeight())
-            right(Modifier.width(300.dp).fillMaxHeight())
+            // Reddit (vlad_skz): long add-on names wrapped to many lines at 300 dp.
+            right(Modifier.width(400.dp).fillMaxHeight())
         }
         Card(onClick = onBack,
             modifier = Modifier.padding(start = 20.dp, top = 72.dp).size(34.dp).testTag("notflix_stream_back")

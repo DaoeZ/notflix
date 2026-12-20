@@ -1578,6 +1578,18 @@ fun PlayerRuntimeController.onEvent(event: PlayerEvent) {
                 )
             }
         }
+        is PlayerEvent.OnHoldSpeed -> {
+            // Temporary: never saved as the title's speed and never sent to a watch party.
+            val state = _uiState.value
+            if (event.active) {
+                if (state.holdSpeedActive || isPartySynced) return
+                setPlaybackSpeedInternal(HOLD_PLAYBACK_SPEED)
+                _uiState.update { it.copy(holdSpeedActive = true) }
+            } else if (state.holdSpeedActive) {
+                setPlaybackSpeedInternal(state.playbackSpeed)
+                _uiState.update { it.copy(holdSpeedActive = false) }
+            }
+        }
         is PlayerEvent.OnSetPlaybackSpeed -> {
             if (partyBlocksControl()) return
             partyRateNudge = null

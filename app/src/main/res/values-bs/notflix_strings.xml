@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Trenutno</string>
     <string name="notflix_card_open_normal">Normalno</string>
     <string name="notflix_card_open_slow">Sporo</string>
+    <string name="notflix_card_open_never">Nikad</string>
     <string name="notflix_card_size_title">Veličina kartica</string>
     <string name="notflix_card_size_help">Važi samo za Notflix početnu. Mijenja veličinu postera i stavke „Nastavi gledanje“; detalji kartice ostaju čitljivi.</string>
     <string name="notflix_card_size_small">Malo</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">Nijedan od tvojih dodataka ne daje videozapise</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Prijavi grešku</string>
+    <string name="notflix_bug_report_subtitle">Pošalji je na r/NotflixTV s telefona</string>
+    <string name="notflix_bug_report_scan">Skeniraj kod telefonom. Objava se otvara na r/NotflixTV s već upisanim uređajem i verzijom: dodaj šta se desilo i kako to ponoviti.</string>
+    <string name="notflix_bug_report_post_body">Šta se desilo:\n\n\nKako to ponoviti:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sinhroniziraj prioritet s drugim uređajima</string>
+    <string name="notflix_sync_stream_priority_sub">Isključeno: ovaj uređaj zadržava vlastiti prioritet dodataka i kvaliteta</string>
 </resources>

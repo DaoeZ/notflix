@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Še ni virov</string>
+    <string name="no_sources_body">Notflix nima lastnih filmov ali serij. Za predvajanje dodaj dodatke z viri (traja približno 5 minut), nato se s tem računom Nuvio prijavi v Nastavitve › Profil in račun.</string>
+    <string name="no_sources_scan">Skeniraj kodo s telefonom za vodnik po korakih.</string>
+    <string name="no_sources_ok">Razumem</string>
+</resources>

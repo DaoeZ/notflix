@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Noch keine Quellen</string>
+    <string name="no_sources_body">Notflix hat keine eigenen Filme oder Serien. Um sie abzuspielen, füge Quellen-Add-ons hinzu (das dauert etwa 5 Minuten) und melde dich dann mit diesem Nuvio-Konto unter Einstellungen › Profil und Konto an.</string>
+    <string name="no_sources_scan">Scanne den Code mit deinem Handy für die Schritt-für-Schritt-Anleitung.</string>
+    <string name="no_sources_ok">Verstanden</string>
+</resources>

@@ -112,10 +112,13 @@ fun SkipIntroButton(
     // Auto-hide after 10 seconds — pause countdown while controls are visible
     LaunchedEffect(shouldShow, autoHidden, controlsVisible) {
         if (shouldShow && !autoHidden && !controlsVisible) {
-            progress.animateTo(1f, animationSpec = tween(
-                durationMillis = skipIntroAutoHideRemainingMs(progress.value),
-                easing = LinearEasing
-            ))
+            // NuvioTV#5257: with system animations off the countdown ended at once and hid the button.
+            kotlinx.coroutines.withContext(SkipIntroFixedMotionScale) {
+                progress.animateTo(1f, animationSpec = tween(
+                    durationMillis = skipIntroAutoHideRemainingMs(progress.value),
+                    easing = LinearEasing
+                ))
+            }
             autoHidden = true
         }
     }
@@ -260,4 +263,8 @@ internal fun getSkipLabel(type: String?, targetsPostCredits: Boolean): String = 
     "movie-credits" -> stringResource(if (targetsPostCredits) R.string.skip_to_post_credits else R.string.skip_movie_credits)
     "recap" -> stringResource(R.string.skip_recap)
     else -> stringResource(R.string.skip_generic)
+}
+
+private object SkipIntroFixedMotionScale : androidx.compose.ui.MotionDurationScale {
+    override val scaleFactor: Float = 1f
 }

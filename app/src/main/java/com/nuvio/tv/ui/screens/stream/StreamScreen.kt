@@ -424,6 +424,7 @@ fun StreamScreen(
             badgeSettings = streamBadgeSettings,
             sharedStream = sharedStream.takeUnless { downloadSelection },
             partySource = partySource.takeUnless { downloadSelection },
+            lastUsedSource = uiState.lastUsedSource,
             focusedStreamIndex = focusedStreamIndex,
             shouldRestoreFocusedStream = restoreFocusedStream,
             onAddonFilterSelected = { viewModel.onEvent(StreamScreenEvent.OnAddonFilterSelected(it)) },
@@ -549,6 +550,7 @@ internal fun StreamScreenContent(
     badgeSettings: StreamBadgeSettings = StreamBadgeSettings(),
     sharedStream: SharedStream? = null,
     partySource: PartySource? = null,
+    lastUsedSource: LastUsedSource? = null,
     focusedStreamIndex: Int = 0,
     shouldRestoreFocusedStream: Boolean = false,
     onRestoreFocusedStreamHandled: () -> Unit = {},
@@ -621,6 +623,7 @@ internal fun StreamScreenContent(
                 onRefresh = onRefresh,
                 sharedStream = sharedStream,
                 partySource = partySource,
+                lastUsedSource = lastUsedSource,
                 onSharedStreamSelected = onSharedStreamSelected,
                 onStreamSelected = onStreamSelected,
                 focusedStreamIndex = focusedStreamIndex,
@@ -870,6 +873,7 @@ private fun RightStreamSection(
     onRefresh: () -> Unit,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedSource: LastUsedSource?,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int,
@@ -1038,6 +1042,7 @@ private fun RightStreamSection(
                                 streams = streams,
                                 sharedStream = sharedStream,
                                 partySource = partySource,
+                                lastUsedSource = lastUsedSource,
                                 onSharedStreamSelected = onSharedStreamSelected,
                                 onStreamSelected = onStreamSelected,
                                 focusedStreamIndex = focusedStreamIndex,
@@ -1269,6 +1274,7 @@ private fun StreamsList(
     streams: List<Stream>,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedSource: LastUsedSource?,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int = 0,
@@ -1313,6 +1319,7 @@ private fun StreamsList(
     val sharedFocusRequester = remember { FocusRequester() }
     var sharedCardHasFocus by remember { mutableStateOf(false) }
     val partySourceLabel = stringResource(R.string.party_source)
+    val lastUsedLabel = stringResource(R.string.stream_last_used)
     // UI restoration only. Keep an opaque token rather than saving a source URL.
     var activatedSourceToken by rememberSaveable { mutableStateOf<String?>(null) }
     val restoreSharedSource = shouldRestoreFocusedStream &&
@@ -1498,7 +1505,11 @@ private fun StreamsList(
                     showAddonLogo = showAddonLogo,
                     badgePlacement = badgePlacement,
                     reserveBadgeSpace = hasBadgeRules && stream.badges.isEmpty(),
-                    label = partySourceLabel.takeIf { isPartySource },
+                    label = when {
+                        isPartySource -> partySourceLabel
+                        lastUsedSource?.matches(stream) == true -> lastUsedLabel
+                        else -> null
+                    },
                     onClick = {
                         activatedSourceToken = streamFocusToken(streamKeys[index])
                         onStreamSelected(stream)

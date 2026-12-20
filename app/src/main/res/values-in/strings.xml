@@ -3026,6 +3026,7 @@
     <string name="profile_age_limit_tp">TP</string>
     <string name="profile_age_limit_7">+7</string>
     <string name="profile_age_limit_12">+12</string>
+    <string name="profile_age_limit_14">+14</string>
     <string name="profile_age_limit_16">+16</string>
     <string name="profile_age_limit_18">+18</string>
     <string name="profile_age_limit_x">X</string>

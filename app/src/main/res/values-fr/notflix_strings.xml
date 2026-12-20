@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Instantanée</string>
     <string name="notflix_card_open_normal">Normale</string>
     <string name="notflix_card_open_slow">Lente</string>
+    <string name="notflix_card_open_never">Jamais</string>
     <string name="notflix_card_size_title">Taille des fiches</string>
     <string name="notflix_card_size_help">S\'applique uniquement à l\'accueil Notflix. Modifie la taille des affiches et de « Reprendre » ; les détails de la fiche restent lisibles.</string>
     <string name="notflix_card_size_small">Petite</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Aucun de vos modules complémentaires ne fournit de vidéos</string>
     <string name="notflix_show_watch_today_title">Afficher le bouton « Quoi regarder ? »</string>
     <string name="notflix_show_watch_today_desc">Affiche le raccourci en haut à droite de l’accueil.</string>
+    <string name="notflix_bug_report_title">Signaler un bug</string>
+    <string name="notflix_bug_report_subtitle">Envoie-le sur r/NotflixTV depuis ton téléphone</string>
+    <string name="notflix_bug_report_scan">Scanne le code avec ton téléphone. Le post s\'ouvre sur r/NotflixTV avec ton appareil et ta version déjà remplis : ajoute ce qui s\'est passé et comment le reproduire.</string>
+    <string name="notflix_bug_report_post_body">Ce qui s\'est passé :\n\n\nComment le reproduire :\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Synchroniser la priorité avec les autres appareils</string>
+    <string name="notflix_sync_stream_priority_sub">Désactivé : cet appareil garde sa propre priorité d\'extensions et de qualité</string>
 </resources>

@@ -155,11 +155,13 @@ fun AppearanceSelectionContent(
                     NotflixCardOpening.INSTANT -> R.string.notflix_card_open_instant
                     NotflixCardOpening.NORMAL -> R.string.notflix_card_open_normal
                     NotflixCardOpening.SLOW -> R.string.notflix_card_open_slow
+                    NotflixCardOpening.NEVER -> R.string.notflix_card_open_never
                 }),
                 options = listOf(
                     SettingsPickerOption(NotflixCardOpening.INSTANT, stringResource(R.string.notflix_card_open_instant)),
                     SettingsPickerOption(NotflixCardOpening.NORMAL, stringResource(R.string.notflix_card_open_normal)),
-                    SettingsPickerOption(NotflixCardOpening.SLOW, stringResource(R.string.notflix_card_open_slow))
+                    SettingsPickerOption(NotflixCardOpening.SLOW, stringResource(R.string.notflix_card_open_slow)),
+                    SettingsPickerOption(NotflixCardOpening.NEVER, stringResource(R.string.notflix_card_open_never))
                 ),
                 selectedValue = state.cardOpening,
                 onOptionSelected = onSelectCardOpening,

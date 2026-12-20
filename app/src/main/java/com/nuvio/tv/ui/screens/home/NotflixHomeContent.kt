@@ -78,6 +78,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.format.TextStyle
 
@@ -168,6 +169,8 @@ internal fun formatCwRemainingCaption(episodeLabel: String?, remainingMs: Long, 
     }
 }
 
+private const val NOTFLIX_RESTORE_GRACE_MS = 2_000L
+
 internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: String, episodePattern: String, seeAll: String,
     myListRow: NotflixCatalogRow? = null, becauseRow: NotflixCatalogRow? = null,
     airingTitle: String = "", airingCaption: (AiringEntry) -> String = { "" },
@@ -198,16 +201,17 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
                         val epLabel = p.season?.let { episodePattern.format(it, p.episode ?: "?") }
                         val caption = formatCwRemainingCaption(epLabel, p.remainingTime, p.duration)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
-                            p.poster, item.episodeThumbnail ?: p.backdrop,
+                            p.poster, item.episodeThumbnail?.takeIf { state.useEpisodeThumbnailsInCw } ?: p.backdrop,
                             epLabel, cw = item, progress = p.progressPercentage, caption = caption)
                     }
                     is ContinueWatchingItem.NextUp -> item.info.let { p ->
                         val epLabel = episodePattern.format(p.season, p.episode)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
-                            p.poster, p.thumbnail ?: p.backdrop, epLabel, cw = item, caption = epLabel)
+                            p.poster, p.thumbnail?.takeIf { state.useEpisodeThumbnailsInCw } ?: p.backdrop, epLabel, cw = item, caption = epLabel)
                     }
                 }
-            }, wide = landscapePosters))
+            // Reddit (vlad_skz, xpoiled7): Card and Wide are landscape cards with the episode image; only Poster is vertical.
+            }, wide = landscapePosters || state.continueWatchingCardStyle != com.nuvio.tv.domain.model.ContinueWatchingCardStyle.POSTER))
     }
     if (airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
         add(NotflixDisplayRow(
@@ -447,7 +451,7 @@ fun NotflixHomeContent(
     val styledTop10Kids = remember(effectiveTop10Kids, homePosterPattern) { effectiveTop10Kids?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
         state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
-        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters,
+        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters, state.continueWatchingCardStyle, state.useEpisodeThumbnailsInCw,
         state.ageLimit, state.ageTmdbKeyAvailable, state.ageRatings, state.watchedMovieIds, state.fullyWatchedSeriesIds,
         state.hiddenTitleKeys, state.disabledHomeCatalogKeys, airingTitle, airingCaption) {
         // Only the rows hide: the "My list" quick pick keeps using myListRow.
@@ -489,6 +493,26 @@ fun NotflixHomeContent(
     val hero = heroes.getOrNull(selectedEditorial)?.let { original ->
         enriched[original.id]?.takeIf { notflixMetaKey(it) == notflixMetaKey(original) } ?: original
     }
+    val homeDrawn by rememberUpdatedState(
+        notflixHomeDrawn(
+            preferencesReady = state.layoutPreferencesReady,
+            configured = state.notflixCatalog.configured,
+            content = hero != null || rows.any { it.tiles.isNotEmpty() },
+            pending = state.isLoading || rows.any { it.phase == NotflixRowPhase.PENDING },
+            error = state.error != null
+        )
+    )
+    androidx.activity.compose.ReportDrawnWhen { homeDrawn }
+    if (com.nuvio.tv.BuildConfig.IS_DEBUG_BUILD) {
+        val startMs = remember { android.os.SystemClock.elapsedRealtime() }
+        LaunchedEffect(Unit) {
+            androidx.compose.runtime.snapshotFlow { homeDrawn }.first { it }
+            androidx.compose.runtime.withFrameNanos {
+                android.util.Log.d("NotflixStartup", "homeToContentFrameMs=" +
+                    (android.os.SystemClock.elapsedRealtime() - startMs))
+            }
+        }
+    }
     var editorialInteracting by remember { mutableStateOf(false) }
     val rotationReady = previewSession?.billboardRotationReady == true
     val rotationProgress = rememberNotflixBillboardRotation(previewSession?.binding, hero?.let(::notflixMetaKey),
@@ -508,9 +532,11 @@ fun NotflixHomeContent(
     val column = rememberLazyListState(memory.columnIndex, memory.columnOffset)
     val visibleLoadKeys = remember { mutableSetOf<String>() }
     LaunchedEffect(column, rows, presentation.notflixCatalog, state.hideUnreleasedContent) {
+        val rowKeys = rows.map { it.key }
+        val loadKeys = rows.associate { it.key to it.loadKey }
         snapshotFlow { column.layoutInfo.visibleItemsInfo.map { it.key }.toSet() }.distinctUntilChanged().collect { visible ->
-            val window = notflixRowLoadWindow(rows.map { it.key }, visible.filterIsInstance<String>().toSet())
-            val keys = window.mapNotNull { key -> rows.firstOrNull { it.key == key }?.loadKey }.toSet()
+            val window = notflixRowLoadWindow(rowKeys, visible.filterIsInstance<String>().toSet())
+            val keys = window.mapNotNullTo(linkedSetOf()) { loadKeys[it] }
             (visibleLoadKeys - keys).forEach(onHiddenRow)
             visibleLoadKeys.clear(); visibleLoadKeys.addAll(keys)
             keys.forEach(onVisibleRow)
@@ -530,6 +556,8 @@ fun NotflixHomeContent(
     val scope = rememberCoroutineScope()
     val moves = remember { NotflixFocusMoves() }
     val latestRows by rememberUpdatedState(rows)
+    val focusSnapshot = remember(rows) { NotflixFocusSnapshot(rows) }
+    val latestFocusSnapshot by rememberUpdatedState(focusSnapshot)
     val latestEnriched by rememberUpdatedState(enriched)
     val latestHeroes by rememberUpdatedState(heroes)
     val latestEditorial by rememberUpdatedState(selectedEditorial)
@@ -543,9 +571,10 @@ fun NotflixHomeContent(
     val prefetchContext = LocalContext.current
     val prefetchCardSize = LocalNotflixPresentation.current.cardSize
     val prefetchDensity = LocalDensity.current
-    val focusedRowIndex = focused?.rowIndex ?: -1
-    LaunchedEffect(focusedRowIndex, rows, prefetchCardSize) {
-        val nextRow = rows.getOrNull(focusedRowIndex + 1) ?: return@LaunchedEffect
+    val focusedRowIndex by remember { derivedStateOf { focused?.rowIndex ?: -1 } }
+    val upcomingRow = rows.getOrNull(focusedRowIndex + 1)
+    LaunchedEffect(upcomingRow, prefetchCardSize, prefetchDensity, prefetchContext) {
+        val nextRow = upcomingRow ?: return@LaunchedEffect
         if (nextRow.tiles.isEmpty()) return@LaunchedEffect
         kotlinx.coroutines.delay(120)
         val loader = SingletonImageLoader.get(prefetchContext)
@@ -556,15 +585,13 @@ fun NotflixHomeContent(
                 Spec.posterWidth(prefetchCardSize).dp.roundToPx() to Spec.posterHeight(prefetchCardSize).dp.roundToPx()
             }
         }
+        val seen = mutableSetOf<String>()
         nextRow.tiles.take(6).forEach { tile ->
             val url = if (nextRow.wide || Spec.CARD_LANDSCAPE) tile.backdrop ?: tile.poster else tile.poster
-            if (!url.isNullOrBlank()) {
-                loader.enqueue(
-                    ImageRequest.Builder(prefetchContext)
-                        .data(url)
-                        .size(wPx, hPx)
-                        .build()
-                )
+            if (!url.isNullOrBlank() && seen.add(url)) {
+                launch {
+                    loader.execute(ImageRequest.Builder(prefetchContext).data(url).size(wPx, hPx).build())
+                }
             }
         }
     }
@@ -572,6 +599,10 @@ fun NotflixHomeContent(
     val latestConfigured by rememberUpdatedState(state.notflixCatalog.configured)
     var expanded by remember { mutableStateOf(memory.focus?.takeIf { it.expanded }?.let { "${it.rowKey}|${it.itemKey}" }) }
     var initialPlacement by remember { mutableStateOf(false) }
+    // Reddit (vlad_skz): personal rows (My list, Top 10, Because…) restart empty after >5 s away; give the
+    // saved row a moment to come back instead of landing on whichever row now holds its old index.
+    var restoreGraceOver by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(NOTFLIX_RESTORE_GRACE_MS); restoreGraceOver = true }
     var moving by remember { mutableStateOf(false) }
     var cwOptions by remember { mutableStateOf<ContinueWatchingItem?>(null) }
     var actualPreviewFocus by remember { mutableStateOf<String?>(null) }
@@ -707,8 +738,7 @@ fun NotflixHomeContent(
                     exact >= 0 -> NotflixFocusResolution.Item(sameRow, exact)
                     intent.itemKey == "status" && sameRow >= 0 && current[sameRow].tiles.isEmpty() &&
                         current[sameRow].phase != NotflixRowPhase.READY -> NotflixFocusResolution.Item(sameRow, 0)
-                    else -> resolveNotflixFocus(intent, current.map { candidate -> NotflixFocusRow(candidate.key,
-                        candidate.phase, candidate.tiles.map { NotflixFocusItem(it.key, it.canonical) }) }, latestConfigured)
+                    else -> resolveNotflixFocus(intent, latestFocusSnapshot.rows, latestConfigured)
                 }
                 when (result) {
                     NotflixFocusResolution.Wait -> {
@@ -811,10 +841,10 @@ fun NotflixHomeContent(
             original.copy(rowKey = requireNotNull(replacement)) else original
         if (saved != original) memory.focus = saved
         if (saved?.rowKey == "hero" && hero != null) { focusHeroOrFirst(); return true }
+        else if (saved != null && !fromTop && !restoreGraceOver && saved.rowKey !in NOTFLIX_EMPTY_ACTION_KEYS &&
+            rows.none { it.key == saved.rowKey }) return false
         else if (saved != null) {
-            when (val result = resolveNotflixFocus(saved, rows.map { row ->
-                NotflixFocusRow(row.key, row.phase, row.tiles.map { NotflixFocusItem(it.key, it.canonical) })
-            }, state.notflixCatalog.configured)) {
+            when (val result = resolveNotflixFocus(saved, focusSnapshot.rows, state.notflixCatalog.configured)) {
                 is NotflixFocusResolution.Item -> request(result.row, result.index)
                 NotflixFocusResolution.Top -> if (fromTop) focusHeroOrFirst() else navigation.focusTop()
                 NotflixFocusResolution.Wait -> return false
@@ -832,9 +862,7 @@ fun NotflixHomeContent(
         navigation.homeCancelFocus = { cancelMoves() }
         navigation.homeNeedsFocusRepair = {
             moves.expected != null || (!initialPlacement && memory.focus != null) ||
-                notflixFocusNeedsRepair(memory.focus, latestRows.map { row ->
-                    NotflixFocusRow(row.key, row.phase, row.tiles.map { NotflixFocusItem(it.key, it.canonical) })
-                }, latestConfigured)
+                notflixFocusNeedsRepair(memory.focus, latestFocusSnapshot.rows, latestConfigured)
         }
         onDispose {
             memory.columnIndex = column.firstVisibleItemIndex
@@ -853,7 +881,7 @@ fun NotflixHomeContent(
     SideEffect { navigation.homeDown = { restore(true) } }
     // M32: `moving` only gates the reconciliation below. Reading it as an effect key restarted this
     // body and recomposed Home on every move start/end; observe it inside the coroutine instead.
-    LaunchedEffect(rows, hero?.id, state.notflixCatalog.configured) {
+    LaunchedEffect(rows, hero?.id, state.notflixCatalog.configured, restoreGraceOver) {
         snapshotFlow { moving to (undoFocus?.hasFocus == true) }.collectLatest { (isMoving, undoFocused) ->
             if (undoFocused) return@collectLatest
             if (!initialPlacement && state.notflixCatalog.configured && !navigation.topFocused && !navigation.interacted) {
@@ -873,13 +901,11 @@ fun NotflixHomeContent(
                 // The empty-state actions (Retry, KIDS Integrations) are not rows: never bounce them to the top bar.
                 val emptyAction = saved?.rowKey in NOTFLIX_EMPTY_ACTION_KEYS
                 if (emptyAction && rows.any { it.tiles.isNotEmpty() }) focusHeroOrFirst()
-                else if (saved != null && saved.rowKey != "hero" && !emptyAction && rows.none { row ->
-                        row.key == saved.rowKey && row.tiles.any { it.key == saved.itemKey }
-                    }) restore()
                 else if (saved != null && saved.rowKey != "hero" && !emptyAction) {
                     val rowIndex = rows.indexOfFirst { it.key == saved.rowKey }
                     val index = rows.getOrNull(rowIndex)?.tiles?.indexOfFirst { it.key == saved.itemKey } ?: -1
-                    if (index >= 0 && (saved.index != index || saved.rowIndex != rowIndex)) {
+                    if (index < 0) restore()
+                    else if (saved.index != index || saved.rowIndex != rowIndex) {
                         val updated = saved.copy(index = index, rowIndex = rowIndex)
                         memory.focus = updated; focused = updated
                     }
@@ -1036,16 +1062,16 @@ fun NotflixHomeContent(
                             else onDetail(hero.id, hero.apiType, hero.sourceAddonBaseUrl.orEmpty())
                         }
                         val billboardContext = LocalContext.current
-                        LaunchedEffect(selectedEditorial, heroes) {
-                            if (heroes.size <= 1) return@LaunchedEffect
-                            val next = heroes[(selectedEditorial + 1) % heroes.size]
-                            val loader = SingletonImageLoader.get(billboardContext)
-                            (next.background ?: next.landscapePoster)?.takeIf { it.isNotBlank() }?.let { url ->
-                                loader.enqueue(ImageRequest.Builder(billboardContext).data(url).size(1280, 720).build())
+                        // NotflixBackdropPrefetch already owns both neighbouring backdrops.
+                        val nextLogo = if (heroes.size > 1) heroes[(selectedEditorial + 1) % heroes.size].logo else null
+                        LaunchedEffect(nextLogo, billboardContext, density) {
+                            if (nextLogo.isNullOrBlank()) return@LaunchedEffect
+                            delay(150)
+                            val request = with(density) {
+                                ImageRequest.Builder(billboardContext).data(nextLogo)
+                                    .size(280.dp.roundToPx(), 74.dp.roundToPx()).scale(coil3.size.Scale.FIT).build()
                             }
-                            next.logo?.takeIf { it.isNotBlank() }?.let { logo ->
-                                loader.enqueue(ImageRequest.Builder(billboardContext).data(logo).build())
-                            }
+                            SingletonImageLoader.get(billboardContext).execute(request)
                         }
                         NotflixBillboard(hero, selectedEditorial, heroes.size, previewSession?.binding, reducedHome,
                             eligible = rotationReady,
@@ -1387,9 +1413,9 @@ private fun NotflixRow(
                 val t = row.tiles[i]
                 val url = (if (row.wide || Spec.CARD_LANDSCAPE) t.backdrop ?: t.poster else t.poster)
                     ?.takeIf { it.isNotBlank() } ?: continue
-                if (warmed.add(url)) {
+                if (url !in warmed) {
                     val fallbackPoster = t.meta?.rawPosterUrl
-                    loader.enqueue(
+                    val result = loader.execute(
                         ImageRequest.Builder(context).data(url).size(prefetchW, prefetchH).apply {
                             if (!fallbackPoster.isNullOrBlank() && fallbackPoster != url) {
                                 memoryCacheKeyExtras(
@@ -1398,6 +1424,7 @@ private fun NotflixRow(
                             }
                         }.build()
                     )
+                    if (result is coil3.request.SuccessResult) warmed.add(url)
                 }
             }
         }
@@ -1901,8 +1928,12 @@ private fun NotflixTop10RankNumeral(rank: Int, scale: Float = 1f, modifier: Modi
     }
 }
 
+/** Ajustes > Diseño > «Overall Ratings»; lo provee MainActivity. */
+internal val LocalShowPosterRatings = compositionLocalOf { true }
+
 @Composable
 internal fun RatingBadge(value: Float?, modifier: Modifier = Modifier, source: RatingSource = RatingSource.IMDB) {
+    if (!LocalShowPosterRatings.current) return
     val rating = notflixRating(value) ?: return
     Row(modifier.background(Color.Black.copy(.85f), RoundedCornerShape(2.dp)).padding(horizontal = 3.dp, vertical = 1.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp)) {

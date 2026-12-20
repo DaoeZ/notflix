@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Azonnali</string>
     <string name="notflix_card_open_normal">Normál</string>
     <string name="notflix_card_open_slow">Lassú</string>
+    <string name="notflix_card_open_never">Soha</string>
     <string name="notflix_card_size_title">Kártyaméret</string>
     <string name="notflix_card_size_help">Csak a Notflix főoldalára vonatkozik. Módosítja a poszterek és a „Folytatás” méretét; a kártya részletei olvashatók maradnak.</string>
     <string name="notflix_card_size_small">Kicsi</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Egyik bővítményed sem ad videókat</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Hiba bejelentése</string>
+    <string name="notflix_bug_report_subtitle">Küldd el az r/NotflixTV-re a telefonodról</string>
+    <string name="notflix_bug_report_scan">Olvasd be a kódot a telefonoddal. A bejegyzés az r/NotflixTV-n nyílik meg kitöltött eszközzel és verzióval: írd le, mi történt, és hogyan ismételhető meg.</string>
+    <string name="notflix_bug_report_post_body">Mi történt:\n\n\nHogyan ismételhető meg:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Prioritás szinkronizálása más eszközökkel</string>
+    <string name="notflix_sync_stream_priority_sub">Ki: ez az eszköz megtartja a saját bővítmény- és minőségi prioritását</string>
 </resources>

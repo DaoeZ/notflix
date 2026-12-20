@@ -228,7 +228,7 @@ internal fun EpisodeOptionsOverlay(
                         else -> R.string.playback_unavailable
                     }
                 ),
-                enabled = isPlayEnabled && !isCurrentlyPlaying,
+                enabled = !isCurrentlyPlaying, // U3: unavailable still opens the no-sources help via onPlay
                 onClick = onPlay
             )
         )

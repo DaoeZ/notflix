@@ -90,6 +90,15 @@ fun retainNotflixPresentation(state: HomeUiState, memory: NotflixHomeMemory): Ho
 
 data class NotflixFocusItem(val key: String, val canonicalKey: String)
 data class NotflixFocusRow(val key: String, val phase: NotflixRowPhase, val items: List<NotflixFocusItem>)
+
+// Confined to Home's UI thread. The normal D-pad path does not need a fallback projection.
+internal class NotflixFocusSnapshot(source: List<NotflixDisplayRow>) {
+    val rows by lazy(LazyThreadSafetyMode.NONE) {
+        source.map { row ->
+            NotflixFocusRow(row.key, row.phase, row.tiles.map { NotflixFocusItem(it.key, it.canonical) })
+        }
+    }
+}
 sealed interface NotflixFocusResolution {
     data object Wait : NotflixFocusResolution
     data object Top : NotflixFocusResolution
@@ -104,15 +113,17 @@ fun resolveNotflixFocus(saved: NotflixFocusRecord, rows: List<NotflixFocusRow>, 
         val row = rows[rowIndex]
         val exact = row.items.indexOfFirst { it.key == saved.itemKey }
         if (exact >= 0) return NotflixFocusResolution.Item(rowIndex, exact)
-        val canonical = row.items.withIndex().filter { it.value.canonicalKey == saved.canonicalKey }
-        if (canonical.size == 1) return NotflixFocusResolution.Item(rowIndex, canonical.single().index)
+        val canonical = row.items.indexOfFirst { it.canonicalKey == saved.canonicalKey }
+        if (canonical >= 0 && canonical == row.items.indexOfLast { it.canonicalKey == saved.canonicalKey }) {
+            return NotflixFocusResolution.Item(rowIndex, canonical)
+        }
         if (row.phase != NotflixRowPhase.READY) return NotflixFocusResolution.Wait
         if (row.items.isNotEmpty()) return NotflixFocusResolution.Item(rowIndex, saved.index.coerceIn(row.items.indices))
     }
     val start = if (rowIndex >= 0) rowIndex else saved.rowIndex.coerceIn(0, rows.size)
     // Do not skip a pending possible neighbour merely because its data hasn't arrived.
-    val order = (start until rows.size).toList() + (start - 1 downTo 0).toList()
-    for (index in order) {
+    for (step in rows.indices) {
+        val index = if (step < rows.size - start) start + step else rows.lastIndex - step
         val row = rows[index]
         if (row.items.isNotEmpty()) return NotflixFocusResolution.Item(index, saved.index.coerceIn(row.items.indices))
         if (row.phase != NotflixRowPhase.READY) return NotflixFocusResolution.Wait

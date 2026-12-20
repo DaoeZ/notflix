@@ -2,7 +2,9 @@
 
 package com.nuvio.tv.ui.screens.account
 
-import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.NuvioTheme
+
+
 import com.nuvio.tv.ui.appearance.NotflixWordmark
 
 import android.content.Intent
@@ -38,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
@@ -230,15 +233,29 @@ fun AuthQrSignInScreen(
             .background(skin.background)
             .then(if (skin.notflix) Modifier else Modifier.authGradientBackground())
     ) {
+        // Notflix: posters behind, the logo top-left and one dark card in the middle (Netflix sign-in layout).
+        if (skin.notflix) {
+            com.nuvio.tv.ui.appearance.NotflixPosterWall()
+            NotflixWordmark(height = 34.dp, modifier = Modifier.align(Alignment.TopStart).padding(start = 40.dp, top = 28.dp))
+        }
         Row(
-            modifier = Modifier
-                .fillMaxSize(),
+            modifier = if (skin.notflix) {
+                Modifier
+                    .align(Alignment.Center)
+                    .padding(top = 30.dp)
+                    .width(840.dp)
+                    .height(440.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color.Black.copy(alpha = 0.78f))
+            } else {
+                Modifier.fillMaxSize()
+            },
         ) {
             AuthQrBrandPanel(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .padding(start = 56.dp, end = 56.dp),
+                    .padding(start = if (skin.notflix) 44.dp else 56.dp, end = if (skin.notflix) 24.dp else 56.dp),
                 isSignedIn = isSignedIn,
                 fullAccount = fullAccount,
                 useEmailLogin = useEmailLogin,
@@ -247,10 +264,11 @@ fun AuthQrSignInScreen(
 
             AuthQrLoginPane(
                 modifier = Modifier
-                    .width(460.dp)
+                    .width(if (skin.notflix) 380.dp else 460.dp)
                     .fillMaxHeight()
-                    .background(skin.paneBackground)
+                    .background(if (skin.notflix) Color.Transparent else skin.paneBackground)
                     .drawBehind {
+                        if (skin.notflix) return@drawBehind
                         drawLine(
                             color = skin.paneBorder,
                             start = Offset(0f, 0f),
@@ -322,8 +340,17 @@ internal fun AuthQrBrandPanel(
         verticalArrangement = Arrangement.Center
     ) {
         if (skin.notflix) {
-            NotflixWordmark(height = 48.dp)
-            Spacer(modifier = Modifier.height(24.dp))
+            // The wordmark sits top-left of the screen; the card opens with a big title.
+            Text(
+                text = stringResource(R.string.auth_email_sign_in),
+                style = MaterialTheme.typography.displaySmall.copy(
+                    color = skin.textPrimary,
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.displaySmall.fontFamily,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            )
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.notflix_auth_qr_tagline),
                 modifier = Modifier.widthIn(max = 440.dp),
@@ -406,12 +433,12 @@ private fun AuthQrLoginPane(
     val focusMainAction = !focusEmail && !uiState.isLoading
     val primaryColors = if (skin.notflix) {
         ButtonDefaults.colors(
-            containerColor = Color.White,
-            focusedContainerColor = Color.White,
-            contentColor = Color.Black,
-            focusedContentColor = Color.Black,
-            disabledContainerColor = Color.White.copy(alpha = 0.38f),
-            disabledContentColor = Color.Black.copy(alpha = 0.55f)
+            containerColor = skin.accent,
+            focusedContainerColor = skin.accent,
+            contentColor = Color.White,
+            focusedContentColor = Color.White,
+            disabledContainerColor = skin.accent.copy(alpha = 0.38f),
+            disabledContentColor = Color.White.copy(alpha = 0.55f)
         )
     } else {
         ButtonDefaults.colors(

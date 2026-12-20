@@ -72,7 +72,7 @@ internal fun NotflixIntroOverlay(
     owner: Any,
     coordinator: NotflixIntroCoordinator = NotflixIntroProcess.coordinator,
     decoderFactory: IntroDecoderFactory = LocalIntroDecoderFactory,
-    deadlineMillis: Long = 5_000L
+    deadlineMillis: Long = 6_500L
 ) {
     val phase by coordinator.state.collectAsState()
     val lease = phase.lease()
@@ -86,9 +86,9 @@ internal fun NotflixIntroOverlay(
         Log.d("NotflixIntro", label)
     }
     // Bound the official-splash wait separately. The mounted overlay gets at most
-    // five seconds including decoder preparation; official fade must not truncate the asset.
+    // 6.5 s including decoder preparation (the v2 asset is 4.9 s); official fade must not truncate the asset.
     LaunchedEffect(lease?.id, phase is IntroPhase.Running) {
-        if (lease != null) { delay(deadlineMillis.coerceIn(1L, 5_000L)); coordinator.finish(IntroFinishReason.DEADLINE) }
+        if (lease != null) { delay(deadlineMillis.coerceIn(1L, 6_500L)); coordinator.finish(IntroFinishReason.DEADLINE) }
     }
     BackHandler(enabled = lease != null) { coordinator.finish(IntroFinishReason.SKIPPED) }
     if (phase is IntroPhase.Running && lease?.owner === owner) {

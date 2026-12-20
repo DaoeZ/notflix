@@ -60,6 +60,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyMember
+import com.nuvio.tv.core.party.webInviteLink
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
@@ -183,7 +184,7 @@ internal fun MembersSection(
         )
     }
     if (inviting) {
-        InviteDialog(code = party.code, link = party.inviteLink, onDismiss = { inviting = false })
+        InviteDialog(code = party.code, link = party.webInviteLink(), onDismiss = { inviting = false })
     }
 }
 

@@ -324,8 +324,12 @@ internal object NotflixTop10Ranker {
                 conn.disconnect()
             }
             if (parsed != null) {
-                if (tudumCache.size >= 16) tudumCache.clear()
-                tudumCache[region] = parsed
+                synchronized(tudumCache) {
+                    tudumCache[region] = parsed
+                    if (tudumCache.size > 16) {
+                        tudumCache.minByOrNull { it.value.fetchedAtMs }?.let { tudumCache.remove(it.key) }
+                    }
+                }
             }
             created.complete(parsed)
             parsed

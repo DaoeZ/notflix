@@ -468,6 +468,7 @@ fun MetaDetailsScreen(
     ) -> Unit = { _, _, _, _, _, _, _, _, _, _, _, _, _, _ -> }
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
+    val noSourcesHelp = com.nuvio.tv.ui.components.LocalNoSourcesHelp.current
     val offlineModel: com.nuvio.tv.core.offline.NotflixOfflineViewModel? =
         if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active && onDownloadClick != null) hiltViewModel() else null
     val canDownload = offlineModel?.owner?.collectAsStateWithLifecycle()?.value != null
@@ -714,7 +715,7 @@ fun MetaDetailsScreen(
                 }
                 val playEpisode: (Video) -> Unit = playEpisode@{ video ->
                     if (!playbackAvailability.canStream(meta.apiType, video.id, meta.id, video)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@playEpisode
                     }
                     onPlayClick(
@@ -736,7 +737,7 @@ fun MetaDetailsScreen(
                 }
                 val playEpisodeManually: (Video) -> Unit = playEpisodeManually@{ video ->
                     if (!playbackAvailability.canStream(meta.apiType, video.id, meta.id, video)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@playEpisodeManually
                     }
                     onPlayManuallyClick(
@@ -763,7 +764,7 @@ fun MetaDetailsScreen(
                         meta.imdbId?.takeIf { playbackAvailability.canStream(meta.apiType, it, meta.id) } ?: videoId
                     }
                     if (!playbackAvailability.canStream(meta.apiType, resolvedVideoId, meta.id)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@playTitle
                     }
                     onPlayClick(
@@ -790,7 +791,7 @@ fun MetaDetailsScreen(
                         meta.imdbId?.takeIf { playbackAvailability.canStream(meta.apiType, it, meta.id) } ?: videoId
                     }
                     if (!playbackAvailability.canStream(meta.apiType, resolvedVideoId, meta.id)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@playTitleManually
                     }
                     onPlayManuallyClick(
@@ -841,7 +842,7 @@ fun MetaDetailsScreen(
                     }
                     if (!playbackAvailability.canStream(meta.apiType, playOnLoadVideo?.id ?: meta.id, meta.id, playOnLoadVideo)) {
                         playOnLoadReturnObserved.value = true
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        noSourcesHelp()
                         return@LaunchedEffect
                     }
                     playOnLoadHandoffDispatched.value = true
@@ -941,7 +942,7 @@ fun MetaDetailsScreen(
                     },
                     onEpisodeStartFromBeginningClick = onEpisodeStartFromBeginningClick@{ video ->
                         if (!playbackAvailability.canStream(meta.apiType, video.id, meta.id, video)) {
-                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                            noSourcesHelp()
                             return@onEpisodeStartFromBeginningClick
                         }
                         onPlayStartFromBeginningClick(
@@ -963,7 +964,7 @@ fun MetaDetailsScreen(
                     },
                     onPlayStartFromBeginningClick = onPlayStartFromBeginningClick@{ videoId ->
                         if (!playbackAvailability.canStream(meta.apiType, videoId, meta.id)) {
-                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                            noSourcesHelp()
                             return@onPlayStartFromBeginningClick
                         }
                         onPlayStartFromBeginningClick(
@@ -1341,6 +1342,7 @@ internal fun MetaDetailsContent(
     var notflixPanelHasFocus by remember { mutableStateOf(false) }
     val notflixPanelFocusState = rememberUpdatedState(notflixPanelHasFocus)
     val playbackAvailability = LocalPlaybackAvailability.current
+    val noSourcesHelp = com.nuvio.tv.ui.components.LocalNoSourcesHelp.current
     val canLoadMoreComments = commentsCurrentPage in 1 until commentsPageCount
     val selectedCommentIndex = remember(comments, selectedComment?.id) {
         selectedComment?.let { review -> comments.indexOfFirst { it.id == review.id } } ?: -1

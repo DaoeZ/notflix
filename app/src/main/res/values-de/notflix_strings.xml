@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Sofort</string>
     <string name="notflix_card_open_normal">Normal</string>
     <string name="notflix_card_open_slow">Langsam</string>
+    <string name="notflix_card_open_never">Nie</string>
     <string name="notflix_card_size_title">Kartengröße</string>
     <string name="notflix_card_size_help">Gilt nur für die Notflix-Startseite. Ändert die Größe von Postern und „Weiterschauen“; die Kartendetails bleiben lesbar.</string>
     <string name="notflix_card_size_small">Klein</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Keines deiner Add-ons liefert Videos</string>
     <string name="notflix_show_watch_today_title">Schaltfläche „Was schauen?“ anzeigen</string>
     <string name="notflix_show_watch_today_desc">Zeigt den Schnellzugriff oben rechts auf der Startseite.</string>
+    <string name="notflix_bug_report_title">Fehler melden</string>
+    <string name="notflix_bug_report_subtitle">Vom Handy an r/NotflixTV senden</string>
+    <string name="notflix_bug_report_scan">Scanne den Code mit deinem Handy. Der Beitrag öffnet sich in r/NotflixTV mit Gerät und Version bereits ausgefüllt: Ergänze, was passiert ist und wie man es wiederholt.</string>
+    <string name="notflix_bug_report_post_body">Was ist passiert:\n\n\nSo lässt es sich wiederholen:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Priorität mit anderen Geräten synchronisieren</string>
+    <string name="notflix_sync_stream_priority_sub">Aus: Dieses Gerät behält seine eigene Add-on- und Qualitätspriorität</string>
 </resources>

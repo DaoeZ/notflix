@@ -109,4 +109,30 @@ class NotflixSearchResultsTest {
         assertEquals("series:shared", notflixDiscoverKey(series))
         assertNotEquals(notflixDiscoverKey(movie), notflixDiscoverKey(series))
     }
+
+    @Test
+    fun kitsuSeasonsFoldIntoTheRegularSeriesAndFilmsStay() {
+        // Real Anime Kitsu search results for "jujutsu kaisen" (18-12-2026).
+        fun kitsu(id: String, name: String, imdb: String?, type: ContentType = ContentType.SERIES) =
+            item(id).copy(type = type, rawType = type.toApiString(), name = name, imdbId = imdb)
+        val regular = item("tt12343534").copy(type = ContentType.SERIES, rawType = "series", name = "Jujutsu Kaisen")
+        val anime = row("kitsu",
+            kitsu("kitsu:42765", "Jujutsu Kaisen", "tt12343534"),
+            kitsu("kitsu:43748", "Jujutsu Kaisen", null),
+            kitsu("kitsu:45857", "Jujutsu Kaisen Season 2", "tt12343534"),
+            kitsu("kitsu:44212", "Jujutsu Kaisen 0", "tt14331144", ContentType.MOVIE),
+            kitsu("kitsu:43886", "Jujutsu Kaisen New Year's Special", "tt12343534"))
+
+        val withRegular = notflixSearchResults(listOf(anime, row("series", regular)), "jujutsu kaisen")
+        assertEquals(listOf("tt12343534", "kitsu:44212", "kitsu:43748"), withRegular.map { it.id })
+
+        val kitsuOnly = notflixSearchResults(listOf(anime), "jujutsu kaisen")
+        assertEquals(listOf("kitsu:42765", "kitsu:44212", "kitsu:43748"), kitsuOnly.map { it.id })
+    }
+
+    @Test
+    fun withoutKitsuTheResultsAreUntouched() {
+        val items = listOf(item("tt1"), item("tt2").copy(imdbId = "tt1"), item("tmdb:3"))
+        assertEquals(items, foldKitsuDuplicates(items))
+    }
 }

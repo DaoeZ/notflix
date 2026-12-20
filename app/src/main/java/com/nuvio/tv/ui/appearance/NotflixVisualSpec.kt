@@ -46,9 +46,13 @@ object NotflixVisualSpec {
     const val PREVIEW_DWELL_MS = 2000L
     /** M56: the clip waits until the card has opened plus this beat, never only for a fixed dwell. */
     const val PREVIEW_AFTER_OPEN_MS = 800L
-    fun cardOpenDelayMs(opening: NotflixCardOpening): Long = opening.delayMs.toLong()
+    /** NEVER waits forever: delay(Long.MAX_VALUE) suspends until the focus moves and cancels it. */
+    fun cardOpenDelayMs(opening: NotflixCardOpening): Long =
+        if (opening == NotflixCardOpening.NEVER) Long.MAX_VALUE else opening.delayMs.toLong()
     fun previewDwellMs(opening: NotflixCardOpening): Long =
-        maxOf(PREVIEW_DWELL_MS, cardOpenDelayMs(opening) + PREVIEW_AFTER_OPEN_MS)
+        // NEVER: cards never expand, so their clip never starts; the billboard keeps its usual wait.
+        if (opening == NotflixCardOpening.NEVER) PREVIEW_DWELL_MS
+        else maxOf(PREVIEW_DWELL_MS, cardOpenDelayMs(opening) + PREVIEW_AFTER_OPEN_MS)
     // M29 (promoter on the Xiaomi): portrait posters, same size in every row and «un pelín más grandes» than the
     // 180x266 trial (was 122x183 first rows / 168x248 others). Landscape 16:9 was tried and rejected by the promoter;
     // its layout stays available behind CARD_LANDSCAPE. 08-11-2026: promoter asked again for «un pelín más grandes»: +10% (was 190x281, CW 224x126).

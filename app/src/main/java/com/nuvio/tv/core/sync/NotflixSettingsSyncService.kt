@@ -21,6 +21,8 @@ import com.nuvio.tv.data.local.NotflixIntegrationStore
 import com.nuvio.tv.data.local.NotflixAppearanceStore
 import com.nuvio.tv.data.local.ProfileAgeLimitStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.STREAM_PRIORITY_KEYS
+import com.nuvio.tv.data.local.SYNC_STREAM_PRIORITY_KEY
 import com.nuvio.tv.data.remote.supabase.SupabaseProfileSettingsBlob
 import io.github.jan.supabase.postgrest.Postgrest
 import kotlinx.coroutines.CoroutineScope
@@ -144,14 +146,16 @@ class NotflixSettingsSyncService @Inject constructor(
                     push(profileId)
                     return@runCatching false
                 }
-                if (signature(remote) == signature(exportFeatures(profileId))) {
-                    syncedSignatures[profileId] = signature(remote)
+                // With the priority switch off, the shared priority is not this TV's to compare.
+                val comparable = if (streamPrioritySynced(profileId)) remote else withoutStreamPriority(remote)
+                if (signature(comparable) == signature(exportFeatures(profileId))) {
+                    syncedSignatures[profileId] = signature(comparable)
                     return@runCatching false
                 }
                 importFeatures(profileId, remote)
                 val merged = exportFeatures(profileId)
                 // Hidden titles merge; if this TV added changes the server lacks, send them back.
-                if (signature(merged) != signature(remote)) push(profileId) else syncedSignatures[profileId] = signature(merged)
+                if (signature(merged) != signature(comparable)) push(profileId) else syncedSignatures[profileId] = signature(merged)
                 true
             }.onFailure { Log.e(TAG, "Pull failed for profile $profileId", it) }
         }
@@ -159,11 +163,14 @@ class NotflixSettingsSyncService @Inject constructor(
 
     private suspend fun push(profileId: Int) {
         val features = exportFeatures(profileId)
+        // Switch off: the blob still carries the other devices' priority, so it is kept as it is.
+        val sent = if (streamPrioritySynced(profileId)) features
+            else withStreamPriorityFrom(features, pullRemoteFeatures(profileId))
         postgrest.rpc("sync_push_profile_settings_blob", buildJsonObject {
             put("p_profile_id", profileId)
             put("p_settings_json", buildJsonObject {
                 put("version", 1)
-                put("features", features)
+                put("features", sent)
             })
             put("p_platform", NOTFLIX_SYNC_PLATFORM)
             put("p_origin_client_id", syncClientIdentity.currentClientId())
@@ -197,12 +204,14 @@ class NotflixSettingsSyncService @Inject constructor(
         runCatching { factory.get(profileId, feature).data }.getOrElse { flowOf(null) }
 
     internal suspend fun exportFeatures(profileId: Int): JsonObject = buildJsonObject {
+        val prioritySynced = streamPrioritySynced(profileId)
         FEATURES.forEach { feature ->
             val prefs = read(profileId, feature) ?: return@forEach
             put(feature, buildJsonObject {
                 prefs.asMap().forEach { (key, value) ->
                     if (key.name in localOnlyKeys[feature].orEmpty()) return@forEach
                     if (!travels(feature, key.name)) return@forEach
+                    if (!prioritySynced && feature == PLAYER_FEATURE && key.name in STREAM_PRIORITY_KEYS) return@forEach
                     encode(value)?.let { put(key.name, it) }
                 }
             })
@@ -218,6 +227,7 @@ class NotflixSettingsSyncService @Inject constructor(
     }
 
     internal suspend fun importFeatures(profileId: Int, features: JsonObject) {
+        val prioritySynced = streamPrioritySynced(profileId)
         FEATURES.forEach { feature ->
             val incoming = features[feature] as? JsonObject ?: return@forEach
             if (feature == HiddenTitlesStore.FEATURE) {
@@ -232,9 +242,12 @@ class NotflixSettingsSyncService @Inject constructor(
             // while an explicit clear (value == "") does propagate across TV and mobile.
             if (feature == LAYOUT_FEATURE && "custom_poster_url_pattern" !in incoming) return@forEach
             if (feature in partialFeatures) {
+                // Switch off: this TV keeps its own addon and quality priority.
+                fun applies(name: String) = travels(feature, name) &&
+                    (prioritySynced || feature != PLAYER_FEATURE || name !in STREAM_PRIORITY_KEYS)
                 edit(profileId, feature) { prefs ->
-                    prefs.asMap().keys.filter { travels(feature, it.name) }.forEach { prefs.remove(it) }
-                    incoming.forEach { (name, value) -> if (travels(feature, name)) decodeInto(prefs, name, value) }
+                    prefs.asMap().keys.filter { applies(it.name) }.forEach { prefs.remove(it) }
+                    incoming.forEach { (name, value) -> if (applies(name)) decodeInto(prefs, name, value) }
                 }
                 return@forEach
             }
@@ -286,6 +299,9 @@ class NotflixSettingsSyncService @Inject constructor(
         @Suppress("UNCHECKED_CAST")
         kept.forEach { (key, value) -> prefs[key as Preferences.Key<Any>] = value }
     }
+
+    private suspend fun streamPrioritySynced(profileId: Int): Boolean =
+        read(profileId, PLAYER_FEATURE)?.get(booleanPreferencesKey(SYNC_STREAM_PRIORITY_KEY)) ?: true
 
     // Appearance files are guarded by the factory's appearance context; a retired profile is skipped.
     private suspend fun read(profileId: Int, feature: String): Preferences? =
@@ -339,6 +355,19 @@ class NotflixSettingsSyncService @Inject constructor(
             // Custom poster source (pattern + screens) is the same on the TV and the phone (promoter, 28-11).
             "custom_poster_url_pattern", "custom_poster_enabled_screens",
         ))
+
+        /** The blob without the addon/quality priority (what a TV with the switch off compares). */
+        fun withoutStreamPriority(features: JsonObject): JsonObject {
+            val player = features[PLAYER_FEATURE] as? JsonObject ?: return features
+            return JsonObject(features + (PLAYER_FEATURE to JsonObject(player.filterKeys { it !in STREAM_PRIORITY_KEYS })))
+        }
+
+        /** [local] with the server's addon/quality priority, so a TV with the switch off never erases it. */
+        fun withStreamPriorityFrom(local: JsonObject, remote: JsonObject?): JsonObject {
+            val remotePriority = (remote?.get(PLAYER_FEATURE) as? JsonObject).orEmpty().filterKeys { it in STREAM_PRIORITY_KEYS }
+            val player = (local[PLAYER_FEATURE] as? JsonObject).orEmpty().filterKeys { it !in STREAM_PRIORITY_KEYS }
+            return JsonObject(local + (PLAYER_FEATURE to JsonObject(player + remotePriority)))
+        }
 
         fun travels(feature: String, key: String): Boolean =
             partialFeatures[feature]?.any { key.startsWith(it) } ?: true

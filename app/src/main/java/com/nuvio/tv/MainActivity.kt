@@ -432,6 +432,7 @@ open class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
+        val activityStartMs = android.os.SystemClock.elapsedRealtime()
         installSplashScreen()
         super.onCreate(savedInstanceState)
         isFirstResumeAfterCreate = true
@@ -601,7 +602,7 @@ open class MainActivity : ComponentActivity() {
                 profiles.firstOrNull { it.id == activeProfileId }
             }
             var profilePinStates by remember { mutableStateOf<Map<Int, Boolean>>(emptyMap()) }
-            var profilePinStatesResolved by remember { mutableStateOf(false) }
+            var profilePinStatesResolved by remember(authState, profiles) { mutableStateOf(false) }
 
             LaunchedEffect(authState, profiles) {
                 when (authState) {
@@ -610,10 +611,10 @@ open class MainActivity : ComponentActivity() {
                     }
                     is AuthState.FullAccount -> {
                         profilePinStatesResolved = false
-                        profileSyncService.pullProfileLockStates()
-                            .onSuccess { profilePinStates = it }
-                            .onFailure { profilePinStates = emptyMap() }
-                        profilePinStatesResolved = true
+                        profileSyncService.pullProfileLockStates().onSuccess {
+                            profilePinStates = it
+                            profilePinStatesResolved = true
+                        }
                     }
                     else -> {
                         profilePinStates = emptyMap()
@@ -627,10 +628,9 @@ open class MainActivity : ComponentActivity() {
             }
 
             var profileSwitchedManually by remember { mutableStateOf(false) }
-            val shouldAutoSelectProfile = profilePinStatesResolved &&
-                rememberLastProfileEnabled &&
-                hasEverSelectedProfile && !activeProfileHasPin &&
-                !hasSelectedProfileThisSession && !profileSwitchedManually
+            val shouldAutoSelectProfile = !hasSelectedProfileThisSession && !profileSwitchedManually &&
+                canRememberTvProfile(rememberLastProfileEnabled, hasEverSelectedProfile,
+                    activeProfile != null, profilePinStatesResolved, activeProfileHasPin)
             LaunchedEffect(shouldAutoSelectProfile) {
                 if (shouldAutoSelectProfile) {
                     if (!splashTriggered) {
@@ -769,6 +769,11 @@ open class MainActivity : ComponentActivity() {
                     addonRepository.getInstalledAddons()
                 }.collectAsState(initial = null)
             }
+            val showPosterRatings by key(activeProfileId, startupSession) {
+                remember(layoutPreferenceDataStore) {
+                    layoutPreferenceDataStore.homeImdbRatingsVisibility.map { it.showRatings }
+                }.collectAsState(initial = true)
+            }
             val discoverLocation = mainUiPrefs.discoverLocation
 
             NuvioTheme(
@@ -882,7 +887,8 @@ open class MainActivity : ComponentActivity() {
                     com.nuvio.tv.core.player.LocalTrailerPlayerPool provides trailerPlayerPool,
                     LocalSplashBackground provides splashBackground,
                     LocalStartupLoadingState provides startupLoadingState,
-                    LocalStartupSplashEnabled provides startupSplashEnabled
+                    LocalStartupSplashEnabled provides startupSplashEnabled,
+                    com.nuvio.tv.ui.screens.home.LocalShowPosterRatings provides showPosterRatings
                 ) {
                 val transparentPlayerBackdrop = PlayerWindowBackdrop.isTransparentRequested
                 Surface(
@@ -954,10 +960,17 @@ open class MainActivity : ComponentActivity() {
                         )
                     } else {
 
-                    val shouldShowProfileSelection =
-                        !hasSelectedProfileThisSession && (profiles.size > 1 || activeProfileHasPin)
+                    val shouldShowProfileSelection = !hasSelectedProfileThisSession
 
                     if (shouldShowProfileSelection) {
+                        if (BuildConfig.IS_DEBUG_BUILD && profiles.isNotEmpty() && !profileSwitchedManually) {
+                            LaunchedEffect(Unit) {
+                                withFrameNanos {
+                                    Log.d("NotflixStartup", "activityToSelectorFrameMs=" +
+                                        (android.os.SystemClock.elapsedRealtime() - activityStartMs))
+                                }
+                            }
+                        }
                         LaunchedEffect(appearanceBinding) {
                             appearanceBinding.close()
                             appearanceDecision = null
@@ -997,7 +1010,7 @@ open class MainActivity : ComponentActivity() {
                             }
                         )
                     } else {
-                    // Entry to this branch is the official auto/single-profile decision.
+                    // Enter only after a selection or a verified remembered profile.
                     // Readiness resolves its ID; it cannot create a decision on its own.
                     val appearanceProfileReady by profileManager.activeProfileReady.collectAsState()
                     val persistedAppearanceProfile by profileManager.persistedAppearanceProfile.collectAsState()
@@ -1015,7 +1028,7 @@ open class MainActivity : ComponentActivity() {
                             appearanceState.context == null && appearanceRetries < 50
                         if ((!appearanceDecisionConsumed || retry) && appearanceAccount != null && appearanceProfileReady &&
                             persistedAppearanceProfile?.profileId == activeProfileId &&
-                            (hasSelectedProfileThisSession || (profiles.size == 1 && !activeProfileHasPin))) {
+                            hasSelectedProfileThisSession) {
                             if (retry) appearanceRetries++
                             selectAppearanceSession(activeProfileId)
                         }

@@ -1187,7 +1187,11 @@ private fun ProfileSelectionMainContent(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (notflixSkin) {
-            com.nuvio.tv.ui.appearance.NotflixWordmark(height = ProfileSelectionSpacing.LogoHeight)
+            // Netflix layout: logo top-left, one big question, no subtitle.
+            com.nuvio.tv.ui.appearance.NotflixWordmark(
+                height = ProfileSelectionSpacing.LogoHeight,
+                modifier = Modifier.align(Alignment.Start)
+            )
         } else {
             MemberBrandWordmark(
                 height = ProfileSelectionSpacing.LogoHeight,
@@ -1201,19 +1205,21 @@ private fun ProfileSelectionMainContent(
         Text(
             text = screenTitle,
             color = NuvioTheme.colors.TextPrimary,
-            fontSize = 44.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = if (notflixSkin) 50.sp else 44.sp,
+            fontWeight = if (notflixSkin) FontWeight.Medium else FontWeight.Bold,
             letterSpacing = (-0.5).sp
         )
 
-        Spacer(modifier = Modifier.height(ProfileSelectionSpacing.HeadingToSubheading))
+        if (!notflixSkin) {
+            Spacer(modifier = Modifier.height(ProfileSelectionSpacing.HeadingToSubheading))
 
-        Text(
-            text = screenSubtitle,
-            color = NuvioTheme.colors.TextSecondary,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Medium
-        )
+            Text(
+                text = screenSubtitle,
+                color = NuvioTheme.colors.TextSecondary,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
 
         Spacer(modifier = Modifier.weight(1f, fill = true))
 
@@ -1226,6 +1232,7 @@ private fun ProfileSelectionMainContent(
             avatarImageUrlsById = avatarImageUrlsById,
             profileThemes = profileThemes,
             kidsProfileIds = kidsProfileIds,
+            notflix = notflixSkin,
             onProfileFocused = onProfileFocused,
             onProfileSelected = onProfileSelected,
             onProfileLongPress = onProfileLongPress,
@@ -1253,6 +1260,7 @@ private fun ProfileGrid(
     avatarImageUrlsById: Map<String, String>,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
     kidsProfileIds: Set<Int> = emptySet(),
+    notflix: Boolean = false,
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
     onProfileLongPress: (UserProfile) -> Unit,
@@ -1317,6 +1325,7 @@ private fun ProfileGrid(
                         compact = useCompactCards,
                         profileTheme = profileThemes[profile.id],
                         kids = profile.id in kidsProfileIds,
+                        notflix = notflix,
                         onFocused = { onProfileFocused(profile) },
                         onClick = { onProfileSelected(profile) },
                         onLongPress = { onProfileLongPress(profile) }
@@ -1353,6 +1362,7 @@ private fun ProfileCard(
     compact: Boolean,
     profileTheme: com.nuvio.tv.domain.model.AppTheme? = null,
     kids: Boolean = false,
+    notflix: Boolean = false,
     onFocused: () -> Unit,
     onClick: () -> Unit,
     onLongPress: () -> Unit
@@ -1371,13 +1381,14 @@ private fun ProfileCard(
             createFocusRingStyle(ThemeColors.getColorPalette(it))
         }
     }
-    val itemScale = 1f + (0.04f * focusProgress)
+    // Notflix: the focused profile grows more and its white ring hugs the round avatar (no dark disc behind it).
+    val itemScale = 1f + ((if (notflix) 0.08f else 0.04f) * focusProgress)
     val avatarSize = androidx.compose.ui.unit.lerp(
-        if (compact) ProfileSelectionSpacing.CompactAvatarSize else 96.dp,
-        if (compact) ProfileSelectionSpacing.CompactFocusedAvatarSize else 102.dp,
+        if (compact) ProfileSelectionSpacing.CompactAvatarSize else if (notflix) 104.dp else 96.dp,
+        if (compact) ProfileSelectionSpacing.CompactFocusedAvatarSize else if (notflix) 104.dp else 102.dp,
         focusProgress
     )
-    val outerAvatarSize = androidx.compose.ui.unit.lerp(
+    val outerAvatarSize = if (notflix) avatarSize + 10.dp else androidx.compose.ui.unit.lerp(
         if (compact) ProfileSelectionSpacing.CompactOuterAvatarSize else 114.dp,
         if (compact) ProfileSelectionSpacing.CompactFocusedOuterAvatarSize else 122.dp,
         focusProgress
@@ -1456,14 +1467,18 @@ private fun ProfileCard(
                 modifier = Modifier
                     .size(outerAvatarSize)
                     .clip(CircleShape)
-                    .border(
-                        width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.copy(alpha = 0.75f),
-                        shape = CircleShape
-                    )
-                    .border(
-                        border = (profileFocusRing ?: NuvioTheme.focusRing).border(ringWidth, focusProgress),
-                        shape = CircleShape
+                    .then(
+                        if (notflix) Modifier.border(3.dp, Color.White.copy(alpha = focusProgress), CircleShape)
+                        else Modifier
+                            .border(
+                                width = NuvioTheme.spacing.hairline,
+                                color = NuvioTheme.colors.Border.copy(alpha = 0.75f),
+                                shape = CircleShape
+                            )
+                            .border(
+                                border = (profileFocusRing ?: NuvioTheme.focusRing).border(ringWidth, focusProgress),
+                                shape = CircleShape
+                            )
                     ),
                 contentAlignment = Alignment.Center
             ) {
@@ -1480,7 +1495,7 @@ private fun ProfileCard(
                 )
             }
 
-            if (profile.isPrimary) {
+            if (profile.isPrimary && !notflix) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -1536,7 +1551,7 @@ private fun ProfileCard(
             modifier = Modifier.height(ProfileSelectionSpacing.MetaSlotHeight),
             contentAlignment = Alignment.TopCenter
         ) {
-            if (profile.isPrimary) {
+            if (profile.isPrimary && !notflix) {
                 Text(
                     text = stringResource(R.string.profile_selection_primary_badge),
                     color = Color(0xFFFFB300),

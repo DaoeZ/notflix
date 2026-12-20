@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">まだソースがありません</string>
+    <string name="no_sources_body">Notflix には独自の映画やシリーズは入っていません。再生するにはソースのアドオンを追加し（約5分）、設定 › プロフィールとアカウント でその Nuvio アカウントにログインしてください。</string>
+    <string name="no_sources_scan">スマートフォンでコードを読み取ると、手順ガイドが開きます。</string>
+    <string name="no_sources_ok">OK</string>
+</resources>

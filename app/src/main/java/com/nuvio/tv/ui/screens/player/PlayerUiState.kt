@@ -84,6 +84,8 @@ data class PlayerUiState(
     val showSeekOverlay: Boolean = false,
     val pendingPreviewSeekPosition: Long? = null,
     val playbackSpeed: Float = 1f,
+    /** Centre button held: playing at [HOLD_PLAYBACK_SPEED] until release; [playbackSpeed] keeps the chosen speed. */
+    val holdSpeedActive: Boolean = false,
     val loadingOverlayEnabled: Boolean = true,
     val showPlayerLoadingStatus: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
@@ -355,6 +357,7 @@ sealed class PlayerEvent {
     data object OnDisableSubtitles : PlayerEvent()
     data class OnSelectAddonSubtitle(val subtitle: Subtitle) : PlayerEvent()
     data class OnSetPlaybackSpeed(val speed: Float) : PlayerEvent()
+    data class OnHoldSpeed(val active: Boolean) : PlayerEvent()
     data object OnToggleControls : PlayerEvent()
     data object OnShowAudioOverlay : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
@@ -474,3 +477,5 @@ data class StreamInfoData(
     val playerEngine: String? = null,
     val serverPlayback: String? = null
 )
+
+const val HOLD_PLAYBACK_SPEED = 2f

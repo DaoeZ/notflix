@@ -156,6 +156,17 @@ class StreamScreenViewModel @Inject constructor(
         ?.toBooleanStrictOrNull()
         ?: false
     private val streamCacheKey: String = "${contentType.lowercase()}|$videoId"
+
+    @Volatile
+    private var preferredAudioCodes: Set<String> = emptySet()
+
+    /** F2: stable reorder, preferred audio language first; the add-on order is kept inside each group. */
+    private fun List<Stream>.preferAudioLanguage(): List<Stream> {
+        val codes = preferredAudioCodes
+        if (codes.isEmpty() || size < 2) return this
+        val (preferred, rest) = partition { StreamAutoPlaySelector.matchesAudioLanguages(it, codes) }
+        return if (preferred.isEmpty() || rest.isEmpty()) this else preferred + rest
+    }
     private val partyKey: String = com.nuvio.tv.core.party.partyMediaKey(
         metaType = contentType,
         metaId = contentId ?: videoId.substringBefore(":"),
@@ -264,7 +275,7 @@ class StreamScreenViewModel @Inject constructor(
                             updatedAllStreams
                         } else {
                             updatedAllStreams.filter { it.addonName == currentFilter }
-                        }
+                        }.preferAudioLanguage()
                         streamFilterFullList = fullFiltered
                         val pageEnd = state.filteredStreams.size
                             .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
@@ -287,6 +298,35 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     init {
+        viewModelScope.launch {
+            // F2: sources that name the preferred audio language go first.
+            val settings = runCatching { playerSettingsDataStore.playerSettings.first() }.getOrNull() ?: return@launch
+            preferredAudioCodes = listOf(settings.preferredAudioLanguage, settings.secondaryPreferredAudioLanguage)
+                .mapNotNull { code ->
+                    when (code) {
+                        null, "", com.nuvio.tv.data.local.AudioLanguageOption.DEFAULT,
+                        com.nuvio.tv.data.local.AudioLanguageOption.ORIGINAL -> null
+                        com.nuvio.tv.data.local.AudioLanguageOption.DEVICE -> java.util.Locale.getDefault().language
+                        else -> code
+                    }
+                }
+                .toSet()
+        }
+        viewModelScope.launch {
+            // F3: mark the source used last time (kept up to 30 days, independent of link reuse).
+            val cached = runCatching {
+                streamLinkCacheDataStore.getValid(streamCacheKey, maxAgeMs = 30L * 24 * 60 * 60 * 1000)
+            }.getOrNull() ?: return@launch
+            val last = LastUsedSource(
+                url = cached.url.takeIf { it.isNotBlank() },
+                match = com.nuvio.tv.core.party.PartySource(
+                    infoHash = cached.infoHash,
+                    fileIdx = cached.fileIdx,
+                    filename = cached.filename,
+                ),
+            )
+            _uiState.update { it.copy(lastUsedSource = last) }
+        }
         viewModelScope.launch {
             _uiState
                 .map { state -> state.directAutoPlayMessage to state.directAutoPlayProgress }
@@ -565,8 +605,16 @@ class StreamScreenViewModel @Inject constructor(
                 isAllLoaded: Boolean,
                 completedSources: Set<String> = emptySet()
             ) = selectionMutex.withLock {
-                val orderedAddonStreams = StreamAutoPlaySelector.orderAddonStreams(
+                // Notflix (#8): a series' episodes can name the year they aired, so for series only
+                // sources from before it started (an older show of the same name) are dropped.
+                val sameTitleYear = NotflixStreamYearFilter.filter(
                     addonStreamGroups,
+                    NotflixStreamYearFilter.yearRange(_uiState.value.year ?: year)
+                        ?.let { if (contentType == "movie") it else it.first..Int.MAX_VALUE },
+                    contentName ?: title
+                )
+                val orderedAddonStreams = StreamAutoPlaySelector.orderAddonStreams(
+                    sameTitleYear,
                     installedAddonOrder,
                     preferredServerNames
                 )
@@ -688,7 +736,7 @@ class StreamScreenViewModel @Inject constructor(
                     allStreams
                 } else {
                     allStreams.filter { it.addonName == currentFilter }
-                }
+                }.preferAudioLanguage()
                 streamFilterFullList = fullFiltered
                 val currentPageSize = _uiState.value.filteredStreams.size
                 val isFirstLoad = currentPageSize == 0
@@ -797,7 +845,7 @@ class StreamScreenViewModel @Inject constructor(
                                     updatedAllStreams
                                 } else {
                                     updatedAllStreams.filter { it.addonName == currentFilter }
-                                }
+                                }.preferAudioLanguage()
                                 streamFilterFullList = fullFiltered
                                 val pageEnd = state.filteredStreams.size
                                     .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
@@ -1304,7 +1352,7 @@ class StreamScreenViewModel @Inject constructor(
                 state.allStreams
             } else {
                 state.allStreams.filter { it.addonName == addonName }
-            }
+            }.preferAudioLanguage()
             streamFilterFullList = fullFiltered
             val paginatedStreams = if (fullFiltered.size > STREAM_FILTER_PAGE_SIZE) {
                 fullFiltered.subList(0, STREAM_FILTER_PAGE_SIZE)

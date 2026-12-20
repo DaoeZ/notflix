@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Anında</string>
     <string name="notflix_card_open_normal">Normal</string>
     <string name="notflix_card_open_slow">Yavaş</string>
+    <string name="notflix_card_open_never">Asla</string>
     <string name="notflix_card_size_title">Kart boyutu</string>
     <string name="notflix_card_size_help">Yalnızca Notflix ana ekranında geçerlidir. Afişlerin ve «İzlemeye devam et» boyutunu değiştirir; kart ayrıntıları okunabilir kalır.</string>
     <string name="notflix_card_size_small">Küçük</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">Eklentilerinin hiçbiri video sağlamıyor</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Hata bildir</string>
+    <string name="notflix_bug_report_subtitle">Telefonundan r/NotflixTV\'ye gönder</string>
+    <string name="notflix_bug_report_scan">Kodu telefonunla tara. Gönderi, cihazın ve sürümün doldurulmuş olarak r/NotflixTV\'de açılır: ne olduğunu ve nasıl tekrarlanacağını ekle.</string>
+    <string name="notflix_bug_report_post_body">Ne oldu:\n\n\nNasıl tekrarlanır:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Önceliği diğer cihazlarla eşitle</string>
+    <string name="notflix_sync_stream_priority_sub">Kapalı: bu cihaz kendi eklenti ve kalite önceliğini korur</string>
 </resources>

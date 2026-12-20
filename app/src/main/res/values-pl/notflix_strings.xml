@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Natychmiastowe</string>
     <string name="notflix_card_open_normal">Normalne</string>
     <string name="notflix_card_open_slow">Wolne</string>
+    <string name="notflix_card_open_never">Nigdy</string>
     <string name="notflix_card_size_title">Rozmiar kart</string>
     <string name="notflix_card_size_help">Dotyczy tylko ekranu głównego Notflix. Zmienia rozmiar plakatów i „Kontynuuj oglądanie”; szczegóły karty pozostają czytelne.</string>
     <string name="notflix_card_size_small">Mały</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">Żaden z twoich dodatków nie udostępnia filmów</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Zgłoś błąd</string>
+    <string name="notflix_bug_report_subtitle">Wyślij go do r/NotflixTV z telefonu</string>
+    <string name="notflix_bug_report_scan">Zeskanuj kod telefonem. Post otworzy się w r/NotflixTV z wpisanym urządzeniem i wersją: dodaj, co się stało i jak to powtórzyć.</string>
+    <string name="notflix_bug_report_post_body">Co się stało:\n\n\nJak to powtórzyć:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Synchronizuj priorytet z innymi urządzeniami</string>
+    <string name="notflix_sync_stream_priority_sub">Wyłączone: to urządzenie zachowuje własny priorytet dodatków i jakości</string>
 </resources>

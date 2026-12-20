@@ -8,6 +8,7 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.stableKey
+import com.nuvio.tv.domain.model.isHomeRequestEligible
 import kotlinx.coroutines.Job
 
 internal fun HomeViewModel.catalogKey(addonId: String, type: String, catalogId: String): String {
@@ -338,7 +339,56 @@ private fun HomeViewModel.buildDefaultCatalogOrder(addons: List<Addon>): List<St
     return orderedKeys
 }
 
+internal fun collectHomeCatalogsToLoad(
+    addons: List<Addon>,
+    disabledHomeCatalogKeys: Set<String>,
+    heroCatalogKeys: Set<String>
+): Pair<List<Pair<Addon, CatalogDescriptor>>, List<Pair<Addon, CatalogDescriptor>>> {
+    val catalogsToLoad = addons.flatMap { addon ->
+        addon.catalogs
+            .filterNot {
+                !it.shouldShowOnHome() || isHomeCatalogDisabled(
+                    disabledHomeCatalogKeys,
+                    addonBaseUrl = addon.baseUrl,
+                    addonId = addon.id,
+                    type = it.apiType,
+                    catalogId = it.id,
+                    catalogName = it.name
+                )
+            }
+            .map { catalog -> addon to catalog }
+    }
+
+    // Load hero-selected catalogs even if disabled from home rows —
+    // the hero has its own catalog source independent of home rows.
+    val alreadyLoadingKeys = catalogsToLoad.map { (addon, catalog) ->
+        catalogRowLegacyKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
+    }.toSet()
+    val heroOnlyCatalogs = if (heroCatalogKeys.isNotEmpty()) {
+        addons.flatMap { addon ->
+            addon.catalogs
+                .filter { catalog ->
+                    val key = catalogRowLegacyKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
+                    key in heroCatalogKeys && key !in alreadyLoadingKeys && catalog.isHomeRequestEligible()
+                }
+                .map { catalog -> addon to catalog }
+        }
+    } else {
+        emptyList()
+    }
+    return catalogsToLoad to heroOnlyCatalogs
+}
+
 internal fun HomeViewModel.isCatalogDisabled(
+    addonBaseUrl: String,
+    addonId: String,
+    type: String,
+    catalogId: String,
+    catalogName: String
+): Boolean = isHomeCatalogDisabled(disabledHomeCatalogKeys, addonBaseUrl, addonId, type, catalogId, catalogName)
+
+private fun isHomeCatalogDisabled(
+    disabledHomeCatalogKeys: Set<String>,
     addonBaseUrl: String,
     addonId: String,
     type: String,
@@ -349,10 +399,10 @@ internal fun HomeViewModel.isCatalogDisabled(
         return true
     }
     // Backward compatibility with previously stored keys.
-    return catalogKey(addonId, type, catalogId) in disabledHomeCatalogKeys
+    return catalogRowLegacyKey(addonId, type, catalogId) in disabledHomeCatalogKeys
 }
 
-internal fun HomeViewModel.disableCatalogKey(
+private fun disableCatalogKey(
     addonBaseUrl: String,
     type: String,
     catalogId: String,
@@ -363,7 +413,8 @@ internal fun HomeViewModel.disableCatalogKey(
 
 internal fun CatalogDescriptor.shouldShowOnHome(): Boolean {
     if (isSearchOnlyCatalog()) return false
-    return !hasExplicitShowInHome || showInHome
+    if (hasExplicitShowInHome) return showInHome
+    return isHomeRequestEligible()
 }
 
 internal fun MetaPreview.hasHeroArtwork(): Boolean {

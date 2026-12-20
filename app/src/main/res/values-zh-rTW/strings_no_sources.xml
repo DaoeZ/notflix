@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">還沒有片源</string>
+    <string name="no_sources_body">Notflix 本身不包含任何電影或影集。若要播放，請新增片源外掛（大約 5 分鐘），然後在 設定 › 個人檔案與帳號 中以該 Nuvio 帳號登入。</string>
+    <string name="no_sources_scan">用手機掃描 QR 碼，查看逐步指南。</string>
+    <string name="no_sources_ok">知道了</string>
+</resources>

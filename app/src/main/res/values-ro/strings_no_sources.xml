@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Încă nu există surse</string>
+    <string name="no_sources_body">Notflix nu are filme sau seriale proprii. Ca să le redai, adaugă suplimente de surse (durează cam 5 minute), apoi conectează-te cu acel cont Nuvio în Setări › Profil și cont.</string>
+    <string name="no_sources_scan">Scanează codul cu telefonul pentru ghidul pas cu pas.</string>
+    <string name="no_sources_ok">Am înțeles</string>
+</resources>

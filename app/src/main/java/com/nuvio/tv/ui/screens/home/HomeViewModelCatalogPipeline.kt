@@ -18,6 +18,8 @@ import com.nuvio.tv.domain.model.skipStep
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.supportsExtra
+import com.nuvio.tv.domain.model.isHomeRequestEligible
+import com.nuvio.tv.domain.model.requiredExtraDefaults
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
@@ -245,37 +247,9 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             return
         }
 
-        val catalogsToLoad = addons.flatMap { addon ->
-            addon.catalogs
-                .filterNot {
-                    !it.shouldShowOnHome() || isCatalogDisabled(
-                        addonBaseUrl = addon.baseUrl,
-                        addonId = addon.id,
-                        type = it.apiType,
-                        catalogId = it.id,
-                        catalogName = it.name
-                    )
-                }
-                .map { catalog -> addon to catalog }
-        }
-
-        // Load hero-selected catalogs even if disabled from home rows —
-        // the hero has its own catalog source independent of home rows.
-        val alreadyLoadingKeys = catalogsToLoad.map { (addon, catalog) ->
-            catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
-        }.toSet()
-        val heroOnlyCatalogs = if (hasHeroSelections) {
-            addons.flatMap { addon ->
-                addon.catalogs
-                    .filter { catalog ->
-                        val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
-                        key in heroCatalogSet && key !in alreadyLoadingKeys && !catalog.isSearchOnlyCatalog()
-                    }
-                    .map { catalog -> addon to catalog }
-            }
-        } else {
-            emptyList()
-        }
+        val (catalogsToLoad, heroOnlyCatalogs) = collectHomeCatalogsToLoad(
+            addons, disabledHomeCatalogKeys, heroCatalogSet
+        )
 
         val allCatalogsToLoad = catalogsToLoad + heroOnlyCatalogs
         if (allCatalogsToLoad.isEmpty()) {
@@ -426,7 +400,7 @@ internal fun HomeViewModel.loadHeroCatalogsPipeline() {
         addon.catalogs
             .filter { catalog ->
                 val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
-                key in missingHeroKeys && !catalog.isSearchOnlyCatalog()
+                key in missingHeroKeys && catalog.isHomeRequestEligible()
             }
             .map { catalog -> addon to catalog }
     }
@@ -473,6 +447,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
                 catalogName = catalog.name,
                 type = catalog.apiType,
                 skip = 0,
+                extraArgs = catalog.requiredExtraDefaults(),
                 skipStep = skipStep,
                 supportsSkip = supportsSkip
             ).collect { result ->
@@ -580,6 +555,10 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
     viewModelScope.launch {
 
         val nextSkip = currentRow.nextCatalogSkip()
+
+        // NuvioTV#5306: keep the extras the row was loaded with (a required genre default).
+
+        val extraArgs = currentRow.extraArgs.filterKeys { !it.equals("skip", ignoreCase = true) }
         catalogRepository.getCatalog(
             addonBaseUrl = addon.baseUrl,
             addonId = addon.id,
@@ -589,6 +568,7 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
             type = currentRow.apiType,
             skip = nextSkip,
             skipStep = currentRow.skipStep,
+            extraArgs = extraArgs,
             supportsSkip = currentRow.supportsSkip
         ).collect { result ->
             when (result) {
@@ -1342,7 +1322,7 @@ internal fun HomeViewModel.refreshVisibleCatalogsPipeline(requestedByUser: Boole
     val toRefresh = addonsCache.flatMap { addon ->
         addon.catalogs
             .filter { catalog ->
-                !catalog.isSearchOnlyCatalog() && catalogKey(
+                catalog.isHomeRequestEligible() && catalogKey(
                     addonId = addon.id,
                     type = catalog.apiType,
                     catalogId = catalog.id

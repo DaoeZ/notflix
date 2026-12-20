@@ -123,7 +123,7 @@ internal fun notflixSearchResults(rows: List<CatalogRow>, query: String = ""): L
         }
     }
     val queryClean = cleanSearchText(query)
-    if (queryClean.isEmpty()) return best.values.map { it.item }
+    if (queryClean.isEmpty()) return foldKitsuDuplicates(best.values.map { it.item })
     return best.values.map { hit ->
         val rank = minOf(
             smartTitleMatchRank(hit.item.name, queryClean),
@@ -141,8 +141,37 @@ internal fun notflixSearchResults(rows: List<CatalogRow>, query: String = ""): L
             .thenBy { it.first.position }
             .thenByDescending { it.first.item.imdbRating ?: 0f }
             .thenBy { it.first.row }
-    ).map { it.first.item }
+    ).map { it.first.item }.let(::foldKitsuDuplicates)
 }
+
+/**
+ * Kitsu lists every season, film and special of an anime as its own entry, which buried the
+ * regular series (with all its seasons) under near-identical cards. Kitsu entries carry the IMDb id
+ * of the work they belong to: one already shown by a regular entry is hidden, the rest show once per
+ * IMDb id, and entries without one (trailers, recaps) go last. Without Kitsu results nothing changes.
+ */
+internal fun foldKitsuDuplicates(items: List<MetaPreview>): List<MetaPreview> {
+    if (items.none(MetaPreview::isKitsu)) return items
+    val covered = items.filterNot(MetaPreview::isKitsu).mapNotNullTo(HashSet()) { it.imdbKey() }
+    val seen = HashSet<String>()
+    val shown = ArrayList<MetaPreview>(items.size)
+    val last = ArrayList<MetaPreview>()
+    for (item in items) {
+        if (!item.isKitsu()) { shown += item; continue }
+        val key = item.imdbKey()
+        when {
+            key == null -> last += item
+            key in covered || !seen.add(key) -> Unit
+            else -> shown += item
+        }
+    }
+    return shown + last
+}
+
+private fun MetaPreview.isKitsu() = id.startsWith("kitsu:")
+
+private fun MetaPreview.imdbKey(): String? =
+    (id.takeIf { it.startsWith("tt") } ?: imdbId?.takeIf { it.startsWith("tt") })?.let { "$apiType:$it" }
 
 internal fun notflixTitleMatchRank(title: String, query: String): Int =
     smartTitleMatchRank(title, query)

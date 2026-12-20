@@ -325,6 +325,8 @@ data class PlayerSettings(
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
+    /** Reddit (xpoiled7): off keeps this device's addon/quality priority out of the TV-phone sync. */
+    val syncStreamPriority: Boolean = true,
     val streamAutoPlayTimeoutSeconds: Int = 10,
     val preloadNextEpisodeSources: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
@@ -534,6 +536,12 @@ enum class Dv7HandlingMode {
         }
     }
 }
+
+/** Device-only switch (never synced): whether this device shares its stream priority with the others. */
+internal const val SYNC_STREAM_PRIORITY_KEY = "notflix_sync_stream_priority"
+/** Addon and quality priority, the keys the switch above keeps on this device when it is off. */
+internal val STREAM_PRIORITY_KEYS = setOf("stream_auto_play_priority_list", "stream_auto_play_priority_config")
+
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
 class PlayerSettingsDataStore @Inject constructor(
@@ -618,6 +626,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val streamAutoPlayNextEpisodeFallbackEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_fallback_enabled")
     private val streamAutoPlayPreferBingeGroupForNextEpisodeKey = booleanPreferencesKey("stream_auto_play_prefer_bingegroup_next_episode")
     private val streamAutoPlayReuseBingeGroupKey = booleanPreferencesKey("stream_auto_play_reuse_binge_group")
+    private val syncStreamPriorityKey = booleanPreferencesKey(SYNC_STREAM_PRIORITY_KEY)
     private val streamAutoPlayTimeoutSecondsKey = intPreferencesKey("stream_auto_play_timeout_seconds")
     private val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
     private val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
@@ -1035,6 +1044,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayPreferBingeGroupForNextEpisodeKey] ?: true,
                 streamAutoPlayReuseBingeGroup =
                     prefs[streamAutoPlayReuseBingeGroupKey] ?: false,
+                syncStreamPriority = prefs[syncStreamPriorityKey] ?: true,
                 streamAutoPlayTimeoutSeconds = PlayerSettings.applyLegacyTimeoutSentinelMigration(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
@@ -1452,6 +1462,10 @@ class PlayerSettingsDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[streamAutoPlayPreferBingeGroupForNextEpisodeKey] = enabled
         }
+    }
+
+    suspend fun setSyncStreamPriority(enabled: Boolean) {
+        store().edit { prefs -> prefs[syncStreamPriorityKey] = enabled }
     }
 
     suspend fun setStreamAutoPlayReuseBingeGroup(enabled: Boolean) {

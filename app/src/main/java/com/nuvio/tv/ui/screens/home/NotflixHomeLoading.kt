@@ -38,8 +38,12 @@ internal fun notflixRowLoadWindow(
 ): List<String> {
     val last = rowKeys.indexOfLast { it in visible }
     if (last < 0 && "editorial" !in visible) return emptyList()
-    val next = rowKeys.drop(last + 1).take(ahead.coerceAtLeast(0))
-    return (rowKeys.filter { it in visible } + next).distinct()
+    val next = last + 1
+    val end = next + ahead.coerceIn(0, rowKeys.size - next)
+    return buildSet {
+        for (index in 0..last) if (rowKeys[index] in visible) add(rowKeys[index])
+        for (index in next until end) add(rowKeys[index])
+    }.toList()
 }
 
 /** UI-dispatcher confined. No debounce, no cancellation/starvation when another row arrives.

@@ -537,6 +537,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setStreamAutoPlayPreferBingeGroupForNextEpisode(enabled)
     }
 
+    suspend fun setSyncStreamPriority(enabled: Boolean) {
+        playerSettingsDataStore.setSyncStreamPriority(enabled)
+    }
+
     suspend fun setStreamAutoPlayReuseBingeGroup(enabled: Boolean) {
         playerSettingsDataStore.setStreamAutoPlayReuseBingeGroup(enabled)
     }

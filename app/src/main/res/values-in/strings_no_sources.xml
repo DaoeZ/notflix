@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Belum ada sumber</string>
+    <string name="no_sources_body">Notflix tidak punya film atau serial sendiri. Untuk memutarnya, tambahkan add-on sumber (sekitar 5 menit), lalu masuk dengan akun Nuvio tersebut di Pengaturan › Profil dan akun.</string>
+    <string name="no_sources_scan">Pindai kode dengan ponsel untuk panduan langkah demi langkah.</string>
+    <string name="no_sources_ok">Mengerti</string>
+</resources>

@@ -333,6 +333,37 @@ class StreamAutoPlaySelectorTest {
         assertEquals(listOf(regular, cachedDebrid), ordered)
     }
 
+    @Test
+    fun `first stream puts streams the screen cannot show last`() {
+        val dv = stream(addonName = "AddonA", url = "https://a/dv", name = "2160p DV HDR")
+        val hdr = stream(addonName = "AddonA", url = "https://a/hdr", name = "1080p HDR10")
+        val sdr = stream(addonName = "AddonA", url = "https://a/sdr", name = "1080p")
+        fun pick(list: List<Stream>) = StreamAutoPlaySelector.selectAutoPlayStream(
+            streams = list,
+            mode = StreamAutoPlayMode.FIRST_STREAM,
+            regexPattern = "",
+            source = StreamAutoPlaySource.ALL_SOURCES,
+            installedAddonNames = setOf("AddonA"),
+            selectedAddons = emptySet(),
+            selectedPlugins = emptySet()
+        )
+        try {
+            NotflixDisplayCapabilities.dolbyVision = false
+            NotflixDisplayCapabilities.hdr = false
+            NotflixDisplayCapabilities.uhd = false
+            assertEquals(sdr, pick(listOf(dv, hdr, sdr)))
+            // Nothing showable: the first stream is still played rather than nothing.
+            assertEquals(dv, pick(listOf(dv, hdr)))
+            NotflixDisplayCapabilities.hdr = true
+            assertEquals(hdr, pick(listOf(dv, hdr, sdr)))
+        } finally {
+            NotflixDisplayCapabilities.dolbyVision = true
+            NotflixDisplayCapabilities.hdr = true
+            NotflixDisplayCapabilities.uhd = true
+        }
+        assertEquals(dv, pick(listOf(dv, hdr, sdr)))
+    }
+
     private fun stream(
         addonName: String,
         url: String? = null,

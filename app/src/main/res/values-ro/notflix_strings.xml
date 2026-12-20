@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Instantanee</string>
     <string name="notflix_card_open_normal">Normală</string>
     <string name="notflix_card_open_slow">Lentă</string>
+    <string name="notflix_card_open_never">Niciodată</string>
     <string name="notflix_card_size_title">Dimensiunea cardurilor</string>
     <string name="notflix_card_size_help">Se aplică doar pe ecranul principal Notflix. Schimbă dimensiunea afișelor și a „Continuă vizionarea”; detaliile cardului rămân lizibile.</string>
     <string name="notflix_card_size_small">Mic</string>
@@ -203,4 +204,10 @@
     <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Raportează o eroare</string>
+    <string name="notflix_bug_report_subtitle">Trimite-o pe r/NotflixTV de pe telefon</string>
+    <string name="notflix_bug_report_scan">Scanează codul cu telefonul. Postarea se deschide pe r/NotflixTV cu dispozitivul și versiunea deja completate: adaugă ce s-a întâmplat și cum se repetă.</string>
+    <string name="notflix_bug_report_post_body">Ce s-a întâmplat:\n\n\nCum se repetă:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sincronizează prioritatea cu alte dispozitive</string>
+    <string name="notflix_sync_stream_priority_sub">Dezactivat: acest dispozitiv își păstrează propria prioritate de suplimente și calitate</string>
 </resources>

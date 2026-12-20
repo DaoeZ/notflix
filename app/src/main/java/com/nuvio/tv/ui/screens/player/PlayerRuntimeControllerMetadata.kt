@@ -594,6 +594,7 @@ internal fun PlayerRuntimeController.fetchParentalGuide(id: String?, type: Strin
                 com.nuvio.tv.core.profile.AgeLevel.TP -> R.string.profile_age_limit_tp
                 com.nuvio.tv.core.profile.AgeLevel.A7 -> R.string.profile_age_limit_7
                 com.nuvio.tv.core.profile.AgeLevel.A12 -> R.string.profile_age_limit_12
+                com.nuvio.tv.core.profile.AgeLevel.A14 -> R.string.profile_age_limit_14
                 com.nuvio.tv.core.profile.AgeLevel.A16 -> R.string.profile_age_limit_16
                 com.nuvio.tv.core.profile.AgeLevel.A18 -> R.string.profile_age_limit_18
                 com.nuvio.tv.core.profile.AgeLevel.X -> R.string.profile_age_limit_x

@@ -2,7 +2,12 @@ package com.nuvio.tv.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.compositionLocalOf
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -17,6 +22,7 @@ import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
@@ -45,11 +51,12 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
         addonRepository.getInstalledAddons(),
         enabledScrapers,
         serverRepository.uiState
-    ) { addons, scrapers, _ ->
+    ) { addons, scrapers, servers ->
         PlaybackAvailability(
             addons,
             scrapers,
             isLoaded = true,
+            hasServers = servers.enabledConnections.isNotEmpty(),
             cachedMeta = metaRepository::getCachedMeta,
             serverStreams = serverStreams::canServe
         )
@@ -60,7 +67,24 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
 internal fun PlaybackAvailabilityProvider(content: @Composable () -> Unit) {
     val viewModel: PlaybackAvailabilityViewModel = hiltViewModel()
     val availability by viewModel.availability.collectAsStateWithLifecycle()
-    CompositionLocalProvider(LocalPlaybackAvailability provides availability, content = content)
+    var helpVisible by rememberSaveable { mutableStateOf(false) }
+    var helpShownAtStart by rememberSaveable { mutableStateOf(false) }
+    // Stable lambda: a new one would invalidate the whole tree under this static local.
+    val showHelp = remember { { helpVisible = true } }
+    val noSources = availability.isLoaded && !availability.hasAnySource
+    // U2: once per launch, explain why nothing plays before the first Play press.
+    LaunchedEffect(noSources) {
+        if (!noSources || helpShownAtStart) return@LaunchedEffect
+        delay(1_500) // let a synced account's add-ons arrive first
+        helpShownAtStart = true
+        helpVisible = true
+    }
+    CompositionLocalProvider(
+        LocalPlaybackAvailability provides availability,
+        LocalNoSourcesHelp provides showHelp,
+        content = content
+    )
+    if (helpVisible) NoSourcesDialog(onDismiss = { helpVisible = false })
 }
 
 internal fun PlaybackAvailability.canStream(item: ContinueWatchingItem): Boolean = when (item) {

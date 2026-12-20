@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">এখনও কোনো সোর্স নেই</string>
+    <string name="no_sources_body">Notflix-এ নিজস্ব কোনো সিনেমা বা সিরিজ নেই। দেখতে হলে সোর্স অ্যাড-অন যোগ করুন (প্রায় ৫ মিনিট লাগে), তারপর সেটিংস › প্রোফাইল ও অ্যাকাউন্ট-এ সেই Nuvio অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</string>
+    <string name="no_sources_scan">ধাপে ধাপে গাইড দেখতে ফোন দিয়ে কোডটি স্ক্যান করুন।</string>
+    <string name="no_sources_ok">বুঝেছি</string>
+</resources>

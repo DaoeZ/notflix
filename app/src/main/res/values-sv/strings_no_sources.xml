@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Inga källor än</string>
+    <string name="no_sources_body">Notflix har inga egna filmer eller serier. För att spela upp dem lägger du till källtillägg (det tar ungefär 5 minuter) och loggar sedan in med det Nuvio-kontot under Inställningar › Profil och konto.</string>
+    <string name="no_sources_scan">Skanna koden med telefonen för steg-för-steg-guiden.</string>
+    <string name="no_sources_ok">Uppfattat</string>
+</resources>

@@ -398,12 +398,7 @@ class TmdbService @Inject constructor(
     fun cachedTmdbId(imdbId: String): Int? =
         imdbToTmdbCache["$imdbId:movie"] ?: imdbToTmdbCache["$imdbId:tv"]
 
-    private data class CachedTop10(
-        val items: List<com.nuvio.tv.domain.model.MetaPreview>,
-        val fetchedAtMs: Long
-    )
-
-    private val top10Cache = ConcurrentHashMap<String, CachedTop10>()
+    private val top10Cache = RankingCache<com.nuvio.tv.domain.model.MetaPreview>()
     private val tvPosterLocalizedCache = ConcurrentHashMap<String, String>()
 
     internal fun normalizeTmdbRequestLanguage(language: String): String =
@@ -435,11 +430,13 @@ class TmdbService @Inject constructor(
         val region = countryCode.trim().uppercase().takeIf { it.length == 2 } ?: "US"
         val effectiveLang = normalizeTmdbRequestLanguage(language)
         val cacheKey = "$normalizedType:$region:$effectiveLang:$kidsOnly"
-        val now = System.currentTimeMillis()
-        top10Cache[cacheKey]?.takeIf { now - it.fetchedAtMs <= 60L * 60L * 1000L }?.let {
-            return@withContext it.items
-        }
-        try {
+        top10Cache.load(cacheKey) { loadTop10(normalizedType, region, effectiveLang, kidsOnly) }
+    }
+
+    private suspend fun loadTop10(
+        normalizedType: String, region: String, effectiveLang: String, kidsOnly: Boolean
+    ): List<com.nuvio.tv.domain.model.MetaPreview> {
+        return try {
             val apiKey = tmdbKey()
             val apiType = if (normalizedType == "tv") "series" else "movie"
             val contentType = com.nuvio.tv.domain.model.ContentType.fromString(apiType)
@@ -611,10 +608,6 @@ class TmdbService @Inject constructor(
                         )
                     }
                     .toList()
-            }
-            if (previews.isNotEmpty()) {
-                if (top10Cache.size >= 24) top10Cache.clear()
-                top10Cache[cacheKey] = CachedTop10(previews, now)
             }
             previews
         } catch (e: CancellationException) {

@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Momentinis</string>
     <string name="notflix_card_open_normal">Įprastas</string>
     <string name="notflix_card_open_slow">Lėtas</string>
+    <string name="notflix_card_open_never">Niekada</string>
     <string name="notflix_card_size_title">Kortelių dydis</string>
     <string name="notflix_card_size_help">Taikoma tik Notflix pradžios ekranui. Keičia plakatų ir „Tęsti žiūrėjimą“ dydį; kortelės informacija lieka įskaitoma.</string>
     <string name="notflix_card_size_small">Mažas</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Pranešti apie klaidą</string>
+    <string name="notflix_bug_report_subtitle">Siųsk ją į r/NotflixTV iš telefono</string>
+    <string name="notflix_bug_report_scan">Nuskenuok kodą telefonu. Įrašas atsidarys r/NotflixTV su jau įrašytu įrenginiu ir versija: pridėk, kas nutiko ir kaip tai pakartoti.</string>
+    <string name="notflix_bug_report_post_body">Kas nutiko:\n\n\nKaip pakartoti:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sinchronizuoti prioritetą su kitais įrenginiais</string>
+    <string name="notflix_sync_stream_priority_sub">Išjungta: šis įrenginys išlaiko savo priedų ir kokybės prioritetą</string>
 </resources>

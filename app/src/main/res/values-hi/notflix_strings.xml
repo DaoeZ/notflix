@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">तुरंत</string>
     <string name="notflix_card_open_normal">सामान्य</string>
     <string name="notflix_card_open_slow">धीमा</string>
+    <string name="notflix_card_open_never">कभी नहीं</string>
     <string name="notflix_card_size_title">कार्ड का आकार</string>
     <string name="notflix_card_size_help">केवल Notflix होम पर लागू। पोस्टर और «देखना जारी रखें» का आकार बदलता है; कार्ड का विवरण पढ़ने योग्य रहता है।</string>
     <string name="notflix_card_size_small">छोटा</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">आपका कोई भी ऐड-ऑन वीडियो नहीं देता</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">गड़बड़ी की रिपोर्ट करें</string>
+    <string name="notflix_bug_report_subtitle">फ़ोन से r/NotflixTV पर भेजें</string>
+    <string name="notflix_bug_report_scan">फ़ोन से कोड स्कैन करें। पोस्ट r/NotflixTV में आपके डिवाइस और वर्ज़न के साथ खुलेगी: बताएं क्या हुआ और इसे दोबारा कैसे करें।</string>
+    <string name="notflix_bug_report_post_body">क्या हुआ:\n\n\nदोबारा कैसे करें:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">अन्य डिवाइस के साथ प्राथमिकता सिंक करें</string>
+    <string name="notflix_sync_stream_priority_sub">बंद: यह डिवाइस अपनी ऐड-ऑन और गुणवत्ता प्राथमिकता रखता है</string>
 </resources>

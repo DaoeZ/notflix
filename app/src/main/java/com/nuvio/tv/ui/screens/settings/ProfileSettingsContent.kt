@@ -134,6 +134,7 @@ internal fun ProfileSettingsContent(
                 AgeLevel.TP to stringResource(R.string.profile_age_limit_tp),
                 AgeLevel.A7 to stringResource(R.string.profile_age_limit_7),
                 AgeLevel.A12 to stringResource(R.string.profile_age_limit_12),
+                AgeLevel.A14 to stringResource(R.string.profile_age_limit_14),
                 AgeLevel.A16 to stringResource(R.string.profile_age_limit_16),
                 AgeLevel.A18 to stringResource(R.string.profile_age_limit_18)
             )
@@ -301,6 +302,7 @@ private fun ageLimitLabel(level: AgeLevel?): String = when (level) {
     AgeLevel.TP -> stringResource(R.string.profile_age_limit_tp)
     AgeLevel.A7 -> stringResource(R.string.profile_age_limit_7)
     AgeLevel.A12 -> stringResource(R.string.profile_age_limit_12)
+    AgeLevel.A14 -> stringResource(R.string.profile_age_limit_14)
     AgeLevel.A16 -> stringResource(R.string.profile_age_limit_16)
     AgeLevel.A18 -> stringResource(R.string.profile_age_limit_18)
     AgeLevel.X -> stringResource(R.string.profile_age_limit_x)

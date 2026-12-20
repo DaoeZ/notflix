@@ -59,7 +59,8 @@ class AgeRatingCacheStore @Inject constructor(
     private suspend fun migrate(): Preferences {
         val current = store.data.first()
         if ((current[SCHEMA] ?: 1) >= SCHEMA_VERSION) return current
-        return store.edit { it.dropLegacyNegatives() }
+        // Version 3 (19-12): the 14 level re-sorted TV-14, VM14 and numeric 13-14; every cached level is read again.
+        return store.edit { it.dropAllRatings() }
     }
 
     private fun parse(raw: String): AgeLevel? =
@@ -73,7 +74,7 @@ class AgeRatingCacheStore @Inject constructor(
 }
 
 internal const val AGE_CACHE_NONE = "NONE"
-internal const val AGE_CACHE_SCHEMA_VERSION = 2
+internal const val AGE_CACHE_SCHEMA_VERSION = 3
 internal val AGE_CACHE_SCHEMA = intPreferencesKey("schema_version")
 
 /** Borra los «sin clasificación» de antes de la versión 2 y marca la caché como migrada. */
@@ -83,5 +84,11 @@ internal fun MutablePreferences.dropLegacyNegatives() {
             remove(stringPreferencesKey("r:$ratingKey"))
             remove(longPreferencesKey("t:$ratingKey"))
         }
+    this[AGE_CACHE_SCHEMA] = AGE_CACHE_SCHEMA_VERSION
+}
+
+/** Borra todas las clasificaciones guardadas y marca la caché como migrada. */
+internal fun MutablePreferences.dropAllRatings() {
+    asMap().keys.filter { it.name.startsWith("r:") || it.name.startsWith("t:") }.forEach { remove(it) }
     this[AGE_CACHE_SCHEMA] = AGE_CACHE_SCHEMA_VERSION
 }

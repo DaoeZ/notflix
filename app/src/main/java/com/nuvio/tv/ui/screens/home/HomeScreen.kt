@@ -149,11 +149,16 @@ fun HomeScreen(
     // M28: personal rows from official library/recommendations; Notflix only.
     val personalRows = if (notflix) hiltViewModel<NotflixPersonalRowsViewModel>() else null
     val myListItems = personalRows?.myList?.collectAsStateWithLifecycle()?.value.orEmpty()
-    val top10MoviesItems = personalRows?.top10Movies?.collectAsStateWithLifecycle()?.value.orEmpty()
-    val top10SeriesItems = personalRows?.top10Series?.collectAsStateWithLifecycle()?.value.orEmpty()
-    val top10KidsItems = personalRows?.top10Kids?.collectAsStateWithLifecycle()?.value.orEmpty()
+    // Hidden rows must not start their WhileSubscribed network pipelines.
+    val showTop10 by NotflixCountryPreference.showTop10.collectAsStateWithLifecycle()
+    val showForYou by NotflixCountryPreference.showForYou.collectAsStateWithLifecycle()
+    val rankings = personalRows?.takeIf { showTop10 }
+    val top10MoviesItems = rankings?.top10Movies?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val top10SeriesItems = rankings?.top10Series?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val top10KidsItems = rankings?.top10Kids?.collectAsStateWithLifecycle()?.value.orEmpty()
     val personalProfile = personalRows?.activeProfileId?.collectAsStateWithLifecycle()?.value
-    val because = personalRows?.becauseYouWatched?.collectAsStateWithLifecycle()?.value?.takeIf { it.profileId == personalProfile }
+    val because = personalRows?.takeIf { showForYou }?.becauseYouWatched
+        ?.collectAsStateWithLifecycle()?.value?.takeIf { it.profileId == personalProfile }
     val myListTitle = stringResource(R.string.notflix_my_list)
     val becauseTitle = because?.let { stringResource(R.string.notflix_for_you) }
     val countryOverride by NotflixCountryPreference.selectedCountry.collectAsStateWithLifecycle()
@@ -316,7 +321,8 @@ fun HomeScreen(
     }
 
     // Reports the home screen as fully drawn once it leaves the loading state so startup timing is measurable and post-launch work can be deferred.
-    ReportDrawnWhen { !showStartupLoader }
+    // Notflix renders a separate row model and never runs the legacy enter animation.
+    if (!notflix) ReportDrawnWhen { !showStartupLoader }
 
     val startupLoadingState = LocalStartupLoadingState.current
     val showHomeLoader = shouldShowHomeStartupLoader(

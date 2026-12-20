@@ -15,6 +15,7 @@
     <string name="notflix_card_open_instant">Instant</string>
     <string name="notflix_card_open_normal">Normal</string>
     <string name="notflix_card_open_slow">Slow</string>
+    <string name="notflix_card_open_never">Never</string>
     <string name="notflix_card_size_title">Card size</string>
     <string name="notflix_card_size_help">Applies only to Notflix Home. Changes posters and Continue watching; card details stay readable.</string>
     <string name="notflix_card_size_small">Small</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">None of your add-ons provides videos</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Report a bug</string>
+    <string name="notflix_bug_report_subtitle">Send it to r/NotflixTV from your phone</string>
+    <string name="notflix_bug_report_scan">Scan the code with your phone. The post opens in r/NotflixTV with your device and version filled in: add what happened and how to repeat it.</string>
+    <string name="notflix_bug_report_post_body">What happened:\n\n\nHow to repeat it:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Sync priority with other devices</string>
+    <string name="notflix_sync_stream_priority_sub">Off: this device keeps its own addon and quality priority</string>
 </resources>

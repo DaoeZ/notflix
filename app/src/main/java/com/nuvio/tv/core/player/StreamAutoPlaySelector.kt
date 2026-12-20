@@ -111,7 +111,8 @@ object StreamAutoPlaySelector {
         // In Priority mode the rules name the add-ons themselves, so the "allowed add-ons" filter would
         // silently drop them. The source filter above still applies.
         val priorityRulesDefineSources = mode == StreamAutoPlayMode.PRIORITY_LIST && priorityList.isNotEmpty()
-        val candidateStreams = sourceScopedStreams.filter { stream ->
+        // W3: streams this screen cannot show (DV, HDR, 4K) go last, so they are only a fallback.
+        val candidateStreams = NotflixDisplayCapabilities.showableFirst(sourceScopedStreams.filter { stream ->
             val isAddonStream = stream.addonName in installedAddonNames
             if (stream.serverTarget != null || priorityRulesDefineSources) {
                 true
@@ -120,7 +121,7 @@ object StreamAutoPlaySelector {
             } else {
                 selectedPlugins.isEmpty() || stream.addonName in selectedPlugins
             }
-        }
+        }) { it }
         if (candidateStreams.isEmpty()) return null
 
         if (mode == StreamAutoPlayMode.MANUAL) return null

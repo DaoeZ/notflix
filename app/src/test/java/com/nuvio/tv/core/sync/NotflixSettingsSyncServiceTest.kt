@@ -252,6 +252,38 @@ class NotflixSettingsSyncServiceTest {
         assertEquals("b-only", b[stringPreferencesKey("audio_output_channels")])
         assertEquals(null, b[stringPreferencesKey("stream_auto_play_regex")]) // A cleared it, so B follows
     }
+    @Test fun aDeviceWithPrioritySyncOffKeepsItsOwnPriorityAndNeverErasesTheShared() = runBlocking {
+        val (tvA, syncA) = device()
+        val (tvB, syncB) = device()
+        val player = NotflixSettingsSyncService.PLAYER_FEATURE
+        val list = stringPreferencesKey("stream_auto_play_priority_list")
+        val config = stringPreferencesKey("stream_auto_play_priority_config")
+        tvA.get(1, player).edit {
+            it[list] = "4k"; it[config] = "a-config"
+            it[stringPreferencesKey("stream_auto_play_regex")] = "shared"
+        }
+        tvB.get(1, player).edit {
+            it[list] = "1080p"; it[config] = "b-config"
+            it[booleanPreferencesKey(com.nuvio.tv.data.local.SYNC_STREAM_PRIORITY_KEY)] = false
+        }
+        // B (switch off) ignores A's priority but still takes the rest.
+        syncB.importFeatures(1, syncA.exportFeatures(1))
+        val b = tvB.get(1, player).data.first()
+        assertEquals("1080p", b[list])
+        assertEquals("b-config", b[config])
+        assertEquals("shared", b[stringPreferencesKey("stream_auto_play_regex")])
+        // B never sends its own priority nor its switch...
+        val fromB = syncB.exportFeatures(1)
+        assertFalse("stream_auto_play_priority_list" in fromB[player]!!.jsonObject)
+        assertFalse(com.nuvio.tv.data.local.SYNC_STREAM_PRIORITY_KEY in fromB[player]!!.jsonObject)
+        // ...and what it pushes keeps the shared priority already on the server.
+        val pushed = NotflixSettingsSyncService.withStreamPriorityFrom(fromB, syncA.exportFeatures(1))
+        syncA.importFeatures(1, pushed)
+        assertEquals("4k", tvA.get(1, player).data.first()[list])
+        assertEquals("a-config", tvA.get(1, player).data.first()[config])
+        assertFalse("stream_auto_play_priority_list" in
+            NotflixSettingsSyncService.withoutStreamPriority(pushed)[player]!!.jsonObject)
+    }
     @Test fun customPosterSourceTravelsButOtherLayoutStaysAndAnEmptyCopyKeepsIt() = runBlocking {
         val (tvA, syncA) = device()
         val (tvB, syncB) = device()

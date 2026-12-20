@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Henüz kaynak yok</string>
+    <string name="no_sources_body">Notflix\'in kendi film ya da dizisi yok. İzlemek için kaynak eklentileri ekle (yaklaşık 5 dakika sürer), ardından Ayarlar › Profil ve hesap bölümünden o Nuvio hesabıyla giriş yap.</string>
+    <string name="no_sources_scan">Adım adım rehber için kodu telefonunla tara.</string>
+    <string name="no_sources_ok">Anladım</string>
+</resources>

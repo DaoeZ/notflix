@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player.autosync
 import android.os.SystemClock
 import androidx.media3.common.C
 import com.nuvio.tv.ui.screens.player.SubtitleSyncCue
+import com.nuvio.tv.ui.screens.player.hasForcedSubtitleHint
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -1666,7 +1667,7 @@ internal object AutomaticSubtitleSync {
     private fun isForcedReferenceTrack(track: ReferenceTrack): Boolean {
         if ((track.selectionFlags and C.SELECTION_FLAG_FORCED) != 0) return true
         val label = track.label.orEmpty().lowercase()
-        return label.contains("forced") ||
+        return hasForcedSubtitleHint(label) ||
             label.contains("foreign only") ||
             label.contains("signs only") ||
             label.contains("songs only")

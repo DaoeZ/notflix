@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">即時</string>
     <string name="notflix_card_open_normal">標準</string>
     <string name="notflix_card_open_slow">ゆっくり</string>
+    <string name="notflix_card_open_never">しない</string>
     <string name="notflix_card_size_title">カードのサイズ</string>
     <string name="notflix_card_size_help">Notflix ホームのみに適用されます。ポスターと「続きを見る」のサイズを変更します。カードの詳細は読みやすいままです。</string>
     <string name="notflix_card_size_small">小</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">どのアドオンも動画を提供していません</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">不具合を報告</string>
+    <string name="notflix_bug_report_subtitle">スマホから r/NotflixTV に送信</string>
+    <string name="notflix_bug_report_scan">スマホでコードを読み取ってください。端末とバージョンが入力された状態で r/NotflixTV の投稿が開きます。何が起きたかと再現方法を書き足してください。</string>
+    <string name="notflix_bug_report_post_body">何が起きたか:\n\n\n再現方法:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">他のデバイスと優先順位を同期</string>
+    <string name="notflix_sync_stream_priority_sub">オフ: このデバイスは独自のアドオンと画質の優先順位を保持します</string>
 </resources>

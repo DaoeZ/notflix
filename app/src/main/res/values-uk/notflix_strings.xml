@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">Миттєве</string>
     <string name="notflix_card_open_normal">Звичайне</string>
     <string name="notflix_card_open_slow">Повільне</string>
+    <string name="notflix_card_open_never">Ніколи</string>
     <string name="notflix_card_size_title">Розмір карток</string>
     <string name="notflix_card_size_help">Застосовується лише на головному екрані Notflix. Змінює розмір постерів і «Продовжити перегляд»; відомості на картці залишаються читабельними.</string>
     <string name="notflix_card_size_small">Малий</string>
@@ -205,4 +206,10 @@
     <string name="notflix_no_stream_addons_title">Жодне з ваших доповнень не надає відео</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">Повідомити про помилку</string>
+    <string name="notflix_bug_report_subtitle">Надішли її в r/NotflixTV з телефона</string>
+    <string name="notflix_bug_report_scan">Відскануй код телефоном. Допис відкриється в r/NotflixTV з уже вказаними пристроєм і версією: додай, що сталося і як це повторити.</string>
+    <string name="notflix_bug_report_post_body">Що сталося:\n\n\nЯк повторити:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">Синхронізувати пріоритет з іншими пристроями</string>
+    <string name="notflix_sync_stream_priority_sub">Вимк.: цей пристрій зберігає власний пріоритет доповнень і якості</string>
 </resources>

@@ -12,6 +12,7 @@
     <string name="notflix_card_open_instant">তাৎক্ষণিক</string>
     <string name="notflix_card_open_normal">সাধারণ</string>
     <string name="notflix_card_open_slow">ধীর</string>
+    <string name="notflix_card_open_never">কখনও না</string>
     <string name="notflix_card_size_title">কার্ডের আকার</string>
     <string name="notflix_card_size_help">শুধু Notflix হোমে প্রযোজ্য। পোস্টার ও «দেখা চালিয়ে যান»-এর আকার বদলায়; কার্ডের বিবরণ পাঠযোগ্য থাকে।</string>
     <string name="notflix_card_size_small">ছোট</string>
@@ -201,4 +202,10 @@
     <string name="notflix_no_stream_addons_title">আপনার কোনো অ্যাড-অন ভিডিও দেয় না</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
     <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
+    <string name="notflix_bug_report_title">ত্রুটি জানান</string>
+    <string name="notflix_bug_report_subtitle">ফোন থেকে r/NotflixTV-তে পাঠান</string>
+    <string name="notflix_bug_report_scan">ফোন দিয়ে কোডটি স্ক্যান করুন। r/NotflixTV-তে পোস্টটি আপনার ডিভাইস ও সংস্করণসহ খুলবে: কী হয়েছে এবং কীভাবে আবার ঘটানো যায় তা লিখুন।</string>
+    <string name="notflix_bug_report_post_body">কী হয়েছে:\n\n\nকীভাবে আবার ঘটানো যায়:\n\n\n---\n%1$s</string>
+    <string name="notflix_sync_stream_priority">অন্যান্য ডিভাইসের সাথে অগ্রাধিকার সিঙ্ক করুন</string>
+    <string name="notflix_sync_stream_priority_sub">বন্ধ: এই ডিভাইস নিজের অ্যাড-অন ও মানের অগ্রাধিকার রাখে</string>
 </resources>

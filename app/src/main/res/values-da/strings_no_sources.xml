@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">Ingen kilder endnu</string>
+    <string name="no_sources_body">Notflix har ingen egne film eller serier. For at afspille dem skal du tilføje kilde-tilføjelser (det tager cirka 5 minutter) og derefter logge ind med den Nuvio-konto under Indstillinger › Profil og konto.</string>
+    <string name="no_sources_scan">Scan koden med din telefon for at se vejledningen trin for trin.</string>
+    <string name="no_sources_ok">Forstået</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">இன்னும் மூலங்கள் இல்லை</string>
+    <string name="no_sources_body">Notflix-இல் சொந்தத் திரைப்படங்களோ தொடர்களோ இல்லை. அவற்றைப் பார்க்க மூல ஆட்-ஆன்களைச் சேர்க்கவும் (சுமார் 5 நிமிடங்கள் ஆகும்), பிறகு அமைப்புகள் › சுயவிவரம் மற்றும் கணக்கு என்பதில் அதே Nuvio கணக்கில் உள்நுழையவும்.</string>
+    <string name="no_sources_scan">படிப்படியான வழிகாட்டிக்கு உங்கள் போனில் குறியீட்டை ஸ்கேன் செய்யவும்.</string>
+    <string name="no_sources_ok">புரிந்தது</string>
+</resources>

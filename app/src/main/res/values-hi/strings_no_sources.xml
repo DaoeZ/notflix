@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">अभी कोई सोर्स नहीं</string>
+    <string name="no_sources_body">Notflix में अपनी कोई फ़िल्म या सीरीज़ नहीं है। इन्हें चलाने के लिए सोर्स ऐड-ऑन जोड़ें (लगभग 5 मिनट लगते हैं), फिर सेटिंग्स › प्रोफ़ाइल और खाता में उसी Nuvio खाते से साइन इन करें।</string>
+    <string name="no_sources_scan">स्टेप-बाय-स्टेप गाइड के लिए फ़ोन से कोड स्कैन करें।</string>
+    <string name="no_sources_ok">समझ गया</string>
+</resources>

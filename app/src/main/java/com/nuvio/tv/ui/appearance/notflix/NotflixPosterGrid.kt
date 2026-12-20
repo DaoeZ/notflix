@@ -24,6 +24,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -82,6 +84,7 @@ fun NotflixPosterGrid(
     val requesters = remember(keys) { keys.associateWith { FocusRequester() } }
     var savedKey by rememberSaveable(saveKey) { mutableStateOf<String?>(null) }
     var initialFocusDone by remember(saveKey) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(keys, requestInitialFocus) {
         if (initialFocusDone || !requestInitialFocus || keys.isEmpty()) return@LaunchedEffect
@@ -158,6 +161,11 @@ fun NotflixPosterGrid(
                 onFocused = {
                     savedKey = item.key
                     onFocused(item)
+                    // Reddit (vlad_skz): minimal bring-into-view only shows the poster, so coming back
+                    // up left the page title off screen and the first row cut. The first row shows the top.
+                    if (keys.indexOf(item.key) in 0 until columns.coerceAtLeast(1) &&
+                        (state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0)
+                    ) scope.launch { runCatching { state.animateScrollToItem(0) } }
                 },
                 onClick = { onClick(item) },
                 onLongClick = onLongClick?.let { press -> { press(item) } }

@@ -181,6 +181,7 @@ fun HeroContentSection(
                 text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
                 enabled = isPlayEnabled,
                 onClick = onPlayClick,
+                onUnavailableClick = com.nuvio.tv.ui.components.LocalNoSourcesHelp.current,
                 onLongPress = onPlayLongPress,
                 focusRequester = playButtonFocusRequester,
                 restoreFocusToken = restorePlayFocusToken,
@@ -478,7 +479,9 @@ internal fun PlayButton(
     onLongPress: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     restoreFocusToken: Int = 0,
-    onFocusRestored: () -> Unit = {}
+    onFocusRestored: () -> Unit = {},
+    /** U3: when set, an unavailable Play stays focusable, greyed, and explains why on press. */
+    onUnavailableClick: (() -> Unit)? = null
 ) {
     val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     var longPressTriggered by remember { mutableStateOf(false) }
@@ -492,12 +495,14 @@ internal fun PlayButton(
     val playPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.ic_player_play)
 
     Button(
-        enabled = enabled,
+        enabled = enabled || onUnavailableClick != null,
         onClick = {
             if (longPressTriggered) {
                 longPressTriggered = false
-            } else {
+            } else if (enabled) {
                 onClick()
+            } else {
+                onUnavailableClick?.invoke()
             }
         },
         modifier = modifier
@@ -540,11 +545,16 @@ internal fun PlayButton(
                 false
             }
             .focusProperties { up = FocusRequester.Cancel },
-        colors = ButtonDefaults.colors(
+        colors = if (enabled) ButtonDefaults.colors(
             containerColor = androidx.compose.ui.graphics.Color.White,
             focusedContainerColor = androidx.compose.ui.graphics.Color.White,
             contentColor = androidx.compose.ui.graphics.Color.Black,
             focusedContentColor = androidx.compose.ui.graphics.Color.Black
+        ) else ButtonDefaults.colors(
+            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f),
+            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.38f),
+            contentColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
+            focusedContentColor = androidx.compose.ui.graphics.Color.White
         ),
         shape = ButtonDefaults.shape(
             shape = RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.spacing.xxl)

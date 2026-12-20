@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_sources_title">还没有片源</string>
+    <string name="no_sources_body">Notflix 本身不包含任何电影或剧集。要播放，请添加片源插件（大约 5 分钟），然后在 设置 › 个人资料和账号 中用该 Nuvio 账号登录。</string>
+    <string name="no_sources_scan">用手机扫描二维码，查看分步指南。</string>
+    <string name="no_sources_ok">知道了</string>
+</resources>

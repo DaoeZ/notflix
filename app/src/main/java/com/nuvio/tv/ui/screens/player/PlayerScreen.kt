@@ -258,6 +258,8 @@ fun PlayerScreen(
     val subtitleDelayResetFocusRequester = remember { FocusRequester() }
     val subtitleDelaySyncLineFocusRequester = remember { FocusRequester() }
     var subtitleTimingConsumeNextConfirmKeyUp by remember { mutableStateOf(false) }
+    // Centre button with the controls hidden: a short press pauses on release, holding it plays at 2×.
+    var centerPressPending by remember { mutableStateOf(false) }
     var reportCodeVisible by remember { mutableStateOf(false) }
     var exitDispatched by remember { mutableStateOf(false) }
     var externalHandoffInProgress by remember { mutableStateOf(false) }
@@ -658,6 +660,17 @@ fun PlayerScreen(
         onDispose { PlayerWindowBackdrop.releaseTransparent() }
     }
 
+    // W1: one frame loader per stream; frames are only requested while the user scrubs.
+    val seekThumbnailUrl = uiState.currentStreamUrl
+    val seekHeaders = viewModel.getCurrentHeaders()
+    val seekThumbnailLoader = remember(seekThumbnailUrl, seekHeaders) {
+        seekThumbnailUrl?.takeIf { it.isNotBlank() }
+            ?.let { com.nuvio.tv.core.player.SeekThumbnailLoader(it, seekHeaders.toMap()) }
+    }
+    DisposableEffect(seekThumbnailLoader) { onDispose { seekThumbnailLoader?.release() } }
+    val seekThumbnailSource = SeekThumbnailSource(seekThumbnailLoader, uiState.pendingPreviewSeekPosition != null)
+
+    CompositionLocalProvider(LocalSeekThumbnailSource provides seekThumbnailSource) {
     NotflixPlayerTypography {
     Box(
         modifier = Modifier
@@ -842,6 +855,18 @@ fun PlayerScreen(
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
                         postPlayRecommendationState.isVisible ||
                         uiState.error != null
+                val isCenterKey = keyEvent.nativeKeyEvent.keyCode.let {
+                    it == KeyEvent.KEYCODE_DPAD_CENTER || it == KeyEvent.KEYCODE_ENTER || it == KeyEvent.KEYCODE_NUMPAD_ENTER
+                }
+                if (isCenterKey && keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP &&
+                    (uiState.holdSpeedActive || centerPressPending)
+                ) {
+                    val wasHolding = uiState.holdSpeedActive
+                    centerPressPending = false
+                    if (wasHolding) viewModel.onEvent(PlayerEvent.OnHoldSpeed(false))
+                    else if (!panelOrDialogOpen) viewModel.onEvent(PlayerEvent.OnPlayPause)
+                    return@onKeyEvent true
+                }
                 if (panelOrDialogOpen) return@onKeyEvent false
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
@@ -880,7 +905,13 @@ fun PlayerScreen(
                     when (keyEvent.nativeKeyEvent.keyCode) {
                         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                             if (!uiState.showControls) {
-                                viewModel.onEvent(PlayerEvent.OnPlayPause)
+                                if (keyEvent.nativeKeyEvent.repeatCount == 0) {
+                                    centerPressPending = true
+                                } else if (centerPressPending && uiState.isPlaying) {
+                                    // Key repeat means the button is held: 2× until it is released.
+                                    centerPressPending = false
+                                    viewModel.onEvent(PlayerEvent.OnHoldSpeed(true))
+                                }
                                 true
                             } else {
                                 // Let the focused button handle it
@@ -1692,6 +1723,17 @@ fun PlayerScreen(
             StreamSourceIndicator(text = uiState.streamSourceIndicatorText)
         }
 
+        AnimatedVisibility(
+            visible = uiState.holdSpeedActive,
+            enter = fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
+            exit = fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 48.dp, end = 56.dp)
+        ) {
+            StreamSourceIndicator(text = "2×")
+        }
+
         partyState.party?.let { party ->
             val waitingNames = if (partyPlayback?.paused == true && partyPlayback?.waiting == true) {
                 PartySync.waitingMemberIds(party, emptySet())
@@ -2167,6 +2209,7 @@ fun PlayerScreen(
                 )
             }
         }
+    }
     }
     }
 }
@@ -3411,6 +3454,7 @@ internal fun PlayerControlsProgressContent(
     onSeekPreview: (Long) -> Unit, onSeekCommit: () -> Unit
 ) {
     ChapterTitle(chapters = chapters, positionMs = playbackTimeline.currentPosition)
+    SeekThumbnailSlot(playbackTimeline.currentPosition, playbackTimeline.duration)
     ProgressBar(
         chapters = chapters,
         currentPosition = playbackTimeline.currentPosition,
@@ -3800,6 +3844,7 @@ private fun SeekOverlay(
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             ChapterTitle(chapters = chapters, positionMs = currentPosition)
+            SeekThumbnailSlot(currentPosition, duration)
             ProgressBar(
                 currentPosition = currentPosition,
                 duration = duration,

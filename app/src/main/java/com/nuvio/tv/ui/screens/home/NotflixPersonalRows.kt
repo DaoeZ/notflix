@@ -220,15 +220,25 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    // A1/M2: watched movies and fully watched series leave My list.
+    private val finishedIds = combine(
+        watchProgressRepository.observeWatchedMovieIds().onStart { emit(emptySet()) },
+        watchedSeriesStateHolder.fullyWatchedSeriesIds
+    ) { movies, series -> movies to series }
+
     val myList: StateFlow<List<MetaPreview>> = combine(
         libraryRepository.libraryItems,
         ageGate.snapshot,
         hiddenKeys,
-        tmdbSettingsDataStore.settings
-    ) { entries, snapshot, hidden, settings -> Pair(Triple(entries, snapshot, hidden), settings) }
-        .mapLatest { (triple, settings) ->
+        tmdbSettingsDataStore.settings,
+        finishedIds
+    ) { entries, snapshot, hidden, settings, finished -> Triple(Triple(entries, snapshot, hidden), settings, finished) }
+        .mapLatest { (triple, settings, finished) ->
             val (entries, snapshot, hidden) = triple
-            val previews = notflixMyList(entries, maxItems = NOTFLIX_PERSONAL_ROW_LIMIT * 4)
+            val (watchedMovies, watchedSeries) = finished
+            val previews = notflixMyList(entries, maxItems = NOTFLIX_PERSONAL_ROW_LIMIT * 4).filterNot { item ->
+                if (item.apiType.equals("movie", ignoreCase = true)) item.id in watchedMovies else item.id in watchedSeries
+            }
             val visible = if (hidden.isEmpty()) previews else previews.filterNot { hiddenTitleKey(it.apiType, it.id) in hidden }
             val allowed = if (snapshot.limit == null) visible else {
                 ageGate.filter(visible).map { item ->
@@ -315,50 +325,50 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         .transformLatest { (history, _, _) ->
             emit(ForYouLoadedData(emptyList(), emptySet()))
             val limit = ageGate.currentLimitFromStore()
-            val loaded = mutableListOf<Pair<NotflixBecause, Int>>()
-            val dislikedRelated = mutableSetOf<Pair<String, String>>()
-            if (history.dislikedEntries.isNotEmpty()) {
-                coroutineScope {
-                    history.dislikedEntries.map { (type, id) ->
-                        async {
-                            try {
-                                withTimeoutOrNull(8_000L) { loadRelatedKeys(type, id) }.orEmpty()
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (_: Exception) {
-                                emptySet()
-                            }
-                        }
-                    }.awaitAll().forEach { dislikedRelated += it }
-                }
-            }
-            for (batch in history.anchors.chunked(2)) {
-                if (profileManager.activeProfileId.value != profile) return@transformLatest
-                val hidden = hiddenKeys.first()
-                loaded += coroutineScope {
-                    batch.filterNot { hiddenTitleKey(it.contentType, it.contentId) in hidden }
-                        .map { anchor ->
+            loadForYouBatches(
+                anchors = history.anchors,
+                isCurrent = { profileManager.activeProfileId.value == profile },
+                feedback = {
+                    coroutineScope {
+                        history.dislikedEntries.map { (type, id) ->
                             async {
                                 try {
-                                    val result = withTimeoutOrNull(14_000L) { load(anchor, limit, history.watchedIds) }
-                                    val key = anchor.contentId.trim().lowercase()
-                                    val weight = when (key) {
-                                        in history.likedAnchorKeys -> FOR_YOU_WEIGHT_LIKED
-                                        in history.myListAnchorKeys -> FOR_YOU_WEIGHT_MY_LIST
-                                        else -> FOR_YOU_WEIGHT_WATCHED
-                                    }
-                                    result?.let { it to weight }
+                                    withTimeoutOrNull(8_000L) { loadRelatedKeys(type, id) }.orEmpty()
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
                                 } catch (_: Exception) {
-                                    null
+                                    emptySet()
                                 }
                             }
-                        }.awaitAll().filterNotNull()
+                        }.awaitAll().flatten().toSet()
+                    }
+                },
+                fetch = { batch ->
+                    val hidden = hiddenKeys.first()
+                    coroutineScope {
+                        batch.filterNot { hiddenTitleKey(it.contentType, it.contentId) in hidden }
+                            .map { anchor ->
+                                async {
+                                    try {
+                                        val result = withTimeoutOrNull(14_000L) { load(anchor, limit, history.watchedIds) }
+                                        val key = anchor.contentId.trim().lowercase()
+                                        val weight = when (key) {
+                                            in history.likedAnchorKeys -> FOR_YOU_WEIGHT_LIKED
+                                            in history.myListAnchorKeys -> FOR_YOU_WEIGHT_MY_LIST
+                                            else -> FOR_YOU_WEIGHT_WATCHED
+                                        }
+                                        result?.let { it to weight }
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (_: Exception) {
+                                        null
+                                    }
+                                }
+                            }.awaitAll().filterNotNull()
+                    }
                 }
-                if (profileManager.activeProfileId.value == profile) {
-                    emit(ForYouLoadedData(loaded.toList(), dislikedRelated.toSet()))
-                }
+            ) { loaded, dislikedRelated ->
+                emit(ForYouLoadedData(loaded, dislikedRelated))
             }
         }
         .combine(combine(hiddenKeys, com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision) { h, r -> h to r }) { data, (hidden, _) ->
