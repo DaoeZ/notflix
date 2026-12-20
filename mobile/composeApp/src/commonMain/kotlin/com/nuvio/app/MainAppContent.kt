@@ -1021,7 +1021,15 @@ internal fun MainAppContent(
                 }
             }
 
-            if (!PlaybackAvailability.current().canStream(type, videoId)) {
+            // xpoiled7 20-12: "No sources yet" showed when resuming a film from Continue Watching right after
+            // start, while the add-on manifests were still loading. The help now shows only when nothing at all
+            // can give a stream once they have loaded; otherwise the source screen opens and says what it finds.
+            val manifestsLoading = com.nuvio.app.features.addons.AddonRepository.uiState.value.addons
+                .any { it.enabled && it.manifest == null }
+            if (!PlaybackAvailability.current().canStream(type, videoId) &&
+                !manifestsLoading &&
+                !com.nuvio.app.features.streams.NoSourcesHelp.hasAnySource()
+            ) {
                 com.nuvio.app.features.streams.NoSourcesHelp.show()
                 return
             }
