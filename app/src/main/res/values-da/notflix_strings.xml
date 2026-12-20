@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Nyheder i denne version</string>
     <string name="notflix_whats_new_about_subtitle">Se ændringerne i version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Klogere søgning: finder det, du mener, selv med tastefejl, uden accenter eller tegnsætning.</item>
-        <item>Undertekster ved tilbagespoling (valgfrit): ser du uden undertekster og spoler tilbage, vises de kun for det stykke.</item>
-        <item>Renere undertekster: oversætterens noter i krøllede parenteser og løse tags vises ikke længere.</item>
-        <item>TrueHD-lyd lukker ikke længere appen på 32-bit-tv, plus bedre understøttelse af MKV, DTS og M2TS.</item>
-        <item>Skærmene til at oprette og redigere profiler er rettet: Gem og Annuller er altid synlige.</item>
-        <item>Opdateret mpv-afspiller, Premiumize-login med API-nøgle og mere stabil afspilning.</item>
+        <item>Ny startintro med lyd (kan slås fra).</item>
+        <item>Login- og “Hvem ser?”-skærme i Notflix-stil.</item>
+        <item>Forhåndsvisning ved spoling: du ser scenen.</item>
+        <item>Kilder på dit lydsprog kommer først, med mærket “Sidst brugt”.</item>
+        <item>Hold OK nede for at se i 2×.</item>
+        <item>Autoafspilning springer Dolby Vision-, HDR- eller 4K-streams over, som dit tv ikke kan vise.</item>
+        <item>“Fortsæt med at se” følger din kortstil, med episodebilleder.</item>
+        <item>Tilbage fra Indstillinger, Søg eller Min liste fører til Hjem.</item>
+        <item>Nyt aldersniveau 14+, og Min liste skjuler det, du har set færdigt.</item>
+        <item>Hurtigere og lettere: hurtigere start og mindre arbejde i baggrunden.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nøgle</string>
     <string name="notflix_tmdb_attribution">Dette produkt bruger TMDB API, men er ikke godkendt eller certificeret af TMDB.</string>

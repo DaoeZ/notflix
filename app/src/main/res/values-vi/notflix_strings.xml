@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Có gì mới trong phiên bản này</string>
     <string name="notflix_whats_new_about_subtitle">Xem thay đổi ở phiên bản %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Tìm kiếm thông minh hơn: tìm đúng thứ bạn muốn kể cả khi gõ sai, thiếu dấu hoặc dấu câu.</item>
-        <item>Phụ đề khi tua lại (tùy chọn): đang xem không phụ đề và tua lại? Phụ đề chỉ bật cho đoạn đó.</item>
-        <item>Phụ đề gọn hơn: ghi chú của người dịch trong ngoặc nhọn và thẻ thừa không còn hiển thị.</item>
-        <item>Âm thanh TrueHD không còn làm thoát ứng dụng trên TV 32-bit, cùng hỗ trợ MKV, DTS và M2TS tốt hơn.</item>
-        <item>Đã sửa màn hình tạo và sửa hồ sơ: Lưu và Hủy luôn hiển thị.</item>
-        <item>Trình phát mpv được cập nhật, đăng nhập Premiumize bằng khóa API và phát ổn định hơn.</item>
+        <item>Đoạn giới thiệu mới khi mở, có âm thanh (có thể tắt).</item>
+        <item>Màn hình đăng nhập và “Ai đang xem?” theo phong cách Notflix.</item>
+        <item>Xem trước khi tua: bạn thấy cảnh phim.</item>
+        <item>Nguồn có ngôn ngữ âm thanh của bạn được xếp trước, với nhãn “Dùng gần nhất”.</item>
+        <item>Giữ OK để xem ở tốc độ 2×.</item>
+        <item>Tự động phát bỏ qua luồng Dolby Vision, HDR hoặc 4K mà TV của bạn không hiển thị được.</item>
+        <item>“Xem tiếp” theo kiểu thẻ của bạn, có ảnh thu nhỏ tập phim.</item>
+        <item>Quay lại từ Cài đặt, Tìm kiếm hoặc Danh sách của tôi sẽ về Trang chủ.</item>
+        <item>Mức tuổi mới 14+, và Danh sách của tôi ẩn những gì bạn đã xem xong.</item>
+        <item>Nhanh và nhẹ hơn: khởi động nhanh hơn, ít chạy nền hơn.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Khóa Notflix</string>
     <string name="notflix_tmdb_attribution">Sản phẩm này sử dụng API của TMDB nhưng không được TMDB chứng thực hoặc công nhận.</string>

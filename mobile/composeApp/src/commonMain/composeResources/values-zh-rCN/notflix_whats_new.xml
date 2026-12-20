@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">版本 %1$s</string>
     <string name="notflix_tv_whats_new_ack">知道了</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>智能下载：观看已下载的剧集时，下一集会自动下载（仅限 Wi-Fi）。</item>
-        <item>一次下载整季，并可将下载内容保存到 SD 卡。</item>
-        <item>更聪明的搜索：即使有错别字、缺少重音或标点，也能找到你想要的内容。</item>
-        <item>倒退时显示字幕（可选），花括号中的译者注释不再显示。</item>
-        <item>可选的悬浮底部栏，播放器支持双指缩放。</item>
-        <item>修复了 Simkl 登录，Notflix 现在可与 Nuvio 共存。</item>
+        <item>全新启动片头，带音效（可关闭）。</item>
+        <item>Notflix 风格的登录和“谁在观看？”界面。</item>
+        <item>“不感兴趣”会立即更新“为你推荐”。</item>
+        <item>快进或快退时预览：可以看到画面。</item>
+        <item>你的音频语言的片源排在前面，并带“上次使用”标签。</item>
+        <item>每一集的 IMDb 评分，显示在季选择器旁。</item>
+        <item>搜索任意电影或剧集的预告片，并全屏观看。</item>
+        <item>首页横幅显示作品标志，首页会记住你看到的位置。</item>
+        <item>字幕保留斜体和粗体，每行都有背景。</item>
+        <item>新增 14+ 年龄分级，“我的片单”会隐藏已看完的内容。</item>
+        <item>更快更轻：启动更快，后台工作更少。</item>
     </string-array>
 </resources>

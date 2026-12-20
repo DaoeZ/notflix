@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Nyheter i den här versionen</string>
     <string name="notflix_whats_new_about_subtitle">Se ändringarna i version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Smartare sökning: hittar det du menar även med stavfel, utan accenter eller skiljetecken.</item>
-        <item>Undertexter vid tillbakaspolning (valfritt): tittar du utan undertexter och spolar tillbaka visas de bara för den biten.</item>
-        <item>Renare undertexter: översättarens anteckningar inom klammerparenteser och lösa taggar visas inte längre.</item>
-        <item>TrueHD-ljud stänger inte längre appen på 32-bitars-tv, plus bättre stöd för MKV, DTS och M2TS.</item>
-        <item>Skärmarna för att skapa och redigera profil är fixade: Spara och Avbryt syns alltid.</item>
-        <item>Uppdaterad mpv-spelare, Premiumize-inloggning med API-nyckel och stabilare uppspelning.</item>
+        <item>Nytt startintro med ljud (kan stängas av).</item>
+        <item>Inloggnings- och ”Vem tittar?”-skärmar i Notflix-stil.</item>
+        <item>Förhandsvisning vid spolning: du ser scenen.</item>
+        <item>Källor på ditt ljudspråk kommer först, med taggen ”Senast använd”.</item>
+        <item>Håll in OK för att titta i 2×.</item>
+        <item>Automatisk uppspelning hoppar över Dolby Vision-, HDR- eller 4K-strömmar som din tv inte kan visa.</item>
+        <item>”Fortsätt titta” följer din kortstil, med avsnittsbilder.</item>
+        <item>Tillbaka från Inställningar, Sök eller Min lista tar dig till Hem.</item>
+        <item>Ny åldersnivå 14+, och Min lista döljer det du har sett klart.</item>
+        <item>Snabbare och lättare: snabbare start och mindre arbete i bakgrunden.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nyckel</string>
     <string name="notflix_tmdb_attribution">Den här produkten använder TMDB:s API men är inte godkänd eller certifierad av TMDB.</string>

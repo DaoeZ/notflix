@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Novidades desta versão</string>
     <string name="notflix_whats_new_about_subtitle">Veja as mudanças da versão %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Busca mais inteligente: encontra o que você procura mesmo com erros de digitação, sem acentos ou pontuação.</item>
-        <item>Legendas ao voltar (opcional): assistindo sem legendas e voltou um pouco? Elas aparecem só nesse trecho.</item>
-        <item>Legendas mais limpas: notas do tradutor entre chaves e tags soltas não aparecem mais.</item>
-        <item>O áudio TrueHD não fecha mais o app em TVs de 32 bits, e melhor suporte a MKV, DTS e M2TS.</item>
-        <item>Telas de criar e editar perfil corrigidas: Salvar e Cancelar sempre visíveis.</item>
-        <item>Player mpv atualizado, login no Premiumize com chave de API e reprodução mais confiável.</item>
+        <item>Nova intro ao abrir, com som (dá para desativar).</item>
+        <item>Telas de login e “Quem está assistindo?” no estilo Notflix.</item>
+        <item>Prévia ao avançar ou voltar: você vê a cena.</item>
+        <item>Fontes no seu idioma de áudio aparecem primeiro, com a etiqueta “Última usada”.</item>
+        <item>Segure OK para assistir em 2×.</item>
+        <item>A reprodução automática pula streams Dolby Vision, HDR ou 4K que sua TV não consegue exibir.</item>
+        <item>“Continuar assistindo” segue seu estilo de cartão, com miniaturas dos episódios.</item>
+        <item>Voltar de Configurações, Busca ou Minha lista leva para o Início.</item>
+        <item>Novo nível de idade 14+, e Minha lista esconde o que você terminou.</item>
+        <item>Mais rápido e leve: abre mais rápido e trabalha menos em segundo plano.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chave Notflix</string>
     <string name="notflix_tmdb_attribution">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</string>

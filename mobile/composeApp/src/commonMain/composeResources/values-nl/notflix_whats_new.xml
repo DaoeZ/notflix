@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versie %1$s</string>
     <string name="notflix_tv_whats_new_ack">Begrepen</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Slimme downloads: kijk je een gedownloade aflevering, dan wordt de volgende vanzelf gedownload (alleen via wifi).</item>
-        <item>Download een heel seizoen in één keer en sla downloads op de SD-kaart op.</item>
-        <item>Slimmer zoeken: vindt wat je bedoelt, ook met typefouten, zonder accenten of leestekens.</item>
-        <item>Ondertitels bij terugspoelen (optioneel), en notities van de vertaler tussen accolades worden niet meer getoond.</item>
-        <item>Optionele zwevende onderbalk, en knijp om in te zoomen in de speler.</item>
-        <item>Aanmelden bij Simkl hersteld, en Notflix werkt nu naast Nuvio.</item>
+        <item>Nieuwe startintro met geluid (uit te zetten).</item>
+        <item>Inlog- en ‘Wie kijkt er?’-schermen in Notflix-stijl.</item>
+        <item>‘Niet geïnteresseerd’ werkt Voor jou direct bij.</item>
+        <item>Voorbeeld bij vooruit- en terugspoelen: je ziet de scène.</item>
+        <item>Bronnen in je audiotaal staan bovenaan, met het label ‘Laatst gebruikt’.</item>
+        <item>IMDb-scores voor elke aflevering, naast de seizoenskeuze.</item>
+        <item>Zoek trailers van elke film of serie en bekijk ze schermvullend.</item>
+        <item>Home-banner met het logo van de titel, en Home onthoudt waar je was.</item>
+        <item>Ondertitels houden cursief en vet, met een achtergrond per regel.</item>
+        <item>Nieuw leeftijdsniveau 14+, en Mijn lijst verbergt wat je hebt uitgekeken.</item>
+        <item>Sneller en lichter: snellere start en minder werk op de achtergrond.</item>
     </string-array>
 </resources>

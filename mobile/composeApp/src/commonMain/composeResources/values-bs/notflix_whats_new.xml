@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Verzija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumijem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Pametna preuzimanja: kad gledate preuzetu epizodu, sljedeća se preuzme sama (samo preko Wi-Fi mreže).</item>
-        <item>Preuzmite cijelu sezonu odjednom i spremajte preuzimanja na SD karticu.</item>
-        <item>Pametnija pretraga: pronalazi ono što tražite i sa greškama u kucanju, bez dijakritika ili interpunkcije.</item>
-        <item>Titlovi pri premotavanju nazad (opcionalno), a bilješke prevodioca u vitičastim zagradama se više ne prikazuju.</item>
-        <item>Opcionalna plutajuća donja traka i zumiranje s dva prsta u plejeru.</item>
-        <item>Popravljena prijava u Simkl, a Notflix sada radi uz Nuvio.</item>
+        <item>Novi uvod pri pokretanju, sa zvukom (može se isključiti).</item>
+        <item>Ekrani za prijavu i „Ko gleda?” u stilu Notflixa.</item>
+        <item>„Ne zanima me” odmah osvježava Za vas.</item>
+        <item>Pregled pri premotavanju: vidite scenu.</item>
+        <item>Izvori na vašem jeziku zvuka idu prvi, s oznakom „Zadnje korišteno”.</item>
+        <item>IMDb ocjene za svaku epizodu, pored izbora sezone.</item>
+        <item>Tražite trailere za bilo koji film ili seriju i gledajte ih preko cijelog ekrana.</item>
+        <item>Baner na Početnoj s logom naslova, a Početna pamti gdje ste stali.</item>
+        <item>Titlovi zadržavaju kurziv i podebljano, s pozadinom za svaki red.</item>
+        <item>Novi dobni nivo 14+, a Moja lista skriva ono što ste odgledali.</item>
+        <item>Brže i lakše: brže pokretanje i manje rada u pozadini.</item>
     </string-array>
 </resources>

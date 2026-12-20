@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Sürüm %1$s</string>
     <string name="notflix_tv_whats_new_ack">Anladım</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Akıllı indirmeler: indirilen bir bölümü izlediğinizde sonraki kendiliğinden iner (yalnızca Wi-Fi’de).</item>
-        <item>Bütün bir sezonu tek seferde indirin ve indirmeleri SD karta kaydedin.</item>
-        <item>Daha akıllı arama: yazım hatası, eksik aksan veya noktalama olsa bile aradığınızı bulur.</item>
-        <item>Geri sarınca altyazı (isteğe bağlı) ve çevirmenin süslü parantez içindeki notları artık görünmüyor.</item>
-        <item>İsteğe bağlı yüzen alt çubuk ve oynatıcıda iki parmakla yakınlaştırma.</item>
-        <item>Simkl girişi düzeltildi ve Notflix artık Nuvio ile yan yana çalışıyor.</item>
+        <item>Açılışta sesli yeni intro (kapatılabilir).</item>
+        <item>Notflix tarzı giriş ve “Kim izliyor?” ekranları.</item>
+        <item>“İlgilenmiyorum” Senin için’i anında günceller.</item>
+        <item>İleri veya geri sararken önizleme: sahneyi görürsünüz.</item>
+        <item>Ses dilinizdeki kaynaklar önce gelir, “Son kullanılan” etiketiyle.</item>
+        <item>Her bölüm için IMDb puanları, sezon seçicinin yanında.</item>
+        <item>Herhangi bir film veya dizinin fragmanını arayın ve tam ekran izleyin.</item>
+        <item>Başlık logolu Ana Sayfa afişi, ve Ana Sayfa kaldığınız yeri hatırlar.</item>
+        <item>Altyazılar italik ve kalını korur, her satırın kendi arka planı vardır.</item>
+        <item>Yeni 14+ profil seviyesi, ve Listem bitirdiklerinizi gizler.</item>
+        <item>Daha hızlı ve hafif: daha hızlı açılış, arka planda daha az iş.</item>
     </string-array>
 </resources>

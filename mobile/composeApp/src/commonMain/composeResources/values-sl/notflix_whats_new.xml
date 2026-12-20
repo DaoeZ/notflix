@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Različica %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Pametni prenosi: ko gledate preneseno epizodo, se naslednja prenese sama (samo prek Wi-Fi).</item>
-        <item>Prenesite celo sezono naenkrat in shranjujte prenose na kartico SD.</item>
-        <item>Pametnejše iskanje: najde, kar iščete, tudi s tipkarskimi napakami, brez strešic ali ločil.</item>
-        <item>Podnapisi ob previjanju nazaj (izbirno), prevajalčeve opombe v zavitih oklepajih pa se ne prikazujejo več.</item>
-        <item>Izbirna plavajoča spodnja vrstica in povečava z dvema prstoma v predvajalniku.</item>
-        <item>Popravljena prijava v Simkl, Notflix pa zdaj deluje ob Nuviu.</item>
+        <item>Nov uvod ob zagonu, z zvokom (lahko ga izklopite).</item>
+        <item>Zasloni za prijavo in »Kdo gleda?« v slogu Notflix.</item>
+        <item>»Ne zanima me« takoj osveži Za vas.</item>
+        <item>Predogled pri previjanju: vidite prizor.</item>
+        <item>Viri v vašem jeziku zvoka so prvi, z oznako »Nazadnje uporabljeno«.</item>
+        <item>Ocene IMDb za vsako epizodo ob izbiri sezone.</item>
+        <item>Poiščite napovednike za kateri koli film ali serijo in jih glejte čez cel zaslon.</item>
+        <item>Pasica na Domov z logotipom naslova, Domov pa si zapomni, kje ste bili.</item>
+        <item>Podnapisi ohranijo ležeče in krepko, z ozadjem za vsako vrstico.</item>
+        <item>Nova starostna stopnja 14+, Moj seznam pa skrije, kar ste dogledali.</item>
+        <item>Hitreje in lažje: hitrejši zagon in manj dela v ozadju.</item>
     </string-array>
 </resources>

@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">ورژن %1$s</string>
     <string name="notflix_tv_whats_new_ack">سمجھ گیا</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>اسمارٹ ڈاؤن لوڈ: ڈاؤن لوڈ کی گئی قسط دیکھنے پر اگلی خود بخود ڈاؤن لوڈ ہو جاتی ہے (صرف Wi-Fi پر)۔</item>
-        <item>پورا سیزن ایک ساتھ ڈاؤن لوڈ کریں اور ڈاؤن لوڈز SD کارڈ پر محفوظ کریں۔</item>
-        <item>زیادہ سمجھدار تلاش: املا کی غلطیوں، اعراب یا رموزِ اوقاف کے بغیر بھی وہی ڈھونڈتی ہے جو آپ چاہتے ہیں۔</item>
-        <item>پیچھے جانے پر سب ٹائٹل (اختیاری)، اور گھنگریالے بریکٹ میں مترجم کے نوٹس اب نظر نہیں آتے۔</item>
-        <item>اختیاری تیرتی نچلی بار، اور پلیئر میں دو انگلیوں سے زوم۔</item>
-        <item>Simkl سائن اِن ٹھیک کر دیا گیا، اور Notflix اب Nuvio کے ساتھ ساتھ چلتا ہے۔</item>
+        <item>New startup intro, with sound (you can turn it off).</item>
+        <item>Notflix-style sign-in and “Who’s watching?” screens.</item>
+        <item>“Not interested” updates For You instantly.</item>
+        <item>Seek previews: see the scene while you fast-forward or rewind.</item>
+        <item>Sources in your audio language come first, with a “Last used” tag.</item>
+        <item>IMDb ratings for every episode, next to the season picker.</item>
+        <item>Search trailers for any film or show and watch them full screen.</item>
+        <item>Home banner with the title’s logo, and Home keeps your place.</item>
+        <item>Subtitles keep italics and bold, with a background on each line.</item>
+        <item>New 14+ profile level, and My List hides what you’ve finished.</item>
+        <item>Faster and lighter: quicker start-up and less background work.</item>
     </string-array>
 </resources>

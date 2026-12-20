@@ -121,17 +121,14 @@ fun ProfileSelectionScreen(
     }
 
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val backgroundProfile = profileState.activeProfile ?: profileState.profiles.firstOrNull()
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize(),
     ) {
         val isTabletLayout = maxWidth >= 768.dp
-        ProfileBackgroundBackdrop(
-            profile = backgroundProfile,
-            modifier = Modifier.fillMaxSize(),
-        )
+        // Notflix: plain black behind "Who's watching?", like the original (no profile-colour gradient).
+        Box(Modifier.fillMaxSize().background(Color.Black))
 
         AnimatedVisibility(
             visible = contentVisible,

@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Yang baru di versi ini</string>
     <string name="notflix_whats_new_about_subtitle">Lihat perubahan di versi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Pencarian lebih pintar: menemukan yang Anda maksud meski ada salah ketik, tanpa aksen, atau tanda baca.</item>
-        <item>Subtitle saat mundur (opsional): menonton tanpa subtitle lalu mundur? Subtitle menyala hanya untuk bagian itu.</item>
-        <item>Subtitle lebih bersih: catatan penerjemah dalam kurung kurawal dan tag sisa tidak lagi muncul.</item>
-        <item>Audio TrueHD tidak lagi menutup aplikasi di TV 32-bit, plus dukungan MKV, DTS, dan M2TS yang lebih baik.</item>
-        <item>Layar buat dan edit profil diperbaiki: Simpan dan Batal selalu terlihat.</item>
-        <item>Pemutar mpv diperbarui, masuk Premiumize dengan kunci API, dan pemutaran lebih andal.</item>
+        <item>Intro pembuka baru dengan suara (bisa dimatikan).</item>
+        <item>Layar masuk dan “Siapa yang menonton?” bergaya Notflix.</item>
+        <item>Pratinjau saat maju atau mundur: Anda melihat adegannya.</item>
+        <item>Sumber dengan bahasa audio Anda tampil lebih dulu, dengan label “Terakhir dipakai”.</item>
+        <item>Tahan OK untuk menonton dengan kecepatan 2×.</item>
+        <item>Putar otomatis melewati stream Dolby Vision, HDR, atau 4K yang tidak bisa ditampilkan TV Anda.</item>
+        <item>“Lanjutkan Menonton” mengikuti gaya kartu Anda, dengan gambar mini episode.</item>
+        <item>Kembali dari Pengaturan, Cari, atau Daftar Saya membawa Anda ke Beranda.</item>
+        <item>Level usia baru 14+, dan Daftar Saya menyembunyikan yang sudah selesai.</item>
+        <item>Lebih cepat dan ringan: buka lebih cepat, kerja latar lebih sedikit.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kunci Notflix</string>
     <string name="notflix_tmdb_attribution">Produk ini menggunakan API TMDB tetapi tidak didukung atau disertifikasi oleh TMDB.</string>

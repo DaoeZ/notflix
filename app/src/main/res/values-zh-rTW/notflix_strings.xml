@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的變更</string>
     <string-array name="notflix_whats_new_items">
-        <item>更聰明的搜尋：即使有錯字、缺少重音或標點，也能找到你要的內容。</item>
-        <item>倒轉時顯示字幕（選用）：不開字幕觀看時倒轉，字幕只在那一段顯示。</item>
-        <item>更乾淨的字幕：大括號中的譯者註解和殘留標籤不再顯示。</item>
-        <item>TrueHD 音訊不再導致 32 位元電視上的應用程式關閉，並改善了 MKV、DTS 和 M2TS 支援。</item>
-        <item>修正建立和編輯個人檔案畫面：「儲存」和「取消」一律可見。</item>
-        <item>更新 mpv 播放器，支援以 API 金鑰登入 Premiumize，播放更穩定。</item>
+        <item>全新啟動片頭，含音效（可關閉）。</item>
+        <item>Notflix 風格的登入與「誰在觀看？」畫面。</item>
+        <item>快轉或倒轉時預覽：可以看到畫面。</item>
+        <item>你的音訊語言的片源排在前面，並帶「上次使用」標籤。</item>
+        <item>按住 OK 鍵以 2 倍速觀看。</item>
+        <item>自動播放會略過電視無法顯示的杜比視界、HDR 或 4K 片源。</item>
+        <item>「繼續觀看」跟隨卡片樣式，並顯示劇集縮圖。</item>
+        <item>從設定、搜尋或「我的片單」返回會回到首頁。</item>
+        <item>新增 14+ 年齡分級，「我的片單」會隱藏已看完的內容。</item>
+        <item>更快更輕：啟動更快，背景工作更少。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 金鑰</string>
     <string name="notflix_tmdb_attribution">本產品使用 TMDB API，但未經 TMDB 認可或認證。</string>

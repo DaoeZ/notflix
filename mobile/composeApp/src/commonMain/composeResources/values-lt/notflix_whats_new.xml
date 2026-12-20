@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Supratau</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Išmanieji atsisiuntimai: žiūrint atsisiųstą seriją, kita atsisiunčiama savaime (tik per Wi-Fi).</item>
-        <item>Atsisiųskite visą sezoną iš karto ir saugokite atsisiuntimus SD kortelėje.</item>
-        <item>Išmanesnė paieška: randa, ko ieškote, net su rašybos klaidomis, be diakritinių ženklų ar skyrybos.</item>
-        <item>Subtitrai atsukant atgal (pasirinktinai), o vertėjo pastabos riestiniuose skliaustuose neberodomos.</item>
-        <item>Pasirenkama plaukiojanti apatinė juosta ir mastelio keitimas dviem pirštais grotuve.</item>
-        <item>Pataisytas prisijungimas prie Simkl, o Notflix dabar veikia šalia Nuvio.</item>
+        <item>Nauja įžanga paleidžiant, su garsu (galima išjungti).</item>
+        <item>Prisijungimo ir „Kas žiūri?“ ekranai Notflix stiliumi.</item>
+        <item>„Nedomina“ iš karto atnaujina „Jums“.</item>
+        <item>Peržiūra prasukant: matote sceną.</item>
+        <item>Šaltiniai jūsų garso kalba rodomi pirmi, su žyma „Paskutinis naudotas“.</item>
+        <item>IMDb įvertinimai kiekvienam epizodui šalia sezono pasirinkimo.</item>
+        <item>Ieškokite bet kurio filmo ar serialo anonsų ir žiūrėkite per visą ekraną.</item>
+        <item>Pradžios reklamjuostė su pavadinimo logotipu, o Pradžia prisimena, kur buvote.</item>
+        <item>Subtitrai išlaiko kursyvą ir paryškinimą, su fonu kiekvienai eilutei.</item>
+        <item>Naujas amžiaus lygis 14+, o Mano sąrašas slepia tai, ką baigėte.</item>
+        <item>Greičiau ir lengviau: greitesnis paleidimas ir mažiau darbo fone.</item>
     </string-array>
 </resources>

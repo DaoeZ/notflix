@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versi %1$s</string>
     <string name="notflix_tv_whats_new_ack">Mengerti</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Unduhan pintar: saat Anda menonton episode yang diunduh, episode berikutnya terunduh sendiri (hanya lewat Wi-Fi).</item>
-        <item>Unduh satu musim penuh sekaligus dan simpan unduhan di kartu SD.</item>
-        <item>Pencarian lebih pintar: menemukan yang Anda maksud meski ada salah ketik, tanpa aksen, atau tanda baca.</item>
-        <item>Subtitle saat mundur (opsional), dan catatan penerjemah dalam kurung kurawal tidak lagi muncul.</item>
-        <item>Bilah bawah mengambang opsional, dan zoom dengan dua jari di pemutar.</item>
-        <item>Masuk ke Simkl diperbaiki, dan Notflix kini berjalan berdampingan dengan Nuvio.</item>
+        <item>Intro pembuka baru dengan suara (bisa dimatikan).</item>
+        <item>Layar masuk dan “Siapa yang menonton?” bergaya Notflix.</item>
+        <item>“Tidak tertarik” langsung memperbarui Untuk Anda.</item>
+        <item>Pratinjau saat maju atau mundur: Anda melihat adegannya.</item>
+        <item>Sumber dengan bahasa audio Anda tampil lebih dulu, dengan label “Terakhir dipakai”.</item>
+        <item>Rating IMDb untuk setiap episode, di samping pemilih musim.</item>
+        <item>Cari trailer film atau serial apa pun dan tonton layar penuh.</item>
+        <item>Banner Beranda dengan logo judul, dan Beranda mengingat posisi Anda.</item>
+        <item>Subtitle mempertahankan miring dan tebal, dengan latar di tiap baris.</item>
+        <item>Level usia baru 14+, dan Daftar Saya menyembunyikan yang sudah selesai.</item>
+        <item>Lebih cepat dan ringan: buka lebih cepat, kerja latar lebih sedikit.</item>
     </string-array>
 </resources>

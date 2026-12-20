@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versión %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendido</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Descargas inteligentes: si ves un episodio descargado, el siguiente se descarga solo (solo con Wi-Fi).</item>
-        <item>Descarga una temporada entera de una vez y guarda las descargas en la tarjeta SD.</item>
-        <item>Buscador más listo: encuentra lo que buscas aunque escribas con erratas, sin tildes o sin signos.</item>
-        <item>Subtítulos al retroceder (opcional), y ya no salen las notas del traductor entre llaves.</item>
-        <item>Barra inferior flotante opcional, y pellizca para hacer zoom en el reproductor.</item>
-        <item>Arreglado el inicio de sesión en Simkl, y Notflix ya convive con Nuvio.</item>
+        <item>Intro nueva al abrir, con sonido (se puede quitar).</item>
+        <item>Pantallas de inicio de sesión y «¿Quién está viendo?» al estilo Notflix.</item>
+        <item>«No me interesa» actualiza «Para ti» al instante.</item>
+        <item>Vista previa al avanzar o retroceder: ves la escena mientras buscas.</item>
+        <item>Las fuentes en tu idioma de audio salen primero, con la etiqueta «Última usada».</item>
+        <item>Notas de IMDb de cada episodio, junto al selector de temporada.</item>
+        <item>Busca tráileres de cualquier película o serie y míralos a pantalla completa.</item>
+        <item>Imagen grande del Inicio con el logo del título, y el Inicio recuerda dónde estabas.</item>
+        <item>Los subtítulos respetan cursivas y negrita, con fondo en cada línea.</item>
+        <item>Nuevo nivel de edad 14+, y Mi lista quita lo que ya has terminado.</item>
+        <item>Más rápida y ligera: arranca antes y trabaja menos en segundo plano.</item>
     </string-array>
 </resources>

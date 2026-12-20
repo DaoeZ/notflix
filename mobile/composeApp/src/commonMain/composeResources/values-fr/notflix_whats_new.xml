@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Compris</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Téléchargements intelligents : quand vous regardez un épisode téléchargé, le suivant se télécharge tout seul (Wi-Fi uniquement).</item>
-        <item>Téléchargez une saison entière d’un coup et enregistrez les téléchargements sur la carte SD.</item>
-        <item>Recherche plus intelligente : trouve ce que vous cherchez même avec des fautes, sans accents ni ponctuation.</item>
-        <item>Sous-titres au retour arrière (optionnel), et les notes du traducteur entre accolades ne s’affichent plus.</item>
-        <item>Barre inférieure flottante optionnelle, et pincez pour zoomer dans le lecteur.</item>
-        <item>Connexion Simkl corrigée, et Notflix cohabite désormais avec Nuvio.</item>
+        <item>Nouvelle intro au démarrage, avec du son (désactivable).</item>
+        <item>Écrans de connexion et « Qui regarde ? » façon Notflix.</item>
+        <item>« Pas intéressé » met à jour Pour vous instantanément.</item>
+        <item>Aperçus pendant l’avance ou le retour rapide : vous voyez la scène.</item>
+        <item>Les sources dans votre langue audio passent en premier, avec l’étiquette « Dernière utilisée ».</item>
+        <item>Notes IMDb de chaque épisode, à côté du choix de saison.</item>
+        <item>Cherchez la bande-annonce de n’importe quel film ou série et regardez-la en plein écran.</item>
+        <item>Bannière d’accueil avec le logo du titre, et l’Accueil garde votre position.</item>
+        <item>Les sous-titres gardent l’italique et le gras, avec un fond par ligne.</item>
+        <item>Nouveau niveau de profil 14+, et Ma liste masque ce que vous avez terminé.</item>
+        <item>Plus rapide et plus léger : démarrage accéléré et moins de travail en arrière-plan.</item>
     </string-array>
 </resources>

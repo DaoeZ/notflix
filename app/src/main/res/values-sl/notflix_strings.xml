@@ -194,12 +194,16 @@
     <string name="notflix_whats_new_about_title">Novosti v tej različici</string>
     <string name="notflix_whats_new_about_subtitle">Oglejte si spremembe v različici %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Pametnejše iskanje: najde, kar iščete, tudi s tipkarskimi napakami, brez strešic ali ločil.</item>
-        <item>Podnapisi ob previjanju nazaj (izbirno): gledate brez podnapisov in previjete nazaj? Vklopijo se samo za tisti del.</item>
-        <item>Čistejši podnapisi: prevajalčeve opombe v zavitih oklepajih in ostale oznake se ne prikazujejo več.</item>
-        <item>Zvok TrueHD ne zapre več aplikacije na 32-bitnih televizorjih, poleg tega boljša podpora za MKV, DTS in M2TS.</item>
-        <item>Popravljena zaslona za ustvarjanje in urejanje profila: Shrani in Prekliči sta vedno vidna.</item>
-        <item>Posodobljen predvajalnik mpv, prijava v Premiumize s ključem API in zanesljivejše predvajanje.</item>
+        <item>Nov uvod ob zagonu, z zvokom (lahko ga izklopite).</item>
+        <item>Zasloni za prijavo in »Kdo gleda?« v slogu Notflix.</item>
+        <item>Predogled pri previjanju: vidite prizor.</item>
+        <item>Viri v vašem jeziku zvoka so prvi, z oznako »Nazadnje uporabljeno«.</item>
+        <item>Držite OK za ogled s hitrostjo 2×.</item>
+        <item>Samodejno predvajanje preskoči tokove Dolby Vision, HDR ali 4K, ki jih vaš TV ne more prikazati.</item>
+        <item>»Nadaljuj z ogledom« sledi slogu kartic, s sličicami epizod.</item>
+        <item>Nazaj iz Nastavitev, Iskanja ali Mojega seznama vas pelje na Domov.</item>
+        <item>Nova starostna stopnja 14+, Moj seznam pa skrije, kar ste dogledali.</item>
+        <item>Hitreje in lažje: hitrejši zagon in manj dela v ozadju.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ključ Notflix</string>
     <string name="notflix_tmdb_attribution">Ta izdelek uporablja API TMDB, vendar ga TMDB ne podpira ali potrjuje.</string>

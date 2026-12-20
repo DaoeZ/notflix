@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Neu in dieser Version</string>
     <string name="notflix_whats_new_about_subtitle">Sieh dir die Änderungen der Version %1$s an</string>
     <string-array name="notflix_whats_new_items">
-        <item>Schlauere Suche: findet, was du meinst, auch mit Tippfehlern, ohne Akzente oder Satzzeichen.</item>
-        <item>Untertitel beim Zurückspulen (optional): Ohne Untertitel zurückspringen und sie erscheinen nur für diese Stelle.</item>
-        <item>Sauberere Untertitel: Übersetzernotizen in geschweiften Klammern und übrige Tags werden nicht mehr angezeigt.</item>
-        <item>TrueHD-Audio schließt die App auf 32-Bit-Fernsehern nicht mehr, dazu bessere Unterstützung für MKV, DTS und M2TS.</item>
-        <item>Profil erstellen und bearbeiten behoben: Speichern und Abbrechen sind immer sichtbar.</item>
-        <item>Aktualisierter mpv-Player, Premiumize-Anmeldung mit API-Schlüssel und zuverlässigere Wiedergabe.</item>
+        <item>Neues Start-Intro mit Ton (abschaltbar).</item>
+        <item>Anmelde- und „Wer schaut?“-Bildschirme im Notflix-Stil.</item>
+        <item>Vorschau beim Vor- und Zurückspulen: Sie sehen die Szene.</item>
+        <item>Quellen in Ihrer Audiosprache stehen oben, mit der Markierung „Zuletzt verwendet“.</item>
+        <item>OK gedrückt halten für 2× Geschwindigkeit.</item>
+        <item>Autoplay überspringt Dolby-Vision-, HDR- oder 4K-Streams, die Ihr Fernseher nicht anzeigen kann.</item>
+        <item>„Weiterschauen“ folgt Ihrem Kartenstil, mit Episodenvorschaubildern.</item>
+        <item>Zurück aus Einstellungen, Suche oder Meine Liste führt zur Startseite.</item>
+        <item>Neue Altersstufe 14+, und Meine Liste blendet Fertiges aus.</item>
+        <item>Schneller und leichter: kürzerer Start und weniger Arbeit im Hintergrund.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-Schlüssel</string>
     <string name="notflix_tmdb_attribution">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>

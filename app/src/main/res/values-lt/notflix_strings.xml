@@ -194,12 +194,16 @@
     <string name="notflix_whats_new_about_title">Kas naujo šioje versijoje</string>
     <string name="notflix_whats_new_about_subtitle">Peržiūrėkite %1$s versijos pakeitimus</string>
     <string-array name="notflix_whats_new_items">
-        <item>Išmanesnė paieška: randa, ko ieškote, net su rašybos klaidomis, be diakritinių ženklų ar skyrybos.</item>
-        <item>Subtitrai atsukant atgal (pasirinktinai): žiūrite be subtitrų ir atsukate atgal? Jie įsijungia tik tai atkarpai.</item>
-        <item>Švaresni subtitrai: vertėjo pastabos riestiniuose skliaustuose ir likusios žymos neberodomos.</item>
-        <item>TrueHD garsas nebeuždaro programėlės 32 bitų televizoriuose, be to, geresnis MKV, DTS ir M2TS palaikymas.</item>
-        <item>Pataisyti profilio kūrimo ir redagavimo ekranai: Išsaugoti ir Atšaukti visada matomi.</item>
-        <item>Atnaujintas mpv grotuvas, prisijungimas prie Premiumize API raktu ir patikimesnis atkūrimas.</item>
+        <item>Nauja įžanga paleidžiant, su garsu (galima išjungti).</item>
+        <item>Prisijungimo ir „Kas žiūri?“ ekranai Notflix stiliumi.</item>
+        <item>Peržiūra prasukant: matote sceną.</item>
+        <item>Šaltiniai jūsų garso kalba rodomi pirmi, su žyma „Paskutinis naudotas“.</item>
+        <item>Laikykite OK, kad žiūrėtumėte 2× greičiu.</item>
+        <item>Automatinis paleidimas praleidžia Dolby Vision, HDR ar 4K srautus, kurių jūsų televizorius negali rodyti.</item>
+        <item>„Tęsti žiūrėjimą“ atitinka kortelių stilių, su epizodų miniatiūromis.</item>
+        <item>Atgal iš Nustatymų, Paieškos ar Mano sąrašo veda į Pradžią.</item>
+        <item>Naujas amžiaus lygis 14+, o Mano sąrašas slepia tai, ką baigėte.</item>
+        <item>Greičiau ir lengviau: greitesnis paleidimas ir mažiau darbo fone.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix raktas</string>
     <string name="notflix_tmdb_attribution">Šis produktas naudoja TMDB API, tačiau jo nepalaiko ir nesertifikuoja TMDB.</string>

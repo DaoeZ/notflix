@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Të rejat në këtë version</string>
     <string name="notflix_whats_new_about_subtitle">Shihni ndryshimet e versionit %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Kërkim më i zgjuar: gjen atë që kërkoni edhe me gabime shtypi, pa theksa apo shenja pikësimi.</item>
-        <item>Titra kur ktheheni pas (opsionale): po shikoni pa titra dhe ktheheni pas? Ato ndizen vetëm për atë pjesë.</item>
-        <item>Titra më të pastra: shënimet e përkthyesit në kllapa gjarpërushe dhe etiketat e mbetura nuk shfaqen më.</item>
-        <item>Audioja TrueHD nuk e mbyll më aplikacionin në televizorët 32-bit, plus mbështetje më e mirë për MKV, DTS dhe M2TS.</item>
-        <item>Ekranet e krijimit dhe redaktimit të profilit u rregulluan: Ruaj dhe Anulo janë gjithmonë të dukshme.</item>
-        <item>Luajtës mpv i përditësuar, hyrje në Premiumize me çelës API dhe luajtje më e besueshme.</item>
+        <item>Hyrje e re në nisje, me zë (mund ta çaktivizoni).</item>
+        <item>Ekranet e hyrjes dhe “Kush po shikon?” në stilin Notflix.</item>
+        <item>Pamje paraprake gjatë përparimit ose kthimit: shihni skenën.</item>
+        <item>Burimet në gjuhën tuaj audio dalin të parat, me etiketën “Përdorur së fundi”.</item>
+        <item>Mbani shtypur OK për të parë me shpejtësi 2×.</item>
+        <item>Luajtja automatike kapërcen transmetimet Dolby Vision, HDR ose 4K që televizori juaj nuk i shfaq.</item>
+        <item>“Vazhdo shikimin” ndjek stilin e kartave, me miniatura episodesh.</item>
+        <item>Mbrapa nga Cilësimet, Kërkimi ose Lista ime ju çon në Kreu.</item>
+        <item>Nivel i ri moshe 14+, dhe Lista ime fsheh atë që keni përfunduar.</item>
+        <item>Më e shpejtë dhe më e lehtë: nisje më e shpejtë dhe më pak punë në sfond.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Çelësi Notflix</string>
     <string name="notflix_tmdb_attribution">Ky produkt përdor API-n e TMDB, por nuk është miratuar ose certifikuar nga TMDB.</string>

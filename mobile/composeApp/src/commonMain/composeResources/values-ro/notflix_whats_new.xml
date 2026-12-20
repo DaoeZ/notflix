@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versiunea %1$s</string>
     <string name="notflix_tv_whats_new_ack">Am înțeles</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Descărcări inteligente: când te uiți la un episod descărcat, următorul se descarcă singur (doar pe Wi-Fi).</item>
-        <item>Descarcă un sezon întreg dintr-odată și salvează descărcările pe cardul SD.</item>
-        <item>Căutare mai inteligentă: găsește ce cauți chiar și cu greșeli de tastare, fără diacritice sau punctuație.</item>
-        <item>Subtitrări la derularea înapoi (opțional), iar notele traducătorului între acolade nu mai apar.</item>
-        <item>Bară inferioară plutitoare opțională și zoom cu două degete în player.</item>
-        <item>Conectarea la Simkl reparată, iar Notflix funcționează acum alături de Nuvio.</item>
+        <item>Intro nou la pornire, cu sunet (se poate dezactiva).</item>
+        <item>Ecrane de conectare și „Cine se uită?” în stil Notflix.</item>
+        <item>„Nu mă interesează” actualizează Pentru tine imediat.</item>
+        <item>Previzualizare la derulare: vezi scena.</item>
+        <item>Sursele în limba ta audio apar primele, cu eticheta „Folosită ultima”.</item>
+        <item>Note IMDb pentru fiecare episod, lângă selectorul de sezon.</item>
+        <item>Caută trailere pentru orice film sau serial și urmărește-le pe tot ecranul.</item>
+        <item>Banner Acasă cu logoul titlului, iar Acasă ține minte unde ai rămas.</item>
+        <item>Subtitrările păstrează italicul și boldul, cu fundal pe fiecare rând.</item>
+        <item>Nivel nou de vârstă 14+, iar Lista mea ascunde ce ai terminat.</item>
+        <item>Mai rapidă și mai ușoară: pornire mai rapidă și mai puțină muncă în fundal.</item>
     </string-array>
 </resources>

@@ -194,12 +194,16 @@
     <string name="notflix_whats_new_about_title">Novinky v této verzi</string>
     <string name="notflix_whats_new_about_subtitle">Podívejte se na změny ve verzi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Chytřejší vyhledávání: najde, co hledáte, i s překlepy, bez diakritiky nebo interpunkce.</item>
-        <item>Titulky při přetáčení zpět (volitelné): díváte se bez titulků a přetočíte zpět? Zapnou se jen pro ten úsek.</item>
-        <item>Čistší titulky: poznámky překladatele ve složených závorkách a zbylé značky se už nezobrazují.</item>
-        <item>Zvuk TrueHD už nezavírá aplikaci na 32bitových televizích, navíc lepší podpora MKV, DTS a M2TS.</item>
-        <item>Opravené obrazovky vytvoření a úpravy profilu: Uložit a Zrušit jsou vždy vidět.</item>
-        <item>Aktualizovaný přehrávač mpv, přihlášení k Premiumize klíčem API a spolehlivější přehrávání.</item>
+        <item>Nové intro při spuštění, se zvukem (lze vypnout).</item>
+        <item>Obrazovky přihlášení a „Kdo se dívá?“ ve stylu Notflix.</item>
+        <item>Náhled při přetáčení: vidíte scénu.</item>
+        <item>Zdroje ve vašem jazyce zvuku jsou první, se štítkem „Naposledy použito“.</item>
+        <item>Podržte OK pro sledování rychlostí 2×.</item>
+        <item>Automatické přehrávání přeskočí streamy Dolby Vision, HDR nebo 4K, které vaše TV nezobrazí.</item>
+        <item>„Pokračovat ve sledování“ sleduje styl karet, s náhledy epizod.</item>
+        <item>Zpět z Nastavení, Hledání nebo Mého seznamu vede na Domů.</item>
+        <item>Nová věková úroveň 14+ a Můj seznam skrývá dokoukané.</item>
+        <item>Rychlejší a lehčí: rychlejší start a méně práce na pozadí.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Klíč Notflix</string>
     <string name="notflix_tmdb_attribution">Tento produkt používá rozhraní API TMDB, ale není schválen ani certifikován společností TMDB.</string>

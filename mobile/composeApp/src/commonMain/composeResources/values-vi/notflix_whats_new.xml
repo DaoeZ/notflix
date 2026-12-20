@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Phiên bản %1$s</string>
     <string name="notflix_tv_whats_new_ack">Đã hiểu</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Tải xuống thông minh: khi bạn xem một tập đã tải, tập tiếp theo tự tải về (chỉ qua Wi-Fi).</item>
-        <item>Tải cả mùa phim một lần và lưu bản tải xuống vào thẻ SD.</item>
-        <item>Tìm kiếm thông minh hơn: tìm đúng thứ bạn muốn kể cả khi gõ sai, thiếu dấu hoặc dấu câu.</item>
-        <item>Phụ đề khi tua lại (tùy chọn), và ghi chú của người dịch trong ngoặc nhọn không còn hiển thị.</item>
-        <item>Thanh dưới nổi tùy chọn, và thu phóng bằng hai ngón tay trong trình phát.</item>
-        <item>Đã sửa đăng nhập Simkl, và Notflix giờ chạy song song với Nuvio.</item>
+        <item>Đoạn giới thiệu mới khi mở, có âm thanh (có thể tắt).</item>
+        <item>Màn hình đăng nhập và “Ai đang xem?” theo phong cách Notflix.</item>
+        <item>“Không quan tâm” cập nhật Dành cho bạn ngay lập tức.</item>
+        <item>Xem trước khi tua: bạn thấy cảnh phim.</item>
+        <item>Nguồn có ngôn ngữ âm thanh của bạn được xếp trước, với nhãn “Dùng gần nhất”.</item>
+        <item>Điểm IMDb cho từng tập, cạnh bộ chọn mùa.</item>
+        <item>Tìm trailer của bất kỳ phim hay series nào và xem toàn màn hình.</item>
+        <item>Banner Trang chủ có logo tựa phim, và Trang chủ nhớ vị trí của bạn.</item>
+        <item>Phụ đề giữ chữ nghiêng và đậm, mỗi dòng có nền riêng.</item>
+        <item>Mức tuổi mới 14+, và Danh sách của tôi ẩn những gì bạn đã xem xong.</item>
+        <item>Nhanh và nhẹ hơn: khởi động nhanh hơn, ít chạy nền hơn.</item>
     </string-array>
 </resources>

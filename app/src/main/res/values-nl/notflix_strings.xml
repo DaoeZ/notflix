@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Wat is er nieuw in deze versie</string>
     <string name="notflix_whats_new_about_subtitle">Bekijk de wijzigingen in versie %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Slimmer zoeken: vindt wat je bedoelt, ook met typefouten, zonder accenten of leestekens.</item>
-        <item>Ondertitels bij terugspoelen (optioneel): kijk je zonder ondertitels en spoel je terug, dan verschijnen ze alleen voor dat stukje.</item>
-        <item>Schonere ondertitels: notities van de vertaler tussen accolades en losse tags worden niet meer getoond.</item>
-        <item>TrueHD-audio sluit de app niet meer af op 32-bit-tv’s, plus betere ondersteuning voor MKV, DTS en M2TS.</item>
-        <item>Schermen voor profiel maken en bewerken hersteld: Opslaan en Annuleren altijd zichtbaar.</item>
-        <item>Bijgewerkte mpv-speler, Premiumize-aanmelding met API-sleutel en betrouwbaarder afspelen.</item>
+        <item>Nieuwe startintro met geluid (uit te zetten).</item>
+        <item>Inlog- en ‘Wie kijkt er?’-schermen in Notflix-stijl.</item>
+        <item>Voorbeeld bij vooruit- en terugspoelen: je ziet de scène.</item>
+        <item>Bronnen in je audiotaal staan bovenaan, met het label ‘Laatst gebruikt’.</item>
+        <item>Houd OK ingedrukt om op 2× te kijken.</item>
+        <item>Automatisch afspelen slaat Dolby Vision-, HDR- of 4K-streams over die je tv niet kan tonen.</item>
+        <item>‘Verder kijken’ volgt je kaartstijl, met afleveringsminiaturen.</item>
+        <item>Terug vanuit Instellingen, Zoeken of Mijn lijst brengt je naar Home.</item>
+        <item>Nieuw leeftijdsniveau 14+, en Mijn lijst verbergt wat je hebt uitgekeken.</item>
+        <item>Sneller en lichter: snellere start en minder werk op de achtergrond.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-sleutel</string>
     <string name="notflix_tmdb_attribution">Dit product gebruikt de TMDB-API, maar wordt niet ondersteund of gecertificeerd door TMDB.</string>

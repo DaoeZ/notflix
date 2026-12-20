@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Wersja %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumiem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Inteligentne pobieranie: gdy oglądasz pobrany odcinek, następny pobiera się sam (tylko przez Wi-Fi).</item>
-        <item>Pobierz cały sezon naraz i zapisuj pobrane pliki na karcie SD.</item>
-        <item>Mądrzejsze wyszukiwanie: znajduje to, o co chodzi, nawet z literówkami, bez polskich znaków i interpunkcji.</item>
-        <item>Napisy przy cofaniu (opcjonalnie), a notatki tłumacza w nawiasach klamrowych już się nie wyświetlają.</item>
-        <item>Opcjonalny pływający dolny pasek i powiększanie gestem szczypania w odtwarzaczu.</item>
-        <item>Naprawione logowanie do Simkl, a Notflix działa teraz obok Nuvio.</item>
+        <item>Nowe intro przy starcie, z dźwiękiem (można je wyłączyć).</item>
+        <item>Ekrany logowania i „Kto ogląda?” w stylu Notflix.</item>
+        <item>„Nie interesuje mnie” od razu odświeża Dla Ciebie.</item>
+        <item>Podgląd przy przewijaniu: widzisz scenę.</item>
+        <item>Źródła w Twoim języku audio są na górze, z etykietą „Ostatnio używane”.</item>
+        <item>Oceny IMDb każdego odcinka, obok wyboru sezonu.</item>
+        <item>Szukaj zwiastunów dowolnego filmu lub serialu i oglądaj na pełnym ekranie.</item>
+        <item>Baner strony głównej z logo tytułu, a strona główna pamięta, gdzie byłeś.</item>
+        <item>Napisy zachowują kursywę i pogrubienie, z tłem dla każdej linii.</item>
+        <item>Nowy poziom wiekowy 14+, a Moja lista ukrywa to, co już skończyłeś.</item>
+        <item>Szybciej i lżej: krótszy start i mniej pracy w tle.</item>
     </string-array>
 </resources>

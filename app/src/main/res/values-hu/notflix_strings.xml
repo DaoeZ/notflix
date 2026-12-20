@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Újdonságok ebben a verzióban</string>
     <string name="notflix_whats_new_about_subtitle">Tekintse meg a(z) %1$s verzió változásait</string>
     <string-array name="notflix_whats_new_items">
-        <item>Okosabb keresés: akkor is megtalálja, amit keresel, ha elgépeled, vagy ékezetek és írásjelek nélkül írod.</item>
-        <item>Felirat visszatekeréskor (opcionális): felirat nélkül nézed és visszatekersz? Csak arra a részre kapcsol be.</item>
-        <item>Tisztább feliratok: a fordító kapcsos zárójeles megjegyzései és a maradék címkék már nem jelennek meg.</item>
-        <item>A TrueHD hang már nem zárja be az alkalmazást 32 bites tévéken, és jobb MKV-, DTS- és M2TS-támogatás.</item>
-        <item>Javítva a profil létrehozása és szerkesztése: a Mentés és a Mégse mindig látható.</item>
-        <item>Frissített mpv lejátszó, Premiumize-bejelentkezés API-kulccsal és megbízhatóbb lejátszás.</item>
+        <item>Új indítási intró hanggal (kikapcsolható).</item>
+        <item>Notflix-stílusú bejelentkezés és „Ki néz?” képernyő.</item>
+        <item>Előnézet tekeréskor: látod a jelenetet.</item>
+        <item>A hangsávod nyelvén elérhető források kerülnek előre, „Utoljára használt” címkével.</item>
+        <item>Tartsd lenyomva az OK-t a 2× sebességhez.</item>
+        <item>Az automatikus lejátszás kihagyja a Dolby Vision, HDR vagy 4K streameket, amelyeket a tévéd nem tud megjeleníteni.</item>
+        <item>A „Folytatás” sor követi a kártyastílust, epizód-bélyegképekkel.</item>
+        <item>A Vissza a Beállításokból, Keresésből vagy a Saját listából a Kezdőlapra visz.</item>
+        <item>Új 14+ korhatárszint, és a Saját lista elrejti, amit befejeztél.</item>
+        <item>Gyorsabb és könnyebb: gyorsabb indulás, kevesebb háttérmunka.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-kulcs</string>
     <string name="notflix_tmdb_attribution">Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.</string>

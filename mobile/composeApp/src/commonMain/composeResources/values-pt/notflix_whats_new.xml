@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versão %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendi</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Transferências inteligentes: ao veres um episódio transferido, o seguinte é transferido sozinho (só com Wi-Fi).</item>
-        <item>Transfere uma temporada inteira de uma vez e guarda as transferências no cartão SD.</item>
-        <item>Pesquisa mais inteligente: encontra o que procuras mesmo com gralhas, sem acentos ou pontuação.</item>
-        <item>Legendas ao recuar (opcional), e as notas do tradutor entre chavetas já não aparecem.</item>
-        <item>Barra inferior flutuante opcional, e aperta com dois dedos para fazer zoom no leitor.</item>
-        <item>Início de sessão no Simkl corrigido, e o Notflix já convive com o Nuvio.</item>
+        <item>Nova intro ao abrir, com som (pode ser desativada).</item>
+        <item>Ecrãs de início de sessão e “Quem está a ver?” ao estilo Notflix.</item>
+        <item>“Não tenho interesse” atualiza Para si de imediato.</item>
+        <item>Pré-visualização ao avançar ou recuar: vê a cena.</item>
+        <item>As fontes no seu idioma de áudio aparecem primeiro, com a etiqueta “Última usada”.</item>
+        <item>Classificações IMDb de cada episódio, junto ao seletor de temporada.</item>
+        <item>Pesquise trailers de qualquer filme ou série e veja-os em ecrã inteiro.</item>
+        <item>Destaque do Início com o logótipo do título, e o Início lembra onde estava.</item>
+        <item>As legendas mantêm itálico e negrito, com fundo em cada linha.</item>
+        <item>Novo nível de idade 14+, e A minha lista esconde o que já terminou.</item>
+        <item>Mais rápida e leve: arranca mais depressa e trabalha menos em segundo plano.</item>
     </string-array>
 </resources>

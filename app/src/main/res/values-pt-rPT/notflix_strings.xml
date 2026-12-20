@@ -190,12 +190,16 @@
     <string name="notflix_whats_new_about_title">Novidades desta versão</string>
     <string name="notflix_whats_new_about_subtitle">Veja as alterações da versão %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Pesquisa mais inteligente: encontra o que procuras mesmo com gralhas, sem acentos ou pontuação.</item>
-        <item>Legendas ao recuar (opcional): se vês sem legendas e recuas, elas ligam-se só nesse excerto.</item>
-        <item>Legendas mais limpas: as notas do tradutor entre chavetas e etiquetas soltas já não aparecem.</item>
-        <item>O áudio TrueHD já não fecha a app em televisores de 32 bits, e melhor suporte de MKV, DTS e M2TS.</item>
-        <item>Ecrãs de criar e editar perfil corrigidos: Guardar e Cancelar sempre visíveis.</item>
-        <item>Leitor mpv atualizado, início de sessão no Premiumize com chave de API e reprodução mais fiável.</item>
+        <item>Nova intro ao abrir, com som (pode ser desativada).</item>
+        <item>Ecrãs de início de sessão e “Quem está a ver?” ao estilo Notflix.</item>
+        <item>Pré-visualização ao avançar ou recuar: vê a cena.</item>
+        <item>As fontes no seu idioma de áudio aparecem primeiro, com a etiqueta “Última usada”.</item>
+        <item>Mantenha OK premido para ver a 2×.</item>
+        <item>A reprodução automática salta streams Dolby Vision, HDR ou 4K que a sua TV não consegue mostrar.</item>
+        <item>“Continuar a ver” segue o seu estilo de cartão, com miniaturas dos episódios.</item>
+        <item>Voltar das Definições, Pesquisa ou A minha lista leva ao Início.</item>
+        <item>Novo nível de idade 14+, e A minha lista esconde o que já terminou.</item>
+        <item>Mais rápida e leve: arranca mais depressa e trabalha menos em segundo plano.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chave Notflix</string>
     <string name="notflix_tmdb_attribution">Este produto utiliza a API do TMDB, mas não é apoiado nem certificado pelo TMDB.</string>

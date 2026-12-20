@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Versjon %1$s</string>
     <string name="notflix_tv_whats_new_ack">Skjønner</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Smarte nedlastinger: når du ser en nedlastet episode, lastes den neste ned av seg selv (bare på wifi).</item>
-        <item>Last ned en hel sesong på én gang, og lagre nedlastinger på SD-kortet.</item>
-        <item>Smartere søk: finner det du mener, selv med skrivefeil, uten aksenter eller tegnsetting.</item>
-        <item>Undertekster ved tilbakespoling (valgfritt), og oversetterens notater i krøllparenteser vises ikke lenger.</item>
-        <item>Valgfri flytende bunnlinje, og knip for å zoome i spilleren.</item>
-        <item>Pålogging til Simkl er fikset, og Notflix fungerer nå side om side med Nuvio.</item>
+        <item>Ny startintro med lyd (kan slås av).</item>
+        <item>Innloggings- og «Hvem ser?»-skjermer i Notflix-stil.</item>
+        <item>«Ikke interessert» oppdaterer For deg med en gang.</item>
+        <item>Forhåndsvisning ved spoling: du ser scenen.</item>
+        <item>Kilder på lydspråket ditt kommer først, med merket «Sist brukt».</item>
+        <item>IMDb-vurderinger for hver episode ved sesongvelgeren.</item>
+        <item>Søk etter trailere for enhver film eller serie og se dem i fullskjerm.</item>
+        <item>Hjem-banner med tittelens logo, og Hjem husker hvor du var.</item>
+        <item>Undertekster beholder kursiv og fet, med bakgrunn på hver linje.</item>
+        <item>Nytt aldersnivå 14+, og Min liste skjuler det du har sett ferdig.</item>
+        <item>Raskere og lettere: raskere oppstart og mindre arbeid i bakgrunnen.</item>
     </string-array>
 </resources>

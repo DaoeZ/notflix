@@ -194,12 +194,16 @@
     <string name="notflix_whats_new_about_title">Novosti u ovoj verziji</string>
     <string name="notflix_whats_new_about_subtitle">Pogledajte promjene u verziji %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Pametnija pretraga: pronalazi ono što tražite i sa greškama u kucanju, bez dijakritika ili interpunkcije.</item>
-        <item>Titlovi pri premotavanju nazad (opcionalno): gledate bez titlova i vratite se? Uključe se samo za taj dio.</item>
-        <item>Čistiji titlovi: bilješke prevodioca u vitičastim zagradama i zaostale oznake se više ne prikazuju.</item>
-        <item>TrueHD zvuk više ne zatvara aplikaciju na 32-bitnim televizorima, uz bolju podršku za MKV, DTS i M2TS.</item>
-        <item>Popravljeni ekrani za kreiranje i uređivanje profila: Sačuvaj i Otkaži su uvijek vidljivi.</item>
-        <item>Ažuriran mpv plejer, prijava u Premiumize API ključem i pouzdanija reprodukcija.</item>
+        <item>Novi uvod pri pokretanju, sa zvukom (može se isključiti).</item>
+        <item>Ekrani za prijavu i „Ko gleda?” u stilu Notflixa.</item>
+        <item>Pregled pri premotavanju: vidite scenu.</item>
+        <item>Izvori na vašem jeziku zvuka idu prvi, s oznakom „Zadnje korišteno”.</item>
+        <item>Držite OK za gledanje brzinom 2×.</item>
+        <item>Automatska reprodukcija preskače Dolby Vision, HDR ili 4K streamove koje vaš TV ne može prikazati.</item>
+        <item>„Nastavi gledati” prati stil kartica, sa sličicama epizoda.</item>
+        <item>Nazad iz Postavki, Pretrage ili Moje liste vodi na Početnu.</item>
+        <item>Novi dobni nivo 14+, a Moja lista skriva ono što ste odgledali.</item>
+        <item>Brže i lakše: brže pokretanje i manje rada u pozadini.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix ključ</string>
     <string name="notflix_tmdb_attribution">Ovaj proizvod koristi TMDB API, ali ga TMDB ne podržava niti certificira.</string>

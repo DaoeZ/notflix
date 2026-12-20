@@ -194,12 +194,16 @@
     <string name="notflix_whats_new_about_title">What\'s new in this version</string>
     <string name="notflix_whats_new_about_subtitle">See the changes in version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Smarter search: finds what you mean even with typos, missing accents or punctuation.</item>
-        <item>Subtitles on rewind (optional): jump back while watching without subtitles and they turn on just for that bit.</item>
-        <item>Cleaner subtitles: translator notes in curly braces and leftover tags no longer show up.</item>
-        <item>TrueHD audio no longer closes the app on 32-bit TVs, plus better MKV, DTS and M2TS support.</item>
-        <item>Profile create and edit screens fixed: Save and Cancel are always visible.</item>
-        <item>Updated mpv player, Premiumize sign-in with an API key and more reliable playback.</item>
+        <item>New startup intro, with sound (you can turn it off).</item>
+        <item>Notflix-style sign-in and “Who’s watching?” screens.</item>
+        <item>Seek previews: see the scene while you fast-forward or rewind.</item>
+        <item>Sources in your audio language come first, with a “Last used” tag.</item>
+        <item>Hold OK to watch at 2× speed.</item>
+        <item>Auto-play skips Dolby Vision, HDR or 4K streams your TV can’t show.</item>
+        <item>Continue Watching follows your card style, with episode thumbnails.</item>
+        <item>Back from Settings, Search or My List takes you Home.</item>
+        <item>New 14+ profile level, and My List hides what you’ve finished.</item>
+        <item>Faster and lighter: quicker start-up and less background work.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix key</string>
     <string name="notflix_tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>

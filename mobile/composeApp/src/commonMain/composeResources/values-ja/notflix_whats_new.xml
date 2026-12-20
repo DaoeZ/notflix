@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">バージョン %1$s</string>
     <string name="notflix_tv_whats_new_ack">了解</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>スマートダウンロード：ダウンロードしたエピソードを観ると、次のエピソードが自動でダウンロードされます（Wi-Fi接続時のみ）。</item>
-        <item>シーズン全体をまとめてダウンロードし、SDカードに保存できます。</item>
-        <item>検索がより賢く：誤字やアクセント・記号の抜けがあっても目的の作品を見つけます。</item>
-        <item>巻き戻し時の字幕（任意）に対応し、波かっこ内の翻訳者メモが表示されなくなりました。</item>
-        <item>任意のフローティング下部バーと、プレーヤーでの2本指ズーム。</item>
-        <item>Simklへのログインを修正し、NotflixがNuvioと共存できるようになりました。</item>
+        <item>起動時の新しいイントロ（サウンド付き、オフにできます）。</item>
+        <item>Notflix スタイルのサインイン画面と「誰が観る？」画面。</item>
+        <item>「興味なし」で「あなたへのおすすめ」がすぐ更新されます。</item>
+        <item>早送り・巻き戻し時のプレビュー：シーンが見えます。</item>
+        <item>音声言語に合うソースが先頭に表示され、「前回使用」ラベル付き。</item>
+        <item>各エピソードの IMDb 評価をシーズン選択の横に表示。</item>
+        <item>どの映画やシリーズの予告編も検索して全画面で観られます。</item>
+        <item>ホームのバナーに作品ロゴを表示し、ホームは前回の位置を覚えています。</item>
+        <item>字幕は斜体と太字を保ち、行ごとに背景が付きます。</item>
+        <item>新しい 14+ の年齢レベル。マイリストは観終わった作品を隠します。</item>
+        <item>より速く軽く：起動が速くなり、バックグラウンドの処理も減りました。</item>
     </string-array>
 </resources>

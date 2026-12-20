@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Verzia %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumiem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Inteligentné sťahovanie: keď pozeráte stiahnutú epizódu, ďalšia sa stiahne sama (len cez Wi-Fi).</item>
-        <item>Stiahnite celú sériu naraz a ukladajte stiahnuté súbory na SD kartu.</item>
-        <item>Múdrejšie vyhľadávanie: nájde, čo hľadáte, aj s preklepmi, bez diakritiky či interpunkcie.</item>
-        <item>Titulky pri pretáčaní späť (voliteľné) a poznámky prekladateľa v zložených zátvorkách sa už nezobrazujú.</item>
-        <item>Voliteľný plávajúci spodný panel a priblíženie dvoma prstami v prehrávači.</item>
-        <item>Opravené prihlásenie do Simkl a Notflix teraz funguje vedľa Nuvio.</item>
+        <item>Nové intro pri spustení, so zvukom (dá sa vypnúť).</item>
+        <item>Obrazovky prihlásenia a „Kto pozerá?“ v štýle Notflix.</item>
+        <item>„Nezaujíma ma“ okamžite obnoví Pre vás.</item>
+        <item>Náhľad pri pretáčaní: vidíte scénu.</item>
+        <item>Zdroje vo vašom jazyku zvuku sú prvé, so štítkom „Naposledy použité“.</item>
+        <item>Hodnotenia IMDb pre každú epizódu vedľa výberu série.</item>
+        <item>Hľadajte trailery k akémukoľvek filmu či seriálu a pozerajte ich na celú obrazovku.</item>
+        <item>Banner na Domove s logom titulu a Domov si pamätá, kde ste boli.</item>
+        <item>Titulky zachovávajú kurzívu a tučné písmo, s pozadím pri každom riadku.</item>
+        <item>Nová veková úroveň 14+ a Môj zoznam skrýva dopozerané.</item>
+        <item>Rýchlejšie a ľahšie: rýchlejší štart a menej práce na pozadí.</item>
     </string-array>
 </resources>

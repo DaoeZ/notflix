@@ -5,11 +5,16 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Verstanden</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Smarte Downloads: Schaust du eine heruntergeladene Folge, lädt die nächste von selbst herunter (nur im WLAN).</item>
-        <item>Lade eine ganze Staffel auf einmal herunter und speichere Downloads auf der SD-Karte.</item>
-        <item>Schlauere Suche: findet, was du meinst, auch mit Tippfehlern, ohne Akzente oder Satzzeichen.</item>
-        <item>Untertitel beim Zurückspulen (optional), und Übersetzernotizen in geschweiften Klammern werden nicht mehr angezeigt.</item>
-        <item>Optionale schwebende untere Leiste und Zoomen mit zwei Fingern im Player.</item>
-        <item>Simkl-Anmeldung behoben, und Notflix funktioniert jetzt neben Nuvio.</item>
+        <item>Neues Start-Intro mit Ton (abschaltbar).</item>
+        <item>Anmelde- und „Wer schaut?“-Bildschirme im Notflix-Stil.</item>
+        <item>„Kein Interesse“ aktualisiert Für dich sofort.</item>
+        <item>Vorschau beim Vor- und Zurückspulen: Sie sehen die Szene.</item>
+        <item>Quellen in Ihrer Audiosprache stehen oben, mit der Markierung „Zuletzt verwendet“.</item>
+        <item>IMDb-Bewertungen für jede Episode, neben der Staffelauswahl.</item>
+        <item>Trailer zu jedem Film und jeder Serie suchen und im Vollbild ansehen.</item>
+        <item>Startseiten-Banner mit dem Logo des Titels, und die Startseite merkt sich Ihre Position.</item>
+        <item>Untertitel behalten Kursiv und Fett, mit Hintergrund pro Zeile.</item>
+        <item>Neue Altersstufe 14+, und Meine Liste blendet Fertiges aus.</item>
+        <item>Schneller und leichter: kürzerer Start und weniger Arbeit im Hintergrund.</item>
     </string-array>
 </resources>
