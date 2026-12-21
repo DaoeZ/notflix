@@ -2796,4 +2796,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Afspil traileren i den udvidede baggrund, når den findes. Kræver et meta-tilføjelsesprogram med direkte trailerlinks; YouTube-trailere understøttes ikke i denne version.</string>
     <string name="sub_on_rewind">Undertekster ved tilbagespoling</string>
     <string name="sub_on_rewind_desc">Når undertekster er slået fra, vises de ved et spring tilbage på op til et minut, indtil du er tilbage, hvor du var</string>
+    <string name="notflix_hold_speed">Hastighed ved hold</string>
+    <string name="notflix_hold_speed_sub">Hastighed mens du holder OK nede</string>
 </resources>

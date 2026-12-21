@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Chave API do Seekr</string>
+    <string name="notflix_seekr_key_desc">Pré-visualizações ao avançar já prontas para filmes e séries, do seekr.tv. Obtém uma chave gratuita em seekr.tv/join. Deixa vazio para desativar.</string>
+</resources>

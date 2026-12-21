@@ -1,6 +1,8 @@
 package com.notflix.mobile.age
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,13 +54,27 @@ internal fun rememberProfileAgeBadgeLevel(profileId: Int): AgeLevel? {
     }
 }
 
-/** "+12", "+14"… in the Kids badge's style (promoter 20-12: limited profiles show their limit like Kids). */
+/**
+ * "+12", "+14"… on the profile's avatar. Promoter 20-12: one colour per age, like the rating labels of
+ * Brazil and Spain (green, yellow, orange, red, black), so the limit reads at a glance.
+ */
 @Composable
 internal fun NotflixAgeBadge(level: AgeLevel, modifier: Modifier = Modifier, size: Int = 15) {
+    val (fill, ink) = when (level) {
+        AgeLevel.A7 -> Color(0xFF1E9E48) to Color.White
+        AgeLevel.A12 -> Color(0xFFF2C200) to Color.Black
+        AgeLevel.A14 -> Color(0xFFF07800) to Color.White
+        AgeLevel.A16 -> Color(0xFFD7262E) to Color.White
+        else -> Color.Black to Color.White
+    }
+    val shape = RoundedCornerShape(4.dp)
     Text(
         stringResource(level.labelRes),
-        modifier.background(NotflixColors.Background, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 2.dp),
-        color = NotflixColors.Text,
+        modifier
+            .background(fill, shape)
+            .then(if (fill == Color.Black) Modifier.border(1.dp, Color.White.copy(alpha = 0.7f), shape) else Modifier)
+            .padding(horizontal = 5.dp, vertical = 2.dp),
+        color = ink,
         fontFamily = NotflixBrandFont,
         fontSize = size.sp,
     )

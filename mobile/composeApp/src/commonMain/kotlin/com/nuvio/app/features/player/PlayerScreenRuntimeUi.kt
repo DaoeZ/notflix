@@ -574,6 +574,7 @@ private fun BoxScope.RenderPlaybackOverlays(
                 positionMs = previewMs,
                 durationMs = durationMs,
                 playheadMs = displayedPositionMs,
+                title = SeekPreviewTitle(parentMetaId, seasonNumber, episodeNumber),
                 // Above the dragged point of the timeline, as on YouTube (promoter 20-12), not mid-screen.
                 modifier = Modifier.seekPreviewPlacement(
                     fraction = if (previewMs != null && durationMs > 0L) previewMs.toFloat() / durationMs else 0f,

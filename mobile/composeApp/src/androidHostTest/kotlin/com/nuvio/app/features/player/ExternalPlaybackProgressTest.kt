@@ -40,9 +40,11 @@ class ExternalPlaybackProgressTest {
         val context = RuntimeEnvironment.getApplication()
         clearPreferences()
         WatchProgressStorage.initialize(context)
+        com.nuvio.app.features.watched.WatchedStorage.initialize(context)
         PlayerSettingsStorage.initialize(context)
         ExternalPlayerPlatform.initialize(context)
         WatchProgressRepository.clearLocalState()
+        com.nuvio.app.features.watched.WatchedRepository.clearLocalState()
     }
 
     @After
@@ -114,8 +116,9 @@ class ExternalPlaybackProgressTest {
             ExternalPlaybackResult(result.positionMs, result.durationMs, result.endedByUser),
             fallbackSession = session(),
         )
-        val entry = assertNotNull(WatchProgressRepository.progressForVideo("tt123"))
-        assertTrue(entry.isCompleted)
+        // With no duration to keep, a completion is recorded like "Mark as watched" and leaves Continue Watching.
+        assertNull(WatchProgressRepository.progressForVideo("tt123"))
+        assertTrue(com.nuvio.app.features.watched.WatchedRepository.isWatched(id = "tt123", type = "movie"))
     }
 
     @Test

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Kunci API Seekr</string>
+    <string name="notflix_seekr_key_desc">Pratinjau geser siap pakai untuk film dan serial dari seekr.tv. Dapatkan kunci gratis di seekr.tv/join. Kosongkan untuk mematikan.</string>
+</resources>

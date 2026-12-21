@@ -2931,4 +2931,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Přehraje trailer v rozbaleném pozadí, pokud je k dispozici. Vyžaduje meta doplněk s přímými odkazy na trailery; tato verze nepodporuje trailery z YouTube.</string>
     <string name="sub_on_rewind">Titulky při přetočení zpět</string>
     <string name="sub_on_rewind_desc">Když jsou titulky vypnuté, přetočení zpět až o minutu je zobrazí, dokud se nevrátíte tam, kde jste byli</string>
+    <string name="notflix_hold_speed">Rychlost při podržení</string>
+    <string name="notflix_hold_speed_sub">Rychlost při podržení tlačítka OK</string>
 </resources>

@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -118,10 +119,11 @@ fun ModernHomeContent(
     uiState: HomeUiState,
     modernPresentation: ModernHomePresentationState = ModernHomePresentationState(),
     focusState: HomeScreenFocusState,
-    enrichingItemId: String? = null,
-    lastEnrichedPreview: MetaPreview? = null,
-    enrichedPreviews: Map<String, MetaPreview> = emptyMap(),
-    failedEnrichmentIds: Set<String> = emptySet(),
+    // Taken as State: enrichment changes on most focus moves, and taking the values as
+    // parameters recomposed all of the home content each time instead of only the hero state.
+    enrichingItemId: State<String?>,
+    enrichedPreviews: State<Map<String, MetaPreview>>,
+    failedEnrichmentIds: State<Set<String>>,
     trailerPreviewUrls: Map<String, String> = emptyMap(),
     trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
     onNavigateToDetail: (String, String, String) -> Unit,
@@ -166,7 +168,7 @@ fun ModernHomeContent(
     val shouldActivateFocusedPosterFlow =
         effectiveExpandEnabled ||
             (effectiveAutoplayEnabled &&
-                trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.HERO_MEDIA)
+                trailerPlaybackTarget != FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD)
     val presentation = modernPresentation
     val carouselRows = presentation.rows
 
@@ -187,6 +189,7 @@ fun ModernHomeContent(
                 com.nuvio.tv.ui.components.HeroCarousel(
                     items = uiState.heroItems.asStable(),
                     showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
+                    descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                     onItemClick = { item ->
                         onNavigateToDetail(item.id, item.apiType, "")
                     },
@@ -262,6 +265,7 @@ fun ModernHomeContent(
     val expandedCatalogFocusKey = remember { mutableStateOf<String?>(null) }
     val focusedHeroMediaNonce = remember { mutableIntStateOf(0) }
     var endedCollectionHeroVideoPlaybackKey by remember { mutableStateOf<String?>(null) }
+    var endedHeroTrailerFocusKey by remember { mutableStateOf<String?>(null) }
     val expansionInteractionNonce = remember { mutableIntStateOf(0) }
 
     // Improved Back navigation: when focused item is not the first in a row,
@@ -312,8 +316,12 @@ fun ModernHomeContent(
                 metricsHolder.state?.putState("HomeScrolling", scrolling.toString())
             }
     }
-    LaunchedEffect(enrichingItemId) {
-        metricsHolder.state?.putState("HeroEnriching", (enrichingItemId != null).toString())
+    val currentEnrichingItemId by rememberUpdatedState(enrichingItemId)
+    LaunchedEffect(Unit) {
+        snapshotFlow { currentEnrichingItemId.value != null }
+            .collect { enriching ->
+                metricsHolder.state?.putState("HeroEnriching", enriching.toString())
+            }
     }
 
     // Both effects restart when the settled selection or scroll state changes. Hosting them in their
@@ -332,6 +340,7 @@ fun ModernHomeContent(
         ) {
             // Always clear first so sidebar open / selection change collapses immediately.
             expandedCatalogFocusKey.value = null
+            endedHeroTrailerFocusKey = null
             if (!shouldActivateFocusedPosterFlow) return@LaunchedEffect
             if (isSidebarExpanded.value) return@LaunchedEffect
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
@@ -399,6 +408,12 @@ fun ModernHomeContent(
                     if (rowKey == activeRowKey.value) {
                         focusHolder.activeItemIndex = relocatedIndex
                         activeItemIndex.intValue = relocatedIndex
+                    }
+                    // Focus restored on return can still be waiting for its card, as when playback
+                    // returns to Home before Continue Watching moves the watched card to the front.
+                    if (pendingRowFocusKey.value == rowKey && pendingRowFocusIndex.value == storedIndex) {
+                        pendingRowFocusIndex.value = relocatedIndex
+                        pendingRowFocusNonce.intValue++
                     }
                 }
             }
@@ -719,9 +734,10 @@ fun ModernHomeContent(
                 derivedStateOf {
                     val activeCarouselItem = activeCarouselItemState.value
                     val activeItemId = activeCarouselItem?.metaPreview?.id
-                    val enrichmentActive = enrichingItemId != null && enrichingItemId == activeItemId
-                    
-                    val enrichedItem = activeItemId?.let { enrichedPreviews[it] }
+                    val enrichingId = enrichingItemId.value
+                    val enrichmentActive = enrichingId != null && enrichingId == activeItemId
+
+                    val enrichedItem = activeItemId?.let { enrichedPreviews.value[it] }
                     val enrichedHero = if (enrichedItem != null) {
                         HeroPreview(
                             title = enrichedItem.name,
@@ -763,7 +779,7 @@ fun ModernHomeContent(
                     // Exception: if enrichment already failed for this item, show addon data.
                     // Also treat as pending when activeCarouselItem is null (row not yet resolved).
                     val heroEnrichmentEnabled = uiState.heroEnrichmentEnabled
-                    val enrichmentFailed = activeItemId != null && activeItemId in failedEnrichmentIds
+                    val enrichmentFailed = activeItemId != null && activeItemId in failedEnrichmentIds.value
                     val effectiveEnrichmentActive = activeCarouselItem == null || enrichmentActive ||
                         (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed)
                     
@@ -795,6 +811,7 @@ fun ModernHomeContent(
             val heroTrailerUrlsState = remember(trailerPreviewUrls, trailerPreviewAudioUrls) {
                 derivedStateOf {
                     val expandedFocusedSelection = expandedFocusedSelectionState.value
+                        ?.takeIf { it.focusKey != endedHeroTrailerFocusKey }
                     val itemId = (expandedFocusedSelection?.payload as? ModernPayload.Catalog)?.itemId
                     val url = itemId?.let { trailerPreviewUrls[it] }
                     val audioUrl = itemId?.let { trailerPreviewAudioUrls[it] }
@@ -834,7 +851,7 @@ fun ModernHomeContent(
                         effectiveAutoplayEnabled &&
                         !isSidebarExpanded.value &&
                         !isRapidHorizontalNav.value &&
-                        trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.HERO_MEDIA &&
+                        trailerPlaybackTarget != FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD &&
                         !heroTrailerUrlsState.value.first.isNullOrBlank()
                 }
             }
@@ -1087,7 +1104,7 @@ fun ModernHomeContent(
                     if (shouldPlayCollectionHeroVideoState.value && collectionHeroVideoPlaybackKey != null) {
                         endedCollectionHeroVideoPlaybackKey = collectionHeroVideoPlaybackKey
                     } else {
-                        expandedCatalogFocusKey.value = null
+                        endedHeroTrailerFocusKey = expandedCatalogFocusKey.value
                     }
                 }
             }
@@ -1111,9 +1128,6 @@ fun ModernHomeContent(
                 label = "trailerContentFade"
             )
 
-            val shouldPlayTrailerLambda = remember { { shouldPlayCatalogHeroTrailerUpdated || shouldPlayCollectionHeroVideoUpdated } }
-            val heroTrailerRenderedLambda = remember { { heroTrailerFirstFrameRenderedUpdated } }
-
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight) {
                 Modifier
                     .align(Alignment.BottomStart)
@@ -1136,12 +1150,9 @@ fun ModernHomeContent(
                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                 trailerPlaying = {
-                    if (isRapidHorizontalNav.value) false
-                    else {
-                        val state = heroSceneStateLambda()
-                        state.fullScreenBackdrop && shouldPlayTrailerLambda() && heroTrailerRenderedLambda()
-                    }
+                    !isRapidHorizontalNav.value && isTrailerPlayingFullscreenState.value
                 },
+                descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                 modifier = heroMetadataModifier
             )
 
@@ -1180,8 +1191,7 @@ fun ModernHomeContent(
             val stableTrailerContentAlphaLambda = remember { { trailerContentAlphaState.value } }
             val stableExpandedTrailerPreviewUrl = remember(heroTrailerUrlsState) { { heroTrailerUrlsState.value.first } }
             val stableExpandedTrailerPreviewAudioUrl = remember(heroTrailerUrlsState) { { heroTrailerUrlsState.value.second } }
-            val stableEnrichedPreviews = remember { androidx.compose.runtime.mutableStateOf(enrichedPreviews.asStable()) }
-                .apply { value = enrichedPreviews.asStable() }
+            val stableEnrichedPreviews = remember(enrichedPreviews) { derivedStateOf { enrichedPreviews.value.asStable() } }
             val stableTrailerPreviewUrls = remember(trailerPreviewUrls) { trailerPreviewUrls.asStable() }
             val stableTrailerPreviewAudioUrls = remember(trailerPreviewAudioUrls) { trailerPreviewAudioUrls.asStable() }
 

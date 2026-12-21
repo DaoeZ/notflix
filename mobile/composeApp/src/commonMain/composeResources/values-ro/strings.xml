@@ -2002,4 +2002,11 @@
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Redă previzualizarea trailerului pentru conținutul selectat, când există. Necesită un supliment de metadate cu linkuri directe la trailere; această versiune nu acceptă trailere YouTube.</string>
     <string name="settings_playback_subtitles_on_rewind">Subtitrări la derulare înapoi</string>
     <string name="settings_playback_subtitles_on_rewind_description">Cu subtitrările oprite, o derulare înapoi de până la un minut le afișează până ajungi din nou unde erai</string>
+    <string name="library_status_watching">Se uită</string>
+    <string name="library_status_plan_to_watch">De vizionat</string>
+    <string name="library_status_on_hold">În așteptare</string>
+    <string name="library_status_completed">Finalizat</string>
+    <string name="library_status_dropped">Abandonat</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Renderer libmpv modern cu procesare de calitate superioară.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Renderer de compatibilitate pentru dispozitivele cu probleme la GPU next.</string>
 </resources>

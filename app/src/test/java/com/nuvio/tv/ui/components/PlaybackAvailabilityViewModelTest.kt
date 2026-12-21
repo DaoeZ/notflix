@@ -45,6 +45,9 @@ class PlaybackAvailabilityViewModelTest {
             every { addonRepository.getInstalledAddons() } returns addons
             every { pluginDataStore.scrapers } returns scrapers
             every { pluginDataStore.pluginsEnabled } returns pluginsEnabled
+            every { pluginDataStore.repositories } returns MutableStateFlow(
+                listOf(com.nuvio.tv.domain.model.PluginRepository(id = "repo", name = "Repo", url = "https://example.com"))
+            )
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val serverRepository = mockk<ServerRepository> {
                 every { uiState } returns MutableStateFlow(ServersUiState())

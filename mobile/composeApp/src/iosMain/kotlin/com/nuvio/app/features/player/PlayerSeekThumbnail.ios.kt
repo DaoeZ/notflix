@@ -39,6 +39,7 @@ internal actual fun PlayerSeekThumbnail(
     durationMs: Long,
     playheadMs: Long,
     modifier: Modifier,
+    title: SeekPreviewTitle?,
 ) {
     val loader = remember(url, headers) { url.takeIf { it.isNotBlank() }?.let { IosSeekThumbnailLoader(it, headers.toMap()) } }
     DisposableEffect(loader) { onDispose { loader?.release() } }

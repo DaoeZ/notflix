@@ -4,8 +4,8 @@ import com.nuvio.app.features.settings.SettingsPage
 import kotlin.test.*
 
 class NotflixSettingsCatalogTest {
-    @Test fun seven_sections_keep_the_approved_order() {
-        assertEquals(listOf("PROFILE", "PLAYBACK", "SUBTITLES", "HOME", "ACCOUNTS", "ADDONS", "SYSTEM"), NotflixSettingsSection.entries.map { it.name })
+    @Test fun eight_sections_keep_the_approved_order() {
+        assertEquals(listOf("PROFILE", "PLAYBACK", "SUBTITLES", "HOME", "DOWNLOADS", "ACCOUNTS", "ADDONS", "SYSTEM"), NotflixSettingsSection.entries.map { it.name })
     }
     @Test fun every_existing_page_has_a_reachable_destination() {
         assertEquals(NotflixSettingsCatalog.nodes.size, NotflixSettingsCatalog.byId.size)

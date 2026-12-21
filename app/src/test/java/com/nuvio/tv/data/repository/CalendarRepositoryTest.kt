@@ -34,7 +34,11 @@ class CalendarRepositoryTest {
     private fun repository() = CalendarRepository(
         traktApi = traktApi,
         traktAuthService = authService,
-        tmdbService = tmdbService
+        tmdbService = tmdbService,
+        libraryRepository = mockk<com.nuvio.tv.domain.repository.LibraryRepository> {
+            every { libraryItems } returns kotlinx.coroutines.flow.flowOf(emptyList())
+        },
+        metaRepository = mockk(relaxed = true)
     )
 
     @Test

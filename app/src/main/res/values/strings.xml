@@ -3556,4 +3556,17 @@
     <string name="autosync_status_failed">Failed</string>
     <string name="notflix_direct_play_title">Direct play (Play only)</string>
     <string name="notflix_direct_play_sub">Start playback right away when selecting a title. Long-press to open details.</string>
+    <string name="layout_hero_description_auto_scroll">Auto-scroll Descriptions</string>
+    <string name="layout_hero_description_auto_scroll_sub">Slowly scroll long descriptions on the Home screen instead of cutting them off.</string>
+    <string name="library_empty_title">No items to display</string>
+    <string name="library_empty_local_hint">Change your filters or start saving your favorites to see them here</string>
+    <string name="library_empty_trakt_hint">Change your filters or use + in details to add items to watchlist or lists</string>
+    <string name="library_empty_simkl_hint">Change your filters or use + in details to add items to a Simkl status</string>
+    <string name="layout_trailer_hero_media_no_expand">Hero Media (No Expand)</string>
+    <string name="advanced_hardware_bitmaps">Hardware image decoding</string>
+    <string name="advanced_hardware_bitmaps_subtitle">Keep decoded images only in graphics memory. Uses less RAM, but loading new images can stutter on weaker GPUs.</string>
+    <string name="cast_detail_filter_all">All</string>
+    <string name="layout_modern_poster_labels_sub">Show the title and year under posters in Home rows.</string>
+    <string name="notflix_hold_speed">Hold speed</string>
+    <string name="notflix_hold_speed_sub">Speed while you hold the OK button</string>
 </resources>

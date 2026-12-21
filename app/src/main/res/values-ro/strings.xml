@@ -929,4 +929,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Redă trailerul în fundalul extins, când există. Necesită un supliment de metadate cu linkuri directe la trailere; această versiune nu acceptă trailere YouTube.</string>
     <string name="sub_on_rewind">Subtitrări la derulare înapoi</string>
     <string name="sub_on_rewind_desc">Cu subtitrările oprite, o derulare înapoi de până la un minut le afișează până ajungi din nou unde erai</string>
+    <string name="notflix_hold_speed">Viteză la apăsare lungă</string>
+    <string name="notflix_hold_speed_sub">Viteza cât timp ții apăsat butonul OK</string>
 </resources>

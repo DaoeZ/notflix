@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
 
 /**
  * Seek thumbnails (W1): one frame per 10-second bucket, read from the stream itself with the platform
@@ -21,7 +22,10 @@ import kotlinx.coroutines.withContext
 class SeekThumbnailLoader(private val url: String, private val headers: Map<String, String>) {
     @OptIn(ExperimentalCoroutinesApi::class)
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)
-    private val cache = LruCache<Long, Bitmap>(CACHE_SIZE)
+    // Sized in KB: about 120 frames of 320x180, enough for the read-ahead grid of a long film plus scrubs.
+    private val cache = object : LruCache<Long, Bitmap>(CACHE_KB) {
+        override fun sizeOf(key: Long, value: Bitmap): Int = (value.byteCount / 1024).coerceAtLeast(1)
+    }
     private val reader = PreviewResource(
         create = { MediaMetadataRetriever() },
         configure = { source ->
@@ -31,14 +35,28 @@ class SeekThumbnailLoader(private val url: String, private val headers: Map<Stri
         dispose = { it.release() },
     )
     @Volatile private var released = false
+    @Volatile private var failed = false
+
+    /** False once released or once the source could not be opened. */
+    val usable: Boolean get() = !released && !failed
 
     fun cached(positionMs: Long): Bitmap? = cache.get(bucketOf(positionMs))
+
+    /** The closest frame already read, within [NEAREST_WINDOW_MS], to show while the exact one loads. */
+    fun nearest(positionMs: Long): Bitmap? {
+        val key = cache.snapshot().keys.minByOrNull { abs(it - positionMs) } ?: return null
+        return if (abs(key - positionMs) <= NEAREST_WINDOW_MS) cache.get(key) else null
+    }
 
     suspend fun frameAt(positionMs: Long): Bitmap? = withContext(dispatcher) {
         val bucket = bucketOf(positionMs)
         cache.get(bucket)?.let { return@withContext it }
-        if (released) return@withContext null
-        val source = reader.get() ?: return@withContext null
+        if (!usable) return@withContext null
+        val source = reader.get()
+        if (source == null) {
+            failed = true
+            return@withContext null
+        }
         if (released) return@withContext null
         val frame = runCatching { source.frame(bucket * 1_000L) }.getOrNull() ?: return@withContext null
         if (released) return@withContext null
@@ -66,7 +84,8 @@ class SeekThumbnailLoader(private val url: String, private val headers: Map<Stri
 
     companion object {
         private const val BUCKET_MS = 10_000L
-        private const val CACHE_SIZE = 40
+        private const val CACHE_KB = 28 * 1024
+        private const val NEAREST_WINDOW_MS = 90_000L
         private const val WIDTH = 320
         private const val HEIGHT = 180
 

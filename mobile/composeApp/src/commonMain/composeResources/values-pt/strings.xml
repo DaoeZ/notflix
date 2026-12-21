@@ -2555,4 +2555,6 @@
     <string name="addons_tracking_consent_body">%1$s é uma extensão de rastreio. O Notflix enviar-lhe-á a tua atividade: o que reproduzes, pausas e paraste com a respetiva posição de reprodução, o que adicionas ou removes da tua biblioteca e o que marcas como visto ou por ver. Estes dados saem do Notflix e são geridos pelo programador da extensão e pelo serviço a que se liga.</string>
     <string name="addons_tracking_consent_checkbox">Concordo em partilhar a minha atividade de visualização e biblioteca com esta extensão</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproduz uma antevisão do título selecionado quando existir. Requer um extra de metadados com trailers de ligação direta; esta versão não suporta trailers do YouTube.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Renderer libmpv moderno com processamento de maior qualidade.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Renderer de compatibilidade para dispositivos com problemas com GPU next.</string>
 </resources>

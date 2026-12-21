@@ -1331,9 +1331,11 @@ private fun PlaybackNavHost(
             val homeViewModel: com.nuvio.tv.ui.screens.home.HomeViewModel? = homeEntry?.let {
                 androidx.hilt.navigation.compose.hiltViewModel(it)
             }
+            // xpoiled7 21-12: start from Home's current lists, not an empty state; the empty first value
+            // reloaded the calendar with no Nuvio shows when the menu restored this screen.
             val homeState by (homeViewModel?.uiState ?: kotlinx.coroutines.flow.flowOf(
                 com.nuvio.tv.ui.screens.home.HomeUiState()
-            )).collectAsStateWithLifecycle(com.nuvio.tv.ui.screens.home.HomeUiState())
+            )).collectAsStateWithLifecycle(homeViewModel?.uiState?.value ?: com.nuvio.tv.ui.screens.home.HomeUiState())
             NotflixCalendarScreen(
                 nuvioUpcoming = androidx.compose.runtime.remember(
                     homeState.continueWatchingItems,

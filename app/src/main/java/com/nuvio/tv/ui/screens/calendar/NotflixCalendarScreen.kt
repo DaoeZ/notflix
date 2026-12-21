@@ -80,7 +80,8 @@ fun NotflixCalendarScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // Al entrar de nuevo en la pantalla se refresca; dentro de la misma visita solo se recarga
     // cuando cambia la fuente de Nuvio (evita repetir la petición a Trakt).
-    var firstLoad by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
+    // Not saveable: the menu restores this screen's saved state, and a saved false skipped the refresh.
+    var firstLoad by remember { mutableStateOf(true) }
     LaunchedEffect(nuvioUpcoming) {
         viewModel.load(nuvioUpcoming, force = firstLoad)
         firstLoad = false

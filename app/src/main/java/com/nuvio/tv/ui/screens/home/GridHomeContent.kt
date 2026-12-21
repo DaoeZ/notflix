@@ -421,6 +421,8 @@ fun GridHomeContent(
                         }
                         result.addAll(trimmed)
                         result.add(seeAllItem)
+                    } else if (item is GridItem.CollectionHeader) {
+                        result.addAll(sectionContent)
                     } else {
                         result.addAll(sectionContent.take(maxItems))
                     }
@@ -496,6 +498,7 @@ fun GridHomeContent(
                                 showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
+                                descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"
@@ -696,6 +699,7 @@ fun GridHomeContent(
                                 showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
+                                descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"

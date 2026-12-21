@@ -2592,4 +2592,6 @@
     <string name="addons_tracking_consent_body">%1$s is een tracking-add-on. Notflix stuurt je activiteit naar deze add-on: wat je afspeelt, pauzeert en stopt, inclusief de afspeelpositie, wat je aan je bibliotheek toevoegt of eruit verwijdert, en wat je als bekeken of onbekeken markeert. Deze gegevens verlaten Notflix en worden verwerkt door de ontwikkelaar van de add-on en de dienst waarmee die verbinding maakt.</string>
     <string name="addons_tracking_consent_checkbox">Ik ga akkoord met het delen van mijn kijkactiviteit en bibliotheek met deze add-on</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Trailervoorbeeld afspelen voor de geselecteerde titel, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Moderne libmpv-renderer met verwerking van hogere kwaliteit.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Compatibiliteitsrenderer voor apparaten met problemen met GPU next.</string>
 </resources>

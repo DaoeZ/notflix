@@ -669,6 +669,13 @@ fun PlayerScreen(
     }
     DisposableEffect(seekThumbnailLoader) { onDispose { seekThumbnailLoader?.release() } }
     val seekThumbnailSource = SeekThumbnailSource(seekThumbnailLoader, uiState.pendingPreviewSeekPosition != null)
+    val seekPrefetchTimeline by viewModel.playbackTimeline.collectAsState()
+    SeekThumbnailPrefetch(
+        loader = seekThumbnailLoader,
+        durationMs = seekPrefetchTimeline.duration,
+        playheadMs = seekPrefetchTimeline.currentPosition,
+        scrubbing = uiState.pendingPreviewSeekPosition != null
+    )
 
     CompositionLocalProvider(LocalSeekThumbnailSource provides seekThumbnailSource) {
     NotflixPlayerTypography {
@@ -1731,7 +1738,7 @@ fun PlayerScreen(
                 .align(Alignment.TopEnd)
                 .padding(top = 48.dp, end = 56.dp)
         ) {
-            StreamSourceIndicator(text = "2×")
+            StreamSourceIndicator(text = com.nuvio.tv.ui.screens.settings.formatHoldSpeed(uiState.holdPlaybackSpeed))
         }
 
         partyState.party?.let { party ->

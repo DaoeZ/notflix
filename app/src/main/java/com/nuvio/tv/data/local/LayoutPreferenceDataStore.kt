@@ -82,6 +82,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val modernLandscapePostersEnabledKey = booleanPreferencesKey("modern_landscape_posters_enabled")
     private val heroSectionEnabledKey = booleanPreferencesKey("hero_section_enabled")
     private val posterLabelsEnabledKey = booleanPreferencesKey("poster_labels_enabled")
+    private val modernPosterLabelsEnabledKey = booleanPreferencesKey("modern_poster_labels_enabled")
     private val catalogAddonNameEnabledKey = booleanPreferencesKey("catalog_addon_name_enabled")
     private val catalogTypeSuffixEnabledKey = booleanPreferencesKey("catalog_type_suffix_enabled")
     private val classicFocusGradientEnabledKey = booleanPreferencesKey("classic_focus_gradient_enabled")
@@ -107,6 +108,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val randomEpisodeEnabledKey = booleanPreferencesKey("random_episode_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
+    private val heroDescriptionAutoScrollEnabledKey = booleanPreferencesKey("hero_description_auto_scroll_enabled")
     private val episodeOptionsOverlayStyleKey = stringPreferencesKey("episode_options_overlay_style")
     private val homeImdbRatingsVisibilityKey = stringPreferencesKey("home_imdb_ratings_visibility")
     private val detailImdbRatingsVisibilityKey = stringPreferencesKey("detail_imdb_ratings_visibility")
@@ -269,6 +271,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[posterLabelsEnabledKey] ?: true
     }
 
+    val modernPosterLabelsEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[modernPosterLabelsEnabledKey] ?: false
+    }
+
     val catalogAddonNameEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[catalogAddonNameEnabledKey] ?: true
     }
@@ -353,6 +359,10 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val alwaysShowLandscapeClearlogo: Flow<Boolean> = profileFlow { prefs ->
         prefs[alwaysShowLandscapeClearlogoKey] ?: false
+    }
+
+    val heroDescriptionAutoScrollEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[heroDescriptionAutoScrollEnabledKey] ?: false
     }
 
     val episodeOptionsOverlayStyle: Flow<EpisodeOptionsOverlayStyle> = profileFlow { prefs ->
@@ -605,6 +615,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setModernPosterLabelsEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[modernPosterLabelsEnabledKey] = enabled
+        }
+    }
+
     suspend fun setCatalogAddonNameEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[catalogAddonNameEnabledKey] = enabled
@@ -769,6 +785,12 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setAlwaysShowLandscapeClearlogo(enabled: Boolean) {
         store().edit { prefs ->
             prefs[alwaysShowLandscapeClearlogoKey] = enabled
+        }
+    }
+
+    suspend fun setHeroDescriptionAutoScrollEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[heroDescriptionAutoScrollEnabledKey] = enabled
         }
     }
 

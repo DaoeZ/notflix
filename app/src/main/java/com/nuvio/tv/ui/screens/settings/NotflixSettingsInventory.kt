@@ -12,6 +12,7 @@ internal fun notflixSettingsInventory(): List<NotflixSettingLocation> = listOf(
     NotflixSettingLocation("PlaybackPlayerSettings.playback_show_loading_status", NotflixSettingsPage.INTERFACE),
     NotflixSettingLocation("PlaybackPlayerSettings.playback_pause_overlay", NotflixSettingsPage.INTERFACE),
     NotflixSettingLocation("PlaybackPlayerSettings.playback_osd_clock", NotflixSettingsPage.INTERFACE),
+    NotflixSettingLocation("PlaybackPlayerSettings.notflix_hold_speed", NotflixSettingsPage.INTERFACE),
     NotflixSettingLocation("PlaybackPlayerSettings.playback_parental_guide", NotflixSettingsPage.INTERFACE),
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_stream_selection", NotflixSettingsPage.PLAYBACK),
     NotflixSettingLocation("PlaybackAutoPlaySettings.notflix_direct_play_title", NotflixSettingsPage.PLAYBACK),

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API key</string>
+    <string name="notflix_seekr_key_desc">Ready-made seek previews for films and series from seekr.tv. Get a free key at seekr.tv/join. Leave it empty to turn it off.</string>
+</resources>

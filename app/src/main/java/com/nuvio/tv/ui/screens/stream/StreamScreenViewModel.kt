@@ -250,6 +250,12 @@ class StreamScreenViewModel @Inject constructor(
         if (streamBadgePresentationJob?.isActive == true) return
 
         streamBadgePresentationJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+            // Nothing can match without active filters, so skip rebuilding the
+            // stream lists for every chunk.
+            if (!streamBadgePresentation.hasActiveFilters()) {
+                badgedAddonNames = badgedAddonNames + newGroups.map { it.addonName }.toSet()
+                return@launch
+            }
             var pending = newGroups
             while (pending.isNotEmpty()) {
                 val allNewStreams = pending.flatMap { it.streams }
@@ -820,7 +826,9 @@ class StreamScreenViewModel @Inject constructor(
                     return
                 }
                 debridPreparationLaunched = true
-                viewModelScope.launch {
+                // Off the main thread: each prepared link rewrites the whole stream list,
+                // and the badge job can make that update retry many times.
+                viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
                     directDebridStreamPreparer.prepare(
                         streams = _uiState.value.allStreams,
                         season = season,
@@ -1484,12 +1492,15 @@ class StreamScreenViewModel @Inject constructor(
             }
             return null
         }
-        StreamSidecarSubtitles.set(session.url, session.subtitles + stream.subtitles)
-        return getStreamForPlayback(stream).copy(
+        // Reddit 20-12 (Jellyfin .srt missing): getStreamForPlayback() stores the stream's own sidecar list
+        // under the add-on URL, so the server's external subtitles must be stored after it, not before.
+        val playbackInfo = getStreamForPlayback(stream).copy(
             url = session.url,
             headers = session.headers.takeIf { it.isNotEmpty() },
             isServerStream = true
         )
+        StreamSidecarSubtitles.set(session.url, session.subtitles + stream.subtitles)
+        return playbackInfo
     }
 
     private suspend fun resolveYouTubeStreamForPlayback(stream: Stream): StreamPlaybackInfo? {
@@ -1710,7 +1721,7 @@ class StreamScreenViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
-        if (isTorrentStreamStarted) {
+        if (isTorrentStreamStarted && !externalPlaybackTracker.isOwningTorrentStream) {
             torrentService.stopStream()
             isTorrentStreamStarted = false
         }
@@ -1833,6 +1844,7 @@ class StreamScreenViewModel @Inject constructor(
 
             var call: okhttp3.Call? = null
             var fetchJob: kotlinx.coroutines.Job? = null
+            var keepStreamForPlayer = false
             try {
                 val trackers = playbackInfo.sources
                     ?.filter { it.startsWith("tracker:") }
@@ -1884,6 +1896,7 @@ class StreamScreenViewModel @Inject constructor(
                 if (!preloaded) {
                     throw Exception(context.getString(R.string.torrent_error_start_timeout, 60))
                 }
+                keepStreamForPlayer = true
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start torrent stream for external player", e)
                 updateUiStateIfChanged {
@@ -1905,7 +1918,7 @@ class StreamScreenViewModel @Inject constructor(
                 call?.cancel()
                 fetchJob?.cancel()
                 statsJob.cancel()
-                if (!externalPlayerLaunched && isTorrentStreamStarted) {
+                if (!keepStreamForPlayer && isTorrentStreamStarted) {
                     torrentService.stopStream()
                     isTorrentStreamStarted = false
                 }
@@ -1933,55 +1946,67 @@ class StreamScreenViewModel @Inject constructor(
             profileId = playbackInfo.profileId
         )
 
-        val settings = playerSettingsDataStore.playerSettings.first()
-        val subtitleInputs = if (settings.externalPlayerForwardSubtitles) {
-            fetchSubtitlesForExternalPlayer(metadata, playbackInfo, settings)
-        } else {
-            null
-        }
-        if (settings.externalPlayerSendSkipSegments) {
-            updateUiStateIfChanged {
-                it.copy(
-                    directAutoPlayMessage = if (settings.showPlayerLoadingStatus) {
-                        context.getString(R.string.external_player_loading_skip_segments)
-                    } else {
-                        null
-                    },
-                    directAutoPlayProgress = null
-                )
+        var launched = false
+        try {
+            val settings = playerSettingsDataStore.playerSettings.first()
+            val subtitleInputs = if (settings.externalPlayerForwardSubtitles) {
+                fetchSubtitlesForExternalPlayer(metadata, playbackInfo, settings)
+            } else {
+                null
             }
-        }
-
-        // Set timestamp right before actual launch so the 500ms guard
-        // protects against spurious ON_RESUME after the player intent is sent.
-        externalPlayerLaunchTimeMs = System.currentTimeMillis()
-
-        val launched = externalPlaybackTracker.launchPlayer(
-            metadata = metadata,
-            url = playUrl,
-            title = metadata.buildPlayerTitle(),
-            headers = playbackInfo.headers,
-            resumePositionMs = resumePositionMs,
-            startFromBeginning = startFromBeginning,
-            subtitles = subtitleInputs,
-            autoLaunch = autoLaunch,
-            nextEpisodeSnapshot = playbackMetaVideos?.let { videos ->
-                externalPlaybackTracker.resolveNextEpisodeSnapshot(metadata, videos)
-            },
-            context = context
-        )
-        if (!launched) {
-            streamRepository.setLocalPluginSearchPaused(false)
-            externalPlayerLaunched = false
-            externalPlayerLaunchTimeMs = 0L
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = false,
-                    externalPlayerOverlayVisible = false,
-                    directAutoPlayMessage = null,
-                    directAutoPlayProgress = null
-                )
+            if (settings.externalPlayerSendSkipSegments) {
+                updateUiStateIfChanged {
+                    it.copy(
+                        directAutoPlayMessage = if (settings.showPlayerLoadingStatus) {
+                            context.getString(R.string.external_player_loading_skip_segments)
+                        } else {
+                            null
+                        },
+                        directAutoPlayProgress = null
+                    )
+                }
             }
+
+            // Set timestamp right before actual launch so the 500ms guard
+            // protects against spurious ON_RESUME after the player intent is sent.
+            externalPlayerLaunchTimeMs = System.currentTimeMillis()
+
+            launched = externalPlaybackTracker.launchPlayer(
+                metadata = metadata,
+                url = playUrl,
+                title = metadata.buildPlayerTitle(),
+                headers = playbackInfo.headers,
+                resumePositionMs = resumePositionMs,
+                startFromBeginning = startFromBeginning,
+                subtitles = subtitleInputs,
+                autoLaunch = autoLaunch,
+                nextEpisodeSnapshot = playbackMetaVideos?.let { videos ->
+                    externalPlaybackTracker.resolveNextEpisodeSnapshot(metadata, videos)
+                },
+                ownsTorrentStream = isTorrentStreamStarted,
+                context = context
+            )
+        } finally {
+            if (!launched) abortExternalHandoff()
+        }
+    }
+
+    private fun abortExternalHandoff() {
+        if (externalPlaybackTracker.isOwningTorrentStream) return
+        streamRepository.setLocalPluginSearchPaused(false)
+        externalPlayerLaunched = false
+        externalPlayerLaunchTimeMs = 0L
+        if (isTorrentStreamStarted) {
+            torrentService.stopStream()
+            isTorrentStreamStarted = false
+        }
+        updateUiStateIfChanged {
+            it.copy(
+                showDirectAutoPlayOverlay = false,
+                externalPlayerOverlayVisible = false,
+                directAutoPlayMessage = null,
+                directAutoPlayProgress = null
+            )
         }
     }
 
@@ -2066,6 +2091,8 @@ class StreamScreenViewModel @Inject constructor(
                 // Download subtitle files to local cache and convert to content:// URIs
                 subtitleFileCache.cacheSubtitles(inputs)
             }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
         } catch (e: Exception) {
             Log.w(TAG, "Failed to fetch subtitles for external player", e)
             null

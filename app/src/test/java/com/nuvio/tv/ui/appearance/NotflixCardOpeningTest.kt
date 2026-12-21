@@ -19,10 +19,12 @@ class NotflixCardOpeningTest {
         assertEquals(2800L, NotflixVisualSpec.previewDwellMs(NotflixCardOpening.SLOW))
     }
 
-    @Test fun `the settings row cycles instant normal slow and back`() {
+    @Test fun `the settings row cycles instant normal slow never and back`() {
         assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.INSTANT.next)
         assertEquals(NotflixCardOpening.SLOW, NotflixCardOpening.NORMAL.next)
-        assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.SLOW.next)
+        assertEquals(NotflixCardOpening.NEVER, NotflixCardOpening.SLOW.next)
+        assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.NEVER.next)
+        assertEquals(NotflixCardOpening.NEVER, NotflixCardOpening.decode(-1))
     }
 
     @Test fun `unknown or corrupt stored values keep the normal default`() {

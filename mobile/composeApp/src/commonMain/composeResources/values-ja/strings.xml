@@ -2593,4 +2593,6 @@
     <string name="addons_tracking_consent_body">%1$s はトラッキングアドオンです。Notflix はあなたのアクティビティをこのアドオンに送信します：再生・一時停止・停止した内容と再生位置、ライブラリへの追加・削除、視聴済み・未視聴の設定。これらのデータは Notflix の外に送られ、アドオンの開発者と接続先のサービスが扱います。</string>
     <string name="addons_tracking_consent_checkbox">視聴アクティビティとライブラリをこのアドオンと共有することに同意します</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">フォーカス中の作品の予告編プレビューを再生します（ある場合）。直接リンクの予告編を返すメタアドオンが必要です。このバージョンは YouTube の予告編に対応していません。</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">より高品質な処理を備えた最新の libmpv レンダラー。</string>
+    <string name="player_android_libmpv_output_gpu_desc">GPU next で問題が発生するデバイス向けの互換性レンダラー。</string>
 </resources>

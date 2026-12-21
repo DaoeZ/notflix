@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API-nøkkel</string>
+    <string name="notflix_seekr_key_desc">Ferdige forhåndsvisninger ved spoling for filmer og serier fra seekr.tv. Gratis nøkkel på seekr.tv/join. La feltet stå tomt for å slå av.</string>
+</resources>

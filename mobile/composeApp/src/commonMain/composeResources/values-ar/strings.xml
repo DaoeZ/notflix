@@ -2576,4 +2576,6 @@
     <string name="addons_tracking_consent_body">%1$s إضافة تتبّع. سيرسل Notflix إليها نشاطك: ما تشغّله وتوقفه مؤقتًا وتنهيه مع موضع التشغيل، وما تضيفه إلى مكتبتك أو تزيله منها، وما تعلّمه كمُشاهَد أو غير مُشاهَد. تنتقل هذه البيانات خارج نطاق Notflix، وتخضع لمعالجة مطوّر الإضافة والخدمة التي تتصل بها.</string>
     <string name="addons_tracking_consent_checkbox">أوافق على مشاركة نشاط مشاهدتي ومكتبتي مع هذه الإضافة</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">تشغيل معاينة الإعلان للمحتوى المحدد عند توفرها. يتطلب إضافة بيانات وصفية توفّر إعلانات بروابط مباشرة، ولا يدعم هذا الإصدار إعلانات YouTube.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">عارض libmpv حديث بمعالجة ذات جودة أعلى.</string>
+    <string name="player_android_libmpv_output_gpu_desc">عارض توافق للأجهزة التي تواجه مشكلات مع GPU next.</string>
 </resources>

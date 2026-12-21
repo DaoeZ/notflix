@@ -2270,4 +2270,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Predvajaj napovednik v razširjenem ozadju, ko obstaja. Potreben je meta dodatek z neposrednimi povezavami do napovednikov; ta različica ne podpira napovednikov iz YouTuba.</string>
     <string name="sub_on_rewind">Podnapisi pri previjanju nazaj</string>
     <string name="sub_on_rewind_desc">Ko so podnapisi izklopljeni, jih previjanje nazaj do ene minute prikaže, dokler se ne vrneš tja, kjer si bil</string>
+    <string name="notflix_hold_speed">Hitrost ob držanju</string>
+    <string name="notflix_hold_speed_sub">Hitrost, ko držite gumb OK</string>
 </resources>

@@ -2828,4 +2828,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Відтворювати трейлер у розгорнутому фоні, якщо він є. Потрібен мета-аддон із прямими посиланнями на трейлери: трейлери YouTube у цій версії не підтримуються.</string>
     <string name="sub_on_rewind">Субтитри під час перемотування назад</string>
     <string name="sub_on_rewind_desc">Якщо субтитри вимкнено, перемотування назад до хвилини показує їх, доки ви не повернетеся туди, де були</string>
+    <string name="notflix_hold_speed">Швидкість під час утримання</string>
+    <string name="notflix_hold_speed_sub">Швидкість, поки утримується кнопка OK</string>
 </resources>

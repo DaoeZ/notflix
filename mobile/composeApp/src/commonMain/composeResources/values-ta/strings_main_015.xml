@@ -100,4 +100,6 @@
     <string name="lang_japanese">ஜப்பானியம்</string>
     <string name="lang_kannada">கன்னடம்</string>
     <string name="lang_kazakh">கசாக்</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">நவீன libmpv ரெண்டரர், உயர் தர செயலாக்கத்துடன்.</string>
+    <string name="player_android_libmpv_output_gpu_desc">GPU next-இல் சிக்கல்கள் உள்ள சாதனங்களுக்கான இணக்க ரெண்டரர்.</string>
 </resources>

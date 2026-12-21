@@ -1591,4 +1591,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Pušta trejler u proširenoj pozadini kada postoji. Potreban je meta dodatak koji daje direktne linkove na trejlere; ova verzija ne podržava YouTube trejlere.</string>
     <string name="sub_on_rewind">Titlovi pri vraćanju</string>
     <string name="sub_on_rewind_desc">Kada su titlovi isključeni, vraćanje do jedne minute ih prikazuje dok se ne vratiš gdje si bio</string>
+    <string name="notflix_hold_speed">Brzina pri držanju</string>
+    <string name="notflix_hold_speed_sub">Brzina dok držite dugme OK</string>
 </resources>

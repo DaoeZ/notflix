@@ -2560,4 +2560,14 @@
     <string name="addons_tracking_consent_body">%1$s es un complemento de seguimiento. Notflix le enviará tu actividad: lo que reproduces, pausas y detienes junto con la posición de reproducción, lo que agregas o quitas de tu biblioteca y lo que marcas como visto o no visto. Estos datos salen de Notflix y los maneja el desarrollador del complemento y el servicio al que se conecta.</string>
     <string name="addons_tracking_consent_checkbox">Acepto compartir mi actividad de visualización y mi biblioteca con este complemento</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproduce un avance del título seleccionado cuando lo haya. Necesita un complemento de metadatos que dé tráileres con enlace directo: esta versión no admite los de YouTube.</string>
+    <string name="library_filter_genre">Género</string>
+    <string name="library_filter_watched">Visto</string>
+    <string name="library_filter_year">Año</string>
+    <string name="library_type_all">Todo</string>
+    <string name="library_watched_filter_all">Todos</string>
+    <string name="library_watched_filter_unwatched">No vistos</string>
+    <string name="library_watched_filter_watched">Vistos</string>
+    <string name="subtitle_outline_width">Grosor del contorno</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Renderer libmpv moderno con procesamiento de mayor calidad.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Renderer de compatibilidad para dispositivos con problemas con GPU next.</string>
 </resources>

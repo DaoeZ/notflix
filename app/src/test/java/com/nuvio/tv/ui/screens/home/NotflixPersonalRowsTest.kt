@@ -107,7 +107,7 @@ class NotflixPersonalRowsTest {
         assertEquals("https://image.tmdb.org/t/p/w500/fc.jpg", restored.catalog?.items?.get(1)?.poster)
     }
 
-    @Test fun `continue watching is vertical with remaining time by default and landscape toggle switches rows to wide`() {
+    @Test fun `poster style continue watching is vertical with remaining time and landscape toggle switches rows to wide`() {
         val movieCw = ContinueWatchingItem.InProgress(
             progress = WatchProgress(
                 contentId = "tt1", contentType = "movie", name = "Plan perfecto",
@@ -129,7 +129,8 @@ class NotflixPersonalRowsTest {
         val state = HomeUiState(
             continueWatchingEnabled = true,
             continueWatchingItems = listOf(movieCw, seriesCw),
-            notflixCwPhase = NotflixRowPhase.READY
+            notflixCwPhase = NotflixRowPhase.READY,
+            continueWatchingCardStyle = com.nuvio.tv.domain.model.ContinueWatchingCardStyle.POSTER
         )
 
         val portraitRows = notflixRows(state, keepPendingCw = false, cwTitle = "Continuar viendo",
@@ -146,6 +147,11 @@ class NotflixPersonalRowsTest {
             episodePattern = "T%d E%d", seeAll = "Ver todo", myListRow = myList, top10MoviesRow = top10,
             landscapePosters = true)
         assertTrue(landscapeRows.first { it.key == "cw" }.wide)
+        // Reddit (vlad_skz, xpoiled7): the default Card style is a landscape card with the episode image.
+        val cardStyleRows = notflixRows(state.copy(continueWatchingCardStyle = com.nuvio.tv.domain.model.ContinueWatchingCardStyle.CARD),
+            keepPendingCw = false, cwTitle = "Continuar viendo", episodePattern = "T%d E%d", seeAll = "Ver todo",
+            myListRow = myList, top10MoviesRow = top10, landscapePosters = false)
+        assertTrue(cardStyleRows.first { it.key == "cw" }.wide)
         assertTrue(landscapeRows.first { it.key == NOTFLIX_MY_LIST_KEY }.wide)
         assertFalse(landscapeRows.first { it.key == NOTFLIX_TOP10_MOVIES_KEY }.wide)
 

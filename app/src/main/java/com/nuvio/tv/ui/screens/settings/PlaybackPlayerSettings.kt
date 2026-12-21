@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import kotlin.math.roundToInt
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.PlayerPreference
@@ -164,6 +165,19 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setPauseOverlayEnabled(!settings.pauseOverlayEnabled) } },
         enabled = internalPlayer
     )
+    SliderSettingsItem(
+        settingId = "PlaybackPlayerSettings.notflix_hold_speed",
+        title = stringResource(R.string.notflix_hold_speed),
+        subtitle = stringResource(R.string.notflix_hold_speed_sub),
+        value = (settings.holdSpeed * 4f).roundToInt(),
+        valueText = formatHoldSpeed(settings.holdSpeed),
+        minValue = 5,
+        maxValue = 12,
+        step = 1,
+        enabled = internalPlayer,
+        notflixValueLabel = { formatHoldSpeed(it / 4f) },
+        onValueChange = { value -> onUpdate { setHoldSpeed(value / 4f) } }
+    )
     SettingsToggleRow(
         settingId = "PlaybackPlayerSettings.playback_osd_clock",
         title = stringResource(R.string.playback_osd_clock),
@@ -253,3 +267,7 @@ internal fun InternalPlayerEngineDialog(
         maxHeight = 320.dp
     )
 }
+
+/** 1.25 → "1.25×", 2 → "2×". */
+internal fun formatHoldSpeed(speed: Float): String =
+    "${speed.toBigDecimal().stripTrailingZeros().toPlainString()}×"

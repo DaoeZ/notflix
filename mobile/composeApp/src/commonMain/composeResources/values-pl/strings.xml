@@ -2571,4 +2571,15 @@
     <string name="settings_playback_downmix_channels">Liczba kanałów</string>
     <string name="settings_playback_downmix_maintain_volume">Zachowaj oryginalny poziom dźwięku przy downmixie</string>
     <string name="settings_playback_downmix_maintain_volume_description">Gdy wyłączone, normalizacja downmixu może obniżyć ogólną głośność.</string>
+    <string name="library_filter_genre">Gatunek</string>
+    <string name="library_filter_watched">Obejrzane</string>
+    <string name="library_filter_year">Rok</string>
+    <string name="library_type_all">Wszystkie</string>
+    <string name="library_watched_filter_all">Wszystko</string>
+    <string name="library_watched_filter_watched">Obejrzane</string>
+    <string name="library_watched_filter_unwatched">Nieobejrzane</string>
+    <string name="settings_p2p_cache_memory_only">Tylko pamięć RAM</string>
+    <string name="settings_p2p_cache_memory_only_description">Dane torrenta zostają w pamięci RAM i nie są zapisywane w pamięci urządzenia. Przewinięcie do tyłu pobiera je ponownie.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Nowoczesny renderer libmpv z przetwarzaniem wyższej jakości.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Renderer zgodności dla urządzeń mających problemy z GPU next.</string>
 </resources>

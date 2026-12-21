@@ -9,6 +9,8 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import org.junit.Before
+import androidx.work.testing.WorkManagerTestInitHelper
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.Test
@@ -21,6 +23,12 @@ import kotlin.test.assertTrue
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34, 36])
 class AndroidDownloadLifecycleTest {
+    @Before
+    fun initWorkManager() {
+        // The app initializes WorkManager at startup; the host test does it here.
+        WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication())
+    }
+
     @get:Rule val temporary = TemporaryFolder()
 
     @Test

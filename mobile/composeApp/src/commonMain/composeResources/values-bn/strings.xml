@@ -2543,4 +2543,6 @@
     <string name="addons_tracking_consent_body">%1$s একটি ট্র্যাকিং অ্যাডঅন। Notflix এটিকে আপনার কার্যকলাপ পাঠাবে: আপনি কী চালান, থামান ও বন্ধ করেন ও তার অবস্থান, লাইব্রেরিতে কী যোগ বা সরান, এবং কী দেখা বা না-দেখা হিসেবে চিহ্নিত করেন। এই ডেটা Notflix-এর বাইরে যায় এবং অ্যাডঅনের নির্মাতা ও সংযুক্ত পরিষেবা তা পরিচালনা করে।</string>
     <string name="addons_tracking_consent_checkbox">আমি এই অ্যাডঅনের সাথে আমার দেখার কার্যকলাপ ও লাইব্রেরি শেয়ার করতে সম্মত</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">ফোকাস করা কনটেন্টের ট্রেলার প্রিভিউ চালায়, থাকলে। সরাসরি ট্রেলার লিংক দেয় এমন একটি মেটা অ্যাডঅন দরকার; এই সংস্করণে YouTube ট্রেলার সমর্থিত নয়।</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">উচ্চমানের প্রসেসিং সহ আধুনিক libmpv রেন্ডারার।</string>
+    <string name="player_android_libmpv_output_gpu_desc">GPU next-এ সমস্যা থাকা ডিভাইসের জন্য সামঞ্জস্যপূর্ণ রেন্ডারার।</string>
 </resources>

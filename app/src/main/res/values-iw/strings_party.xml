@@ -77,4 +77,5 @@
     <string name="party_pause_requested">הושהה מהטלפון שלך</string>
     <string name="party_cinema_mode_title">מצב קולנוע</string>
     <string name="party_cinema_mode_description">מסתיר את הצ׳אט והתגובות של המסיבה מעל הווידאו.</string>
+    <string name="party_phone_chat_note">יש לפתוח את מסיבת הצפייה בטלפון עם פרופיל זה כדי לשוחח בצ׳אט.</string>
 </resources>

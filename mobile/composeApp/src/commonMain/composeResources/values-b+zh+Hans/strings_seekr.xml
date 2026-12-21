@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API 密钥</string>
+    <string name="notflix_seekr_key_desc">来自 seekr.tv 的电影和剧集现成拖动预览图。在 seekr.tv/join 免费获取密钥。留空即关闭。</string>
+</resources>

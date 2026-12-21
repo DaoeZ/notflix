@@ -2356,4 +2356,11 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="addons_tracking_consent_body">%1$s er et sporingstillegg. Notflix sender det aktiviteten din: hva du spiller av, setter på pause og stopper med avspillingsposisjonen, hva du legger til i eller fjerner fra biblioteket, og hva du markerer som sett eller usett. Disse dataene forlater Notflix og håndteres av utvikleren av tillegget og tjenesten det kobler til.</string>
     <string name="addons_tracking_consent_checkbox">Jeg godtar å dele aktiviteten og biblioteket mitt med dette tillegget</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Spill av en forhåndsvisning av traileren for valgt innhold når den finnes. Krever et meta-tillegg med direkte trailerlenker; YouTube-trailere støttes ikke i denne versjonen.</string>
+    <string name="library_status_watching">Ser på</string>
+    <string name="library_status_plan_to_watch">Planlagt å se</string>
+    <string name="library_status_on_hold">På vent</string>
+    <string name="library_status_completed">Fullført</string>
+    <string name="library_status_dropped">Droppet</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Moderne libmpv-renderer med høyere kvalitet på behandlingen.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Kompatibilitetsrenderer for enheter som har problemer med GPU next.</string>
 </resources>

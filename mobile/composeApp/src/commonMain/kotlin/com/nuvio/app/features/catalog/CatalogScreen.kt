@@ -93,7 +93,9 @@ fun CatalogScreen(
     val visibleItems = remember(uiState.items, titleFilter, notflix) {
         if (notflix) titleFilter.items(uiState.items) else uiState.items
     }
-    val artworkOptions = if (notflix) com.notflix.mobile.home.rememberNotflixPosterOptions(explore = true) else null
+    // "See all" keeps the poster rule of the row it opens from: a custom poster (RPDB, Top Posters…) stays;
+    // only the Explore tab strips them.
+    val artworkOptions = if (notflix) com.notflix.mobile.home.rememberNotflixPosterOptions() else null
     val screenActive = LocalScreenActive.current
     val noVisibleItems = visibleItems.isEmpty()
     val manualContinuation = target is CatalogTarget.Kids && uiState.canLoadMore &&

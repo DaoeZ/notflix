@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">API kľúč Seekr</string>
+    <string name="notflix_seekr_key_desc">Hotové náhľady pri posúvaní pre filmy a seriály zo seekr.tv. Kľúč zadarmo na seekr.tv/join. Nechajte prázdne na vypnutie.</string>
+</resources>

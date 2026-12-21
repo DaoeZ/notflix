@@ -85,4 +85,8 @@ internal expect fun PlayerSeekThumbnail(
     durationMs: Long,
     playheadMs: Long,
     modifier: androidx.compose.ui.Modifier,
+    title: SeekPreviewTitle? = null,
 )
+
+/** The playing title for ready-made seek previews (Seekr): an IMDb ("tt…") or "tmdb:…" id, and the episode. */
+internal data class SeekPreviewTitle(val contentId: String, val season: Int?, val episode: Int?)

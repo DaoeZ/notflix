@@ -252,6 +252,7 @@ private fun NotflixSettingsBody(
                                     link(SettingsPage.PlaybackSkipSegments.name)
                                     current.parts.filter { it.page == SettingsPage.PlaybackPlayer }.forEach(::render)
                                     item { com.notflix.mobile.player.NotflixPlayerButtonsRow(false) { com.notflix.mobile.shell.NotflixOpenScreens.buttons = true } }
+                                    item("notflix_seekr") { NotflixSeekrKeyRow() }
                                     link("PLAYBACK_ADVANCED")
                                 }
                                 "SUBTITLES" -> { current.parts.forEach(::render); link("SUBTITLES_ADVANCED") }

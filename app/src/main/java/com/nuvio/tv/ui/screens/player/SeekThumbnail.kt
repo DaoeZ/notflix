@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,6 +21,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,10 +29,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.player.SeekThumbnailLoader
+import kotlinx.coroutines.delay
+import kotlin.math.abs
 
 /** Seek thumbnails (W1): the loader of the current stream, and whether the user is scrubbing right now. */
 internal class SeekThumbnailSource(val loader: SeekThumbnailLoader?, val previewing: Boolean)
@@ -49,9 +55,14 @@ internal fun SeekThumbnailSlot(positionMs: Long, durationMs: Long) {
     val loader = source.loader
     if (!source.previewing || loader == null || durationMs <= 0L) return
     val bucket = SeekThumbnailLoader.bucketOf(positionMs)
-    var frame by remember(loader, bucket) { mutableStateOf<Bitmap?>(null) }
+    // xpoiled7 20-12, «no seek preview»: each D-pad step asked for a new frame and dropped the one still
+    // loading, so a scrub showed nothing. The nearest frame already read shows at once; the exact one
+    // replaces it when it arrives.
+    var frame by remember(loader, bucket) { mutableStateOf(loader.cached(positionMs) ?: loader.nearest(positionMs)) }
     LaunchedEffect(loader, bucket) {
-        frame = seekPreview({ loader.cached(positionMs) }, { loader.frameAt(positionMs) })
+        if (loader.cached(positionMs) != null) return@LaunchedEffect
+        delay(120)
+        loader.frameAt(positionMs)?.let { frame = it }
     }
     val bitmap = frame ?: return
     BoxWithConstraints(Modifier.fillMaxWidth().height(0.dp)) {
@@ -85,6 +96,39 @@ internal fun SeekThumbnailSlot(positionMs: Long, durationMs: Long) {
         }
     }
 }
+
+/**
+ * Frames along the whole title are read ahead while it plays, nearest to the playhead first, so a scrub
+ * finds one ready (the phone's rule). Not on metered networks; it waits while the viewer scrubs.
+ */
+@Composable
+internal fun SeekThumbnailPrefetch(loader: SeekThumbnailLoader?, durationMs: Long, playheadMs: Long, scrubbing: Boolean) {
+    val context = LocalContext.current
+    val currentPlayhead by rememberUpdatedState(playheadMs)
+    val currentScrubbing by rememberUpdatedState(scrubbing)
+    LaunchedEffect(loader, durationMs > 0L) {
+        if (loader == null || durationMs <= 0L || isMetered(context)) return@LaunchedEffect
+        delay(8_000)
+        val step = if (durationMs > 3 * 3_600_000L) 90_000L else 60_000L
+        val grid = (0L..durationMs step step).map(SeekThumbnailLoader::bucketOf).distinct().toMutableList()
+        var misses = 0
+        while (grid.isNotEmpty() && loader.usable && misses < 5) {
+            if (currentScrubbing) {
+                delay(300)
+                continue
+            }
+            val next = grid.minBy { abs(it - currentPlayhead) }
+            grid.remove(next)
+            if (loader.cached(next) != null) continue
+            misses = if (loader.frameAt(next) == null) misses + 1 else 0
+            delay(400)
+        }
+    }
+}
+
+private fun isMetered(context: Context): Boolean =
+    runCatching { (context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).isActiveNetworkMetered }
+        .getOrDefault(true)
 
 private fun formatSeekThumbnailTime(ms: Long): String {
     val total = ms.coerceAtLeast(0L) / 1000

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API কী</string>
+    <string name="notflix_seekr_key_desc">seekr.tv থেকে সিনেমা ও সিরিজের তৈরি সিক প্রিভিউ। seekr.tv/join থেকে বিনামূল্যে কী নিন। বন্ধ করতে খালি রাখুন।</string>
+</resources>

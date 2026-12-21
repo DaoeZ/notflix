@@ -2355,4 +2355,6 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">விரிந்த பின்னணியில் டிரெய்லரை இருந்தால் இயக்கும். நேரடி டிரெய்லர் இணைப்புகளைத் தரும் மெட்டா ஆட்ஆன் தேவை; இந்தப் பதிப்பில் YouTube டிரெய்லர்கள் ஆதரிக்கப்படவில்லை.</string>
     <string name="sub_on_rewind">பின்னோக்கிச் செல்லும்போது வசனங்கள்</string>
     <string name="sub_on_rewind_desc">வசனங்கள் அணைக்கப்பட்டிருக்கும்போது ஒரு நிமிடம் வரை பின்னோக்கிச் சென்றால், முன்பிருந்த இடத்துக்கு வரும் வரை அவை தெரியும்</string>
+    <string name="notflix_hold_speed">அழுத்திப் பிடிக்கும் வேகம்</string>
+    <string name="notflix_hold_speed_sub">OK பொத்தானை அழுத்திப் பிடிக்கும்போது வேகம்</string>
 </resources>

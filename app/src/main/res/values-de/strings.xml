@@ -3547,4 +3547,29 @@
     <string name="audio_autoplay_trailers_sub_direct_only">Trailer auf der Detail- und Nachspielseite automatisch abspielen. Erfordert ein Meta-Add-on mit direkten Trailer-Streams, YouTube-Trailer werden in dieser Version nicht unterstützt.</string>
     <string name="layout_autoplay_trailer_sub_direct_only">Trailer-Vorschau für den ausgewählten Titel abspielen, falls verfügbar. Erfordert ein Meta-Add-on mit direkten Trailer-Streams, YouTube-Trailer werden in dieser Version nicht unterstützt.</string>
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Trailer im erweiterten Hintergrund abspielen, falls verfügbar. Erfordert ein Meta-Add-on mit direkten Trailer-Streams, YouTube-Trailer werden in dieser Version nicht unterstützt.</string>
+	<string name="layout_hide_calendar">Kalender ausblenden</string>
+	<string name="layout_hide_calendar_sub">Entferne den Kalender aus der Seitenleiste.</string>
+	<string name="layout_use_episode_thumbnails_calendar">Vorschaubilder im Kalender verwenden</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_today">Heute</string>
+    <string name="calendar_tomorrow">Morgen</string>
+    <string name="calendar_yesterday">Gestern</string>
+    <string name="calendar_updating">Aktualisiere…</string>
+    <string name="calendar_empty_title">Keine ausstehenden Folgen</string>
+    <string name="calendar_empty_subtitle">New episodes of series in your library and the shows you are watching appear here</string>
+    <string name="calendar_view_month">Monat</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_previous_month">Vorheriger Monat</string>
+    <string name="calendar_next_month">Nächster Monat</string>
+    <string name="calendar_day_empty">Keine Ausstrahlungen</string>
+    <string name="calendar_aired">Ausgestrahlt</string>
+    <string name="calendar_upcoming">Ausstehend</string>
+    <string name="calendar_premiere">Erstausstrahlung</string>
+    <string name="calendar_next_airing">Als nächstes: %1$s</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="one">%d Folge</item>
+        <item quantity="other">%d Folgen</item>
+    </plurals>
+    <string name="notflix_hold_speed">Tempo beim Halten</string>
+    <string name="notflix_hold_speed_sub">Tempo, solange du OK gedrückt hältst</string>
 </resources>

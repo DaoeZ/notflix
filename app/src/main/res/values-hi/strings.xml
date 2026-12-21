@@ -3441,4 +3441,6 @@
     <string name="audio_autoplay_trailers_sub_direct_only">विवरण और प्लेबैक के बाद की स्क्रीन पर ट्रेलर अपने आप चलाएँ। सीधे ट्रेलर लिंक देने वाला मेटा ऐडऑन ज़रूरी है; इस संस्करण में YouTube ट्रेलर समर्थित नहीं हैं।</string>
     <string name="layout_autoplay_trailer_sub_direct_only">चुनी गई सामग्री का ट्रेलर प्रीव्यू चलाएँ, अगर उपलब्ध हो। सीधे ट्रेलर लिंक देने वाला मेटा ऐडऑन ज़रूरी है; इस संस्करण में YouTube ट्रेलर समर्थित नहीं हैं।</string>
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">बड़े बैकड्रॉप के अंदर ट्रेलर चलाएँ, अगर उपलब्ध हो। सीधे ट्रेलर लिंक देने वाला मेटा ऐडऑन ज़रूरी है; इस संस्करण में YouTube ट्रेलर समर्थित नहीं हैं।</string>
+    <string name="notflix_hold_speed">दबाए रखने की गति</string>
+    <string name="notflix_hold_speed_sub">OK बटन दबाए रखने पर गति</string>
 </resources>

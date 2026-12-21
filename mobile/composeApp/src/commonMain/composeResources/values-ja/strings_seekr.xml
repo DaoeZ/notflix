@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API キー</string>
+    <string name="notflix_seekr_key_desc">seekr.tv の映画・シリーズ用の既製シークプレビュー。seekr.tv/join で無料のキーを取得。空欄でオフ。</string>
+</resources>

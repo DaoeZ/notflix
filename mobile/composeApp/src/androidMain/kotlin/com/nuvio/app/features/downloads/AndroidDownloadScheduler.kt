@@ -112,8 +112,20 @@ internal class AndroidDownloadScheduler(val context: Context) {
             ?: return if (item.status == DownloadStatus.Downloading) {
                 item.copy(status = DownloadStatus.Paused, errorMessage = null)
             } else item
+        // A transfer saved as downloading whose WorkManager job is gone (killed, cleared, never queued)
+        // would show "Downloading" forever: pause it so the viewer can resume it.
+        if (transfer.item.status == DownloadStatus.Downloading && !hasPendingWork(transfer)) {
+            pause(item.fileName)
+            return store.get(item.fileName)?.item ?: transfer.item
+        }
         return transfer.item
     }
+
+    /** True while the transfer's unique work is queued or running; an unanswered query counts as pending. */
+    private fun hasPendingWork(transfer: AndroidDownloadTransfer): Boolean = runCatching {
+        WorkManager.getInstance(context).getWorkInfosForUniqueWork(workName(transfer))
+            .get(1, TimeUnit.SECONDS).any { !it.state.isFinished }
+    }.getOrElse { it is java.util.concurrent.TimeoutException }
 
     fun pause(fileName: String) {
         val transfer = store.get(fileName) ?: return

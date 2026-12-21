@@ -2551,4 +2551,6 @@
     <string name="addons_tracking_consent_body">%1$s adalah add-on pelacakan. Notflix akan mengirimkan aktivitasmu: apa yang kamu putar, jeda, dan hentikan beserta posisi pemutaran, apa yang kamu tambahkan atau hapus dari pustaka, serta apa yang kamu tandai sudah atau belum ditonton. Data ini keluar dari Notflix dan ditangani oleh pengembang add-on serta layanan yang terhubung dengannya.</string>
     <string name="addons_tracking_consent_checkbox">Saya setuju membagikan aktivitas menonton dan pustaka saya dengan add-on ini</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Putar pratinjau trailer untuk konten yang dipilih jika tersedia. Memerlukan add-on meta yang memberikan tautan trailer langsung; versi ini tidak mendukung trailer YouTube.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Renderer libmpv modern dengan pemrosesan berkualitas lebih tinggi.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Renderer kompatibilitas untuk perangkat yang bermasalah dengan GPU next.</string>
 </resources>

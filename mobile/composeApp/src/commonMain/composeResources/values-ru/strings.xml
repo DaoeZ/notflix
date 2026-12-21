@@ -2596,4 +2596,6 @@
     <string name="addons_tracking_consent_body">%1$s — аддон отслеживания. Notflix будет отправлять ему вашу активность: что вы запускаете, ставите на паузу и останавливаете вместе с позицией воспроизведения, что добавляете в библиотеку или удаляете из неё и что отмечаете просмотренным или непросмотренным. Эти данные покидают Notflix и обрабатываются разработчиком аддона и сервисом, к которому он подключается.</string>
     <string name="addons_tracking_consent_checkbox">Я согласен передавать этому аддону свою активность и библиотеку</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Показывать трейлер выбранного контента, если он есть. Нужен мета-аддон с прямыми ссылками на трейлеры: трейлеры YouTube в этой версии не поддерживаются.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Современный рендерер libmpv с более качественной обработкой.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Рендерер совместимости для устройств с проблемами с GPU next.</string>
 </resources>

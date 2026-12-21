@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.plugin
 
 import android.util.Log
+import com.nuvio.tv.BuildConfig
 import com.dokar.quickjs.binding.define
 import com.dokar.quickjs.binding.function
 import com.dokar.quickjs.quickJs
@@ -549,7 +550,8 @@ class PluginRuntime @Inject constructor(
 
             // Default User-Agent
             if (!headers.containsKey("User-Agent")) {
-                headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+                headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" +
+                    " Nuvio/${BuildConfig.VERSION_NAME.ifBlank { "dev" }}"
             }
 
             val requestBuilder = Request.Builder()
@@ -707,6 +709,8 @@ class PluginRuntime @Inject constructor(
     }
 
     private fun getStaticPolyfillCode(): String {
+        val runtimeUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" +
+            " Nuvio/${BuildConfig.VERSION_NAME.ifBlank { "dev" }}"
         return """
             // Global constants (using globalThis to avoid redeclaration errors)
             globalThis.SCRAPER_ID = __get_scraper_id();
@@ -782,7 +786,7 @@ class PluginRuntime @Inject constructor(
 
                 // Add default User-Agent
                 if (!headers['User-Agent']) {
-                    headers['User-Agent'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+                    headers['User-Agent'] = '$runtimeUserAgent';
                 }
 
                 var result = __native_fetch(url, method, JSON.stringify(headers), body.kind, body.value, followRedirects);

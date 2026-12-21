@@ -2362,4 +2362,11 @@
     <string name="addons_tracking_consent_body">%1$s je sledovací doplněk. Notflix mu bude posílat vaši aktivitu: co přehráváte, pozastavujete a zastavujete i s pozicí přehrávání, co přidáváte do knihovny nebo z ní odebíráte a co označujete jako zhlédnuté či nezhlédnuté. Tato data opouštějí Notflix a zpracovává je vývojář doplňku a služba, ke které se připojuje.</string>
     <string name="addons_tracking_consent_checkbox">Souhlasím se sdílením své aktivity a knihovny s tímto doplňkem</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Přehraje ukázku traileru pro vybraný obsah, pokud je k dispozici. Vyžaduje meta doplněk s přímými odkazy na trailery; tato verze nepodporuje trailery z YouTube.</string>
+    <string name="library_status_watching">Sleduji</string>
+    <string name="library_status_plan_to_watch">Plánuji zhlédnout</string>
+    <string name="library_status_on_hold">Pozastaveno</string>
+    <string name="library_status_completed">Dokončeno</string>
+    <string name="library_status_dropped">Zrušeno</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Moderní renderer libmpv s kvalitnějším zpracováním.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Kompatibilní renderer pro zařízení s problémy s GPU next.</string>
 </resources>

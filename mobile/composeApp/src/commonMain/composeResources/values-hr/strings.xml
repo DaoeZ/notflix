@@ -2510,4 +2510,6 @@
     <string name="addons_tracking_consent_body">%1$s je dodatak za praćenje. Notflix će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Notflix, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
     <string name="addons_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja i biblioteku s ovim dodatkom</string>
     <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproducira pregled trailera za odabrani sadržaj kada postoji. Potreban je meta dodatak s izravnim poveznicama na trailere; ova verzija ne podržava YouTube trailere.</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Moderan libmpv renderer s kvalitetnijom obradom.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Kompatibilnostni renderer za uređaje s problemima s GPU next.</string>
 </resources>

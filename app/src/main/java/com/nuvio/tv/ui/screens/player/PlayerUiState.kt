@@ -86,6 +86,8 @@ data class PlayerUiState(
     val playbackSpeed: Float = 1f,
     /** Centre button held: playing at [HOLD_PLAYBACK_SPEED] until release; [playbackSpeed] keeps the chosen speed. */
     val holdSpeedActive: Boolean = false,
+    /** The speed used while held, from the player settings. */
+    val holdPlaybackSpeed: Float = HOLD_PLAYBACK_SPEED,
     val loadingOverlayEnabled: Boolean = true,
     val showPlayerLoadingStatus: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
