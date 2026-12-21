@@ -3359,12 +3359,6 @@
     <string name="player_chapters">Глави</string>
     <string name="player_chapters_title">Глави (%1$d)</string>
     <string name="player_chapter_remaining">Остава %1$s</string>
-    <string name="cd_enable_scraper">Активиране на %1$s</string>
-    <string name="cd_enable_addon">Активиране на %1$s</string>
-    <string name="cd_color_swatch">Цвят %1$s</string>
-    <string name="cd_emoji_option">Емотикон %1$s</string>
-    <string name="cd_trailer_controls">Управление на трейлъра</string>
-    <string name="cd_seek_bar">Лента за търсене</string>
     <string name="cd_clear_search">Изчистване на търсенето</string>
     <string name="collections_editor_catalog_missing">Каталогът не е наличен</string>
     <string name="collections_editor_tmdb_without_genres">Изключени идентификатори на жанрове</string>
