@@ -11,8 +11,10 @@ internal actual object NotflixProfileStorage {
         NSUserDefaults.standardUserDefaults.setObject(value, forKey = "notflix_profile_${profileId}_$key")
     }
 
-    // This iOS build has no Wikipedia HTML reader. Fail closed until durable reservations are verified.
-    actual suspend fun saveDurably(profileId: Int, key: String, value: String): Boolean = false
+    actual suspend fun saveDurably(profileId: Int, key: String, value: String): Boolean {
+        save(profileId, key, value)
+        return NSUserDefaults.standardUserDefaults.synchronize()
+    }
 
     private fun k(profileId: Int, key: String) = "notflix_profile_${profileId}_$key"
     private val defaults get() = NSUserDefaults.standardUserDefaults

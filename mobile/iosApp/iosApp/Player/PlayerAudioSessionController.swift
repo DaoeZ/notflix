@@ -5,12 +5,15 @@ import CallKit
 final class PlayerAudioSessionController: NSObject, CXCallObserverDelegate {
     private let callObserver = CXCallObserver()
     private var isActive = false
+    /// Players using the shared session: closing one must not silence another.
+    private static var activeCount = 0
     private var interruptionObserver: NSObjectProtocol?
     var onConfigurationChanged: (() -> Void)?
 
     func activate() {
         if !isActive {
             isActive = true
+            Self.activeCount += 1
             callObserver.setDelegate(self, queue: .main)
             interruptionObserver = NotificationCenter.default.addObserver(
                 forName: AVAudioSession.interruptionNotification,
@@ -27,12 +30,14 @@ final class PlayerAudioSessionController: NSObject, CXCallObserverDelegate {
     }
 
     func deactivate() {
+        if isActive { Self.activeCount -= 1 }
         isActive = false
         callObserver.setDelegate(nil, queue: nil)
         if let interruptionObserver {
             NotificationCenter.default.removeObserver(interruptionObserver)
             self.interruptionObserver = nil
         }
+        guard Self.activeCount == 0 else { return }
         do {
             try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         } catch {
@@ -69,6 +74,7 @@ final class PlayerAudioSessionController: NSObject, CXCallObserverDelegate {
     }
 
     deinit {
+        if isActive { Self.activeCount -= 1 }
         if let interruptionObserver {
             NotificationCenter.default.removeObserver(interruptionObserver)
         }

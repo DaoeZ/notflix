@@ -14,6 +14,8 @@ final class MPVPlayerBridgeImpl: NSObject, NuvioPlayerBridge {
         return ensurePlayerViewController()
     }
 
+    func setEmbedded(embedded: Bool) { ensurePlayerViewController().isEmbedded = embedded }
+
     private func ensurePlayerViewController() -> MPVPlayerViewController {
         if let playerVC { return playerVC }
         let vc = MPVPlayerViewController()
@@ -354,20 +356,25 @@ final class MPVPlayerViewController: UIViewController {
     }
     private var _currentErrorMessage: String?
 
+    /// Inside a page (the Trailers tab): leaves the system bars, the lock-screen controls and picture in picture alone.
+    var isEmbedded = false
+    private var isMuted = false
+    private var wasPlayingBeforeBackground = false
+
     override var canBecomeFirstResponder: Bool {
-        true
+        !isEmbedded
     }
 
     override var prefersHomeIndicatorAutoHidden: Bool {
-        true
+        !isEmbedded
     }
 
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge {
-        [.bottom, .left, .right]
+        isEmbedded ? [] : [.bottom, .left, .right]
     }
 
     override var prefersStatusBarHidden: Bool {
-        true
+        !isEmbedded
     }
 
     override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation {
@@ -388,13 +395,16 @@ final class MPVPlayerViewController: UIViewController {
         metalLayer.wantsExtendedDynamicRangeContent = true
         metalLayer.anchorPoint = CGPoint(x: 0, y: 0)
         metalLayer.position = .zero
-        let pip = PlayerPictureInPictureController(owner: self, metalLayer: metalLayer)
-        pictureInPictureController = pip
-        view.layer.addSublayer(pip.displayLayer)
+        if !isEmbedded {
+            let pip = PlayerPictureInPictureController(owner: self, metalLayer: metalLayer)
+            pictureInPictureController = pip
+            view.layer.addSublayer(pip.displayLayer)
+        }
         view.layer.addSublayer(metalLayer)
         layoutMetalLayer()
 
         setupMpv()
+        setFlag("mute", isMuted)
         activateAudioSessionForPlayback()
         setupNotifications()
         refreshImmersiveSystemUI()
@@ -417,11 +427,13 @@ final class MPVPlayerViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        SystemUI.shared.playerDidBecomeVisible(self)
+        if !isEmbedded { SystemUI.shared.playerDidBecomeVisible(self) }
         refreshImmersiveSystemUI()
-        becomeFirstResponder()
-        UIApplication.shared.beginReceivingRemoteControlEvents()
-        publishCachedNowPlayingInfoIfNeeded()
+        if !isEmbedded {
+            becomeFirstResponder()
+            UIApplication.shared.beginReceivingRemoteControlEvents()
+            publishCachedNowPlayingInfoIfNeeded()
+        }
         syncVideoSurfaceLayout()
         attemptStartPendingLoad()
     }
@@ -631,6 +643,7 @@ final class MPVPlayerViewController: UIViewController {
 
     @objc private func enterBackground() {
         guard mpv != nil else { return }
+        wasPlayingBeforeBackground = isPlayerPlaying
         if pictureInPictureController?.enteredBackground() == true { return }
         pauseBackgroundPlayback()
     }
@@ -649,7 +662,7 @@ final class MPVPlayerViewController: UIViewController {
         let wasInPictureInPicture = pictureInPictureController?.enteredForeground() == true
         if wasInPictureInPicture { return }
         restoreBackgroundVideo()
-        playPlayback()
+        if !isEmbedded || wasPlayingBeforeBackground { playPlayback() }
     }
 
     // MARK: - Playback API
@@ -844,6 +857,7 @@ final class MPVPlayerViewController: UIViewController {
     }
 
     func setMuted(_ muted: Bool) {
+        isMuted = muted  // kept for when mpv starts after this call
         guard mpv != nil else { return }
         setFlag("mute", muted)
     }
@@ -1083,8 +1097,10 @@ final class MPVPlayerViewController: UIViewController {
         pictureInPictureController?.invalidate()
         pictureInPictureController = nil
         NotificationCenter.default.removeObserver(self)
-        UIApplication.shared.endReceivingRemoteControlEvents()
-        resignFirstResponder()
+        if !isEmbedded {
+            UIApplication.shared.endReceivingRemoteControlEvents()
+            resignFirstResponder()
+        }
         pendingLoadRetryWorkItem?.cancel()
         pendingLoadRetryWorkItem = nil
         pendingSurfaceLayoutWorkItems.forEach { $0.cancel() }
@@ -1093,7 +1109,7 @@ final class MPVPlayerViewController: UIViewController {
         startupSubtitles = []
         pendingSubtitleUrl = nil
         isFileLoaded = false
-        nowPlayingController.invalidate()
+        if !isEmbedded { nowPlayingController.invalidate() }
         clearPlaybackError()
         deactivateAudioSession()
         guard let ctx = mpv else { return }
@@ -1140,6 +1156,7 @@ final class MPVPlayerViewController: UIViewController {
     }
 
     private func syncNowPlayingPlaybackState(isPlaying: Bool, force: Bool = false) {
+        guard !isEmbedded else { return }
         pictureInPictureController?.updatePlaybackState()
         nowPlayingController.syncPlayback(
             positionMs: positionMs,
@@ -1232,6 +1249,7 @@ final class MPVPlayerViewController: UIViewController {
 
     private func publishNowPlayingForPlaybackSession() {
         activateAudioSessionForPlayback()
+        guard !isEmbedded else { return }
         if isViewLoaded, view.window != nil {
             becomeFirstResponder()
         }

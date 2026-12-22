@@ -8,6 +8,8 @@ import platform.UIKit.UIViewController
  */
 interface NuvioPlayerBridge {
     fun createPlayerViewController(): UIViewController
+    /** A player inside a page: no hidden system bars, no picture in picture. Call it before [createPlayerViewController]. */
+    fun setEmbedded(embedded: Boolean)
     fun loadFile(url: String)
     fun loadFileWithAudio(
         videoUrl: String,

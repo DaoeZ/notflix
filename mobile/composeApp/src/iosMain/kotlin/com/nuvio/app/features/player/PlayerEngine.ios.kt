@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,9 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 private const val TAG = "NuvioiOSPlayer"
+
+/** True for a player shown inside a page instead of full screen. */
+internal val LocalEmbeddedPlayer = staticCompositionLocalOf { false }
 
 @OptIn(ExperimentalForeignApi::class)
 @Composable
@@ -79,8 +83,9 @@ actual fun PlatformPlayerSurface(
     var subtitleText by remember(sourceUrl) { mutableStateOf("") }
     var subtitleStyle by remember { mutableStateOf(SubtitleStyleState.DEFAULT) }
 
+    val embedded = LocalEmbeddedPlayer.current
     val bridge = remember {
-        NuvioPlayerBridgeFactory.create()
+        NuvioPlayerBridgeFactory.create()?.also { it.setEmbedded(embedded) }
     }
 
     if (bridge == null) {
