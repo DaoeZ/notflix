@@ -7,4 +7,6 @@
     <string name="party_sync_adjusting">ہم آہنگ کیا جا رہا ہے…</string>
     <string name="party_sync_buffering">%1$s لوڈ ہو رہا ہے</string>
     <string name="party_share_invite">دعوت شیئر کریں</string>
+    <string name="party_title">واچ پارٹی</string>
+    <string name="party_settings_description">گروپ کوڈ کے ساتھ اپنے دوستوں میں شامل ہوں</string>
 </resources>

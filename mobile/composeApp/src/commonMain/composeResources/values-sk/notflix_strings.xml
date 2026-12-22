@@ -212,4 +212,9 @@
     <string name="notflix_no_stream_addons_title">Žiadny z tvojich doplnkov neposkytuje videá</string>
     <string name="notflix_sync_stream_priority">Synchronizovať prioritu s ostatnými zariadeniami</string>
     <string name="notflix_sync_stream_priority_sub">Vypnuté: toto zariadenie si ponechá vlastnú prioritu doplnkov a kvality</string>
+    <string name="notflix_tmdb_token_warning">To je TMDB „Read Access Token“ (ten dlhý). Notflix používa vlastný kľúč: vložte namiesto neho „API Key“ (ten krátky).</string>
+    <string name="notflix_priority_max_size_title">Maximálna veľkosť súboru</string>
+    <string name="notflix_priority_max_size_desc">Preskočí väčšie súbory. Zdroje, ktoré veľkosť neuvádzajú, sa stále počítajú.</string>
+    <string name="notflix_priority_max_size_none">Bez obmedzenia</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

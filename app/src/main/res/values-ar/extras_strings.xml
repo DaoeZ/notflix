@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">التذكير مفعل</string>
     <string name="calendar_remind_added">تم تفعيل التذكير لـ %1$s</string>
     <string name="calendar_remind_removed">تمت إزالة التذكير لـ %1$s</string>
+    <string name="calendar_remind_due">متاح الآن: %1$s</string>
     <string name="extras_country_title">البلد / المنطقة (أفضل 10)</string>
     <string name="extras_country_subtitle">اختر البلد الذي تظهر قائمة أفضل 10 الخاصة به في الرئيسية</string>
     <string name="extras_country_auto">تلقائي (%1$s)</string>

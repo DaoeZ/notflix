@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Умни изтегляния</string>
     <string name="extras_smart_downloads_desc">Изтрива изгледаните епизоди и изтегля следващия по Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Изтривай изгледаните епизоди</string>
+    <string name="extras_smart_downloads_own_kept">Само автоматичните изтегляния. Това, което изтегляте сами, никога не се изтрива.</string>
     <string name="extras_smart_downloads_wifi_only">Само по Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Лимит на паметта: %1$d GB</string>
     <string name="extras_smart_downloads_used">Използвано: %1$s</string>

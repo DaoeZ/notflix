@@ -38,6 +38,8 @@ internal actual fun PlayerSeekThumbnail(
     positionMs: Long?,
     durationMs: Long,
     playheadMs: Long,
+    playbackSteady: Boolean,
+    videoWidth: Int,
     modifier: Modifier,
     title: SeekPreviewTitle?,
 ) {

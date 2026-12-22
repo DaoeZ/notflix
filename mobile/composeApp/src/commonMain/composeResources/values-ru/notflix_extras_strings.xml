@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Умные загрузки</string>
     <string name="extras_smart_downloads_desc">Удаляет просмотренные серии и загружает следующую по Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Удалять просмотренные серии</string>
+    <string name="extras_smart_downloads_own_kept">Только автоматические загрузки. То, что вы скачали сами, никогда не удаляется.</string>
     <string name="extras_smart_downloads_wifi_only">Только по Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Лимит места: %1$d ГБ</string>
     <string name="extras_smart_downloads_used">Занято: %1$s</string>

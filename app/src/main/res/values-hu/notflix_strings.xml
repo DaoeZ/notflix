@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Új indítási intró hanggal (kikapcsolható).</item>
         <item>Notflix-stílusú bejelentkezés és „Ki néz?” képernyő.</item>
-        <item>Előnézet tekeréskor: látod a jelenetet.</item>
+        <item>Lejátszási jelentés: Segíts kijavítani egy hibás videót: küldd el az utolsó lejátszás műszaki adatait.</item>
         <item>A hangsávod nyelvén elérhető források kerülnek előre, „Utoljára használt” címkével.</item>
         <item>Tartsd lenyomva az OK-t a 2× sebességhez.</item>
         <item>Az automatikus lejátszás kihagyja a Dolby Vision, HDR vagy 4K streameket, amelyeket a tévéd nem tud megjeleníteni.</item>
@@ -202,6 +202,7 @@
         <item>Gyorsabb és könnyebb: gyorsabb indulás, kevesebb háttérmunka.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-kulcs</string>
+    <string name="notflix_provider_tmdb_token_warning">Ez a TMDB „Read Access Token” (a hosszú). A Notflix a saját kulcsát használja: illeszd be helyette az „API Key”-t (a rövidet).</string>
     <string name="notflix_tmdb_attribution">Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.</string>
     <string name="notflix_no_stream_addons_title">Egyik bővítményed sem ad videókat</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Mi történt:\n\n\nHogyan ismételhető meg:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Prioritás szinkronizálása más eszközökkel</string>
     <string name="notflix_sync_stream_priority_sub">Ki: ez az eszköz megtartja a saját bővítmény- és minőségi prioritását</string>
+    <string name="notflix_priority_max_size_title">Legnagyobb fájlméret</string>
+    <string name="notflix_priority_max_size_desc">Kihagyja a nagyobb fájlokat. A méretet nem jelző források továbbra is számítanak.</string>
+    <string name="notflix_priority_max_size_none">Nincs korlát</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

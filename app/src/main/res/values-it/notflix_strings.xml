@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Nuova intro all’avvio, con audio (disattivabile).</item>
         <item>Schermate di accesso e «Chi guarda?» in stile Notflix.</item>
-        <item>Anteprime durante avanti e indietro veloce: vedi la scena.</item>
+        <item>Rapporto di riproduzione: Aiutaci a sistemare un video che non funziona: invia i dati tecnici dell\'ultima riproduzione.</item>
         <item>Le fonti nella tua lingua audio vengono prima, con l’etichetta «Ultima usata».</item>
         <item>Tieni premuto OK per guardare a velocità 2×.</item>
         <item>La riproduzione automatica salta i flussi Dolby Vision, HDR o 4K che la tua TV non può mostrare.</item>
@@ -202,6 +202,7 @@
         <item>Più veloce e leggera: avvio più rapido e meno lavoro in background.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chiave Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Questo è il «Read Access Token» di TMDB (quello lungo). Notflix usa la sua chiave: incolla invece la «API Key» (quella corta).</string>
     <string name="notflix_tmdb_attribution">Questo prodotto utilizza l\'API di TMDB ma non è approvato né certificato da TMDB.</string>
     <string name="notflix_no_stream_addons_title">Nessuno dei tuoi componenti aggiuntivi fornisce video</string>
     <string name="notflix_show_watch_today_title">Mostra pulsante «Cosa guardo oggi?»</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Cosa è successo:\n\n\nCome ripeterlo:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Sincronizza la priorità con altri dispositivi</string>
     <string name="notflix_sync_stream_priority_sub">Disattivato: questo dispositivo mantiene la propria priorità di componenti aggiuntivi e qualità</string>
+    <string name="notflix_priority_max_size_title">Dimensione massima del file</string>
+    <string name="notflix_priority_max_size_desc">Salta i file più grandi. Le fonti che non indicano la dimensione restano valide.</string>
+    <string name="notflix_priority_max_size_none">Nessun limite</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

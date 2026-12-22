@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Cole uma URL de pôsteres próprios (BetterPoster, RPDB…) sincronizada entre TV e celular.</string>
     <string name="notflix_settings_help_experience">Alterne entre o modo Essencial mais limpo e o modo Avançado com todos os controles.</string>
     <string name="notflix_settings_help_config_transfer">Exporte ou importe suas preferências locais em JSON, sem extensões nem chaves privadas.</string>
+    <string name="notflix_seek_previews">Miniaturas ao avançar</string>
+    <string name="notflix_seek_previews_sub">Mostra imagens do vídeo enquanto você se move pela barra</string>
+    <string name="notflix_settings_help_seek_previews">Mostra uma pequena imagem da cena enquanto você se move pela barra, como no YouTube. As imagens vêm do próprio vídeo: as primeiras podem demorar um pouco e usam alguns dados a mais. Cuidado: em algumas Smart TVs e aparelhos menos potentes pode causar travamentos ou erros de reprodução. Se notar algo estranho, desative.</string>
 </resources>

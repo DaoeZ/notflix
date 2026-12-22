@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">التنزيلات الذكية</string>
     <string name="extras_smart_downloads_desc">حذف الحلقات المشاهدة وتنزيل التالية عبر Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">حذف الحلقات المشاهدة</string>
+    <string name="extras_smart_downloads_own_kept">التنزيلات التلقائية فقط. ما تنزّله بنفسك لا يُحذف أبدًا.</string>
     <string name="extras_smart_downloads_wifi_only">عبر Wi-Fi فقط</string>
     <string name="extras_smart_downloads_cap">حد التخزين: %1$d غيغابايت</string>
     <string name="extras_smart_downloads_used">المستخدم: %1$s</string>

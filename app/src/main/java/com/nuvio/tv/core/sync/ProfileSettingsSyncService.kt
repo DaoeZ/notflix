@@ -80,6 +80,8 @@ private val localOnlyLayoutProfileSettingsKeys = setOf(
 private val localOnlyPlayerProfileSettingsKeys = setOf(
     // Notflix: the stream-priority sync switch belongs to this device.
     com.nuvio.tv.data.local.SYNC_STREAM_PRIORITY_KEY,
+    // Notflix: whether seek previews work depends on the device.
+    "notflix_seek_previews",
     "player_preference",
     "internal_player_engine",
     "auto_switch_internal_player_on_error",

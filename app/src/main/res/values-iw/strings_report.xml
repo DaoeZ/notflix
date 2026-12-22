@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">דוח הפעלה</string>
+    <string name="notflix_report_subtitle">עזרו לנו לתקן סרטון שלא עובד: שלחו את הפרטים הטכניים של הדבר האחרון שהפעלתם</string>
+    <string name="notflix_report_scan">סרקו את הקוד בטלפון, באותה רשת Wi-Fi של הטלוויזיה, כדי לקרוא את הדוח ולשלוח לנו אותו.</string>
+    <string name="notflix_report_send_help">העתיקו את הדוח והדביקו אותו בהודעה הפרטית לצוות Notflix שנפתחת ב-Reddit. יש בו רק פרטים על המכשיר ועל ההפעלה: אף פעם לא שמות, קישורים, מפתחות או החשבון שלכם.</string>
+    <string name="notflix_report_send">העתקה ופתיחת Reddit</string>
+    <string name="notflix_report_gone">הדוח הזה כבר לא זמין. פתחו אותו שוב בטלוויזיה.</string>
+    <string name="notflix_report_none">עדיין אין דוח. הפעילו משהו קודם וחזרו.</string>
+    <string name="notflix_report_no_network">חברו את הטלוויזיה לרשת הביתית כדי להציג את הקוד.</string>
+</resources>

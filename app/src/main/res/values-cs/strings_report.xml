@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Zpráva o přehrávání</string>
+    <string name="notflix_report_subtitle">Pomozte nám opravit video, které nefunguje: pošlete technické údaje o posledním přehrávání</string>
+    <string name="notflix_report_scan">Naskenujte kód telefonem ve stejné síti Wi-Fi jako televize, přečtěte si zprávu a pošlete nám ji.</string>
+    <string name="notflix_report_send_help">Zkopírujte zprávu a vložte ji do soukromé zprávy týmu Notflix, která se otevře na Redditu. Obsahuje jen údaje o zařízení a přehrávání: nikdy názvy, odkazy, klíče ani váš účet.</string>
+    <string name="notflix_report_send">Kopírovat a otevřít Reddit</string>
+    <string name="notflix_report_gone">Tato zpráva už není dostupná. Otevřete ji znovu na televizi.</string>
+    <string name="notflix_report_none">Zatím tu není žádná zpráva. Nejdřív něco přehrajte a vraťte se.</string>
+    <string name="notflix_report_no_network">Připojte televizi k domácí síti, aby se kód zobrazil.</string>
+</resources>

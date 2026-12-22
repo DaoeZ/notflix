@@ -218,7 +218,10 @@ fun NotflixMainTabs(
             ) {
                 tabs(Modifier.fillMaxSize())
             }
-            if (showTrailers) trailerFeed(active)
+            // The feed sits outside [tabs] but under the same floating pill, so it needs the same clearance.
+            if (showTrailers) CompositionLocalProvider(
+                LocalNuvioBottomNavigationOverlayPadding provides if (!rail && floatingNavBar) 96.dp else 0.dp,
+            ) { trailerFeed(active) }
             com.notflix.mobile.hidden.NotflixHiddenUndoBar(
                 Modifier
                     .align(Alignment.BottomCenter)

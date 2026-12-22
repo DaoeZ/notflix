@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Pametni prenosi</string>
     <string name="extras_smart_downloads_desc">Izbriše ogledane epizode in prek Wi-Fi prenese naslednjo</string>
     <string name="extras_smart_downloads_auto_delete">Izbriši ogledane epizode</string>
+    <string name="extras_smart_downloads_own_kept">Samo samodejni prenosi. Kar prenesete sami, se nikoli ne izbriše.</string>
     <string name="extras_smart_downloads_wifi_only">Samo Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Omejitev prostora: %1$d GB</string>
     <string name="extras_smart_downloads_used">Porabljeno: %1$s</string>

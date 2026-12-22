@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Smarte Downloads</string>
     <string name="extras_smart_downloads_desc">Löscht gesehene Folgen und lädt die nächste im WLAN</string>
     <string name="extras_smart_downloads_auto_delete">Gesehene Folgen löschen</string>
+    <string name="extras_smart_downloads_own_kept">Nur automatische Downloads. Was du selbst herunterlädst, wird nie gelöscht.</string>
     <string name="extras_smart_downloads_wifi_only">Nur über WLAN</string>
     <string name="extras_smart_downloads_cap">Speicherlimit: %1$d GB</string>
     <string name="extras_smart_downloads_used">Belegt: %1$s</string>

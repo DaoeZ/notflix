@@ -68,6 +68,7 @@ internal fun BoxScope.PlayerPlaybackOverlays(
     onDismissNextEpisode: () -> Unit,
     errorMessage: String?,
     onDismissError: () -> Unit,
+    buildReport: (() -> String)? = null,
     notflix: Boolean = false,
     hideNotflixSkip: Boolean = false,
 ) {
@@ -196,6 +197,7 @@ internal fun BoxScope.PlayerPlaybackOverlays(
         ErrorModal(
             message = errorMessage,
             onDismiss = onDismissError,
+            buildReport = buildReport,
         )
     }
 }

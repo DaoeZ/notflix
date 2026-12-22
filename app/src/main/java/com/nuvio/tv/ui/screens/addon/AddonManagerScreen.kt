@@ -1118,7 +1118,7 @@ internal fun QrCodeOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.85f)),
+            .background(Color.Black.copy(alpha = 0.97f)),
         contentAlignment = Alignment.Center
     ) {
         Column(

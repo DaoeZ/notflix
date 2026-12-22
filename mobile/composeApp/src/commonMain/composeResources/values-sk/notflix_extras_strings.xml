@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Inteligentné sťahovanie</string>
     <string name="extras_smart_downloads_desc">Zmaže videné epizódy a cez Wi-Fi stiahne ďalšiu</string>
     <string name="extras_smart_downloads_auto_delete">Zmazať videné epizódy</string>
+    <string name="extras_smart_downloads_own_kept">Len automaticky stiahnuté. Čo stiahnete sami, sa nikdy nezmaže.</string>
     <string name="extras_smart_downloads_wifi_only">Iba cez Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limit úložiska: %1$d GB</string>
     <string name="extras_smart_downloads_used">Využité: %1$s</string>

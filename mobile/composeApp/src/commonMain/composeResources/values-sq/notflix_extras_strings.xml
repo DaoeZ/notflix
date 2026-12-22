@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Shkarkime inteligjente</string>
     <string name="extras_smart_downloads_desc">Fshin episodet e para dhe shkarkon tjetrin në Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Fshi episodet e shikuara</string>
+    <string name="extras_smart_downloads_own_kept">Vetëm shkarkimet automatike. Ato që shkarkoni vetë nuk fshihen kurrë.</string>
     <string name="extras_smart_downloads_wifi_only">Vetëm me Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Kufiri i hapësirës: %1$d GB</string>
     <string name="extras_smart_downloads_used">E përdorur: %1$s</string>

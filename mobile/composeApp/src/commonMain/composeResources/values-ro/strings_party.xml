@@ -8,4 +8,6 @@
     <string name="party_sync_adjusting">Se ajustează…</string>
     <string name="party_sync_buffering">%1$s se încarcă</string>
     <string name="party_share_invite">Distribuie invitația</string>
+    <string name="party_title">Vizionează împreună</string>
+    <string name="party_settings_description">Alătură-te prietenilor cu un cod de grup</string>
 </resources>

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Transferências inteligentes</string>
     <string name="extras_smart_downloads_desc">Elimina episódios vistos e transfere o seguinte por Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Eliminar episódios vistos</string>
+    <string name="extras_smart_downloads_own_kept">Só as transferências automáticas. As que faz nunca são eliminadas.</string>
     <string name="extras_smart_downloads_wifi_only">Apenas por Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limite de espaço: %1$d GB</string>
     <string name="extras_smart_downloads_used">Utilizado: %1$s</string>

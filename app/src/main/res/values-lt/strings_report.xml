@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Atkūrimo ataskaita</string>
+    <string name="notflix_report_subtitle">Padėkite sutaisyti neveikiantį vaizdo įrašą: atsiųskite paskutinio atkūrimo techninius duomenis</string>
+    <string name="notflix_report_scan">Nuskaitykite kodą telefonu, prisijungę prie to paties „Wi-Fi“ kaip televizorius, kad perskaitytumėte ataskaitą ir ją mums atsiųstumėte.</string>
+    <string name="notflix_report_send_help">Nukopijuokite ataskaitą ir įklijuokite ją į privačią žinutę „Notflix“ komandai, kuri atsidarys „Reddit“. Joje tik įrenginio ir atkūrimo duomenys: niekada pavadinimų, nuorodų, raktų ar jūsų paskyros.</string>
+    <string name="notflix_report_send">Kopijuoti ir atidaryti „Reddit“</string>
+    <string name="notflix_report_gone">Ši ataskaita nebepasiekiama. Atidarykite ją dar kartą televizoriuje.</string>
+    <string name="notflix_report_none">Ataskaitos dar nėra. Pirmiausia ką nors paleiskite ir grįžkite.</string>
+    <string name="notflix_report_no_network">Prijunkite televizorių prie namų tinklo, kad būtų rodomas kodas.</string>
+</resources>

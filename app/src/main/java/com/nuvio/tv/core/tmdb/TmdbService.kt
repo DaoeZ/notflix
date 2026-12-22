@@ -499,10 +499,9 @@ class TmdbService @Inject constructor(
                 } else emptyList()
             } else emptyList()
 
-            val previews = if (rankedPreviews.size >= 5) {
-                rankedPreviews
-            } else {
-                val rawResults = when {
+            // The ranking comes first; the region's most popular titles complete the list, never the user's catalogs.
+            val popular = run {
+                val rawResults = try { when {
                     kidsOnly && normalizedType == "movie" -> {
                         val certCountry = if (region == "ES") "ES" else "US"
                         val cert = if (region == "ES") "A|Ai" else "G"
@@ -576,17 +575,15 @@ class TmdbService @Inject constructor(
                             tmdbApi.getTrending("tv", "day", apiKey, effectiveLang, 1).body()?.results.orEmpty()
                         }
                     }
+                } } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // Without the extra titles the ranking is still worth showing.
+                    if (rankedPreviews.isEmpty()) throw e
+                    emptyList()
                 }
-                val seenSagas = mutableSetOf<String>()
                 rawResults.asSequence()
                     .filter { !it.posterPath.isNullOrBlank() }
-                    .distinctBy { it.id }
-                    .filter { dto ->
-                        val title = dto.title?.takeIf { it.isNotBlank() } ?: dto.name.orEmpty()
-                        val saga = NotflixTop10Ranker.sagaKey(title).ifBlank { dto.id.toString() }
-                        seenSagas.add(saga)
-                    }
-                    .take(10)
                     .map { dto ->
                         val title = dto.title?.takeIf { it.isNotBlank() } ?: dto.name.orEmpty()
                         val year = (dto.releaseDate ?: dto.firstAirDate)?.take(4)
@@ -609,7 +606,7 @@ class TmdbService @Inject constructor(
                     }
                     .toList()
             }
-            previews
+            completeTop10(rankedPreviews, popular)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -769,3 +766,12 @@ internal fun selectNotflixPoster(posters: List<TmdbImage>, language: String): St
 }
 
 data class TmdbImages(val backdropUrl: String?, val posterUrl: String?, val runtimeMinutes: Int? = null)
+
+/** [ranked] then [popular], one title per saga; a few more than ten, so hidden or age-limited titles leave no gaps. */
+internal fun completeTop10(
+    ranked: List<com.nuvio.tv.domain.model.MetaPreview>,
+    popular: List<com.nuvio.tv.domain.model.MetaPreview>,
+): List<com.nuvio.tv.domain.model.MetaPreview> = (ranked + popular)
+    .distinctBy { it.id }
+    .distinctBy { NotflixTop10Ranker.sagaKey(it.name).ifBlank { it.id } }
+    .take(20)

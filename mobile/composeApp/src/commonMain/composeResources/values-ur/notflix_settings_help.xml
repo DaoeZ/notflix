@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">سیک بار کے پیش منظر</string>
+    <string name="notflix_seek_previews_sub">بار پر آگے پیچھے جاتے وقت ویڈیو کی تصاویر دکھاتا ہے</string>
+    <string name="notflix_settings_help_seek_previews">بار پر آگے پیچھے جاتے وقت منظر کی چھوٹی تصویر دکھاتا ہے، جیسے YouTube پر۔ تصاویر خود ویڈیو سے لی جاتی ہیں، اس لیے پہلی تصاویر میں کچھ وقت اور تھوڑا اضافی ڈیٹا لگ سکتا ہے۔ احتیاط: کچھ اسمارٹ ٹی وی اور کم طاقتور آلات پر ویڈیو اٹک سکتی ہے یا پلے بیک میں خرابی آ سکتی ہے۔ کچھ عجیب لگے تو اسے بند کر دیں۔</string>
 </resources>

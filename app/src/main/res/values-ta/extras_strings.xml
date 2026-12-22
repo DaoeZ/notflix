@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">நினைவூட்டல் இயக்கம்</string>
     <string name="calendar_remind_added">%1$s க்கு நினைவூட்டல் சேர்க்கப்பட்டது</string>
     <string name="calendar_remind_removed">%1$s க்கு நினைவூட்டல் நீக்கப்பட்டது</string>
+    <string name="calendar_remind_due">இப்போது கிடைக்கிறது: %1$s</string>
     <string name="extras_country_title">நாடு / பகுதி (டாப் 10)</string>
     <string name="extras_country_subtitle">முகப்பில் எந்த நாட்டின் டாப் 10 காட்டப்பட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
     <string name="extras_country_auto">தானியங்கி (%1$s)</string>

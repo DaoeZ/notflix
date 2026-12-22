@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">مفتاح Seekr API</string>
+    <string name="notflix_seekr_key_desc">معاينات جاهزة عند التقديم والترجيع للأفلام والمسلسلات من seekr.tv. احصل على مفتاح مجاني من seekr.tv/join. اتركه فارغًا لإيقافه.</string>
+</resources>

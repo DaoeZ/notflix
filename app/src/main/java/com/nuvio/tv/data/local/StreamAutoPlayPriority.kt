@@ -24,14 +24,16 @@ enum class StreamAutoPlayPriority {
 /**
  * One expanded row of the Priority list, used by the selector. A null/blank add-on means "any add-on".
  * [cachedOnly] keeps only sources ready on the debrid service (no download); [audioLanguage] keeps
- * only sources that match that ISO 639-1 language. Null means any language.
+ * only sources that match that ISO 639-1 language. Null means any language. [maxSizeGb] skips files
+ * bigger than that many GB (sources without a known size still count); null means no limit.
  */
 @Serializable(with = StreamAutoPlayPriorityRuleSerializer::class)
 data class StreamAutoPlayPriorityRule(
     val addonName: String? = null,
     val quality: StreamAutoPlayQuality = StreamAutoPlayQuality.UHD_2160,
     val cachedOnly: Boolean = false,
-    val audioLanguage: String? = null
+    val audioLanguage: String? = null,
+    val maxSizeGb: Int? = null
 )
 
 @Serializable
@@ -52,7 +54,8 @@ data class StreamAutoPlayPriorityConfig(
     val qualities: List<StreamAutoPlayQuality> = emptyList(),
     val cachedOnly: Boolean = false,
     val audioLanguages: List<String> = emptyList(),
-    val priority: StreamAutoPlayPriority = StreamAutoPlayPriority.CALIDAD
+    val priority: StreamAutoPlayPriority = StreamAutoPlayPriority.CALIDAD,
+    val maxSizeGb: Int? = null
 ) {
     fun toRules(): List<StreamAutoPlayPriorityRule> {
         val addonRows: List<String?> = addons
@@ -66,12 +69,12 @@ data class StreamAutoPlayPriorityConfig(
         return when (priority) {
             StreamAutoPlayPriority.CALIDAD -> qualityRows.flatMap { quality ->
                 languageRows.flatMap { language ->
-                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language) }
+                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb) }
                 }
             }
             StreamAutoPlayPriority.IDIOMA -> languageRows.flatMap { language ->
                 qualityRows.flatMap { quality ->
-                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language) }
+                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb) }
                 }
             }
         }
@@ -92,8 +95,12 @@ data class StreamAutoPlayPriorityConfig(
                 qualities = rules.map { it.quality }.distinct(),
                 cachedOnly = rules.any { it.cachedOnly },
                 audioLanguages = normalizeAudioLanguageList(rules.mapNotNull { it.audioLanguage }),
-                priority = StreamAutoPlayPriority.CALIDAD
+                priority = StreamAutoPlayPriority.CALIDAD,
+                maxSizeGb = rules.firstNotNullOfOrNull { it.maxSizeGb }
             )
+
+        /** Choices of the size limit, in GB. */
+        val MAX_SIZE_GB_OPTIONS: List<Int> = listOf(2, 4, 8, 15, 25, 40, 60)
     }
 }
 
@@ -107,6 +114,13 @@ internal fun normalizeAudioLanguageList(codes: List<String>): List<String> {
     val knownCodes = AUDIO_LANGUAGES.map { it.code }
     return knownCodes.filter { it in normalized } + normalized.filter { it !in knownCodes }.sorted()
 }
+
+/** A stored limit that is not a positive number means no limit. */
+private fun validMaxSizeGb(value: Int?): Int? = value?.takeIf { it > 0 }
+
+/** True when the size is unknown or within [maxSizeGb] (null = no limit). */
+internal fun fitsPriorityMaxSize(sizeBytes: Long?, maxSizeGb: Int?): Boolean =
+    maxSizeGb == null || sizeBytes == null || sizeBytes <= maxSizeGb * 1024L * 1024L * 1024L
 
 private fun normalizeAudioLanguageCode(code: String?): String? =
     code?.trim()?.takeIf { it.isNotEmpty() }?.let { if (it == "iw") "he" else it }
@@ -124,7 +138,9 @@ private data class StreamAutoPlayPriorityRuleStorage(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val audioLanguages: List<String>? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val spanishOnly: Boolean? = null
+    val spanishOnly: Boolean? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val maxSizeGb: Int? = null
 )
 
 private object StreamAutoPlayPriorityRuleSerializer : KSerializer<StreamAutoPlayPriorityRule> {
@@ -142,7 +158,8 @@ private object StreamAutoPlayPriorityRuleSerializer : KSerializer<StreamAutoPlay
             addonName = value.addonName,
             quality = value.quality,
             cachedOnly = value.cachedOnly,
-            audioLanguage = migrated
+            audioLanguage = migrated,
+            maxSizeGb = validMaxSizeGb(value.maxSizeGb)
         )
     }
 
@@ -153,7 +170,8 @@ private object StreamAutoPlayPriorityRuleSerializer : KSerializer<StreamAutoPlay
                 addonName = value.addonName,
                 quality = value.quality,
                 cachedOnly = value.cachedOnly,
-                audioLanguage = normalizeAudioLanguageCode(value.audioLanguage)
+                audioLanguage = normalizeAudioLanguageCode(value.audioLanguage),
+                maxSizeGb = validMaxSizeGb(value.maxSizeGb)
             )
         )
     }
@@ -167,7 +185,9 @@ private data class StreamAutoPlayPriorityConfigStorage(
     val audioLanguages: List<String>? = null,
     val priority: StreamAutoPlayPriority? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val spanishOnly: Boolean? = null
+    val spanishOnly: Boolean? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val maxSizeGb: Int? = null
 )
 
 private object StreamAutoPlayPriorityConfigSerializer : KSerializer<StreamAutoPlayPriorityConfig> {
@@ -189,7 +209,8 @@ private object StreamAutoPlayPriorityConfigSerializer : KSerializer<StreamAutoPl
             qualities = value.qualities,
             cachedOnly = value.cachedOnly,
             audioLanguages = migratedLanguages,
-            priority = value.priority ?: StreamAutoPlayPriority.CALIDAD
+            priority = value.priority ?: StreamAutoPlayPriority.CALIDAD,
+            maxSizeGb = validMaxSizeGb(value.maxSizeGb)
         )
     }
 
@@ -201,7 +222,8 @@ private object StreamAutoPlayPriorityConfigSerializer : KSerializer<StreamAutoPl
                 qualities = value.qualities,
                 cachedOnly = value.cachedOnly,
                 audioLanguages = normalizeAudioLanguageOrder(value.audioLanguages),
-                priority = value.priority
+                priority = value.priority,
+                maxSizeGb = validMaxSizeGb(value.maxSizeGb)
             )
         )
     }
@@ -233,7 +255,7 @@ internal fun decodeStreamAutoPlayPriorityList(raw: String?): List<StreamAutoPlay
                     // M59 rules accepted any selected language. Expand all of them at the same
                     // rule position so the list-only DataStore fallback keeps those alternatives.
                     languages.map { language ->
-                        StreamAutoPlayPriorityRule(row.addonName, row.quality, row.cachedOnly, language)
+                        StreamAutoPlayPriorityRule(row.addonName, row.quality, row.cachedOnly, language, validMaxSizeGb(row.maxSizeGb))
                     }
                 }
             }.getOrNull()

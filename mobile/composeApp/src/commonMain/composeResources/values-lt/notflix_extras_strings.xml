@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Išmanieji atsisiuntimai</string>
     <string name="extras_smart_downloads_desc">Ištrina peržiūrėtas serijas ir per Wi-Fi paruošia kitą</string>
     <string name="extras_smart_downloads_auto_delete">Ištrinti peržiūrėtas serijas</string>
+    <string name="extras_smart_downloads_own_kept">Tik automatiniai atsisiuntimai. Tai, ką atsisiunčiate patys, niekada neištrinama.</string>
     <string name="extras_smart_downloads_wifi_only">Tik per Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Vietos riba: %1$d GB</string>
     <string name="extras_smart_downloads_used">Naudojama: %1$s</string>

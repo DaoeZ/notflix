@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Playback report</string>
+    <string name="notflix_report_subtitle">Help us fix a video that fails: send the technical details of the last thing you played</string>
+    <string name="notflix_report_scan">Scan the code with your phone, on the same Wi-Fi as the TV, to read the report and send it to us.</string>
+    <string name="notflix_report_send_help">Copy the report and paste it into the private message to the Notflix team that opens in Reddit. It only has details of the device and the playback: never titles, links, keys or your account.</string>
+    <string name="notflix_report_send">Copy and open Reddit</string>
+    <string name="notflix_report_gone">This report is no longer available. Open it again on the TV.</string>
+    <string name="notflix_report_none">There is no report yet. Play something first and come back.</string>
+    <string name="notflix_report_no_network">Connect the TV to your home network to show the code.</string>
+</resources>

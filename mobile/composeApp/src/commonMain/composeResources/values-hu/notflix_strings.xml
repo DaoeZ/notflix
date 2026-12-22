@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Egyik bővítményed sem ad videókat</string>
     <string name="notflix_sync_stream_priority">Prioritás szinkronizálása más eszközökkel</string>
     <string name="notflix_sync_stream_priority_sub">Ki: ez az eszköz megtartja a saját bővítmény- és minőségi prioritását</string>
+    <string name="notflix_tmdb_token_warning">Ez a TMDB „Read Access Token” (a hosszú). A Notflix a saját kulcsát használja: illeszd be helyette az „API Key”-t (a rövidet).</string>
+    <string name="notflix_priority_max_size_title">Legnagyobb fájlméret</string>
+    <string name="notflix_priority_max_size_desc">Kihagyja a nagyobb fájlokat. A méretet nem jelző források továbbra is számítanak.</string>
+    <string name="notflix_priority_max_size_none">Nincs korlát</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

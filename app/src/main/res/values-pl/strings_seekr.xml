@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Klucz API Seekr</string>
+    <string name="notflix_seekr_key_desc">Gotowe podglądy przewijania dla filmów i seriali z seekr.tv. Darmowy klucz na seekr.tv/join. Zostaw puste, aby wyłączyć.</string>
+</resources>

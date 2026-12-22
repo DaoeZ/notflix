@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Έξυπνες λήψεις</string>
     <string name="extras_smart_downloads_desc">Διαγράφει τα επεισόδια που είδατε και κατεβάζει το επόμενο μέσω Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Διαγραφή προβληθέντων επεισοδίων</string>
+    <string name="extras_smart_downloads_own_kept">Μόνο οι αυτόματες λήψεις. Όσα κατεβάζετε εσείς δεν διαγράφονται ποτέ.</string>
     <string name="extras_smart_downloads_wifi_only">Μόνο μέσω Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Όριο χώρου: %1$d GB</string>
     <string name="extras_smart_downloads_used">Σε χρήση: %1$s</string>

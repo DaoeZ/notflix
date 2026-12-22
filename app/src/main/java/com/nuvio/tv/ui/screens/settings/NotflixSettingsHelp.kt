@@ -81,6 +81,9 @@ internal object NotflixSettingsHelpRegistry {
             id == "navigate.ACCOUNTS" -> R.string.notflix_settings_help_section_accounts
             id == "navigate.ADDONS" -> R.string.notflix_settings_help_section_addons
             id == "navigate.SYSTEM" -> R.string.notflix_settings_help_section_system
+            id.endsWith(".notflix_seek_previews") -> R.string.notflix_settings_help_seek_previews
+            id == "navigate.SEEKR_KEY" -> R.string.notflix_seekr_key_desc
+            id == "navigate.PROVIDER_PHONE" -> R.string.notflix_provider_phone_subtitle
             id.endsWith("_ADVANCED") -> R.string.notflix_settings_help_advanced
             id == "navigate.UP_NEXT" || id.contains("auto_play_next", ignoreCase = true) -> R.string.notflix_settings_help_up_next
             id == "navigate.SKIP" || id.contains("skip_intro", ignoreCase = true) -> R.string.notflix_settings_help_skip

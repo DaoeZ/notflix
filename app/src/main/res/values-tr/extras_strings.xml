@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Hatırlatıcı açık</string>
     <string name="calendar_remind_added">%1$s için hatırlatıcı eklendi</string>
     <string name="calendar_remind_removed">%1$s için hatırlatıcı kaldırıldı</string>
+    <string name="calendar_remind_due">Şimdi yayında: %1$s</string>
     <string name="extras_country_title">Ülke / Bölge (İlk 10)</string>
     <string name="extras_country_subtitle">Ana sayfada hangi ülkenin İlk 10 listesinin görüneceğini seçin</string>
     <string name="extras_country_auto">Otomatik (%1$s)</string>

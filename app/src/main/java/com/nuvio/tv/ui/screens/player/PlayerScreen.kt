@@ -344,6 +344,12 @@ fun PlayerScreen(
         }
     }
 
+    if (uiState.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent && !uiState.playbackIssueReportId.isNullOrBlank()) {
+        com.nuvio.tv.ui.screens.settings.NotflixPlaybackReportPanel(
+            onDismiss = { viewModel.onEvent(PlayerEvent.OnPlaybackReportClosed) }
+        )
+    }
+
     LaunchedEffect(uiState.playbackIssueReportStatus, uiState.playbackIssueReportId) {
         if (uiState.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent &&
             !uiState.playbackIssueReportId.isNullOrBlank()
@@ -660,21 +666,40 @@ fun PlayerScreen(
         onDispose { PlayerWindowBackdrop.releaseTransparent() }
     }
 
-    // W1: one frame loader per stream; frames are only requested while the user scrubs.
+    // W1: one picture loader per stream, only while the viewer has seek previews turned on.
     val seekThumbnailUrl = uiState.currentStreamUrl
     val seekHeaders = viewModel.getCurrentHeaders()
-    val seekThumbnailLoader = remember(seekThumbnailUrl, seekHeaders) {
-        seekThumbnailUrl?.takeIf { it.isNotBlank() }
-            ?.let { com.nuvio.tv.core.player.SeekThumbnailLoader(it, seekHeaders.toMap()) }
+    val seekAppContext = LocalContext.current.applicationContext
+    val seekThumbnailLoader = remember(seekThumbnailUrl, seekHeaders, uiState.seekPreviewsEnabled) {
+        seekThumbnailUrl?.takeIf { uiState.seekPreviewsEnabled && it.isNotBlank() }?.let { url ->
+            com.nuvio.tv.core.player.seekpreview.SeekThumbnailLoader(
+                context = seekAppContext,
+                url = url,
+                headers = seekHeaders,
+                dataSourceFactory = PlayerPlaybackNetworking.createSeekPreviewDataSourceFactory(seekAppContext, seekHeaders)
+            )
+        }
     }
     DisposableEffect(seekThumbnailLoader) { onDispose { seekThumbnailLoader?.release() } }
-    val seekThumbnailSource = SeekThumbnailSource(seekThumbnailLoader, uiState.pendingPreviewSeekPosition != null)
     val seekPrefetchTimeline by viewModel.playbackTimeline.collectAsState()
+    val seekrStoryboard = rememberSeekrStoryboard(
+        title = viewModel.controller.contentId?.takeIf { uiState.seekPreviewsEnabled }?.let {
+            com.nuvio.tv.core.player.seekpreview.SeekPreviewTitle(it, uiState.currentSeason, uiState.currentEpisode)
+        },
+        apiKey = viewModel.seekrApiKey,
+        durationMs = seekPrefetchTimeline.duration,
+        playheadMs = seekPrefetchTimeline.currentPosition
+    )
+    val seekThumbnailSource =
+        SeekThumbnailSource(seekThumbnailLoader, uiState.pendingPreviewSeekPosition != null, seekrStoryboard)
     SeekThumbnailPrefetch(
-        loader = seekThumbnailLoader,
+        // Nothing to read ahead when Seekr already has the pictures.
+        loader = seekThumbnailLoader.takeIf { seekrStoryboard == null },
         durationMs = seekPrefetchTimeline.duration,
         playheadMs = seekPrefetchTimeline.currentPosition,
-        scrubbing = uiState.pendingPreviewSeekPosition != null
+        scrubbing = uiState.pendingPreviewSeekPosition != null,
+        playbackSteady = { viewModel.controller.hasRenderedFirstFrame && !viewModel.uiState.value.isBuffering },
+        videoWidth = { viewModel.playerMediaInfo().videoWidth }
     )
 
     CompositionLocalProvider(LocalSeekThumbnailSource provides seekThumbnailSource) {

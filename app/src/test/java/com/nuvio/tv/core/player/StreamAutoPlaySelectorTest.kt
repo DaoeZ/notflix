@@ -373,6 +373,13 @@ class StreamAutoPlaySelectorTest {
             assertEquals(dv, pick(listOf(dv, hdr)))
             NotflixDisplayCapabilities.hdr = true
             assertEquals(hdr, pick(listOf(dv, hdr, sdr)))
+            NotflixDisplayCapabilities.uhd = true
+            // Dolby Vision with an HDR10 picture is fine on an HDR screen; Dolby Vision alone is not.
+            assertEquals(dv, pick(listOf(dv, hdr, sdr)))
+            val dvHdr10Plus = stream(addonName = "AddonA", url = "https://a/dvp", name = "2160p DV.HDR10P REMUX")
+            assertEquals(dvHdr10Plus, pick(listOf(dvHdr10Plus, sdr)))
+            val dvOnly = stream(addonName = "AddonA", url = "https://a/dvo", name = "2160p DV")
+            assertEquals(hdr, pick(listOf(dvOnly, hdr, sdr)))
         } finally {
             NotflixDisplayCapabilities.dolbyVision = true
             NotflixDisplayCapabilities.hdr = true

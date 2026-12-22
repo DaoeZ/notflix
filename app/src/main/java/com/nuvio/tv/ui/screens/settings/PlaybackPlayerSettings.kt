@@ -179,6 +179,14 @@ internal fun PlaybackPlayerInterfaceSection(
         onValueChange = { value -> onUpdate { setHoldSpeed(value / 4f) } }
     )
     SettingsToggleRow(
+        settingId = "PlaybackPlayerSettings.notflix_seek_previews",
+        title = stringResource(R.string.notflix_seek_previews),
+        subtitle = stringResource(R.string.notflix_seek_previews_sub),
+        checked = settings.seekPreviewsEnabled,
+        onToggle = { onUpdate { setSeekPreviewsEnabled(!settings.seekPreviewsEnabled) } },
+        enabled = internalPlayer
+    )
+    SettingsToggleRow(
         settingId = "PlaybackPlayerSettings.playback_osd_clock",
         title = stringResource(R.string.playback_osd_clock),
         subtitle = stringResource(R.string.playback_show_clock_sub),

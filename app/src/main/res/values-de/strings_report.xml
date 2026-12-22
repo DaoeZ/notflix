@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Wiedergabebericht</string>
+    <string name="notflix_report_subtitle">Hilf uns, ein fehlerhaftes Video zu reparieren: Sende die technischen Daten der letzten Wiedergabe</string>
+    <string name="notflix_report_scan">Scanne den Code mit deinem Handy im selben WLAN wie der Fernseher, um den Bericht zu lesen und uns zu senden.</string>
+    <string name="notflix_report_send_help">Kopiere den Bericht und füge ihn in die private Nachricht an das Notflix-Team ein, die sich in Reddit öffnet. Er enthält nur Daten zu Gerät und Wiedergabe: niemals Titel, Links, Schlüssel oder dein Konto.</string>
+    <string name="notflix_report_send">Kopieren und Reddit öffnen</string>
+    <string name="notflix_report_gone">Dieser Bericht ist nicht mehr verfügbar. Öffne ihn erneut auf dem Fernseher.</string>
+    <string name="notflix_report_none">Es gibt noch keinen Bericht. Spiele zuerst etwas ab und komm dann zurück.</string>
+    <string name="notflix_report_no_network">Verbinde den Fernseher mit deinem Heimnetz, um den Code anzuzeigen.</string>
+</resources>

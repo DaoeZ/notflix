@@ -411,7 +411,7 @@ fun SearchScreen(
         )
         if (showCompanionQr) {
             NotflixCompanionQrDialog(
-                url = viewModel.companionUrl(),
+                url = remember { viewModel.companionUrl() },
                 pairCode = viewModel.companionPairCode(),
                 onDismiss = { showCompanionQr = false }
             )

@@ -23,9 +23,8 @@ internal object NotflixCreditsDetector {
     const val SUBTITLE_CREDITS_BUFFER_MS = 3_000L
 
     private val HTML_OR_ASS_TAGS = Regex("""\{[^}]*\}|<[^>]+>""")
-    private val ONLY_MUSIC_OR_SDH = Regex(
-        """^[\s♪♫♬♩\-–—•*]*(\[[^\]]*\]|\([^\)]*\)|♪[^♪]*♪|♫[^♫]*♫|[\s♪♫♬♩\-–—•*.,!?:;'"~]+)+$"""
-    )
+    // Removed instead of matched as a whole line: a repeated group froze on long runs of dashes.
+    private val MUSIC_OR_SDH = Regex("""\[[^\]]*\]|\([^\)]*\)|♪[^♪]*♪|♫[^♫]*♫""")
     private val FANSUB_CREDITS = Regex(
         """(?i)(subt[ií]tulos?\s+por|traducido\s+por|traducci[oó]n|sincronizaci[oó]n|sync(?:ed)?\s*(?:&|and)?\s*(?:corrections|by)|subtitles?\s+by|translated\s+by|captioned\s+by|opensubtitles|subdivx|argenteam|tusubtitulo|addic7ed|subscene|yifysubtitles|podnapisi|www\.|https?://)"""
     )
@@ -50,9 +49,8 @@ internal object NotflixCreditsDetector {
             .replace(MULTI_WHITESPACE, " ")
             .trim()
         if (cleaned.isEmpty()) return false
-        if (ONLY_MUSIC_OR_SDH.matches(cleaned)) return false
         if (FANSUB_CREDITS.containsMatchIn(cleaned)) return false
-        return cleaned.any { it.isLetterOrDigit() }
+        return MUSIC_OR_SDH.replace(cleaned, " ").any { it.isLetterOrDigit() }
     }
 
     fun parseSubtitleCues(rawText: String): List<SubtitleDialogueCue> {

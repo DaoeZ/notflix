@@ -3,8 +3,38 @@ package com.nuvio.tv.core.tmdb
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.ui.screens.home.retryWhileEmpty
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
 
 class NotflixTop10RankerTest {
+    private fun title(id: String, name: String) = mockk<MetaPreview>(relaxed = true).also {
+        every { it.id } returns id
+        every { it.name } returns name
+    }
+
+    @Test
+    fun shortRankingIsCompletedWithPopularTitlesWithoutRepeats() {
+        val ranked = listOf(title("tmdb:1", "Dune: Part Two"), title("tmdb:2", "Other"))
+        val popular = listOf(title("tmdb:2", "Other"), title("tmdb:3", "Dune: Part One")) +
+            (4..29).map { title("tmdb:$it", "${'a' + it - 4}nother film") }
+        val row = completeTop10(ranked, popular)
+        assertEquals(20, row.size)
+        assertEquals(listOf("tmdb:1", "tmdb:2", "tmdb:4"), row.take(3).map { it.id })
+    }
+
+    @Test
+    fun emptyRowIsAskedForAgainAndThenGivenUp() = runTest {
+        var calls = 0
+        assertEquals(listOf(1), retryWhileEmpty { if (++calls < 3) emptyList() else listOf(1) })
+        assertEquals(3, calls)
+        calls = 0
+        assertEquals(emptyList<Int>(), retryWhileEmpty { calls++; emptyList<Int>() })
+        assertEquals(4, calls)
+    }
+
     @Test
     fun enforcesOnePerSagaAndCapsExclusivePlatformDominance() {
         val candidates = listOf(

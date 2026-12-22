@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>全新启动片头，带音效（可关闭）。</item>
         <item>Notflix 风格的登录和“谁在观看？”界面。</item>
-        <item>快进或快退时预览：可以看到画面。</item>
+        <item>播放报告: 帮助我们修复无法播放的视频：发送您最近一次播放的技术信息。</item>
         <item>你的音频语言的片源排在前面，并带“上次使用”标签。</item>
         <item>按住 OK 键以 2 倍速观看。</item>
         <item>自动播放会跳过电视无法显示的杜比视界、HDR 或 4K 片源。</item>
@@ -202,6 +202,7 @@
         <item>更快更轻：启动更快，后台工作更少。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 密钥</string>
+    <string name="notflix_provider_tmdb_token_warning">这是 TMDB 的“Read Access Token”（较长的那个）。Notflix 正在使用自带的密钥：请改为粘贴“API Key”（较短的那个）。</string>
     <string name="notflix_tmdb_attribution">本产品使用 TMDB API，但未经 TMDB 认可或认证。</string>
     <string name="notflix_no_stream_addons_title">你的插件都不提供视频</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">发生了什么：\n\n\n如何重现：\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">与其他设备同步优先级</string>
     <string name="notflix_sync_stream_priority_sub">关闭：此设备保留自己的插件和画质优先级</string>
+    <string name="notflix_priority_max_size_title">最大文件大小</string>
+    <string name="notflix_priority_max_size_desc">跳过更大的文件。未显示大小的来源仍会计入。</string>
+    <string name="notflix_priority_max_size_none">不限</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">スマートダウンロード</string>
     <string name="extras_smart_downloads_desc">視聴済みエピソードを削除しWi-Fiで次話を自動準備</string>
     <string name="extras_smart_downloads_auto_delete">視聴済みエピソードを削除</string>
+    <string name="extras_smart_downloads_own_kept">自動ダウンロードのみ。自分でダウンロードしたものは削除されません。</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fiのみ</string>
     <string name="extras_smart_downloads_cap">容量上限: %1$d GB</string>
     <string name="extras_smart_downloads_used">使用中: %1$s</string>

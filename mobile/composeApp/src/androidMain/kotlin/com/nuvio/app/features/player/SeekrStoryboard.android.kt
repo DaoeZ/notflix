@@ -41,8 +41,6 @@ internal class SeekrStoryboard private constructor(
             .forEach { sheet(it) }
     }
 
-    fun cachedTile(positionMs: Long): Bitmap? = tiles.get(SeekThumbnailBucket.of(positionMs))
-
     suspend fun tile(positionMs: Long): Bitmap? = withContext(Dispatchers.IO) {
         val bucket = SeekThumbnailBucket.of(positionMs)
         tiles.get(bucket)?.let { return@withContext it }

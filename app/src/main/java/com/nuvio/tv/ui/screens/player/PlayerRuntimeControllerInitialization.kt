@@ -851,7 +851,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             // OR the error handler's per-stream override (preserved for retry-after-failure).
             val mapDv7ToHevcEnabled = effectiveDv7Mode == Dv7HandlingMode.HDR10_BASE_LAYER ||
                     dv7ToHevcForcedStreamUrls.contains(url)
-            val isHdr10BaseLayerModeActive = when (playerSettings.dv7HandlingMode) {
+            val hdr10BaseLayerForced = hdr10BaseLayerForcedStreamUrls.contains(url)
+            val isHdr10BaseLayerModeActive = hdr10BaseLayerForced || when (playerSettings.dv7HandlingMode) {
                 Dv7HandlingMode.AUTO -> dv7AutoResult?.displayDv != true
                 else -> effectiveDv7Mode == Dv7HandlingMode.HDR10_BASE_LAYER ||
                         effectiveDv7Mode == Dv7HandlingMode.STRIP_DV
@@ -948,7 +949,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             // The app-level factory performs DV7 conversion for the in-band-RPU containers
             // (MP4/fMP4/TS); MKV goes through the vendored extractor. Pass-through for non-DV.
             val stripDvRpuEnabled = playerSettings.dv7HandlingMode == Dv7HandlingMode.STRIP_DV ||
-                    effectiveDv7Mode == Dv7HandlingMode.HDR10_BASE_LAYER
+                    effectiveDv7Mode == Dv7HandlingMode.HDR10_BASE_LAYER ||
+                    hdr10BaseLayerForced
             if (stripDvRpuEnabled) {
                 Log.i(PlayerRuntimeController.TAG, "DV_RPU_STRIP: enabled — will remove DV RPU NALs")
             }
@@ -1507,7 +1509,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 dv7ToDv81LastProbeReasonForCurrentPlayback = probe.reason
                                 dv7ToDv81BridgeVersionForCurrentPlayback = probe.bridgeVersion
                             }
-                            dv7ToHevcForcedStreamUrls.add(currentStreamUrl)
+                            forceHdr10BaseLayerForCurrentStream()
                             retryCurrentStreamWithDolbyVisionFallback(currentPosition)
                             return
                         }
@@ -1549,7 +1551,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 "DV_RUNTIME_CHECK_FALLBACK: FAILED_RUNTIME_CHECK with DV conversion active; " +
                                         "forcing HDR10 base layer for host=${currentStreamUrl.safeHost()}"
                             )
-                            dv7ToHevcForcedStreamUrls.add(currentStreamUrl)
+                            forceHdr10BaseLayerForCurrentStream()
                             retryCurrentStreamWithDolbyVisionFallback(currentPosition)
                             return
                         }
@@ -2605,8 +2607,9 @@ private fun friendlyVideoHdrType(
         else -> null
     }
     return when {
-        // Ignore DV data: output is HDR10/SDR, never Dolby Vision.
-        effectiveModeName == "HDR10_BASE_LAYER" -> fromTransfer() ?: "HDR10"
+        // Ignore DV data: output is HDR10/SDR, never Dolby Vision. AUTO arms this mode for every file on a
+        // display without DV, so only a DV source with no colour data is HDR10 for sure.
+        effectiveModeName == "HDR10_BASE_LAYER" -> fromTransfer() ?: "HDR10".takeIf { isDolbyVisionMime || dvConversionOccurred }
         // DV RPU stripped: output is HDR10 base layer, never Dolby Vision.
         effectiveModeName == "STRIP_DV" -> fromTransfer() ?: "HDR10"
         // DV8.1 conversion, but only label it DV if a conversion actually ran. AUTO arms

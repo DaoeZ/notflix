@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Správa o prehrávaní</string>
+    <string name="notflix_report_subtitle">Pomôžte nám opraviť video, ktoré nefunguje: pošlite technické údaje o poslednom prehrávaní</string>
+    <string name="notflix_report_send_help">Skopírujte správu a vložte ju do súkromnej správy tímu Notflix, ktorá sa otvorí na Reddite. Obsahuje len údaje o zariadení a prehrávaní: nikdy názvy, odkazy, kľúče ani váš účet.</string>
+    <string name="notflix_report_send">Kopírovať a otvoriť Reddit</string>
+    <string name="notflix_report_none">Zatiaľ tu nie je žiadna správa. Najprv niečo prehrajte a vráťte sa.</string>
+</resources>

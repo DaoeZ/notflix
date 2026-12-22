@@ -458,9 +458,18 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         }
     }
 
+    LaunchedEffect(activeSourceUrl, initialLoadCompleted) {
+        reportMediaInfo = null
+        if (!initialLoadCompleted) return@LaunchedEffect
+        delay(3_000)
+        reportMediaInfo = playerController?.getMediaInfo()
+    }
+
     DisposableEffect(Unit) {
+        com.notflix.mobile.player.NotflixPlaybackLog.clear()
         PlayerStreamsRepository.pauseSearchForPlayback()
         onDispose {
+            com.notflix.mobile.player.NotflixPlaybackReport.save(this@BindPlayerRuntimeEffects)
             args.launchId?.let { launchId ->
                 PlayerLaunchStore.update(launchId) { currentLaunch(it) }
                 // The player is gone: release the launch payload once the restore window has
@@ -563,7 +572,7 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
             isEnded = playbackSnapshot.isEnded,
         )
         if (playbackSnapshot.isEnded) {
-            if (activeSeasonNumber != null && activeEpisodeNumber != null && playerMetaVideos.isNotEmpty()) {
+            if (activeSeasonNumber != null && activeEpisodeNumber != null) {
                 com.notflix.mobile.downloads.NotflixAutoDownloadEngine.triggerSmartNextEpisodeIfNeeded(
                     contentType = contentType ?: parentMetaType,
                     parentMetaId = parentMetaId,
@@ -588,7 +597,6 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
             playbackSnapshot.isPlaying &&
             activeSeasonNumber != null &&
             activeEpisodeNumber != null &&
-            playerMetaVideos.isNotEmpty() &&
             playbackSnapshot.durationMs > 0L &&
             playbackSnapshot.positionMs >= (playbackSnapshot.durationMs * 7L) / 10L
         ) {

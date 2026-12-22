@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">பிளேபேக் அறிக்கை</string>
+    <string name="notflix_report_subtitle">இயங்காத வீடியோவைச் சரிசெய்ய உதவுங்கள்: கடைசியாக நீங்கள் பார்த்ததன் தொழில்நுட்ப விவரங்களை அனுப்புங்கள்</string>
+    <string name="notflix_report_scan">அறிக்கையைப் படித்து எங்களுக்கு அனுப்ப, டிவி உள்ள அதே வைஃபையில் உங்கள் ஃபோனால் குறியீட்டை ஸ்கேன் செய்யுங்கள்.</string>
+    <string name="notflix_report_send_help">அறிக்கையை நகலெடுத்து, Reddit-இல் திறக்கும் Notflix குழுவுக்கான தனிப்பட்ட செய்தியில் ஒட்டவும். இதில் சாதனம் மற்றும் பிளேபேக் விவரங்கள் மட்டுமே உள்ளன: தலைப்புகள், இணைப்புகள், விசைகள் அல்லது உங்கள் கணக்கு ஒருபோதும் இல்லை.</string>
+    <string name="notflix_report_send">நகலெடுத்து Reddit-ஐத் திற</string>
+    <string name="notflix_report_gone">இந்த அறிக்கை இனி கிடைக்காது. டிவியில் மீண்டும் திறக்கவும்.</string>
+    <string name="notflix_report_none">இன்னும் அறிக்கை இல்லை. முதலில் எதையாவது இயக்கிவிட்டுத் திரும்பவும்.</string>
+    <string name="notflix_report_no_network">குறியீட்டைக் காட்ட டிவியை வீட்டு நெட்வொர்க்குடன் இணைக்கவும்.</string>
+</resources>

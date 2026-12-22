@@ -44,7 +44,7 @@ class NotflixProviderSettingsViewModel @Inject constructor(
 
     /** M68: the build's own TMDB key is in use, so the row says so instead of «not set». */
     val builtInTmdbKeyInUse: StateFlow<Boolean> = store.values
-        .map { it.tmdbApiKey.isBlank() && integrationConfig.hasBuiltInTmdbKey() }
+        .map { com.nuvio.tv.data.local.usableTmdbApiKey(it.tmdbApiKey).isEmpty() && integrationConfig.hasBuiltInTmdbKey() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, integrationConfig.isTmdbBuiltInKeyInUse())
 
     private val mutablePhoneEntry = MutableStateFlow<NotflixPhoneEntry?>(null)
@@ -69,6 +69,10 @@ class NotflixProviderSettingsViewModel @Inject constructor(
     fun saveIntroDbBaseUrl(value: String) = update { it.copy(introDbBaseUrl = value) }
 
     fun clearIntroDbBaseUrl() = update { it.copy(introDbBaseUrl = "") }
+
+    fun saveSeekrApiKey(value: String) = update { it.copy(seekrApiKey = value) }
+
+    fun clearSeekrApiKey() = update { it.copy(seekrApiKey = "") }
 
     /** Starts the phone page for this session only. The token in the QR is new each time. */
     fun startPhoneEntry() {
@@ -121,6 +125,7 @@ class NotflixProviderSettingsViewModel @Inject constructor(
             "traktId" to localizedContext.getString(R.string.notflix_keys_page_trakt_id),
             "traktSecret" to localizedContext.getString(R.string.notflix_keys_page_trakt_secret),
             "introDb" to localizedContext.getString(R.string.notflix_keys_page_introdb),
+            "seekr" to localizedContext.getString(R.string.notflix_seekr_key_title),
             "clear" to localizedContext.getString(R.string.notflix_keys_page_clear),
             "show" to localizedContext.getString(R.string.notflix_keys_page_show),
             "save" to localizedContext.getString(R.string.notflix_keys_page_save),

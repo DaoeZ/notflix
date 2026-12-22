@@ -24,6 +24,7 @@ class NotflixSettingsHelpTest {
         assertEquals(R.string.notflix_settings_help_buffer, NotflixSettingsHelpRegistry.helpResFor("navigate.BUFFER"))
         assertEquals(R.string.notflix_settings_help_trailers, NotflixSettingsHelpRegistry.helpResFor("navigate.TRAILERS"))
         assertEquals(R.string.notflix_settings_help_custom_posters, NotflixSettingsHelpRegistry.helpResFor("navigate.CUSTOM_POSTERS"))
+        assertEquals(R.string.notflix_settings_help_seek_previews, NotflixSettingsHelpRegistry.helpResFor("PlaybackPlayerSettings.notflix_seek_previews"))
         assertEquals(R.string.notflix_settings_help_experience, NotflixSettingsHelpRegistry.helpResFor("experience_mode"))
     }
 

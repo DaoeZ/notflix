@@ -93,6 +93,8 @@ fun AboutSettingsContent(
     }
     var showNotflixPrivacy by remember { mutableStateOf(false) }
     var showBugReport by remember { mutableStateOf(false) }
+    var showPlaybackReport by remember { mutableStateOf(false) }
+    val playbackReportFocus = remember { FocusRequester() }
     val bugReportFocus = remember { FocusRequester() }
     var restoreBugReportFocus by remember { mutableStateOf(false) }
     LaunchedEffect(restoreBugReportFocus) {
@@ -271,6 +273,13 @@ fun AboutSettingsContent(
                                     onClick = { showBugReport = true },
                                     modifier = Modifier.focusRequester(bugReportFocus)
                                 )
+                                SettingsActionRow(
+                                    settingId = "AboutScreen.notflix_report_title",
+                                    title = stringResource(R.string.notflix_report_title),
+                                    subtitle = stringResource(R.string.notflix_report_subtitle),
+                                    onClick = { showPlaybackReport = true },
+                                    modifier = Modifier.focusRequester(playbackReportFocus)
+                                )
                             }
 
                             if (AppFeaturePolicy.supportNuvioEnabled && !notflix) {
@@ -313,6 +322,14 @@ fun AboutSettingsContent(
             onDismiss = {
                 showBugReport = false
                 restoreBugReportFocus = true
+            }
+        )
+    }
+    if (notflix && showPlaybackReport) {
+        NotflixPlaybackReportPanel(
+            onDismiss = {
+                showPlaybackReport = false
+                runCatching { playbackReportFocus.requestFocus() }
             }
         )
     }

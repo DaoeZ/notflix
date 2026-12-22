@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">智能下载</string>
     <string name="extras_smart_downloads_desc">自动删除已看剧集并在 Wi-Fi 下预下载下一集</string>
     <string name="extras_smart_downloads_auto_delete">自动删除已看剧集</string>
+    <string name="extras_smart_downloads_own_kept">仅限自动下载。您自己下载的内容绝不会被删除。</string>
     <string name="extras_smart_downloads_wifi_only">仅限 Wi-Fi</string>
     <string name="extras_smart_downloads_cap">存储上限：%1$d GB</string>
     <string name="extras_smart_downloads_used">已用：%1$s</string>

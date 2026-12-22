@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Izvješće o reprodukciji</string>
+    <string name="notflix_report_subtitle">Pomozite nam popraviti video koji ne radi: pošaljite tehničke podatke o posljednjem što ste gledali</string>
+    <string name="notflix_report_send_help">Kopirajte izvješće i zalijepite ga u privatnu poruku timu Notflix koja se otvara na Redditu. Sadrži samo podatke o uređaju i reprodukciji: nikada naslove, poveznice, ključeve ni vaš račun.</string>
+    <string name="notflix_report_send">Kopiraj i otvori Reddit</string>
+    <string name="notflix_report_none">Još nema izvješća. Prvo pokrenite nešto pa se vratite.</string>
+</resources>

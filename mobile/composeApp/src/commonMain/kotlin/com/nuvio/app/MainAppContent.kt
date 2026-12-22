@@ -583,6 +583,14 @@ internal fun MainAppContent(
         lastNetworkToastCondition = condition.name
     }
 
+    // Smart Downloads left pending without network. The Nuvio server is not needed for them.
+    LaunchedEffect(networkCondition, activeProfileIndex) {
+        if (!ownsAppRuntime) return@LaunchedEffect
+        if (networkCondition == NetworkCondition.Online || networkCondition == NetworkCondition.ServersUnreachable) {
+            com.notflix.mobile.downloads.NotflixAutoDownloadEngine.retryPendingSmartDownloads(force = true)
+        }
+    }
+
     LaunchedEffect(
         networkCondition,
         (authState as? AuthState.Authenticated)?.userId,
@@ -668,6 +676,8 @@ internal fun MainAppContent(
                 when (visibility) {
                     AppVisibility.Foreground -> {
                         NetworkStatusRepository.requestForegroundRefresh()
+                        DownloadsRepository.resumeDownloadsPausedByApp()
+                        com.notflix.mobile.downloads.NotflixAutoDownloadEngine.retryPendingSmartDownloads()
                         DeviceSessionRegistration.registerIfAuthenticated()
                         MemberAccessRepository.refreshIfStale()
                         if (syncProfileId != null) {
@@ -1112,6 +1122,11 @@ internal fun MainAppContent(
 
         // Notflix: lets the Notflix Home start playback (com.notflix.mobile.shell).
         com.notflix.mobile.shell.NotflixPlaybackHook(onPlay)
+        com.notflix.mobile.shell.NotflixOpenPartyHook(
+            remember(navController, watchPartyTitle) {
+                { navController.navigate(PartyRoute(title = watchPartyTitle)) { launchSingleTop = true } }
+            },
+        )
         com.notflix.mobile.shell.NotflixOpenPreviewHook { navController.openPreview(it) } // Notflix: recommendations at the end of playback
 
         val onPlayManually: ContentPlayAction =

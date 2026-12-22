@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Báo cáo phát lại</string>
+    <string name="notflix_report_subtitle">Giúp chúng tôi sửa video bị lỗi: gửi thông tin kỹ thuật của lần phát gần nhất</string>
+    <string name="notflix_report_send_help">Sao chép báo cáo và dán vào tin nhắn riêng gửi nhóm Notflix được mở trong Reddit. Báo cáo chỉ có thông tin về thiết bị và việc phát: không bao giờ có tên phim, liên kết, khóa hay tài khoản của bạn.</string>
+    <string name="notflix_report_send">Sao chép và mở Reddit</string>
+    <string name="notflix_report_none">Chưa có báo cáo nào. Hãy phát gì đó trước rồi quay lại.</string>
+</resources>

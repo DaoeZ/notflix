@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Kujtuesi aktiv</string>
     <string name="calendar_remind_added">U shtua kujtuesi për %1$s</string>
     <string name="calendar_remind_removed">U hoq kujtuesi për %1$s</string>
+    <string name="calendar_remind_due">Tani në dispozicion: %1$s</string>
     <string name="extras_country_title">Shteti / Rajoni (Top 10)</string>
     <string name="extras_country_subtitle">Zgjidhni për cilin shtet shfaqet lista Top 10 në Kryefaqe</string>
     <string name="extras_country_auto">Automatik (%1$s)</string>

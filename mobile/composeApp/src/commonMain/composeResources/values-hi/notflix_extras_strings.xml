@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">स्मार्ट डाउनलोड</string>
     <string name="extras_smart_downloads_desc">देखे गए एपिसोड हटाएँ और Wi-Fi पर अगला डाउनलोड करें</string>
     <string name="extras_smart_downloads_auto_delete">देखे गए एपिसोड हटाएँ</string>
+    <string name="extras_smart_downloads_own_kept">सिर्फ़ अपने-आप हुए डाउनलोड। आपके खुद के डाउनलोड कभी नहीं हटाए जाते।</string>
     <string name="extras_smart_downloads_wifi_only">केवल Wi-Fi</string>
     <string name="extras_smart_downloads_cap">स्टोरेज सीमा: %1$d GB</string>
     <string name="extras_smart_downloads_used">उपयोग किया गया: %1$s</string>

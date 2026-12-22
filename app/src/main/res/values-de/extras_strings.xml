@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Erinnerung aktiv</string>
     <string name="calendar_remind_added">Erinnerung für %1$s gesetzt</string>
     <string name="calendar_remind_removed">Erinnerung für %1$s entfernt</string>
+    <string name="calendar_remind_due">Jetzt verfügbar: %1$s</string>
     <string name="extras_country_title">Land / Region (Top 10)</string>
     <string name="extras_country_subtitle">Wähle aus, für welches Land die Top 10 auf der Startseite angezeigt werden</string>
     <string name="extras_country_auto">Automatisch (%1$s)</string>

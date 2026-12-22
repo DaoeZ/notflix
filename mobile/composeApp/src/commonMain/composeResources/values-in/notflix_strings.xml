@@ -209,4 +209,9 @@
     <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
     <string name="notflix_sync_stream_priority">Sinkronkan prioritas dengan perangkat lain</string>
     <string name="notflix_sync_stream_priority_sub">Mati: perangkat ini menyimpan prioritas add-on dan kualitasnya sendiri</string>
+    <string name="notflix_tmdb_token_warning">Itu adalah \"Read Access Token\" TMDB (yang panjang). Notflix memakai kuncinya sendiri: tempel \"API Key\" (yang pendek) sebagai gantinya.</string>
+    <string name="notflix_priority_max_size_title">Ukuran file maksimum</string>
+    <string name="notflix_priority_max_size_desc">Melewati file yang lebih besar. Sumber yang tidak menampilkan ukurannya tetap dihitung.</string>
+    <string name="notflix_priority_max_size_none">Tanpa batas</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

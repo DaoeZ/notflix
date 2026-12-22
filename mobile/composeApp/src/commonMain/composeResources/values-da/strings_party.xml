@@ -9,4 +9,6 @@
     <string name="party_sync_adjusting">Justerer…</string>
     <string name="party_sync_buffering">%1$s indlæser</string>
     <string name="party_share_invite">Del invitation</string>
+    <string name="party_title">Se sammen</string>
+    <string name="party_settings_description">Se med dine venner med en gruppekode</string>
 </resources>

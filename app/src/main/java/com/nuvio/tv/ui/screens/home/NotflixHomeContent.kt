@@ -369,60 +369,10 @@ fun NotflixHomeContent(
     val todayLabel = stringResource(R.string.cw_airs_today_short)
     val tomorrowLabel = stringResource(R.string.cw_airs_tomorrow_short)
     val locale = LocalConfiguration.current.locales[0]
-    val countryOverride by NotflixCountryPreference.selectedCountry.collectAsState()
     val showTop10 by NotflixCountryPreference.showTop10.collectAsState()
     val showMyList by NotflixCountryPreference.showMyList.collectAsState()
     val showForYou by NotflixCountryPreference.showForYou.collectAsState()
     val landscapePosters by NotflixCountryPreference.landscapePosters.collectAsState()
-    val countryName = remember(locale, countryOverride) {
-        val code = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
-        NotflixCountryPreference.displayCountryName(code, locale)
-    }
-    val fallbackTop10MoviesTitle = stringResource(R.string.top10_movies_country, countryName)
-    val fallbackTop10SeriesTitle = stringResource(R.string.top10_series_country, countryName)
-    val fallbackTop10KidsTitle = stringResource(R.string.top10_kids_country, countryName)
-    // Offline / no-TMDB-key fallback: derive Top 10 from already-loaded catalogs so Top 10 always works.
-    val effectiveTop10Movies = remember(showTop10, top10MoviesRow, presentation.notflixCatalog.rows, fallbackTop10MoviesTitle, state.ageLimit, state.ageRatings, state.hiddenTitleKeys) {
-        if (!showTop10) null else top10MoviesRow ?: if (!com.nuvio.tv.core.profile.isKidsAgeLimit(state.ageLimit)) {
-            val items = presentation.notflixCatalog.rows.asSequence()
-                .mapNotNull { it.catalog }
-                .filter { it.apiType.equals("movie", ignoreCase = true) }
-                .flatMap { it.items.asSequence() }
-                .distinctBy { it.id }
-                .filter { state.ageLimit == null || state.allowsForAge(it) }
-                .filterNot { state.hiddenTitleKeys.isNotEmpty() && it.isHiddenTitle(state.hiddenTitleKeys) }
-                .take(10)
-                .toList()
-            notflixPersonalRow(NOTFLIX_TOP10_MOVIES_KEY, fallbackTop10MoviesTitle, items)
-        } else null
-    }
-    val effectiveTop10Series = remember(showTop10, top10SeriesRow, presentation.notflixCatalog.rows, fallbackTop10SeriesTitle, state.ageLimit, state.ageRatings, state.hiddenTitleKeys) {
-        if (!showTop10) null else top10SeriesRow ?: if (!com.nuvio.tv.core.profile.isKidsAgeLimit(state.ageLimit)) {
-            val items = presentation.notflixCatalog.rows.asSequence()
-                .mapNotNull { it.catalog }
-                .filter { it.apiType.equals("series", ignoreCase = true) || it.apiType.equals("tv", ignoreCase = true) }
-                .flatMap { it.items.asSequence() }
-                .distinctBy { it.id }
-                .filter { state.ageLimit == null || state.allowsForAge(it) }
-                .filterNot { state.hiddenTitleKeys.isNotEmpty() && it.isHiddenTitle(state.hiddenTitleKeys) }
-                .take(10)
-                .toList()
-            notflixPersonalRow(NOTFLIX_TOP10_SERIES_KEY, fallbackTop10SeriesTitle, items)
-        } else null
-    }
-    val effectiveTop10Kids = remember(showTop10, top10KidsRow, presentation.notflixCatalog.rows, fallbackTop10KidsTitle, state.ageLimit, state.ageRatings, state.hiddenTitleKeys) {
-        if (!showTop10) null else top10KidsRow ?: if (com.nuvio.tv.core.profile.isKidsAgeLimit(state.ageLimit)) {
-            val items = presentation.notflixCatalog.rows.asSequence()
-                .mapNotNull { it.catalog }
-                .flatMap { it.items.asSequence() }
-                .distinctBy { it.id }
-                .filter { state.ageLimit == null || state.allowsForAge(it) }
-                .filterNot { state.hiddenTitleKeys.isNotEmpty() && it.isHiddenTitle(state.hiddenTitleKeys) }
-                .take(10)
-                .toList()
-            notflixPersonalRow(NOTFLIX_TOP10_KIDS_KEY, fallbackTop10KidsTitle, items)
-        } else null
-    }
     val airingCaption = remember(todayLabel, tomorrowLabel, episodePattern, locale) {
         { entry: AiringEntry ->
             val day = when (entry.dayLabel) {
@@ -446,9 +396,9 @@ fun NotflixHomeContent(
     }
     val styledMyListRow = remember(myListRow, homePosterPattern) { myListRow?.withHomeCustomPosters(homePosterPattern) }
     val styledBecauseRow = remember(becauseRow, homePosterPattern) { becauseRow?.withHomeCustomPosters(homePosterPattern) }
-    val styledTop10Movies = remember(effectiveTop10Movies, homePosterPattern) { effectiveTop10Movies?.withHomeCustomPosters(homePosterPattern) }
-    val styledTop10Series = remember(effectiveTop10Series, homePosterPattern) { effectiveTop10Series?.withHomeCustomPosters(homePosterPattern) }
-    val styledTop10Kids = remember(effectiveTop10Kids, homePosterPattern) { effectiveTop10Kids?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Movies = remember(top10MoviesRow, homePosterPattern) { top10MoviesRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Series = remember(top10SeriesRow, homePosterPattern) { top10SeriesRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Kids = remember(top10KidsRow, homePosterPattern) { top10KidsRow?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
         state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
         styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters, state.continueWatchingCardStyle, state.useEpisodeThumbnailsInCw,

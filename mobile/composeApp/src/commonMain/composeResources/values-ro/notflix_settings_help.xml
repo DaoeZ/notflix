@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">Miniaturi la derulare</string>
+    <string name="notflix_seek_previews_sub">Arată imagini din video în timp ce te miști pe bară</string>
+    <string name="notflix_settings_help_seek_previews">Arată o imagine mică a scenei în timp ce te miști pe bară, ca pe YouTube. Imaginile sunt luate chiar din video: primele pot dura puțin și folosesc ceva mai multe date. Atenție: pe unele televizoare Smart TV și pe dispozitive mai slabe poate provoca sacadări sau erori de redare. Dacă observi ceva ciudat, dezactivează opțiunea.</string>
 </resources>

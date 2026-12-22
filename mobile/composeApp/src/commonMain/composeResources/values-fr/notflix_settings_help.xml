@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Collez une URL d’affiches personnalisées (BetterPoster, RPDB…) synchronisée entre TV et mobile.</string>
     <string name="notflix_settings_help_experience">Choisissez entre le mode Essentiel épuré et le mode Avancé avec toutes les options.</string>
     <string name="notflix_settings_help_config_transfer">Exportez ou importez vos préférences locales en JSON, sans extensions ni clés privées.</string>
+    <string name="notflix_seek_previews">Aperçus dans la barre de lecture</string>
+    <string name="notflix_seek_previews_sub">Affiche des images de la vidéo quand vous parcourez la barre</string>
+    <string name="notflix_settings_help_seek_previews">Affiche une petite image de la scène quand vous parcourez la barre de lecture, comme sur YouTube. Les images viennent de la vidéo elle-même : les premières peuvent prendre un moment et consomment un peu plus de données. Attention : sur certaines Smart TV et certains appareils peu puissants, cela peut provoquer des saccades ou des erreurs de lecture. En cas de souci, désactivez cette option.</string>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Çelësi API i Seekr</string>
+    <string name="notflix_seekr_key_desc">Pamje paraprake të gatshme gjatë kërkimit për filma dhe seriale nga seekr.tv. Merrni një çelës falas te seekr.tv/join. Lëreni bosh për ta çaktivizuar.</string>
+</resources>

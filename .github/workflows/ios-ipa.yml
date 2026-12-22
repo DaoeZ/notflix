@@ -37,7 +37,7 @@ jobs:
       KOTLIN_DAEMON_JVMARGS: -Xmx1536M
       NUVIO_GRADLE_JVMARGS: -Xmx2048M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=768M
       NUVIO_KOTLIN_NATIVE_JVMARGS: -Xmx4096M
-      MPVKIT_REVISION: da4b7da256a5d67dee74f576762ceb9067fc7a71
+      MPVKIT_REVISION: 8069ee2b99f57ecaea06e14b1e0884ed0dc70275
 
     steps:
       - name: Check out repository
@@ -81,6 +81,7 @@ jobs:
       - name: Prepare temporary runtime properties
         env:
           IOS_RUNTIME_PROPERTIES: ${{ secrets.NUVIO_LOCAL_PROPERTIES_BASE64 }}
+          MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
         run: |
           umask 077
           : > local.properties
@@ -92,6 +93,16 @@ jobs:
             fi
           else
             echo '::notice::No runtime settings configured. The IPA can be built, but account integration may need configuration.'
+          fi
+          if [ -n "$MDBLIST_CLIENT_ID" ]; then
+            printf '\nMDBLIST_CLIENT_ID=%s\n' "$MDBLIST_CLIENT_ID" >> local.properties
+          fi
+          # Checked here, not after a two-hour build. Names only, never values.
+          if [[ "$IOS_CONFIGURATION" == Release ]]; then
+            for key in NUVIO_SUPABASE_URL NUVIO_SUPABASE_ANON_KEY TMDB_API_KEY SIMKL_CLIENT_ID; do
+              grep -Eq "^[[:space:]]*$key[[:space:]]*=[[:space:]]*[^[:space:]]" local.properties || { echo "::error::Missing $key"; exit 1; }
+            done
+            [ -n "$MDBLIST_CLIENT_ID" ] || echo '::warning::Missing MDBLIST_CLIENT_ID: MDBList will not work in this IPA'
           fi
 
       - name: Build and verify unsigned iPhone IPA

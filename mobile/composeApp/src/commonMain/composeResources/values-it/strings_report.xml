@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Rapporto di riproduzione</string>
+    <string name="notflix_report_subtitle">Aiutaci a sistemare un video che non funziona: invia i dati tecnici dell'ultima riproduzione</string>
+    <string name="notflix_report_send_help">Copia il rapporto e incollalo nel messaggio privato al team di Notflix che si apre su Reddit. Contiene solo dati del dispositivo e della riproduzione: mai titoli, link, chiavi o il tuo account.</string>
+    <string name="notflix_report_send">Copia e apri Reddit</string>
+    <string name="notflix_report_none">Non c'è ancora nessun rapporto. Riproduci prima qualcosa e poi torna.</string>
+</resources>

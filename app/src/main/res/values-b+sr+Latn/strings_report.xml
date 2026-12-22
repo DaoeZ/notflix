@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Izveštaj o reprodukciji</string>
+    <string name="notflix_report_subtitle">Pomozite nam da popravimo video koji ne radi: pošaljite tehničke podatke o poslednjem što ste gledali</string>
+    <string name="notflix_report_scan">Skenirajte kod telefonom, na istoj Wi-Fi mreži kao TV, da pročitate izveštaj i pošaljete nam ga.</string>
+    <string name="notflix_report_send_help">Kopirajte izveštaj i nalepite ga u privatnu poruku timu Notflix koja se otvara na Redditu. Sadrži samo podatke o uređaju i reprodukciji: nikada naslove, linkove, ključeve ni vaš nalog.</string>
+    <string name="notflix_report_send">Kopiraj i otvori Reddit</string>
+    <string name="notflix_report_gone">Ovaj izveštaj više nije dostupan. Otvorite ga ponovo na TV-u.</string>
+    <string name="notflix_report_none">Još nema izveštaja. Prvo pustite nešto, pa se vratite.</string>
+    <string name="notflix_report_no_network">Povežite TV sa kućnom mrežom da bi se kod prikazao.</string>
+</resources>

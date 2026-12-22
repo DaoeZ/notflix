@@ -60,6 +60,13 @@ internal object NotflixKeysWebPage {
   </div>
   <label class="check" style="margin-top:6px"><input id="showSecret" type="checkbox"> ${text("show")}</label>
 
+  <label for="seekr">${text("seekr")}</label>
+  <div class="row">
+    <input id="seekr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="check"><input id="clearSeekr" type="checkbox"> ${text("clear")}</label>
+  </div>
+  <div class="current" id="currentSeekr"></div>
+
   <label for="introDb">${text("introDb")}</label>
   <div class="row">
     <input id="introDb" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://">
@@ -97,6 +104,7 @@ internal object NotflixKeysWebPage {
       .then(function (data) {
         document.getElementById('currentTmdb').textContent = describe(data.tmdb);
         document.getElementById('currentTrakt').textContent = describe(data.trakt);
+        document.getElementById('currentSeekr').textContent = describe(data.seekr);
         document.getElementById('currentIntroDb').textContent = data.introDb && data.introDb.value
           ? labels.current + ' ' + data.introDb.value : labels.current + ' ' + labels.none;
       })
@@ -115,6 +123,8 @@ internal object NotflixKeysWebPage {
       traktClientId: document.getElementById('traktId').value,
       traktClientSecret: document.getElementById('traktSecret').value,
       clearTrakt: document.getElementById('clearTrakt').checked,
+      seekrApiKey: document.getElementById('seekr').value,
+      clearSeekr: document.getElementById('clearSeekr').checked,
       introDbBaseUrl: document.getElementById('introDb').value,
       clearIntroDb: document.getElementById('clearIntroDb').checked
     };
@@ -125,8 +135,8 @@ internal object NotflixKeysWebPage {
     }).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       setStatus(labels.saved, 'ok');
-      ['tmdb', 'traktId', 'traktSecret', 'introDb'].forEach(function (id) { document.getElementById(id).value = ''; });
-      ['clearTmdb', 'clearTrakt', 'clearIntroDb'].forEach(function (id) { document.getElementById(id).checked = false; });
+      ['tmdb', 'traktId', 'traktSecret', 'seekr', 'introDb'].forEach(function (id) { document.getElementById(id).value = ''; });
+      ['clearTmdb', 'clearTrakt', 'clearSeekr', 'clearIntroDb'].forEach(function (id) { document.getElementById(id).checked = false; });
       load();
     }).catch(function () {
       setStatus(labels.error, 'err');

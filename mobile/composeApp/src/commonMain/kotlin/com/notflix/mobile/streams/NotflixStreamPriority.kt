@@ -19,12 +19,14 @@ object NotflixStreamPriority {
         if (streams.isEmpty() || rules.isEmpty()) return emptyList()
         val needCached = rules.any { it.cachedOnly }
         val needAudio = rules.any { it.audioLanguage != null }
+        val needSize = rules.any { it.maxSizeGb != null }
         // Each stream is classified once; the rules only read the result.
         val prepared = streams.map { stream ->
             Prepared(
                 stream = stream,
                 quality = streamPriorityQuality(stream),
                 cached = needCached && isCachedForPriority(stream),
+                sizeBytes = if (needSize) streamSizeForPriority(stream) else null,
                 audio = if (needAudio) classifyPriorityAudio(stream)
                 else PriorityAudioClassification(emptySet(), englishFallback = false),
             )
@@ -35,6 +37,7 @@ object NotflixStreamPriority {
                 (addon.isEmpty() || candidate.stream.addonName == addon) &&
                     candidate.quality == rule.quality &&
                     (!rule.cachedOnly || candidate.cached) &&
+                    fitsPriorityMaxSize(candidate.sizeBytes, rule.maxSizeGb) &&
                     candidate.audio.matches(rule.audioLanguage)
             }.map { it.stream }
         }.distinct()
@@ -44,8 +47,31 @@ object NotflixStreamPriority {
         val stream: StreamItem,
         val quality: StreamAutoPlayQuality,
         val cached: Boolean,
+        val sizeBytes: Long?,
         val audio: PriorityAudioClassification,
     )
+
+    /** Same order as the TV's StreamTextSizeParser: structured fields, then the size written in the texts. */
+    internal fun streamSizeForPriority(stream: StreamItem): Long? =
+        stream.clientResolve?.stream?.raw?.size
+            ?: stream.behaviorHints.videoSize
+            ?: stream.debridCacheStatus?.cachedSize
+            ?: listOfNotNull(stream.description, stream.title, stream.name).firstNotNullOfOrNull(::sizeBytesFromText)
+
+    internal fun sizeBytesFromText(text: String): Long? {
+        val match = SIZE_TEXT.find(text) ?: return null
+        val value = match.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return null
+        val multiplier = when (match.groupValues[2].uppercase()) {
+            "TB" -> 1024.0 * 1024 * 1024 * 1024
+            "GB" -> 1024.0 * 1024 * 1024
+            "MB" -> 1024.0 * 1024
+            "KB" -> 1024.0
+            else -> return null
+        }
+        return (value * multiplier).toLong().takeIf { it > 0L }
+    }
+
+    private val SIZE_TEXT = Regex("""(\d+(?:[.,]\d+)?)\s*(TB|GB|MB|KB)\b""", RegexOption.IGNORE_CASE)
 
     /**
      * Ready without a download: the debrid service already has it, or it is a direct link.

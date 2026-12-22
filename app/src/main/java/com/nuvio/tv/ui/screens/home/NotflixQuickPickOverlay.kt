@@ -230,10 +230,11 @@ internal fun NotflixQuickPickDialog(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
+                        val showRating = LocalShowPosterRatings.current
                         val metaLine = listOfNotNull(
                             picked.releaseInfo?.takeIf { it.isNotBlank() }?.take(4),
                             picked.runtime?.takeIf { it.isNotBlank() },
-                            picked.imdbRating?.takeIf { it > 0f }?.let { "★ ${"%.1f".format(it)}" }
+                            picked.imdbRating?.takeIf { showRating && it > 0f }?.let { "★ ${"%.1f".format(it)}" }
                         ).joinToString(" · ")
                         if (metaLine.isNotEmpty()) {
                             Text(metaLine, color = Spec.Secondary, fontFamily = Spec.BodyFont, fontSize = 13.sp)

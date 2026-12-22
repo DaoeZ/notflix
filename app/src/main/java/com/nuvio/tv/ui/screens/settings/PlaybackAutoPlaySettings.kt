@@ -926,6 +926,7 @@ internal fun StreamAutoPlayPriorityDialog(
     var addonPickerOpen by remember { mutableStateOf(false) }
     var qualityPickerOpen by remember { mutableStateOf(false) }
     var priorityPickerOpen by rememberSaveable { mutableStateOf(false) }
+    var sizePickerOpen by rememberSaveable { mutableStateOf(false) }
     var audioLanguagesOpen by rememberSaveable { mutableStateOf(false) }
     var restoreAudioFocus by remember { mutableStateOf(false) }
     var restorePriorityFocus by remember { mutableStateOf(false) }
@@ -973,6 +974,25 @@ internal fun StreamAutoPlayPriorityDialog(
             },
             width = 460.dp,
             maxHeight = 260.dp
+        )
+        return
+    }
+
+    if (sizePickerOpen) {
+        SettingsSingleChoiceDialog(
+            title = stringResource(R.string.notflix_priority_max_size_title),
+            options = listOf(SettingsPickerOption(0, stringResource(R.string.notflix_priority_max_size_none))) +
+                StreamAutoPlayPriorityConfig.MAX_SIZE_GB_OPTIONS.map {
+                    SettingsPickerOption(it, stringResource(R.string.notflix_priority_max_size_gb, it))
+                },
+            selectedValue = working.maxSizeGb ?: 0,
+            onOptionSelected = { selected ->
+                working = working.copy(maxSizeGb = selected.takeIf { it > 0 })
+                sizePickerOpen = false
+            },
+            onDismiss = { sizePickerOpen = false },
+            width = 460.dp,
+            maxHeight = 360.dp
         )
         return
     }
@@ -1110,6 +1130,17 @@ internal fun StreamAutoPlayPriorityDialog(
                     subtitle = stringResource(R.string.autoplay_priority_cached_only_desc),
                     checked = working.cachedOnly,
                     onToggle = { working = working.copy(cachedOnly = !working.cachedOnly) }
+                )
+            }
+            item(key = "max_size") {
+                SettingsActionRow(
+                    settingId = "PlaybackAutoPlaySettings.notflix_priority_max_size_title",
+                    title = stringResource(R.string.notflix_priority_max_size_title),
+                    subtitle = stringResource(R.string.notflix_priority_max_size_desc),
+                    value = working.maxSizeGb?.let { stringResource(R.string.notflix_priority_max_size_gb, it) }
+                        ?: stringResource(R.string.notflix_priority_max_size_none),
+                    onClick = { sizePickerOpen = true },
+                    modifier = Modifier.testTag("autoplay-priority-max-size")
                 )
             }
             item(key = if (notflix) "audio_languages" else "spanish_only") {

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Intelligens letöltések</string>
     <string name="extras_smart_downloads_desc">Törli a megnézett részeket és Wi-Fi-n letölti a következőt</string>
     <string name="extras_smart_downloads_auto_delete">Megnézett részek törlése</string>
+    <string name="extras_smart_downloads_own_kept">Csak az automatikus letöltések. Amit te töltesz le, az soha nem törlődik.</string>
     <string name="extras_smart_downloads_wifi_only">Csak Wi-Fi-n</string>
     <string name="extras_smart_downloads_cap">Tárhelykorlát: %1$d GB</string>
     <string name="extras_smart_downloads_used">Felhasznált: %1$s</string>

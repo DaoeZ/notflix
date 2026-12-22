@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Akıllı İndirmeler</string>
     <string name="extras_smart_downloads_desc">İzlenen bölümleri siler ve sonrakini Wi-Fi ile indirir</string>
     <string name="extras_smart_downloads_auto_delete">İzlenen bölümleri sil</string>
+    <string name="extras_smart_downloads_own_kept">Yalnızca otomatik indirmeler. Kendi indirdiklerin asla silinmez.</string>
     <string name="extras_smart_downloads_wifi_only">Yalnızca Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Depolama sınırı: %1$d GB</string>
     <string name="extras_smart_downloads_used">Kullanılan: %1$s</string>

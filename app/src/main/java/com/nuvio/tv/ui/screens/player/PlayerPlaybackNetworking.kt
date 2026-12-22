@@ -253,6 +253,22 @@ internal object PlayerPlaybackNetworking {
     fun createHttpDataSourceFactory(
         defaultHeaders: Map<String, String> = emptyMap(),
         useLongReadTimeout: Boolean = false
+    ): DataSource.Factory = LoggingDataSourceFactory(createPlainHttpDataSourceFactory(defaultHeaders, useLongReadTimeout), "HTTP")
+
+    /**
+     * For the seek previews: [LoggingDataSource] hides the response headers they need, and their many small
+     * reads would push playback's own out of the diagnostics.
+     */
+    @UnstableApi
+    fun createSeekPreviewDataSourceFactory(
+        context: android.content.Context,
+        headers: Map<String, String>
+    ): DataSource.Factory = DefaultDataSource.Factory(context, createPlainHttpDataSourceFactory(headers, useLongReadTimeout = false))
+
+    @UnstableApi
+    private fun createPlainHttpDataSourceFactory(
+        defaultHeaders: Map<String, String>,
+        useLongReadTimeout: Boolean
     ): DataSource.Factory {
         val requestHeaders = defaultHeaders.mapNotNull { (rawKey, rawValue) ->
             val key = rawKey.trim()
@@ -264,13 +280,12 @@ internal object PlayerPlaybackNetworking {
             }
         }.toMap()
         val client = createHttpClient(requestHeaders, useLongReadTimeout)
-        val httpFactory = OkHttpDataSource.Factory(client).apply {
+        return OkHttpDataSource.Factory(client).apply {
             setDefaultRequestProperties(requestHeaders)
             if (requestHeaders.none { it.key.equals("User-Agent", ignoreCase = true) }) {
                 setUserAgent(PlayerMediaSourceFactory.DEFAULT_USER_AGENT)
             }
         }
-        return LoggingDataSourceFactory(httpFactory, "HTTP")
     }
 
     @UnstableApi

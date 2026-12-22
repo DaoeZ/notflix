@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">آپ کا کوئی بھی ایڈ آن ویڈیوز فراہم نہیں کرتا</string>
     <string name="notflix_sync_stream_priority">دوسرے آلات کے ساتھ ترجیح ہم آہنگ کریں</string>
     <string name="notflix_sync_stream_priority_sub">بند: یہ آلہ اپنی ایڈ آن اور کوالٹی کی ترجیح رکھتا ہے</string>
+    <string name="notflix_tmdb_token_warning">یہ TMDB کا «Read Access Token» (لمبا والا) ہے۔ Notflix اپنی کلید استعمال کر رہا ہے: اس کی جگہ «API Key» (چھوٹی والی) چسپاں کریں۔</string>
+    <string name="notflix_priority_max_size_title">فائل کا زیادہ سے زیادہ سائز</string>
+    <string name="notflix_priority_max_size_desc">بڑی فائلیں چھوڑ دیتا ہے۔ جو ذرائع اپنا سائز نہیں دکھاتے وہ بھی شمار ہوتے ہیں۔</string>
+    <string name="notflix_priority_max_size_none">کوئی حد نہیں</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

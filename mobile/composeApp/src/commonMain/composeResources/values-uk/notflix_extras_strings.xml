@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Розумні завантаження</string>
     <string name="extras_smart_downloads_desc">Видаляє переглянуті серії та завантажує наступну по Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Видаляти переглянуті серії</string>
+    <string name="extras_smart_downloads_own_kept">Лише автоматичні завантаження. Те, що ви завантажили самі, ніколи не видаляється.</string>
     <string name="extras_smart_downloads_wifi_only">Лише по Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Ліміт пам'яті: %1$d ГБ</string>
     <string name="extras_smart_downloads_used">Зайнято: %1$s</string>

@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">תזכורת פעילה</string>
     <string name="calendar_remind_added">נוספה תזכורת עבור %1$s</string>
     <string name="calendar_remind_removed">הוסרה תזכורת עבור %1$s</string>
+    <string name="calendar_remind_due">זמין עכשיו: %1$s</string>
     <string name="extras_country_title">מדינה / אזור (טופ 10)</string>
     <string name="extras_country_subtitle">בחר של איזו מדינה רשימת הטופ 10 תוצג בדף הבית</string>
     <string name="extras_country_auto">אוטומטי (%1$s)</string>

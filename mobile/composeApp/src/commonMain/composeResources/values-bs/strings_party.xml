@@ -9,4 +9,6 @@
     <string name="party_sync_adjusting">Usklađivanje…</string>
     <string name="party_sync_buffering">%1$s se učitava</string>
     <string name="party_share_invite">Podijeli pozivnicu</string>
+    <string name="party_title">Gledajte zajedno</string>
+    <string name="party_settings_description">Pridružite se prijateljima pomoću koda grupe</string>
 </resources>

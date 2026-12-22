@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +51,7 @@ import nuvio.composeapp.generated.resources.compose_player_episode_code_full
 import nuvio.composeapp.generated.resources.compose_player_go_back
 import nuvio.composeapp.generated.resources.compose_player_playback_error
 import nuvio.composeapp.generated.resources.compose_player_youre_watching
+import nuvio.composeapp.generated.resources.notflix_report_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
@@ -285,7 +287,10 @@ internal fun PauseMetadataOverlay(
 internal fun ErrorModal(
     message: String,
     onDismiss: () -> Unit,
+    buildReport: (() -> String)? = null,
 ) {
+    var report by remember { mutableStateOf<String?>(null) }
+    report?.let { com.notflix.mobile.player.NotflixPlaybackReportDialog(it) { report = null } }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -330,6 +335,11 @@ internal fun ErrorModal(
                     color = MaterialTheme.colorScheme.onPrimary,
                     textAlign = TextAlign.Center,
                 )
+            }
+            if (buildReport != null) {
+                TextButton(onClick = { report = buildReport() }) {
+                    Text(stringResource(Res.string.notflix_report_title), color = Color.White)
+                }
             }
         }
     }

@@ -101,7 +101,8 @@ internal fun NotflixSettingsContent(
             NotflixSettingsPage.LIBRARY_PROGRESS -> NotflixProjection(page) { TrackingSettingsContent() }
             NotflixSettingsPage.MDBLIST_RATINGS -> MDBListSettingsContent()
             NotflixSettingsPage.TMDB_OPTIONS -> TmdbSettingsContent()
-            NotflixSettingsPage.TMDB_KEY, NotflixSettingsPage.INTRO_DB, NotflixSettingsPage.PROVIDER_PHONE ->
+            NotflixSettingsPage.TMDB_KEY, NotflixSettingsPage.INTRO_DB,
+            NotflixSettingsPage.SEEKR_KEY, NotflixSettingsPage.PROVIDER_PHONE ->
                 NotflixProjection(page) { NotflixProviderSettingsContent() }
             NotflixSettingsPage.ANIME_SKIP -> AnimeSkipSettingsContent()
             NotflixSettingsPage.DEBRID -> DebridSettingsContent()

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Descărcări inteligente</string>
     <string name="extras_smart_downloads_desc">Șterge episoadele văzute și îl descarcă pe următorul prin Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Șterge episoadele văzute</string>
+    <string name="extras_smart_downloads_own_kept">Doar descărcările automate. Ce descarci tu nu se șterge niciodată.</string>
     <string name="extras_smart_downloads_wifi_only">Doar prin Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limită stocare: %1$d GB</string>
     <string name="extras_smart_downloads_used">Utilizat: %1$s</string>

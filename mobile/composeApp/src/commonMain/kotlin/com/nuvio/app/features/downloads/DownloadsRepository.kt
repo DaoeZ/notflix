@@ -125,6 +125,7 @@ object DownloadsRepository {
         episodeThumbnail: String?,
         stream: StreamItem,
         allowMobileData: Boolean? = null,
+        automatic: Boolean = false,
     ): DownloadEnqueueResult {
         ensureLoaded()
 
@@ -207,6 +208,7 @@ object DownloadsRepository {
             updatedAtEpochMs = now,
             allowMobileData = allowMobileData,
             bingeGroup = stream.behaviorHints.bingeGroup?.trim()?.takeIf { it.isNotBlank() },
+            automatic = automatic,
         )
 
         currentItems.add(0, item)
@@ -253,7 +255,21 @@ object DownloadsRepository {
         _uiState.value.items
             .filter { it.status == DownloadStatus.Downloading }
             .map { it.id }
-            .forEach(::pauseDownload)
+            .forEach { id ->
+                pauseDownload(id)
+                mutateItem(id) { current ->
+                    if (current.status == DownloadStatus.Paused) current.copy(pausedByApp = true) else current
+                }
+            }
+    }
+
+    /** Continues what [pauseActiveDownloads] stopped; downloads the user paused stay paused. */
+    fun resumeDownloadsPausedByApp() {
+        ensureLoaded()
+        _uiState.value.items
+            .filter { it.pausedByApp && it.status == DownloadStatus.Paused }
+            .map { it.id }
+            .forEach(::resumeDownload)
     }
 
     fun resumeDownload(downloadId: String) = resumeDownload(downloadId, allowMobileData = null)
@@ -265,6 +281,7 @@ object DownloadsRepository {
 
         val reset = item.copy(
             allowMobileData = allowMobileData ?: item.allowMobileData,
+            pausedByApp = false,
             status = DownloadStatus.Downloading,
             errorMessage = null,
             localFileUri = null,
@@ -317,7 +334,8 @@ object DownloadsRepository {
 
     /**
      * Smart Downloads hook: when an episode finishes playback, removes its local copy if
-     * auto-delete is enabled, and prunes oldest completed files if over the configured GB cap.
+     * auto-delete is enabled, and prunes the oldest files if over the configured GB cap.
+     * Both touch only automatic downloads; what the user downloaded is never deleted here.
      */
     fun onEpisodeWatchedSmartCleanup(parentMetaId: String, seasonNumber: Int?, episodeNumber: Int?) {
         val settings = com.notflix.mobile.downloads.NotflixSmartDownloads.ensureLoaded()
@@ -325,7 +343,8 @@ object DownloadsRepository {
         ensureLoaded()
         if (settings.autoDeleteWatched && seasonNumber != null && episodeNumber != null) {
             val match = _uiState.value.items.firstOrNull { item ->
-                item.status == DownloadStatus.Completed &&
+                item.automatic &&
+                    item.status == DownloadStatus.Completed &&
                     item.parentMetaId == parentMetaId &&
                     item.seasonNumber == seasonNumber &&
                     item.episodeNumber == episodeNumber
@@ -341,18 +360,8 @@ object DownloadsRepository {
         val settings = com.notflix.mobile.downloads.NotflixSmartDownloads.ensureLoaded()
         if (!settings.enabled || settings.isUnlimited) return
         ensureLoaded()
-        val cap = settings.maxStorageBytes
-        val completed = _uiState.value.items
-            .filter { it.status == DownloadStatus.Completed }
-            .sortedBy { it.updatedAtEpochMs }
-        var total = completed.sumOf { (it.totalBytes ?: it.downloadedBytes).coerceAtLeast(0L) }
-        for (oldest in completed) {
-            if (total <= cap) break
-            if (oldest.logicalContentKey in protectedKeys) continue
-            val bytes = (oldest.totalBytes ?: oldest.downloadedBytes).coerceAtLeast(0L)
-            cancelDownload(oldest.id)
-            total -= bytes
-        }
+        smartDownloadsOverCap(_uiState.value.items, settings.maxStorageBytes, protectedKeys)
+            .forEach { cancelDownload(it.id) }
     }
 
     private fun loadFromDisk() {
@@ -524,6 +533,22 @@ object DownloadsRepository {
                 localFileUri = localFileUri,
                 destinationFileName = fileName,
             ) != null
+}
+
+/** Oldest automatic downloads to delete so the automatic ones fit in [cap]. */
+internal fun smartDownloadsOverCap(
+    items: List<DownloadItem>,
+    cap: Long,
+    protectedKeys: Set<String> = emptySet(),
+): List<DownloadItem> {
+    fun DownloadItem.bytes() = (totalBytes ?: downloadedBytes).coerceAtLeast(0L)
+    val automatic = items
+        .filter { it.automatic && it.status == DownloadStatus.Completed }
+        .sortedBy { it.updatedAtEpochMs }
+    var total = automatic.sumOf { it.bytes() }
+    return automatic.filter { item ->
+        (total > cap && item.logicalContentKey !in protectedKeys).also { if (it) total -= item.bytes() }
+    }
 }
 
 @Serializable

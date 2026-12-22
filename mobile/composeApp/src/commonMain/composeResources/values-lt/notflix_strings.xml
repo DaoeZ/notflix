@@ -212,4 +212,9 @@
     <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
     <string name="notflix_sync_stream_priority">Sinchronizuoti prioritetą su kitais įrenginiais</string>
     <string name="notflix_sync_stream_priority_sub">Išjungta: šis įrenginys išlaiko savo priedų ir kokybės prioritetą</string>
+    <string name="notflix_tmdb_token_warning">Tai TMDB „Read Access Token“ (ilgasis). Notflix naudoja savo raktą: įklijuokite „API Key“ (trumpąjį).</string>
+    <string name="notflix_priority_max_size_title">Didžiausias failo dydis</string>
+    <string name="notflix_priority_max_size_desc">Praleidžia didesnius failus. Šaltiniai, nerodantys dydžio, vis tiek įskaičiuojami.</string>
+    <string name="notflix_priority_max_size_none">Be apribojimo</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

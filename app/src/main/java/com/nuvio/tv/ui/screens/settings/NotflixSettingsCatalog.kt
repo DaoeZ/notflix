@@ -54,6 +54,7 @@ internal enum class NotflixSettingsPage(val section: NotflixSettingsSection, @pa
     SKIP_SERVICES(NotflixSettingsSection.ACCOUNTS, R.string.playback_section_skip),
     ANIME_SKIP(NotflixSettingsSection.ACCOUNTS, R.string.notflix_settings_anime_skip),
     INTRO_DB(NotflixSettingsSection.ACCOUNTS, R.string.notflix_provider_introdb_title),
+    SEEKR_KEY(NotflixSettingsSection.ACCOUNTS, R.string.notflix_seekr_key_title),
     DEBRID(NotflixSettingsSection.ACCOUNTS, R.string.debrid_title),
     ACCOUNTS_ADVANCED(NotflixSettingsSection.ACCOUNTS, R.string.notflix_settings_advanced_options),
     LIBRARY_PROGRESS(NotflixSettingsSection.ACCOUNTS, R.string.tracking_sources_title),
@@ -96,7 +97,7 @@ internal fun notflixSettingsChildren(page: NotflixSettingsPage, primary: Boolean
         NotflixSettingsPage.SKIP_SERVICES -> listOf(NotflixSettingsPage.ANIME_SKIP)
         // Notflix ships its own TMDB/Trakt keys and IntroDB works keyless: own keys are an advanced option.
         NotflixSettingsPage.ACCOUNTS_ADVANCED -> listOf(NotflixSettingsPage.LIBRARY_PROGRESS, NotflixSettingsPage.TMDB_KEY,
-            NotflixSettingsPage.INTRO_DB, NotflixSettingsPage.PROVIDER_PHONE)
+            NotflixSettingsPage.INTRO_DB, NotflixSettingsPage.SEEKR_KEY, NotflixSettingsPage.PROVIDER_PHONE)
         NotflixSettingsPage.ADDONS -> listOf(NotflixSettingsPage.ADDON_MANAGER, NotflixSettingsPage.ADDON_SERVICES) +
             if (plugins) listOf(NotflixSettingsPage.PLUGINS) else emptyList()
         NotflixSettingsPage.SYSTEM -> listOf(NotflixSettingsPage.UPDATES, NotflixSettingsPage.NEWS,

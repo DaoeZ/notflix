@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Raport de redare</string>
+    <string name="notflix_report_subtitle">Ajută-ne să reparăm un videoclip care nu merge: trimite datele tehnice ale ultimei redări</string>
+    <string name="notflix_report_send_help">Copiază raportul și lipește-l în mesajul privat către echipa Notflix care se deschide în Reddit. Conține doar date despre dispozitiv și redare: niciodată titluri, linkuri, chei sau contul tău.</string>
+    <string name="notflix_report_send">Copiază și deschide Reddit</string>
+    <string name="notflix_report_none">Nu există încă niciun raport. Redă ceva mai întâi și revino.</string>
+</resources>

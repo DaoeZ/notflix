@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">اسمارٹ ڈاؤن لوڈز</string>
     <string name="extras_smart_downloads_desc">دیکھی گئی اقساط حذف کریں اور Wi-Fi پر اگلی قسط ڈاؤن لوڈ کریں</string>
     <string name="extras_smart_downloads_auto_delete">دیکھی گئی اقساط حذف کریں</string>
+    <string name="extras_smart_downloads_own_kept">صرف خودکار ڈاؤن لوڈز۔ جو آپ خود ڈاؤن لوڈ کریں وہ کبھی حذف نہیں ہوتے۔</string>
     <string name="extras_smart_downloads_wifi_only">صرف Wi-Fi</string>
     <string name="extras_smart_downloads_cap">اسٹوریج حد: %1$d GB</string>
     <string name="extras_smart_downloads_used">استعمال شدہ: %1$s</string>

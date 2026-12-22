@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Podsetnik uklj.</string>
     <string name="calendar_remind_added">Podsetnik dodat za %1$s</string>
     <string name="calendar_remind_removed">Podsetnik uklonjen za %1$s</string>
+    <string name="calendar_remind_due">Dostupno: %1$s</string>
     <string name="extras_country_title">Država / region (Top 10)</string>
     <string name="extras_country_subtitle">Izaberite državu za Top 10 listu na početnom ekranu</string>
     <string name="extras_country_auto">Automatski (%1$s)</string>

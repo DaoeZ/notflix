@@ -107,6 +107,9 @@ fun interface SubtitleTextHandler {
     fun onTextChanged(text: String)
 }
 
+/** Swift calls this with what mpv reports, for the playback report. */
+fun logPlaybackEvent(line: String) = com.notflix.mobile.player.NotflixPlaybackLog.add(line)
+
 /**
  * Registry for the player bridge factory.
  * Swift calls [registerFactory] during app startup before Compose is initialized.

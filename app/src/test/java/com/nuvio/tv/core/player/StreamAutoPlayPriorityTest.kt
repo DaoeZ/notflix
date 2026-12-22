@@ -631,6 +631,31 @@ class StreamAutoPlayPriorityTest {
     private fun matches(stream: Stream, codes: Set<String>): Boolean =
         StreamAutoPlaySelector.matchesAudioLanguages(stream, codes)
 
+    @Test
+    fun `max size skips bigger files and keeps sources without a size`() {
+        val big = stream("Torrentio", "4K", "Movie 2160p 💾 22.4 GB")
+        val small = stream("Torrentio", "4K", "Movie 2160p 💾 9,8 GB")
+        val unknown = stream("Torrentio", "4K", "Movie 2160p")
+        val rules = listOf(StreamAutoPlayPriorityRule("Torrentio", StreamAutoPlayQuality.UHD_2160, maxSizeGb = 15))
+        assertEquals(small, select(listOf(big, small), rules))
+        assertEquals(unknown, select(listOf(big, unknown), rules))
+        assertNull(select(listOf(big), rules))
+        assertEquals(big, select(listOf(big), listOf(rules[0].copy(maxSizeGb = null))))
+    }
+
+    @Test
+    fun `max size is kept by the saved list and reaches every rule`() {
+        val config = StreamAutoPlayPriorityConfig(
+            qualities = StreamAutoPlayPriorityConfig.DEFAULT_QUALITIES,
+            maxSizeGb = 15
+        )
+        assertTrue(config.toRules().all { it.maxSizeGb == 15 })
+        val saved = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(config)
+        assertEquals(config, com.nuvio.tv.data.local.decodeStreamAutoPlayPriorityConfig(saved))
+        val noLimit = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(config.copy(maxSizeGb = null))
+        assertFalse("maxSizeGb" in noLimit)
+    }
+
     private fun select(
         streams: List<Stream>,
         rules: List<StreamAutoPlayPriorityRule>,

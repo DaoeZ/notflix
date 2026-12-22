@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Opomnik aktiven</string>
     <string name="calendar_remind_added">Opomnik nastavljen za %1$s</string>
     <string name="calendar_remind_removed">Opomnik odstranjen za %1$s</string>
+    <string name="calendar_remind_due">Zdaj na voljo: %1$s</string>
     <string name="extras_country_title">Država / regija (Top 10)</string>
     <string name="extras_country_subtitle">Izberite državo za seznam Top 10 na začetnem zaslonu</string>
     <string name="extras_country_auto">Samodejno (%1$s)</string>

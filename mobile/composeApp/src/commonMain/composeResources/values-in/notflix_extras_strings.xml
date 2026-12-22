@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Unduhan Cerdas</string>
     <string name="extras_smart_downloads_desc">Hapus episode yang sudah ditonton dan unduh berikutnya lewat Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Hapus episode yang sudah ditonton</string>
+    <string name="extras_smart_downloads_own_kept">Hanya unduhan otomatis. Yang Anda unduh sendiri tidak pernah dihapus.</string>
     <string name="extras_smart_downloads_wifi_only">Hanya Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Batas penyimpanan: %1$d GB</string>
     <string name="extras_smart_downloads_used">Terpakai: %1$s</string>

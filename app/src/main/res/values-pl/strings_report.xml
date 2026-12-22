@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Raport odtwarzania</string>
+    <string name="notflix_report_subtitle">Pomóż nam naprawić film, który nie działa: wyślij dane techniczne ostatniego odtwarzania</string>
+    <string name="notflix_report_scan">Zeskanuj kod telefonem w tej samej sieci Wi-Fi co telewizor, aby przeczytać raport i nam go wysłać.</string>
+    <string name="notflix_report_send_help">Skopiuj raport i wklej go do prywatnej wiadomości do zespołu Notflix, która otworzy się w Reddicie. Zawiera tylko dane o urządzeniu i odtwarzaniu: nigdy tytułów, linków, kluczy ani Twojego konta.</string>
+    <string name="notflix_report_send">Kopiuj i otwórz Reddit</string>
+    <string name="notflix_report_gone">Ten raport nie jest już dostępny. Otwórz go ponownie na telewizorze.</string>
+    <string name="notflix_report_none">Nie ma jeszcze raportu. Najpierw coś odtwórz, a potem wróć.</string>
+    <string name="notflix_report_no_network">Połącz telewizor z siecią domową, aby pokazać kod.</string>
+</resources>

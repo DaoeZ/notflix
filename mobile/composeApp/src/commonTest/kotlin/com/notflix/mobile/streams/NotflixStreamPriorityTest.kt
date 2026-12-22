@@ -601,6 +601,19 @@ class NotflixStreamPriorityTest {
     private fun quality(name: String? = null, title: String? = null): StreamAutoPlayQuality =
         NotflixStreamPriority.streamPriorityQuality(stream(addonName = "AddonA", name = name, title = title))
 
+    @Test
+    fun `max size skips bigger files and keeps sources without a size`() {
+        val big = stream("Torrentio", "4K", "Movie 2160p 💾 22.4 GB")
+        val small = stream("Torrentio", "4K", "Movie 2160p 💾 9,8 GB")
+        val unknown = stream("Torrentio", "4K", "Movie 2160p")
+        val rules = listOf(StreamAutoPlayPriorityRule("Torrentio", StreamAutoPlayQuality.UHD_2160, maxSizeGb = 15))
+        assertEquals(listOf(small, unknown), NotflixStreamPriority.orderByRules(listOf(big, small, unknown), rules))
+        assertEquals(listOf(big), NotflixStreamPriority.orderByRules(listOf(big), listOf(rules[0].copy(maxSizeGb = null))))
+        assertEquals(15, decodeStreamAutoPlayPriorityConfig(
+            encodeStreamAutoPlayPriorityConfig(StreamAutoPlayPriorityConfig(maxSizeGb = 15))
+        )?.maxSizeGb)
+    }
+
     private fun stream(
         addonName: String,
         name: String? = null,

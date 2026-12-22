@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Poročilo o predvajanju</string>
+    <string name="notflix_report_subtitle">Pomagajte nam popraviti videoposnetek, ki ne deluje: pošljite tehnične podatke o zadnjem predvajanju</string>
+    <string name="notflix_report_send_help">Kopirajte poročilo in ga prilepite v zasebno sporočilo ekipi Notflix, ki se odpre v Redditu. Vsebuje samo podatke o napravi in predvajanju: nikoli naslovov, povezav, ključev ali vašega računa.</string>
+    <string name="notflix_report_send">Kopiraj in odpri Reddit</string>
+    <string name="notflix_report_none">Poročila še ni. Najprej nekaj predvajajte in se vrnite.</string>
+</resources>

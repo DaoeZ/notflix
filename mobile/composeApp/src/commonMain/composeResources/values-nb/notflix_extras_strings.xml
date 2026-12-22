@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Smarte nedlastinger</string>
     <string name="extras_smart_downloads_desc">Sletter sette episoder og laster ned neste på Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Slett sette episoder</string>
+    <string name="extras_smart_downloads_own_kept">Bare automatiske nedlastinger. Det du laster ned selv, slettes aldri.</string>
     <string name="extras_smart_downloads_wifi_only">Kun Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Lagringsgrense: %1$d GB</string>
     <string name="extras_smart_downloads_used">Brukt: %1$s</string>

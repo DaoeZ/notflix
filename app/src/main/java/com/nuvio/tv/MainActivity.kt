@@ -52,6 +52,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.SideEffect
@@ -142,6 +143,7 @@ import androidx.core.os.ConfigurationCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.PerformanceMetricsState
 import androidx.navigation.NavHostController
@@ -375,6 +377,9 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var companionBus: com.nuvio.tv.core.server.NotflixCompanionBus
+
+    @Inject
+    lateinit var calendarReminderStore: com.nuvio.tv.data.local.NotflixCalendarReminderStore
 
     @Inject
     lateinit var ageGate: com.nuvio.tv.core.profile.ActiveProfileAgeGate
@@ -1397,7 +1402,10 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     // Calendario solo existe en la apariencia Notflix y va entre Biblioteca y Configuración.
-                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavDownloads, strNavMatch, notflixActive) {
+                    val strNavParty = stringResource(R.string.notflix_party_title)
+                    val partyAvailable by partyRepository.available.collectAsState()
+                    val partyRoute = Screen.WatchParty.createRoute()
+                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavDownloads, strNavMatch, strNavParty, partyAvailable, notflixActive) {
                         if (!notflixActive) {
                             drawerItems
                         } else {
@@ -1425,6 +1433,15 @@ open class MainActivity : ComponentActivity() {
                                                 icon = Icons.Default.Favorite
                                             )
                                         )
+                                        if (partyAvailable) {
+                                            add(
+                                                DrawerItem(
+                                                    route = partyRoute,
+                                                    label = strNavParty,
+                                                    icon = Icons.Default.Groups
+                                                )
+                                            )
+                                        }
                                     }
                                     // M46: la pestaña Biblioteca se llama «Mi lista» en Notflix.
                                     add(if (item.route == Screen.Library.route) item.copy(label = strNavMyList) else item)
@@ -1528,13 +1545,18 @@ open class MainActivity : ComponentActivity() {
                                         profileName = activeProfile?.name?.takeIf { profiles.size > 1 },
                                         onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { target ->
-                                            optimisticRoute = target
-                                            navigateToDrawerRoute(navController, currentRoute, target, resetSearch = true)
+                                            if (target == partyRoute) {
+                                                // Not a tab: Back returns to the screen it was opened from.
+                                                navController.navigate(target) { launchSingleTop = true }
+                                            } else {
+                                                optimisticRoute = target
+                                                navigateToDrawerRoute(navController, currentRoute, target, resetSearch = true)
+                                            }
                                         },
                                         onExit = handleExitApp,
                                         longPressBackHeld = longPressBackHeld,
-                                        // Notflix: Downloads, Calendar and Settings live in the profile menu so the bar fits.
-                                        menuRoutes = setOf(Screen.Downloads.route, Screen.Calendar.route, Screen.Settings.route),
+                                        // Notflix: Downloads, Calendar, Watch party and Settings live in the profile menu so the bar fits.
+                                        menuRoutes = setOf(Screen.Downloads.route, Screen.Calendar.route, partyRoute, Screen.Settings.route),
                                         profile = activeProfile?.let {
                                             NotflixShellProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, profiles.size > 1)
                                         }
@@ -1601,6 +1623,24 @@ open class MainActivity : ComponentActivity() {
                                         hideBuiltInHeaders = notflixActive || hideBuiltInHeadersForFloatingPill
                                     )
                                 }
+                                // Calendar reminders: a TV app cannot count on notifications, so it tells on opening.
+                                LaunchedEffect(activeProfileId) {
+                                    lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+                                        kotlinx.coroutines.delay(8_000) // after the intro
+                                        calendarReminderStore.takeDue(activeProfileId, System.currentTimeMillis()).forEach {
+                                            val name = if (it.episode > 0) {
+                                                "${it.series} · ${getString(R.string.notflix_calendar_episode, it.season, it.episode)}"
+                                            } else {
+                                                it.series
+                                            }
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                getString(R.string.calendar_remind_due, name),
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    }
+                                }
                                 LaunchedEffect(navController) {
                                     companionBus.commands.collect { command ->
                                         when (command) {
@@ -1654,8 +1694,7 @@ open class MainActivity : ComponentActivity() {
                                                     else -> null
                                                 }
                                                 if (keyCode != null) {
-                                                    dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode))
-                                                    dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode))
+                                                    dispatchRemoteKey(keyCode)
                                                 }
                                             }
                                         }
@@ -1875,6 +1914,8 @@ open class MainActivity : ComponentActivity() {
         startupSyncService.startPeriodicSurfacePulls()
         androidTvChannelSyncService.onForegroundChanged(true)
         startCompanionServerAsync()
+        // The screen may have been off, or another one connected, when the app process started.
+        com.nuvio.tv.core.player.NotflixDisplayCapabilities.initialize(applicationContext)
     }
 
     override fun onStop() {
@@ -1885,6 +1926,21 @@ open class MainActivity : ComponentActivity() {
         // Continue Watching channel once so Projectivy repaints it with fresh progress.
         androidTvChannelSyncService.onForegroundChanged(false)
         stopCompanionServer()
+    }
+
+    /** A key from the phone goes to the window on top: a dialog or menu is a window of its own, not this activity's. */
+    private fun dispatchRemoteKey(keyCode: Int) {
+        // shortcut: below Android 10 there is no way to list the app's windows, so dialogs do not get the key there.
+        val focusedDialog = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            android.view.inspector.WindowInspector.getGlobalWindowViews()
+                .lastOrNull { it.hasWindowFocus() && it !== window.decorView }
+        } else {
+            null
+        }
+        for (action in intArrayOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+            val event = KeyEvent(action, keyCode)
+            if (focusedDialog != null) focusedDialog.dispatchKeyEvent(event) else dispatchKeyEvent(event)
+        }
     }
 
     private fun loadOrCreateCompanionCode(): String {
@@ -1901,7 +1957,6 @@ open class MainActivity : ComponentActivity() {
             if (companionServer != null || companionServerJob?.isActive == true) return
             companionServerJob = lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching {
-                    val ip = com.nuvio.tv.core.server.DeviceIpAddress.get(applicationContext)
                     val stableCode = loadOrCreateCompanionCode()
                     val server = com.nuvio.tv.core.server.NotflixCompanionServer.startOnAvailablePort(
                         onCommand = { companionBus.emit(it) },
@@ -1931,7 +1986,11 @@ open class MainActivity : ComponentActivity() {
                         if (active) {
                             companionServer = server
                             companionBus.activePairCode = server.code
-                            companionBus.activeUrl = ip?.let { "http://$it:${server.listeningPort}" }
+                            val appContext = applicationContext
+                            val port = server.listeningPort
+                            companionBus.urlProvider = {
+                                com.nuvio.tv.core.server.DeviceIpAddress.get(appContext)?.let { "http://$it:$port" }
+                            }
                         }
                         active
                     }
@@ -1949,7 +2008,7 @@ open class MainActivity : ComponentActivity() {
             companionServerJob = null
             val current = companionServer
             companionServer = null
-            companionBus.activeUrl = null
+            companionBus.urlProvider = null
             companionBus.activePairCode = null
             current
         } ?: return

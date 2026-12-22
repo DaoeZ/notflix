@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Afspilningsrapport</string>
+    <string name="notflix_report_subtitle">Hjælp os med at rette en video, der fejler: send de tekniske oplysninger om det sidste, du afspillede</string>
+    <string name="notflix_report_scan">Scan koden med din telefon på samme Wi-Fi som tv\'et for at læse rapporten og sende den til os.</string>
+    <string name="notflix_report_send_help">Kopiér rapporten, og indsæt den i den private besked til Notflix-teamet, der åbner i Reddit. Den indeholder kun oplysninger om enheden og afspilningen: aldrig titler, links, nøgler eller din konto.</string>
+    <string name="notflix_report_send">Kopiér og åbn Reddit</string>
+    <string name="notflix_report_gone">Denne rapport er ikke længere tilgængelig. Åbn den igen på tv\'et.</string>
+    <string name="notflix_report_none">Der er ingen rapport endnu. Afspil noget først, og kom tilbage.</string>
+    <string name="notflix_report_no_network">Forbind tv\'et til dit hjemmenetværk for at vise koden.</string>
+</resources>

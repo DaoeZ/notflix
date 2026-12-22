@@ -327,7 +327,9 @@ fun HeroContentSection(
                         upFocusRequester = playButtonFocusRequester,
                         onFocused = onHeroActionFocused, onTruncationChanged = onTruncationChanged)
                 }
-            }, actions = actions)
+            }, actions = actions,
+            // Same rule as the stage's episode panel: only without it is the right side free.
+            wideActions = !(meta.type == ContentType.SERIES || meta.videos.isNotEmpty()))
         return
     }
 

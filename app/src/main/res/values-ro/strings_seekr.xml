@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Cheie API Seekr</string>
+    <string name="notflix_seekr_key_desc">Previzualizări gata făcute la derulare pentru filme și seriale de la seekr.tv. Cheie gratuită pe seekr.tv/join. Lăsați gol pentru a dezactiva.</string>
+</resources>

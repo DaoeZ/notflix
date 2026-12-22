@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API कुंजी</string>
+    <string name="notflix_seekr_key_desc">seekr.tv से फ़िल्मों और सीरीज़ के लिए तैयार सीक प्रीव्यू। seekr.tv/join पर मुफ़्त कुंजी लें। बंद करने के लिए खाली छोड़ें।</string>
+</resources>

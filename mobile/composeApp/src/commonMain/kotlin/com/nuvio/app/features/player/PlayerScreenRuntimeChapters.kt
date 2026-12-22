@@ -1,6 +1,8 @@
 package com.nuvio.app.features.player
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Reads the chapters once per source, when it has loaded: libmpv lists them itself, ExoPlayer
@@ -89,7 +91,9 @@ internal fun PlayerScreenRuntime.recomputeMergedSkipIntervals() {
                         url = subUrl,
                         headers = sanitizePlaybackHeaders(activeSourceHeaders),
                     )
-                    com.nuvio.app.features.player.skip.NotflixCreditsDetector.extractLastDialogueEndMs(body)
+                    withContext(Dispatchers.Default) {
+                        com.nuvio.app.features.player.skip.NotflixCreditsDetector.extractLastDialogueEndMs(body)
+                    }
                 }.getOrNull()
                 if (subtitleCreditsCheckedUrl == subUrl && endMs != null) {
                     subtitleCreditsLastDialogueEndMs = endMs

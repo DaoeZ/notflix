@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Inteligentne pobieranie</string>
     <string name="extras_smart_downloads_desc">Usuwa obejrzane odcinki i pobiera kolejny przez Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Usuwaj obejrzane odcinki</string>
+    <string name="extras_smart_downloads_own_kept">Tylko pobrane automatycznie. To, co pobierzesz samodzielnie, nigdy nie jest usuwane.</string>
     <string name="extras_smart_downloads_wifi_only">Tylko przez Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limit pamięci: %1$d GB</string>
     <string name="extras_smart_downloads_used">Zajęte: %1$s</string>

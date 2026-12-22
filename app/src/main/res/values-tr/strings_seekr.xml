@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API anahtarı</string>
+    <string name="notflix_seekr_key_desc">seekr.tv\'den filmler ve diziler için hazır sarma önizlemeleri. seekr.tv/join adresinden ücretsiz anahtar alın. Kapatmak için boş bırakın.</string>
+</resources>

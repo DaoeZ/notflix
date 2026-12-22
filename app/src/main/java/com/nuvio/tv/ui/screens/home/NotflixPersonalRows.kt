@@ -178,7 +178,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             val locale = java.util.Locale.getDefault()
             val country = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
             val lang = settings.language.takeIf { it.isNotBlank() } ?: locale.toLanguageTag()
-            val fetched = tmdbService.fetchTop10ByCountry("movie", country, lang, kidsOnly = false)
+            val fetched = retryWhileEmpty { tmdbService.fetchTop10ByCountry("movie", country, lang, kidsOnly = false) }
             val visible = if (hidden.isEmpty()) fetched else fetched.filterNot { hiddenTitleKey(it.apiType, it.id) in hidden }
             val allowed = if (limit == null) visible else ageGate.filterForLimit(visible, limit)
             emit(allowed.take(10))
@@ -196,7 +196,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             val locale = java.util.Locale.getDefault()
             val country = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
             val lang = settings.language.takeIf { it.isNotBlank() } ?: locale.toLanguageTag()
-            val fetched = tmdbService.fetchTop10ByCountry("tv", country, lang, kidsOnly = false)
+            val fetched = retryWhileEmpty { tmdbService.fetchTop10ByCountry("tv", country, lang, kidsOnly = false) }
             val visible = if (hidden.isEmpty()) fetched else fetched.filterNot { hiddenTitleKey(it.apiType, it.id) in hidden }
             val allowed = if (limit == null) visible else ageGate.filterForLimit(visible, limit)
             emit(allowed.take(10))
@@ -214,7 +214,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             val locale = java.util.Locale.getDefault()
             val country = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
             val lang = settings.language.takeIf { it.isNotBlank() } ?: locale.toLanguageTag()
-            val fetched = tmdbService.fetchTop10ByCountry("movie", country, lang, kidsOnly = true)
+            val fetched = retryWhileEmpty { tmdbService.fetchTop10ByCountry("movie", country, lang, kidsOnly = true) }
             val visible = if (hidden.isEmpty()) fetched else fetched.filterNot { hiddenTitleKey(it.apiType, it.id) in hidden }
             emit(visible.take(10))
         }
@@ -371,12 +371,17 @@ class NotflixPersonalRowsViewModel @Inject constructor(
                 emit(ForYouLoadedData(loaded, dislikedRelated))
             }
         }
-        .combine(combine(hiddenKeys, com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision) { h, r -> h to r }) { data, (hidden, _) ->
+        // Promoter 21-12: a title marked watched from its page left «Para ti» only after a reload; filter it live.
+        .combine(combine(hiddenKeys, com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision,
+            watchProgressRepository.observeWatchedMovieIds(), watchedSeriesStateHolder.fullyWatchedSeriesIds
+        ) { h, _, m, s -> Triple(h, m, s) }) { data, (hidden, watchedMovies, watchedSeries) ->
             val dislikedIds = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.dislikedIds(profile)
             val likedGenres = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.likedGenres(profile)
             val dislikedGenres = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.dislikedGenres(profile)
             val visible = data.positive.mapNotNull { (src, weight) ->
-                src.withoutHidden(hidden)?.let { it to weight }
+                src.copy(items = src.items.filterNot { isPostPlayCandidateWatched(it, watchedMovies, watchedSeries) })
+                    .withoutHidden(hidden)
+                    ?.let { it to weight }
             }
             val items = mergeWeightedForYou(
                 sources = visible.map { (src, weight) -> src.items to weight },
@@ -624,4 +629,16 @@ internal fun notflixSystemCountryCode(fallbackLocale: java.util.Locale = java.ut
         (0 until locales.size()).map { locales[it].country }.firstOrNull { it.length == 2 }
     }.getOrNull()
     return (systemCountry ?: fallbackLocale.country).trim().uppercase().takeIf { it.length == 2 } ?: "US"
+}
+
+/** The list [load] gives; an empty answer (the TV's network still waking up) is tried again a few times. */
+internal suspend fun <T> retryWhileEmpty(
+    waitsMs: List<Long> = listOf(4_000L, 15_000L, 60_000L),
+    load: suspend () -> List<T>,
+): List<T> {
+    waitsMs.forEach { wait ->
+        load().takeIf { it.isNotEmpty() }?.let { return it }
+        kotlinx.coroutines.delay(wait)
+    }
+    return load()
 }

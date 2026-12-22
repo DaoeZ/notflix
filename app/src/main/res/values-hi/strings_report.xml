@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">प्लेबैक रिपोर्ट</string>
+    <string name="notflix_report_subtitle">जो वीडियो नहीं चल रहा उसे ठीक करने में मदद करें: आपने आखिरी बार जो चलाया उसका तकनीकी विवरण भेजें</string>
+    <string name="notflix_report_scan">रिपोर्ट पढ़ने और हमें भेजने के लिए, टीवी वाले ही वाई-फ़ाई पर अपने फ़ोन से कोड स्कैन करें।</string>
+    <string name="notflix_report_send_help">रिपोर्ट कॉपी करें और Reddit में खुलने वाले Notflix टीम के निजी संदेश में पेस्ट करें। इसमें केवल डिवाइस और प्लेबैक का विवरण है: कभी भी शीर्षक, लिंक, कुंजियाँ या आपका खाता नहीं।</string>
+    <string name="notflix_report_send">कॉपी करें और Reddit खोलें</string>
+    <string name="notflix_report_gone">यह रिपोर्ट अब उपलब्ध नहीं है। इसे टीवी पर फिर से खोलें।</string>
+    <string name="notflix_report_none">अभी कोई रिपोर्ट नहीं है। पहले कुछ चलाएँ और वापस आएँ।</string>
+    <string name="notflix_report_no_network">कोड दिखाने के लिए टीवी को अपने घर के नेटवर्क से जोड़ें।</string>
+</resources>

@@ -8,4 +8,6 @@
     <string name="party_sync_adjusting">Justerar…</string>
     <string name="party_sync_buffering">%1$s laddar</string>
     <string name="party_share_invite">Dela inbjudan</string>
+    <string name="party_title">Titta tillsammans</string>
+    <string name="party_settings_description">Gå med dina vänner med en gruppkod</string>
 </resources>

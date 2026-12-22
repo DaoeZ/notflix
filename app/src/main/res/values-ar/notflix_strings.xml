@@ -200,7 +200,7 @@
     <string-array name="notflix_whats_new_items">
         <item>مقدمة جديدة عند الفتح، مع صوت (يمكن إيقافها).</item>
         <item>شاشتا تسجيل الدخول و«من يشاهد؟» بأسلوب Notflix.</item>
-        <item>معاينة أثناء التقديم أو الترجيع: ترى المشهد.</item>
+        <item>تقرير التشغيل: ساعدنا في إصلاح فيديو لا يعمل: أرسل البيانات التقنية لآخر ما شاهدته.</item>
         <item>المصادر بلغة الصوت المفضلة لديك تظهر أولًا، مع وسم «آخر استخدام».</item>
         <item>اضغط مطولًا على OK للمشاهدة بسرعة 2×.</item>
         <item>التشغيل التلقائي يتخطى بث Dolby Vision أو HDR أو 4K الذي لا يستطيع تلفازك عرضه.</item>
@@ -210,6 +210,7 @@
         <item>أسرع وأخف: تشغيل أسرع وعمل أقل في الخلفية.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">مفتاح Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">هذا هو «Read Access Token» من TMDB (الطويل). يستخدم Notflix مفتاحه الخاص: الصق «API Key» (القصير) بدلاً منه.</string>
     <string name="notflix_tmdb_attribution">يستخدم هذا المنتج واجهة برمجة تطبيقات TMDB ولكنه غير معتمد أو مصادق عليه من TMDB.</string>
     <string name="notflix_no_stream_addons_title">لا توجد إضافة من إضافاتك توفر مقاطع فيديو</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -220,4 +221,8 @@
     <string name="notflix_bug_report_post_body">ما الذي حدث:\n\n\nكيف تكرّره:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">مزامنة الأولوية مع الأجهزة الأخرى</string>
     <string name="notflix_sync_stream_priority_sub">عند الإيقاف: يحتفظ هذا الجهاز بأولوية الإضافات والجودة الخاصة به</string>
+    <string name="notflix_priority_max_size_title">الحد الأقصى لحجم الملف</string>
+    <string name="notflix_priority_max_size_desc">يتخطى الملفات الأكبر. المصادر التي لا تُظهر حجمها تبقى ضمن الاختيار.</string>
+    <string name="notflix_priority_max_size_none">بلا حد</string>
+    <string name="notflix_priority_max_size_gb">%1$d غيغابايت</string>
 </resources>

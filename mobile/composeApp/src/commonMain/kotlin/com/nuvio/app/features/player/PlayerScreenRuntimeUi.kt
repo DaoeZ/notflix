@@ -566,21 +566,26 @@ private fun BoxScope.RenderPlaybackOverlays(
     runtime.run {
         val previewMs = if (isScrubbingTimeline) scrubbingPositionMs else currentGestureFeedback?.previewPositionMs
         val durationMs = playbackSnapshot.durationMs
-        var overlayOrigin by remember { mutableStateOf(Offset.Zero) }
-        Box(Modifier.matchParentSize().onGloballyPositioned { overlayOrigin = it.positionInRoot() }) {
-            PlayerSeekThumbnail(
-                url = activeSourceUrl,
-                headers = activeSourceHeaders,
-                positionMs = previewMs,
-                durationMs = durationMs,
-                playheadMs = displayedPositionMs,
-                title = SeekPreviewTitle(parentMetaId, seasonNumber, episodeNumber),
-                // Above the dragged point of the timeline, as on YouTube (promoter 20-12), not mid-screen.
-                modifier = Modifier.seekPreviewPlacement(
-                    fraction = if (previewMs != null && durationMs > 0L) previewMs.toFloat() / durationMs else 0f,
-                    parentInRoot = overlayOrigin,
-                ),
-            )
+        // Off unless the viewer turns it on (promoter 22-12).
+        if (remember { com.notflix.mobile.settings.NotflixSeekPreviews.enabled() }) {
+            var overlayOrigin by remember { mutableStateOf(Offset.Zero) }
+            Box(Modifier.matchParentSize().onGloballyPositioned { overlayOrigin = it.positionInRoot() }) {
+                PlayerSeekThumbnail(
+                    url = activeSourceUrl,
+                    headers = activeSourceHeaders,
+                    positionMs = previewMs,
+                    durationMs = durationMs,
+                    playheadMs = displayedPositionMs,
+                    playbackSteady = !playbackSnapshot.isLoading && playbackSnapshot.videoWidth > 0,
+                    videoWidth = playbackSnapshot.videoWidth,
+                    title = SeekPreviewTitle(parentMetaId, seasonNumber, episodeNumber),
+                    // Above the dragged point of the timeline, as on YouTube (promoter 20-12), not mid-screen.
+                    modifier = Modifier.seekPreviewPlacement(
+                        fraction = if (previewMs != null && durationMs > 0L) previewMs.toFloat() / durationMs else 0f,
+                        parentInRoot = overlayOrigin,
+                    ),
+                )
+            }
         }
         PlayerPlaybackOverlays(
             playerControlsLocked = playerControlsLocked,
@@ -651,6 +656,7 @@ private fun BoxScope.RenderPlaybackOverlays(
             showNextEpisodeCard = false
         },
         errorMessage = errorMessage,
+        buildReport = { com.notflix.mobile.player.NotflixPlaybackReport.build(this) },
             onDismissError = {
                 flushWatchProgress()
                 args.onBack()

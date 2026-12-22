@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ActiveProfileAgeGate
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.isAllowed
+import com.nuvio.tv.data.local.NotflixCalendarReminderStore
 import com.nuvio.tv.data.local.hiddenTitleKey
 import com.nuvio.tv.data.repository.CALENDAR_WINDOW_DAYS
 import com.nuvio.tv.data.repository.CalendarDay
@@ -37,7 +38,7 @@ class CalendarViewModel @Inject constructor(
     private val ageGate: ActiveProfileAgeGate,
     private val profileManager: ProfileManager,
     private val hiddenTitlesRepository: HiddenTitlesRepository,
-    private val reminderStore: com.nuvio.tv.data.local.NotflixCalendarReminderStore
+    private val reminderStore: NotflixCalendarReminderStore
 ) : ViewModel() {
 
     data class UiState(
@@ -74,7 +75,9 @@ class CalendarViewModel @Inject constructor(
                 )
                 val allowed = filterEntries(result.entries)
                 val days = groupByLocalDay(allowed, ZoneId.systemDefault(), LocalDate.now())
-                val reminded = reminderStore.loadForProfile(profileManager.activeProfileId.value)
+                val profileId = profileManager.activeProfileId.value
+                reminderStore.remember(profileId, days.flatMap { it.entries }.associate { reminderKeyFor(it) to releaseOf(it) })
+                val reminded = reminderStore.loadForProfile(profileId)
                 _uiState.update {
                     it.copy(
                         loading = false,
@@ -102,9 +105,17 @@ class CalendarViewModel @Inject constructor(
         val profileId = profileManager.activeProfileId.value
         val key = reminderKeyFor(entry)
         val added = reminderStore.toggle(profileId, key)
+        if (added) reminderStore.remember(profileId, mapOf(key to releaseOf(entry)))
         _uiState.update { it.copy(remindedKeys = reminderStore.loadForProfile(profileId)) }
         return added
     }
+
+    private fun releaseOf(entry: CalendarEntry) = NotflixCalendarReminderStore.Release(
+        series = entry.seriesName,
+        season = entry.season ?: 0,
+        episode = entry.episode ?: 0,
+        atMs = entry.airInstant.toEpochMilli()
+    )
 
     /** Carga perezosa: solo se pide el póster de las tarjetas que llegan a pintarse. */
     fun ensurePoster(entry: CalendarEntry) {

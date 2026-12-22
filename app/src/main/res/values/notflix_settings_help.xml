@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">Seek bar previews</string>
+    <string name="notflix_seek_previews_sub">Show pictures of the video while you move along the seek bar</string>
+    <string name="notflix_settings_help_seek_previews">Shows a small picture of the scene while you move along the seek bar, as on YouTube. The pictures are read from the video itself, so the first ones can take a moment and use some extra data. Careful: on some Smart TVs and less powerful devices it can cause stuttering or playback errors. If you notice anything odd, turn it off.</string>
 </resources>

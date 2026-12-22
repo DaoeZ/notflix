@@ -96,6 +96,7 @@ class PlayerViewModel @Inject constructor(
     private val cloudPlaybackProgressStore: CloudLibraryPlaybackProgressStore,
     private val cloudPlaybackSessionStore: CloudLibraryPlaybackSessionStore,
     private val streamBadgePresentation: com.nuvio.tv.core.streams.StreamBadgePresentation,
+    private val integrationStore: com.nuvio.tv.data.local.NotflixIntegrationStore,
     private val playbackIssueReportRepository: com.nuvio.tv.data.repository.PlaybackIssueReportRepository,
     private val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
     private val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
@@ -112,6 +113,9 @@ class PlayerViewModel @Inject constructor(
         // claim hardware decoders without contention (prevents black screen).
         trailerPlayerPool.yield()
     }
+
+    /** Loaded with the other keys at start-up; blank until then and without a key. */
+    internal val seekrApiKey: String get() = integrationStore.values.value.seekrApiKey
 
     internal val controller = PlayerRuntimeController(
         context = context,

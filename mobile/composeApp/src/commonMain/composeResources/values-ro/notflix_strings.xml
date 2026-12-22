@@ -211,4 +211,9 @@
     <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
     <string name="notflix_sync_stream_priority">Sincronizează prioritatea cu alte dispozitive</string>
     <string name="notflix_sync_stream_priority_sub">Dezactivat: acest dispozitiv își păstrează propria prioritate de suplimente și calitate</string>
+    <string name="notflix_tmdb_token_warning">Acesta este „Read Access Token” de la TMDB (cel lung). Notflix folosește propria cheie: lipește în schimb „API Key” (cea scurtă).</string>
+    <string name="notflix_priority_max_size_title">Dimensiunea maximă a fișierului</string>
+    <string name="notflix_priority_max_size_desc">Sare peste fișierele mai mari. Sursele care nu își arată dimensiunea contează în continuare.</string>
+    <string name="notflix_priority_max_size_none">Fără limită</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -7,8 +7,9 @@ import com.nuvio.tv.data.local.StreamAutoPlayQuality
 import com.nuvio.tv.domain.model.Stream
 
 /**
- * W3 (18-12): what the screen can show, read once at start. Auto-play moves streams the screen cannot
+ * W3 (18-12): what the screen can show, read each time the app comes to the front. Auto-play moves streams the screen cannot
  * show (Dolby Vision, HDR, 4K) behind the others; they are still chosen when nothing else matches.
+ * A Dolby Vision stream that also says HDR has an HDR10 picture, so an HDR screen can show it.
  * Unknown capabilities count as supported, so nothing is moved.
  */
 object NotflixDisplayCapabilities {
@@ -36,8 +37,9 @@ object NotflixDisplayCapabilities {
         val text = listOfNotNull(
             stream.name, stream.title, stream.description, stream.behaviorHints?.filename
         ).joinToString(" ")
-        if (!dolbyVision && DOLBY_VISION.containsMatchIn(text)) return false
-        if (!hdr && HDR.containsMatchIn(text)) return false
+        val saysHdr = HDR.containsMatchIn(text)
+        if (!dolbyVision && DOLBY_VISION.containsMatchIn(text) && !(hdr && saysHdr)) return false
+        if (!hdr && saysHdr) return false
         if (!uhd && StreamAutoPlaySelector.streamPriorityQuality(stream) == StreamAutoPlayQuality.UHD_2160) return false
         return true
     }
@@ -50,5 +52,5 @@ object NotflixDisplayCapabilities {
     }
 
     private val DOLBY_VISION = Regex("""(?i)(?<![\p{L}\p{N}])(dv|dovi|dolby[\s._-]*vision)(?![\p{L}\p{N}])""")
-    private val HDR = Regex("""(?i)(?<![\p{L}\p{N}])(hdr|hdr10|hdr10\+|hdr10plus)(?![\p{L}\p{N}])""")
+    private val HDR = Regex("""(?i)(?<![\p{L}\p{N}])(hdr|hdr10|hdr10\+|hdr10p|hdr10plus)(?![\p{L}\p{N}])""")
 }

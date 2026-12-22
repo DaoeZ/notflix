@@ -212,4 +212,9 @@
     <string name="notflix_no_stream_addons_title">Noben od tvojih dodatkov ne ponuja videoposnetkov</string>
     <string name="notflix_sync_stream_priority">Sinhroniziraj prednost z drugimi napravami</string>
     <string name="notflix_sync_stream_priority_sub">Izklopljeno: ta naprava ohrani lastno prednost dodatkov in kakovosti</string>
+    <string name="notflix_tmdb_token_warning">To je TMDB »Read Access Token« (dolgi). Notflix uporablja svoj ključ: prilepite »API Key« (kratki).</string>
+    <string name="notflix_priority_max_size_title">Največja velikost datoteke</string>
+    <string name="notflix_priority_max_size_desc">Preskoči večje datoteke. Viri, ki ne prikazujejo velikosti, še vedno štejejo.</string>
+    <string name="notflix_priority_max_size_none">Brez omejitve</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

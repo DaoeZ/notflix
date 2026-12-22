@@ -212,7 +212,8 @@ private fun BillboardCopy(item: MetaPreview) {
         else Text(item.name, color = Spec.Text, fontFamily = Spec.BodyFont, fontSize = 36.sp, lineHeight = 40.sp,
             fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            notflixRating(item.imdbRating)?.let { rating ->
+            // «Overall Ratings» off hides the banner's rating too, like every poster and card.
+            notflixRating(item.imdbRating)?.takeIf { LocalShowPosterRatings.current }?.let { rating ->
                 Text(notflixBillboardRatingText(item.ratingSource, rating), color = Spec.Text,
                     fontSize = 13.sp, lineHeight = 17.sp, fontFamily = Spec.BodyFont)
             }

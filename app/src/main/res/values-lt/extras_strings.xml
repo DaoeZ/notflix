@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Priminimas įj.</string>
     <string name="calendar_remind_added">Priminimas pridėtas: %1$s</string>
     <string name="calendar_remind_removed">Priminimas pašalintas: %1$s</string>
+    <string name="calendar_remind_due">Jau galima žiūrėti: %1$s</string>
     <string name="extras_country_title">Šalis / regionas (Top 10)</string>
     <string name="extras_country_subtitle">Pasirinkite, kurios šalies Top 10 rodyti pradiniame ekrane</string>
     <string name="extras_country_auto">Automatiškai (%1$s)</string>

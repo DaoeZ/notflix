@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Slimme downloads</string>
     <string name="extras_smart_downloads_desc">Verwijdert bekeken afleveringen en zet de volgende klaar via wifi</string>
     <string name="extras_smart_downloads_auto_delete">Bekeken afleveringen verwijderen</string>
+    <string name="extras_smart_downloads_own_kept">Alleen automatische downloads. Wat je zelf downloadt, wordt nooit verwijderd.</string>
     <string name="extras_smart_downloads_wifi_only">Alleen via wifi</string>
     <string name="extras_smart_downloads_cap">Opslaglimiet: %1$d GB</string>
     <string name="extras_smart_downloads_used">In gebruik: %1$s</string>

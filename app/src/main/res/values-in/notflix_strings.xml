@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Intro pembuka baru dengan suara (bisa dimatikan).</item>
         <item>Layar masuk dan “Siapa yang menonton?” bergaya Notflix.</item>
-        <item>Pratinjau saat maju atau mundur: Anda melihat adegannya.</item>
+        <item>Laporan pemutaran: Bantu kami memperbaiki video yang gagal: kirim detail teknis dari yang terakhir Anda putar.</item>
         <item>Sumber dengan bahasa audio Anda tampil lebih dulu, dengan label “Terakhir dipakai”.</item>
         <item>Tahan OK untuk menonton dengan kecepatan 2×.</item>
         <item>Putar otomatis melewati stream Dolby Vision, HDR, atau 4K yang tidak bisa ditampilkan TV Anda.</item>
@@ -202,6 +202,7 @@
         <item>Lebih cepat dan ringan: buka lebih cepat, kerja latar lebih sedikit.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kunci Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Itu adalah \"Read Access Token\" TMDB (yang panjang). Notflix memakai kuncinya sendiri: tempel \"API Key\" (yang pendek) sebagai gantinya.</string>
     <string name="notflix_tmdb_attribution">Produk ini menggunakan API TMDB tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
     <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Apa yang terjadi:\n\n\nCara mengulanginya:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Sinkronkan prioritas dengan perangkat lain</string>
     <string name="notflix_sync_stream_priority_sub">Mati: perangkat ini menyimpan prioritas add-on dan kualitasnya sendiri</string>
+    <string name="notflix_priority_max_size_title">Ukuran file maksimum</string>
+    <string name="notflix_priority_max_size_desc">Melewati file yang lebih besar. Sumber yang tidak menampilkan ukurannya tetap dihitung.</string>
+    <string name="notflix_priority_max_size_none">Tanpa batas</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

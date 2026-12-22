@@ -54,7 +54,7 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private enum class ProviderField { Tmdb, IntroDb }
+private enum class ProviderField { Tmdb, IntroDb, Seekr }
 
 /** Optional third-party provider keys; the official Settings components follow the active appearance. */
 @Composable
@@ -108,7 +108,12 @@ fun NotflixProviderSettingsContent(
                                 maskProviderValue(values.tmdbApiKey, notSet)
                             },
                             initialFocusRequester = initialFocusRequester,
-                            onClick = { editing = ProviderField.Tmdb }
+                            onClick = { editing = ProviderField.Tmdb },
+                            subtitle = if (com.nuvio.tv.data.local.isTmdbReadAccessToken(values.tmdbApiKey)) {
+                                stringResource(R.string.notflix_provider_tmdb_token_warning)
+                            } else {
+                                null
+                            }
                         )
                     }
                     item(key = "notflix_provider_introdb") {
@@ -119,6 +124,15 @@ fun NotflixProviderSettingsContent(
                             // Blank uses the public IntroDB service, so it is not "not configured".
                             value = values.introDbBaseUrl.ifBlank { stringResource(R.string.notflix_provider_introdb_default) },
                             onClick = { editing = ProviderField.IntroDb }
+                        )
+                    }
+                    item(key = "notflix_provider_seekr") {
+                        SettingsActionRow(
+                            settingId = "NotflixProviderSettingsScreen.notflix_seekr_key_title",
+                            title = stringResource(R.string.notflix_seekr_key_title),
+                            subtitle = stringResource(R.string.notflix_seekr_key_desc),
+                            value = maskProviderValue(values.seekrApiKey, notSet),
+                            onClick = { editing = ProviderField.Seekr }
                         )
                     }
                 }
@@ -133,11 +147,13 @@ fun NotflixProviderSettingsContent(
             currentValue = when (field) {
                 ProviderField.Tmdb -> values.tmdbApiKey
                 ProviderField.IntroDb -> values.introDbBaseUrl
+                ProviderField.Seekr -> values.seekrApiKey
             },
             onSave = { value ->
                 when (field) {
                     ProviderField.Tmdb -> viewModel.saveTmdbApiKey(value)
                     ProviderField.IntroDb -> viewModel.saveIntroDbBaseUrl(value)
+                    ProviderField.Seekr -> viewModel.saveSeekrApiKey(value)
                 }
                 editing = null
             },
@@ -145,6 +161,7 @@ fun NotflixProviderSettingsContent(
                 when (field) {
                     ProviderField.Tmdb -> viewModel.clearTmdbApiKey()
                     ProviderField.IntroDb -> viewModel.clearIntroDbBaseUrl()
+                    ProviderField.Seekr -> viewModel.clearSeekrApiKey()
                 }
                 editing = null
             },
@@ -178,6 +195,7 @@ private fun ProviderValueDialog(
         when (field) {
             ProviderField.Tmdb -> R.string.notflix_provider_dialog_tmdb_title
             ProviderField.IntroDb -> R.string.notflix_provider_dialog_introdb_title
+            ProviderField.Seekr -> R.string.notflix_seekr_key_title
         }
     )
 
@@ -279,12 +297,14 @@ private fun ProviderValueDialog(
 internal fun NotflixProviderTmdbRow(
     value: String,
     initialFocusRequester: FocusRequester?,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    /** Replaces the usual subtitle, e.g. with the «that's the token, not the key» warning. */
+    subtitle: String? = null
 ) {
     SettingsActionRow(
         settingId = "NotflixProviderSettingsScreen.notflix_provider_tmdb_title",
         title = stringResource(R.string.notflix_provider_tmdb_title),
-        subtitle = stringResource(R.string.notflix_provider_tmdb_subtitle),
+        subtitle = subtitle ?: stringResource(R.string.notflix_provider_tmdb_subtitle),
         value = value,
         onClick = onClick,
         modifier = Modifier

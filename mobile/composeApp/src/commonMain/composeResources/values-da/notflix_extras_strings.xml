@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Smarte downloads</string>
     <string name="extras_smart_downloads_desc">Sletter sete afsnit og henter næste over Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Slet sete afsnit</string>
+    <string name="extras_smart_downloads_own_kept">Kun automatiske downloads. Dem, du selv henter, slettes aldrig.</string>
     <string name="extras_smart_downloads_wifi_only">Kun Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Lagergrænse: %1$d GB</string>
     <string name="extras_smart_downloads_used">Brugt: %1$s</string>

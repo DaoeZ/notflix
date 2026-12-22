@@ -4,10 +4,13 @@ import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.notflix.mobile.shell.LocalNotflixOpenSettings
 import com.nuvio.app.features.library.LibraryItem
 import org.junit.Rule
@@ -35,6 +38,7 @@ class NotflixMyNotflixUiTest {
         }
         compose.onNodeWithText("Downloads").performClick()
         compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithTag("notflix-my").performScrollToNode(hasContentDescription("Second"))
         compose.onNodeWithContentDescription("Second").assertIsDisplayed().performClick()
         compose.onNodeWithText("Your list is empty").assertDoesNotExist()
         assertEquals(listOf("downloads", "settings", "open:tt2"), log)

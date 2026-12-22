@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>起動時の新しいイントロ（サウンド付き、オフにできます）。</item>
         <item>Notflix スタイルのサインイン画面と「誰が観る？」画面。</item>
-        <item>早送り・巻き戻し時のプレビュー：シーンが見えます。</item>
+        <item>再生レポート: 再生できない動画の修正にご協力ください。最後に再生したものの技術情報を送信します。</item>
         <item>音声言語に合うソースが先頭に表示され、「前回使用」ラベル付き。</item>
         <item>OK を長押しで 2 倍速再生。</item>
         <item>自動再生はテレビで表示できない Dolby Vision・HDR・4K ストリームを飛ばします。</item>
@@ -202,6 +202,7 @@
         <item>より速く軽く：起動が速くなり、バックグラウンドの処理も減りました。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflixキー</string>
+    <string name="notflix_provider_tmdb_token_warning">これは TMDB の「Read Access Token」（長いほう）です。Notflix は独自のキーを使っています。代わりに「API Key」（短いほう）を貼り付けてください。</string>
     <string name="notflix_tmdb_attribution">この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
     <string name="notflix_no_stream_addons_title">どのアドオンも動画を提供していません</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">何が起きたか:\n\n\n再現方法:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">他のデバイスと優先順位を同期</string>
     <string name="notflix_sync_stream_priority_sub">オフ: このデバイスは独自のアドオンと画質の優先順位を保持します</string>
+    <string name="notflix_priority_max_size_title">最大ファイルサイズ</string>
+    <string name="notflix_priority_max_size_desc">これより大きいファイルは選びません。サイズが表示されないソースは対象のままです。</string>
+    <string name="notflix_priority_max_size_none">制限なし</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -82,14 +82,15 @@ val devProperties = Properties().apply {
     }
 }
 
+// On by default: the prebuilt libdovi is in DV7/libdovi, and without it Dolby Vision profile 7 is not converted.
 val enableDoviNative = parseBooleanProperty(
-    resolveProperty(devProperties, localProperties, "DOVI_NATIVE_ENABLED")
+    resolveProperty(devProperties, localProperties, "DOVI_NATIVE_ENABLED", "true")
 )
 val doviExtractorHookReady = parseBooleanProperty(
-    resolveProperty(devProperties, localProperties, "DOVI_EXTRACTOR_HOOK_READY")
+    resolveProperty(devProperties, localProperties, "DOVI_EXTRACTOR_HOOK_READY", "true")
 )
 val doviEnableRealLink = parseBooleanProperty(
-    resolveProperty(devProperties, localProperties, "DOVI_ENABLE_REAL_LINK")
+    resolveProperty(devProperties, localProperties, "DOVI_ENABLE_REAL_LINK", "true")
 )
 val doviStaticLibPath = resolveProperty(devProperties, localProperties, "DOVI_LIBDOVI_STATIC_LIB")
 val doviIncludeDirPath = resolveProperty(devProperties, localProperties, "DOVI_LIBDOVI_INCLUDE_DIR")
@@ -152,8 +153,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // Above the published Notflix 1.0.1 (1079) so every build updates in place.
-        versionCode = 1094
-        versionName = "1.1.0-beta.3"
+        versionCode = 1095
+        versionName = "1.1.0-beta.4"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "TRAILER_API_URL", "\"${localProperties.getProperty("TRAILER_API_URL", "")}\"")

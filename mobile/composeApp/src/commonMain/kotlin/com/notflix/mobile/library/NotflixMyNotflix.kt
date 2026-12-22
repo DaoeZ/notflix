@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -78,6 +79,8 @@ import nuvio.composeapp.generated.resources.notflix_my_downloads
 import nuvio.composeapp.generated.resources.notflix_my_list
 import nuvio.composeapp.generated.resources.notflix_my_switch_profile
 import nuvio.composeapp.generated.resources.notflix_nav_my
+import nuvio.composeapp.generated.resources.party_settings_description
+import nuvio.composeapp.generated.resources.party_title
 import nuvio.composeapp.generated.resources.notflix_nav_settings
 import nuvio.composeapp.generated.resources.notflix_tv_library_empty_message
 import nuvio.composeapp.generated.resources.notflix_tv_library_empty_title
@@ -134,6 +137,7 @@ fun NotflixMyNotflixContent(
     }
     val switchProfile = LocalNotflixSwitchProfile.current
     val openSettings = LocalNotflixOpenSettings.current
+    val partyAvailable by com.nuvio.app.features.party.PartyRepository.available.collectAsStateWithLifecycle()
 
     LazyColumn(
         modifier = modifier.fillMaxSize().background(NotflixColors.Background)
@@ -185,7 +189,7 @@ fun NotflixMyNotflixContent(
             }
         }
         if (onDownloadsClick != null) {
-            item(key = "downloads") { MenuRow(Icons.Filled.Download, stringResource(Res.string.notflix_my_downloads), onDownloadsClick) }
+            item(key = "downloads") { MenuRow(Icons.Filled.Download, stringResource(Res.string.notflix_my_downloads), onClick = onDownloadsClick) }
         }
         // The TV's release calendar (a tab there; here a row, keeping the three tabs of the mockup).
         item(key = "calendar") {
@@ -193,8 +197,15 @@ fun NotflixMyNotflixContent(
                 com.notflix.mobile.shell.NotflixOpenScreens.calendar = true
             }
         }
+        if (partyAvailable) {
+            item(key = "party") {
+                MenuRow(Icons.Filled.Groups, stringResource(Res.string.party_title), stringResource(Res.string.party_settings_description)) {
+                    com.notflix.mobile.shell.NotflixNavigationActions.openParty?.invoke()
+                }
+            }
+        }
         if (openSettings != null) {
-            item(key = "settings") { MenuRow(Icons.Filled.Settings, stringResource(Res.string.notflix_nav_settings), openSettings) }
+            item(key = "settings") { MenuRow(Icons.Filled.Settings, stringResource(Res.string.notflix_nav_settings), onClick = openSettings) }
         }
         if (resume.isNotEmpty()) {
             item(key = "resume") {
@@ -277,7 +288,7 @@ fun NotflixMyNotflixContent(
 }
 
 @Composable
-private fun MenuRow(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun MenuRow(icon: ImageVector, label: String, description: String? = null, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -289,7 +300,10 @@ private fun MenuRow(icon: ImageVector, label: String, onClick: () -> Unit) {
         Box(Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(NotflixColors.Card), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = NotflixColors.Text, modifier = Modifier.size(20.dp))
         }
-        Text(label, color = NotflixColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            Text(label, color = NotflixColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            if (description != null) Text(description, color = NotflixColors.Secondary, fontSize = 13.sp)
+        }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = NotflixColors.Secondary)
     }
 }

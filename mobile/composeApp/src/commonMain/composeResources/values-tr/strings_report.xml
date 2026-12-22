@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Oynatma raporu</string>
+    <string name="notflix_report_subtitle">Çalışmayan bir videoyu düzeltmemize yardım et: son oynattığın şeyin teknik bilgilerini gönder</string>
+    <string name="notflix_report_send_help">Raporu kopyala ve Reddit'te açılan Notflix ekibine özel mesaja yapıştır. Yalnızca cihaz ve oynatma bilgilerini içerir: başlık, bağlantı, anahtar veya hesabın asla yer almaz.</string>
+    <string name="notflix_report_send">Kopyala ve Reddit'i aç</string>
+    <string name="notflix_report_none">Henüz rapor yok. Önce bir şey oynat ve geri dön.</string>
+</resources>

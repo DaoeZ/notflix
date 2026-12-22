@@ -20,6 +20,7 @@ val LocalNotflixOpenSettings = staticCompositionLocalOf<(() -> Unit)?> { null }
 internal object NotflixNavigationActions {
     var play: ContentPlayAction? = null
     var closeDetails: (() -> Unit)? = null
+    var openParty: (() -> Unit)? = null
     var openPreview: ((com.nuvio.app.features.home.MetaPreview) -> Unit)? = null
     var previewOwner: Any? = null
 }
@@ -56,6 +57,14 @@ internal fun NotflixCloseDetailsHook(onClose: () -> Unit) {
     DisposableEffect(onClose) {
         NotflixNavigationActions.closeDetails = onClose
         onDispose { if (NotflixNavigationActions.closeDetails === onClose) NotflixNavigationActions.closeDetails = null }
+    }
+}
+
+@Composable
+internal fun NotflixOpenPartyHook(onOpen: () -> Unit) {
+    DisposableEffect(onOpen) {
+        NotflixNavigationActions.openParty = onOpen
+        onDispose { if (NotflixNavigationActions.openParty === onOpen) NotflixNavigationActions.openParty = null }
     }
 }
 

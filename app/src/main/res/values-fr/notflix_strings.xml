@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Nouvelle intro au démarrage, avec du son (désactivable).</item>
         <item>Écrans de connexion et « Qui regarde ? » façon Notflix.</item>
-        <item>Aperçus pendant l’avance ou le retour rapide : vous voyez la scène.</item>
+        <item>Rapport de lecture: Aidez-nous à réparer une vidéo qui échoue : envoyez les données techniques de votre dernière lecture.</item>
         <item>Les sources dans votre langue audio passent en premier, avec l’étiquette « Dernière utilisée ».</item>
         <item>Maintenez OK pour regarder en vitesse 2×.</item>
         <item>La lecture automatique ignore les flux Dolby Vision, HDR ou 4K que votre TV ne peut pas afficher.</item>
@@ -202,6 +202,7 @@
         <item>Plus rapide et plus léger : démarrage accéléré et moins de travail en arrière-plan.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Clé Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">C\'est le « Read Access Token » de TMDB (le long). Notflix utilise sa propre clé : collez plutôt l\'« API Key » (la courte).</string>
     <string name="notflix_tmdb_attribution">Ce produit utilise l\'API TMDB mais n\'est ni approuvé ni certifié par TMDB.</string>
     <string name="notflix_no_stream_addons_title">Aucun de vos modules complémentaires ne fournit de vidéos</string>
     <string name="notflix_show_watch_today_title">Afficher le bouton « Quoi regarder ? »</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Ce qui s\'est passé :\n\n\nComment le reproduire :\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Synchroniser la priorité avec les autres appareils</string>
     <string name="notflix_sync_stream_priority_sub">Désactivé : cet appareil garde sa propre priorité d\'extensions et de qualité</string>
+    <string name="notflix_priority_max_size_title">Taille maximale du fichier</string>
+    <string name="notflix_priority_max_size_desc">Ignore les fichiers plus gros. Les sources qui n\'indiquent pas leur taille restent prises en compte.</string>
+    <string name="notflix_priority_max_size_none">Sans limite</string>
+    <string name="notflix_priority_max_size_gb">%1$d Go</string>
 </resources>

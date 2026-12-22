@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Asnjë nga shtesat e tua nuk jep video</string>
     <string name="notflix_sync_stream_priority">Sinkronizo përparësinë me pajisjet e tjera</string>
     <string name="notflix_sync_stream_priority_sub">Joaktive: kjo pajisje ruan përparësinë e vet të shtesave dhe cilësisë</string>
+    <string name="notflix_tmdb_token_warning">Ky është „Read Access Token” i TMDB (i gjati). Notflix po përdor çelësin e vet: ngjitni „API Key” (të shkurtrin).</string>
+    <string name="notflix_priority_max_size_title">Madhësia maksimale e skedarit</string>
+    <string name="notflix_priority_max_size_desc">Kapërcen skedarët më të mëdhenj. Burimet që nuk tregojnë madhësinë vazhdojnë të llogariten.</string>
+    <string name="notflix_priority_max_size_none">Pa kufi</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Download intelligenti</string>
     <string name="extras_smart_downloads_desc">Elimina gli episodi visti e prepara il successivo su Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Elimina episodi visti</string>
+    <string name="extras_smart_downloads_own_kept">Solo i download automatici. Quelli fatti da te non vengono mai eliminati.</string>
     <string name="extras_smart_downloads_wifi_only">Solo Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limite spazio: %1$d GB</string>
     <string name="extras_smart_downloads_used">In uso: %1$s</string>

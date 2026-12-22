@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Raporti i luajtjes</string>
+    <string name="notflix_report_subtitle">Na ndihmo të rregullojmë një video që nuk punon: dërgo të dhënat teknike të luajtjes së fundit</string>
+    <string name="notflix_report_scan">Skano kodin me telefonin, në të njëjtin Wi-Fi me televizorin, për ta lexuar raportin dhe për të na e dërguar.</string>
+    <string name="notflix_report_send_help">Kopjo raportin dhe ngjite në mesazhin privat për ekipin e Notflix që hapet në Reddit. Ka vetëm të dhëna të pajisjes dhe të luajtjes: kurrë tituj, lidhje, çelësa apo llogarinë tënde.</string>
+    <string name="notflix_report_send">Kopjo dhe hap Reddit</string>
+    <string name="notflix_report_gone">Ky raport nuk është më i disponueshëm. Hape përsëri në televizor.</string>
+    <string name="notflix_report_none">Ende nuk ka raport. Luaj diçka më parë dhe kthehu.</string>
+    <string name="notflix_report_no_network">Lidhe televizorin me rrjetin e shtëpisë për të shfaqur kodin.</string>
+</resources>

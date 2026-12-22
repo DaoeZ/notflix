@@ -84,6 +84,10 @@ internal expect fun PlayerSeekThumbnail(
     positionMs: Long?,
     durationMs: Long,
     playheadMs: Long,
+    /** The video plays without loading; frames are only prepared ahead then. */
+    playbackSteady: Boolean,
+    /** Width of the playing video, 0 while unknown. */
+    videoWidth: Int,
     modifier: androidx.compose.ui.Modifier,
     title: SeekPreviewTitle? = null,
 )

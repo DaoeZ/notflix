@@ -579,14 +579,14 @@ private fun NotflixHomeBody(
     val top10MoviesRemote by androidx.compose.runtime.key(context.profileId, showTop10, kids, countryCode, activeLanguageTag) {
         produceState(cachedTop10Movies) {
             if (showTop10 && !kids && value.isEmpty()) {
-                value = runCatching {
+                value = retryWhileEmpty {
                     com.nuvio.app.features.tmdb.TmdbMetadataService.fetchTop10ByCountry(
                         mediaType = com.nuvio.app.features.tmdb.TmdbEntityMediaType.MOVIE,
                         countryCode = countryCode,
                         language = activeLanguageTag,
                         kidsOnly = false,
                     )
-                }.getOrDefault(emptyList())
+                }
             }
         }
     }
@@ -601,14 +601,14 @@ private fun NotflixHomeBody(
     val top10SeriesRemote by androidx.compose.runtime.key(context.profileId, showTop10, kids, countryCode, activeLanguageTag) {
         produceState(cachedTop10Series) {
             if (showTop10 && !kids && value.isEmpty()) {
-                value = runCatching {
+                value = retryWhileEmpty {
                     com.nuvio.app.features.tmdb.TmdbMetadataService.fetchTop10ByCountry(
                         mediaType = com.nuvio.app.features.tmdb.TmdbEntityMediaType.TV,
                         countryCode = countryCode,
                         language = activeLanguageTag,
                         kidsOnly = false,
                     )
-                }.getOrDefault(emptyList())
+                }
             }
         }
     }
@@ -623,56 +623,33 @@ private fun NotflixHomeBody(
     val top10KidsRemote by androidx.compose.runtime.key(context.profileId, showTop10, kids, countryCode, activeLanguageTag) {
         produceState(cachedTop10Kids) {
             if (showTop10 && kids && value.isEmpty()) {
-                value = runCatching {
+                value = retryWhileEmpty {
                     com.nuvio.app.features.tmdb.TmdbMetadataService.fetchTop10ByCountry(
                         mediaType = com.nuvio.app.features.tmdb.TmdbEntityMediaType.MOVIE,
                         countryCode = countryCode,
                         language = activeLanguageTag,
                         kidsOnly = true,
                     )
-                }.getOrDefault(emptyList())
+                }
             }
         }
     }
-    val top10Movies = remember(kids, top10MoviesRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
+    val top10Movies = remember(kids, top10MoviesRemote, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || kids || filter == NotflixTypeFilter.SERIES || activeGenre != null) emptyList()
         else {
-            val raw = top10MoviesRemote.ifEmpty {
-                sections.asSequence()
-                    .flatMap { it.items.asSequence() }
-                    .filter { it.type.equals("movie", ignoreCase = true) }
-                    .distinctBy(MetaPreview::stableKey)
-                    .take(10)
-                    .toList()
-            }
-            titleFilter.items(raw).take(10).reapplyCustomPosterUrls(homePosterPattern)
+            titleFilter.items(top10MoviesRemote).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
-    val top10Series = remember(kids, top10SeriesRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
+    val top10Series = remember(kids, top10SeriesRemote, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || kids || filter == NotflixTypeFilter.MOVIES || activeGenre != null) emptyList()
         else {
-            val raw = top10SeriesRemote.ifEmpty {
-                sections.asSequence()
-                    .flatMap { it.items.asSequence() }
-                    .filter { it.type.equals("series", ignoreCase = true) || it.type.equals("tv", ignoreCase = true) }
-                    .distinctBy(MetaPreview::stableKey)
-                    .take(10)
-                    .toList()
-            }
-            titleFilter.items(raw).take(10).reapplyCustomPosterUrls(homePosterPattern)
+            titleFilter.items(top10SeriesRemote).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
-    val top10Kids = remember(kids, top10KidsRemote, sections, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
+    val top10Kids = remember(kids, top10KidsRemote, filter, activeGenre, titleFilter, showTop10, homePosterPattern) {
         if (!showTop10 || !kids || activeGenre != null) emptyList()
         else {
-            val raw = top10KidsRemote.ifEmpty {
-                sections.asSequence()
-                    .flatMap { it.items.asSequence() }
-                    .distinctBy(MetaPreview::stableKey)
-                    .take(10)
-                    .toList()
-            }
-            NotflixHomeRules.filterPreviews(titleFilter.items(raw), filter, null).take(10).reapplyCustomPosterUrls(homePosterPattern)
+            NotflixHomeRules.filterPreviews(titleFilter.items(top10KidsRemote), filter, null).take(10).reapplyCustomPosterUrls(homePosterPattern)
         }
     }
 
@@ -2076,4 +2053,24 @@ private fun NotflixBillboardDots(count: Int, currentPage: () -> Int) {
             )
         }
     }
+}
+
+/** The list [load] gives; an empty answer or a failure (the network still waking up) is tried again a few times. */
+internal suspend fun <T> retryWhileEmpty(
+    waitsMs: List<Long> = listOf(4_000L, 15_000L, 60_000L),
+    load: suspend () -> List<T>,
+): List<T> {
+    waitsMs.forEach { wait ->
+        loadOrEmpty(load).takeIf { it.isNotEmpty() }?.let { return it }
+        kotlinx.coroutines.delay(wait)
+    }
+    return loadOrEmpty(load)
+}
+
+private suspend fun <T> loadOrEmpty(load: suspend () -> List<T>): List<T> = try {
+    load()
+} catch (error: kotlinx.coroutines.CancellationException) {
+    throw error
+} catch (_: Exception) {
+    emptyList()
 }

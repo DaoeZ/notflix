@@ -26,6 +26,7 @@ import com.nuvio.app.features.tmdb.TmdbSettingsRepository
 import com.nuvio.app.features.tmdb.normalizeLanguage
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.action_save
+import nuvio.composeapp.generated.resources.notflix_tmdb_token_warning
 import nuvio.composeapp.generated.resources.settings_tmdb_api_key_label
 import nuvio.composeapp.generated.resources.settings_tmdb_api_key_override_description
 import nuvio.composeapp.generated.resources.settings_tmdb_enable_enrichment
@@ -262,6 +263,13 @@ private fun TmdbApiKeyRow(
             modifier = Modifier.fillMaxWidth(),
             label = stringResource(Res.string.settings_tmdb_api_key_label),
         )
+        if (com.notflix.mobile.tmdb.isTmdbReadAccessToken(draft)) {
+            Text(
+                text = stringResource(Res.string.notflix_tmdb_token_warning),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
         Button(
             onClick = {
                 draft = normalizedDraft

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">מפתח API של Seekr</string>
+    <string name="notflix_seekr_key_desc">תצוגות מקדימות מוכנות בדילוג לסרטים ולסדרות מ-seekr.tv. מפתח חינמי ב-seekr.tv/join. השאירו ריק כדי לכבות.</string>
+</resources>

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Chytré stahování</string>
     <string name="extras_smart_downloads_desc">Smaže zhlédnuté epizody a přes Wi-Fi stáhne další</string>
     <string name="extras_smart_downloads_auto_delete">Smazat zhlédnuté epizody</string>
+    <string name="extras_smart_downloads_own_kept">Jen automaticky stažené. Co stáhnete sami, se nikdy nesmaže.</string>
     <string name="extras_smart_downloads_wifi_only">Pouze přes Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Limit úložiště: %1$d GB</string>
     <string name="extras_smart_downloads_used">Využito: %1$s</string>

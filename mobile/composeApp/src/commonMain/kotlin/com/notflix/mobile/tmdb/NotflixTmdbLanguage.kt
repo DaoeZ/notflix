@@ -105,3 +105,16 @@ fun preferredTrailerOrder(trailers: List<MetaTrailer>, appLanguage: String): Lis
     }
     return trailers.sortedBy(::rank)
 }
+
+/**
+ * TMDB shows the short API Key and the long API Read Access Token (a JWT, "eyJ…") on the same page.
+ * Only the key works as ?api_key=, so a pasted token would silently break TMDB and the plugins.
+ */
+fun isTmdbReadAccessToken(value: String): Boolean {
+    val trimmed = value.trim()
+    return trimmed.startsWith("eyJ") && trimmed.count { it == '.' } == 2
+}
+
+/** The user's TMDB key, or empty when blank or when it is the Read Access Token by mistake. */
+fun usableTmdbApiKey(value: String): String = value.trim().takeUnless { isTmdbReadAccessToken(it) }.orEmpty()
+

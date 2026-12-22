@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Lejátszási jelentés</string>
+    <string name="notflix_report_subtitle">Segíts kijavítani egy hibás videót: küldd el az utolsó lejátszás műszaki adatait</string>
+    <string name="notflix_report_send_help">Másold ki a jelentést, és illeszd be a Notflix csapatának szóló privát üzenetbe, amely a Redditen nyílik meg. Csak az eszköz és a lejátszás adatait tartalmazza: címeket, linkeket, kulcsokat vagy a fiókodat soha.</string>
+    <string name="notflix_report_send">Másolás és a Reddit megnyitása</string>
+    <string name="notflix_report_none">Még nincs jelentés. Előbb játssz le valamit, aztán gyere vissza.</string>
+</resources>

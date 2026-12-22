@@ -46,6 +46,10 @@ import nuvio.composeapp.generated.resources.notflix_autoplay_priority_down
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_count
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_empty
 import nuvio.composeapp.generated.resources.notflix_sync_stream_priority
+import nuvio.composeapp.generated.resources.notflix_priority_max_size_desc
+import nuvio.composeapp.generated.resources.notflix_priority_max_size_gb
+import nuvio.composeapp.generated.resources.notflix_priority_max_size_none
+import nuvio.composeapp.generated.resources.notflix_priority_max_size_title
 import nuvio.composeapp.generated.resources.notflix_sync_stream_priority_sub
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_list_title
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_priority_desc
@@ -165,6 +169,35 @@ internal fun NotflixPriorityDialog(addonNames: List<String>, onDismiss: () -> Un
                     )
                 }
                 Switch(checked = working.cachedOnly, onCheckedChange = { working = working.copy(cachedOnly = it) })
+            }
+            MaxSizeChoice(working.maxSizeGb) { working = working.copy(maxSizeGb = it) }
+        }
+    }
+}
+
+/** Largest file the list may pick; null means no limit. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MaxSizeChoice(selected: Int?, onChange: (Int?) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(Res.string.notflix_priority_max_size_title), style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(Res.string.notflix_priority_max_size_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = selected == null,
+                onClick = { onChange(null) },
+                label = { Text(stringResource(Res.string.notflix_priority_max_size_none)) },
+            )
+            StreamAutoPlayPriorityConfig.MAX_SIZE_GB_OPTIONS.forEach { gb ->
+                FilterChip(
+                    selected = selected == gb,
+                    onClick = { onChange(gb) },
+                    label = { Text(stringResource(Res.string.notflix_priority_max_size_gb, gb)) },
+                )
             }
         }
     }

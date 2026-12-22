@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Κλειδί API Seekr</string>
+    <string name="notflix_seekr_key_desc">Έτοιμες προεπισκοπήσεις κατά την αναζήτηση για ταινίες και σειρές από το seekr.tv. Δωρεάν κλειδί στο seekr.tv/join. Αφήστε κενό για απενεργοποίηση.</string>
+</resources>

@@ -608,6 +608,20 @@ fun HomeScreen(
             isSeries = isSeries,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
+            // Promoter 21-12: the opened card has no buttons, so Like / Not for me live in its long-press menu.
+            feedback = if (notflix && (isMovie || isSeries)) {
+                com.nuvio.tv.data.local.NotflixTitleFeedbackStore.get(viewModel.profileManager.activeProfileId.value, item.apiType, item.id)
+            } else null,
+            onToggleLike = {
+                com.nuvio.tv.data.local.NotflixTitleFeedbackStore.toggleLike(
+                    viewModel.profileManager.activeProfileId.value, item.apiType, item.id, item.genres)
+                posterOptionsTarget = null
+            },
+            onToggleDislike = {
+                com.nuvio.tv.data.local.NotflixTitleFeedbackStore.toggleDislike(
+                    viewModel.profileManager.activeProfileId.value, item.apiType, item.id, item.genres)
+                posterOptionsTarget = null
+            },
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
                 onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
@@ -867,6 +881,9 @@ private fun HomePosterOptionsDialog(
     isSeries: Boolean = false,
     isWatched: Boolean,
     isWatchedPending: Boolean,
+    feedback: com.nuvio.tv.data.local.NotflixTitleFeedback? = null,
+    onToggleLike: () -> Unit = {},
+    onToggleDislike: () -> Unit = {},
     onDismiss: () -> Unit,
     onDetails: () -> Unit,
     onToggleLibrary: () -> Unit,
@@ -935,6 +952,25 @@ private fun HomePosterOptionsDialog(
                         stringResource(R.string.hero_mark_watched)
                     }
                 )
+            }
+        }
+
+        if (feedback != null) {
+            listOf(
+                Triple(R.string.extras_like_title, feedback == com.nuvio.tv.data.local.NotflixTitleFeedback.LIKE, onToggleLike),
+                Triple(R.string.extras_dislike_title, feedback == com.nuvio.tv.data.local.NotflixTitleFeedback.DISLIKE, onToggleDislike)
+            ).forEach { (label, selected, onClick) ->
+                Button(
+                    onClick = onClick,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.colors(
+                        containerColor = NuvioTheme.colors.BackgroundCard,
+                        contentColor = NuvioTheme.colors.TextPrimary
+                    )
+                ) {
+                    // A tick marks the current choice; pressing it again clears it.
+                    Text(if (selected) "✓ " + stringResource(label) else stringResource(label))
+                }
             }
         }
     }

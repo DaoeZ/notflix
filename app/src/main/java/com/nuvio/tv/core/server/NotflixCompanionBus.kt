@@ -33,8 +33,12 @@ class NotflixCompanionBus @Inject constructor() {
     private val _pendingSearchQuery = MutableStateFlow<String?>(null)
     val pendingSearchQuery: StateFlow<String?> = _pendingSearchQuery.asStateFlow()
 
+    /** Set while the server runs. */
     @Volatile
-    var activeUrl: String? = null
+    var urlProvider: (() -> String?)? = null
+
+    /** Worked out on each read: the network may come up, or change, after the server started. */
+    val activeUrl: String? get() = urlProvider?.invoke()
 
     @Volatile
     var activePairCode: String? = null

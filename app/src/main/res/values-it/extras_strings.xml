@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Avviso attivo</string>
     <string name="calendar_remind_added">Promemoria aggiunto per %1$s</string>
     <string name="calendar_remind_removed">Promemoria rimosso per %1$s</string>
+    <string name="calendar_remind_due">Ora disponibile: %1$s</string>
     <string name="extras_country_title">Paese / Regione (Top 10)</string>
     <string name="extras_country_subtitle">Scegli di quale Paese mostrare la Top 10 nella Home</string>
     <string name="extras_country_auto">Automatico (%1$s)</string>

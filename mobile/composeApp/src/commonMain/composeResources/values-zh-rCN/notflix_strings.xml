@@ -209,4 +209,9 @@
     <string name="notflix_no_stream_addons_title">你的插件都不提供视频</string>
     <string name="notflix_sync_stream_priority">与其他设备同步优先级</string>
     <string name="notflix_sync_stream_priority_sub">关闭：此设备保留自己的插件和画质优先级</string>
+    <string name="notflix_tmdb_token_warning">这是 TMDB 的“Read Access Token”（较长的那个）。Notflix 正在使用自带的密钥：请改为粘贴“API Key”（较短的那个）。</string>
+    <string name="notflix_priority_max_size_title">最大文件大小</string>
+    <string name="notflix_priority_max_size_desc">跳过更大的文件。未显示大小的来源仍会计入。</string>
+    <string name="notflix_priority_max_size_none">不限</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

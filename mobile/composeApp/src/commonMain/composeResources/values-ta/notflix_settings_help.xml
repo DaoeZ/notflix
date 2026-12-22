@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">நகர்த்தும் பட்டி முன்னோட்டம்</string>
+    <string name="notflix_seek_previews_sub">பட்டியில் நகரும்போது வீடியோவின் படங்களைக் காட்டும்</string>
+    <string name="notflix_settings_help_seek_previews">பட்டியில் நகரும்போது காட்சியின் சிறிய படத்தை YouTube போலக் காட்டும். படங்கள் வீடியோவிலிருந்தே எடுக்கப்படுகின்றன; முதல் படங்கள் வர சற்று நேரமும் கூடுதல் டேட்டாவும் ஆகலாம். கவனம்: சில ஸ்மார்ட் டிவிகளிலும் திறன் குறைந்த சாதனங்களிலும் வீடியோ தடைபடலாம் அல்லது இயக்கப் பிழைகள் ஏற்படலாம். ஏதேனும் விநோதமாகத் தெரிந்தால் இதை அணைக்கவும்.</string>
 </resources>

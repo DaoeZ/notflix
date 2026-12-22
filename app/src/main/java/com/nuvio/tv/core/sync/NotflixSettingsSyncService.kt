@@ -24,6 +24,7 @@ import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.STREAM_PRIORITY_KEYS
 import com.nuvio.tv.data.local.SYNC_STREAM_PRIORITY_KEY
 import com.nuvio.tv.data.remote.supabase.SupabaseProfileSettingsBlob
+import com.nuvio.tv.domain.model.AuthState
 import io.github.jan.supabase.postgrest.Postgrest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CancellationException
@@ -96,8 +97,13 @@ class NotflixSettingsSyncService @Inject constructor(
     /** Last state known to match the server, per profile; a local change equal to it is not pushed. */
     private val syncedSignatures = java.util.concurrent.ConcurrentHashMap<Int, String>()
 
+    /** What this TV and the server last had in common (or the state on open), to know what was edited here. */
+    private val baselines = java.util.concurrent.ConcurrentHashMap<Int, JsonObject>()
+
     init {
         observeLocalChanges()
+        // The local wipe of a sign-out is not an edit to carry into the next account.
+        scope.launch { authManager.authState.collect { if (it is AuthState.SignedOut) baselines.clear() } }
     }
 
     /** Profile cards need the age preset before the user activates that profile. This only reads it. */
@@ -148,17 +154,33 @@ class NotflixSettingsSyncService @Inject constructor(
                 }
                 // With the priority switch off, the shared priority is not this TV's to compare.
                 val comparable = if (streamPrioritySynced(profileId)) remote else withoutStreamPriority(remote)
-                if (signature(comparable) == signature(exportFeatures(profileId))) {
-                    syncedSignatures[profileId] = signature(comparable)
+                val local = exportFeatures(profileId)
+                if (signature(comparable) == signature(local)) {
+                    markSynced(profileId, local)
                     return@runCatching false
                 }
-                importFeatures(profileId, remote)
+                importFeatures(profileId, keepLocalEdits(baselines[profileId], local, remote))
                 val merged = exportFeatures(profileId)
                 // Hidden titles merge; if this TV added changes the server lacks, send them back.
-                if (signature(merged) != signature(comparable)) push(profileId) else syncedSignatures[profileId] = signature(merged)
+                if (signature(merged) != signature(comparable)) push(profileId) else markSynced(profileId, merged)
                 true
             }.onFailure { Log.e(TAG, "Pull failed for profile $profileId", it) }
         }
+    }
+
+    private fun markSynced(profileId: Int, features: JsonObject) {
+        syncedSignatures[profileId] = signature(features)
+        baselines[profileId] = features
+    }
+
+    /** The push replaces the whole blob: first take what another device saved since the last sync. */
+    private suspend fun pushLocalEdit(profileId: Int) {
+        val base = baselines[profileId]
+        if (base != null) {
+            val remote = pullRemoteFeatures(profileId)
+            if (remote != null) importFeatures(profileId, keepLocalEdits(base, exportFeatures(profileId), remote))
+        }
+        push(profileId)
     }
 
     private suspend fun push(profileId: Int) {
@@ -175,7 +197,7 @@ class NotflixSettingsSyncService @Inject constructor(
             put("p_platform", NOTFLIX_SYNC_PLATFORM)
             put("p_origin_client_id", syncClientIdentity.currentClientId())
         })
-        syncedSignatures[profileId] = signature(features)
+        markSynced(profileId, features)
         Log.d(TAG, "Pushed Notflix settings for profile $profileId")
     }
 
@@ -185,8 +207,14 @@ class NotflixSettingsSyncService @Inject constructor(
             profileManager.activeProfileId
                 .flatMapLatest { profileId ->
                     integrationStore.read() // fills integrationStore.values
+                    var opening = true
                     combine(FEATURES.map { observeFeature(profileId, it) } + integrationStore.values) { profileId }
-                        .map { profileId to signature(exportFeatures(profileId)) }
+                        .map {
+                            val features = exportFeatures(profileId)
+                            if (opening) baselines[profileId] = features
+                            opening = false
+                            profileId to signature(features)
+                        }
                         .distinctUntilChanged()
                         .drop(1) // the stored state on open or profile switch is not a local edit
                 }
@@ -194,7 +222,7 @@ class NotflixSettingsSyncService @Inject constructor(
                 .collect { (profileId, current) ->
                     if (!authManager.isAuthenticated || syncedSignatures[profileId] == current) return@collect
                     mutex.withLock {
-                        runCatching { push(profileId) }.onFailure { Log.e(TAG, "Push failed for profile $profileId", it) }
+                        runCatching { pushLocalEdit(profileId) }.onFailure { Log.e(TAG, "Push failed for profile $profileId", it) }
                     }
                 }
         }
@@ -222,6 +250,7 @@ class NotflixSettingsSyncService @Inject constructor(
             put("intro_db_base_url", encode(keys.introDbBaseUrl)!!)
             put("trakt_client_id", encode(keys.traktClientId)!!)
             put("trakt_client_secret", encode(keys.traktClientSecret)!!)
+            put("seekr_api_key", encode(keys.seekrApiKey)!!)
             put("updated_at", encode(keys.updatedAt)!!)
         })
     }
@@ -276,6 +305,8 @@ class NotflixSettingsSyncService @Inject constructor(
             introDbBaseUrl = remote[stringPreferencesKey("intro_db_base_url")].orEmpty(),
             traktClientId = remote[stringPreferencesKey("trakt_client_id")].orEmpty(),
             traktClientSecret = remote[stringPreferencesKey("trakt_client_secret")].orEmpty(),
+            // Absent in copies from older versions and from the phone: this TV keeps its own.
+            seekrApiKey = remote[stringPreferencesKey("seekr_api_key")] ?: integrationStore.read().seekrApiKey,
         ), remoteUpdatedAt)
     }
 
@@ -367,6 +398,29 @@ class NotflixSettingsSyncService @Inject constructor(
             val remotePriority = (remote?.get(PLAYER_FEATURE) as? JsonObject).orEmpty().filterKeys { it in STREAM_PRIORITY_KEYS }
             val player = (local[PLAYER_FEATURE] as? JsonObject).orEmpty().filterKeys { it !in STREAM_PRIORITY_KEYS }
             return JsonObject(local + (PLAYER_FEATURE to JsonObject(player + remotePriority)))
+        }
+
+        /**
+         * [remote] with only the keys edited here since [base] on top, so a TV that opened offline neither
+         * erases newer changes from the phone nor loses its own. Hidden titles, Trakt and keys merge by date.
+         */
+        fun keepLocalEdits(base: JsonObject?, local: JsonObject, remote: JsonObject): JsonObject {
+            if (base == null) return remote
+            val merged = remote.toMutableMap()
+            for (feature in FEATURES - setOf(HiddenTitlesStore.FEATURE, TRAKT_FEATURE)) {
+                val before = base[feature] as? JsonObject ?: continue
+                val after = local[feature] as? JsonObject ?: continue
+                val edited = (before.keys + after.keys).filter { before[it] != after[it] }
+                if (edited.isEmpty()) continue
+                val incoming = remote[feature] as? JsonObject
+                merged[feature] = if (incoming == null) after else JsonObject(incoming.toMutableMap().apply {
+                    edited.forEach { key ->
+                        val value = after[key]
+                        if (value == null) remove(key) else put(key, value)
+                    }
+                })
+            }
+            return JsonObject(merged)
         }
 
         fun travels(feature: String, key: String): Boolean =

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Avspillingsrapport</string>
+    <string name="notflix_report_subtitle">Hjelp oss med å fikse en video som feiler: send de tekniske opplysningene om det siste du spilte av</string>
+    <string name="notflix_report_send_help">Kopier rapporten og lim den inn i den private meldingen til Notflix-teamet som åpnes i Reddit. Den inneholder bare opplysninger om enheten og avspillingen: aldri titler, lenker, nøkler eller kontoen din.</string>
+    <string name="notflix_report_send">Kopier og åpne Reddit</string>
+    <string name="notflix_report_none">Det finnes ingen rapport ennå. Spill av noe først, og kom tilbake.</string>
+</resources>

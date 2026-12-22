@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">API-ключ Seekr</string>
+    <string name="notflix_seekr_key_desc">Готові прев\'ю під час перемотування для фільмів і серіалів із seekr.tv. Безкоштовний ключ на seekr.tv/join. Залиште порожнім, щоб вимкнути.</string>
+</resources>

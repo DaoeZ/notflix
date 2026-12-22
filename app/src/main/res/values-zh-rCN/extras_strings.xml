@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">已设提醒</string>
     <string name="calendar_remind_added">已为 %1$s 开启提醒</string>
     <string name="calendar_remind_removed">已取消 %1$s 的提醒</string>
+    <string name="calendar_remind_due">现已上线：%1$s</string>
     <string name="extras_country_title">国家 / 地区（Top 10）</string>
     <string name="extras_country_subtitle">选择首页显示的 Top 10 所属国家或地区</string>
     <string name="extras_country_auto">自动（%1$s）</string>

@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Nova intro ao abrir, com som (pode ser desativada).</item>
         <item>Ecrãs de início de sessão e “Quem está a ver?” ao estilo Notflix.</item>
-        <item>Pré-visualização ao avançar ou recuar: vê a cena.</item>
+        <item>Relatório de reprodução: Ajude-nos a corrigir um vídeo que falha: envie os dados técnicos do que viu por último.</item>
         <item>As fontes no seu idioma de áudio aparecem primeiro, com a etiqueta “Última usada”.</item>
         <item>Mantenha OK premido para ver a 2×.</item>
         <item>A reprodução automática salta streams Dolby Vision, HDR ou 4K que a sua TV não consegue mostrar.</item>
@@ -202,6 +202,7 @@
         <item>Mais rápida e leve: arranca mais depressa e trabalha menos em segundo plano.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chave Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Esse é o \"Read Access Token\" do TMDB (o longo). O Notflix está a usar a sua própria chave: cole a \"API Key\" (a curta).</string>
     <string name="notflix_tmdb_attribution">Este produto utiliza a API do TMDB, mas não é apoiado nem certificado pelo TMDB.</string>
     <string name="notflix_no_stream_addons_title">Nenhum dos teus complementos fornece vídeos</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">O que aconteceu:\n\n\nComo repetir:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Sincronizar prioridade com outros dispositivos</string>
     <string name="notflix_sync_stream_priority_sub">Desligado: este dispositivo mantém a sua própria prioridade de extras e qualidade</string>
+    <string name="notflix_priority_max_size_title">Tamanho máximo do ficheiro</string>
+    <string name="notflix_priority_max_size_desc">Ignora ficheiros maiores. Fontes que não mostram o tamanho continuam a contar.</string>
+    <string name="notflix_priority_max_size_none">Sem limite</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

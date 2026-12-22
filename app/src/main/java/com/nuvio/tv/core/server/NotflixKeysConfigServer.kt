@@ -57,6 +57,10 @@ class NotflixKeysConfigServer(
                 "hint" to hint(current.traktClientId),
                 "builtIn" to (builtIn["trakt"] == true)
             ),
+            "seekr" to mapOf(
+                "configured" to current.seekrApiKey.isNotBlank(),
+                "hint" to hint(current.seekrApiKey)
+            ),
             "introDb" to mapOf("value" to current.introDbBaseUrl)
         )
         return json(Response.Status.OK, body)
@@ -71,8 +75,9 @@ class NotflixKeysConfigServer(
         val tmdb = text(parsed, "tmdbApiKey")
         val traktId = text(parsed, "traktClientId")
         val traktSecret = text(parsed, "traktClientSecret")
+        val seekr = text(parsed, "seekrApiKey")
         val introDbInput = text(parsed, "introDbBaseUrl")
-        if (listOf(tmdb, traktId, traktSecret, introDbInput).any { it.length > MAX_VALUE_LENGTH }) {
+        if (listOf(tmdb, traktId, traktSecret, seekr, introDbInput).any { it.length > MAX_VALUE_LENGTH }) {
             return json(Response.Status.BAD_REQUEST, mapOf("error" to "too-long"))
         }
         if (introDbInput.isNotBlank() && normalizeNotflixProviderUrl(introDbInput).isEmpty()) {
@@ -100,6 +105,11 @@ class NotflixKeysConfigServer(
                 clearTrakt -> ""
                 traktSecret.isNotBlank() -> traktSecret
                 else -> current.traktClientSecret
+            },
+            seekrApiKey = when {
+                parsed["clearSeekr"] == true -> ""
+                seekr.isNotBlank() -> seekr
+                else -> current.seekrApiKey
             }
         ).normalized()
         onSave(updated)

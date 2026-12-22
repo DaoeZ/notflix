@@ -57,7 +57,9 @@ import androidx.media3.datasource.TransferListener
 import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.ForwardingRenderer
 import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.audio.AudioRendererEventListener
@@ -695,8 +697,8 @@ private fun ExoPlayerSurface(
         val requestedStartPositionMs = stallSession.prepareStartPositionMs(fallbackStartPositionMs)
         playbackDiagnostics.attempt += 1
         playbackDiagnostics.prepareStartedAtMs = SystemClock.elapsedRealtime()
-        Log.i(
-            PLAYER_DIAGNOSTIC_TAG,
+        diagnosticLog(
+            Log.INFO,
             "prepare begin attempt=${playbackDiagnostics.attempt} " +
                 "source=${diagnosticPlaybackSource(sourceUrl)} audioSource=${!sourceAudioUrl.isNullOrBlank()} " +
                 "mime=${mediaItem.localConfiguration?.mimeType ?: "auto"} " +
@@ -797,8 +799,8 @@ private fun ExoPlayerSurface(
         val listener = object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
                 syncPlayerViewKeepScreenOn()
-                Log.e(
-                    PLAYER_DIAGNOSTIC_TAG,
+                diagnosticLog(
+                    Log.ERROR,
                     "error attempt=${playbackDiagnostics.attempt} " +
                         "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
                         "code=${error.errorCodeName} cause=${error.cause?.javaClass?.simpleName ?: "none"} " +
@@ -821,8 +823,8 @@ private fun ExoPlayerSurface(
                 ) {
                     val resumeMs = stallSession.prepareStartPositionMs()
                     Log.w(TAG, "Playback stalled at ${resumeMs}ms. Reopening at that position.")
-                    Log.i(
-                        PLAYER_DIAGNOSTIC_TAG,
+                    diagnosticLog(
+                        Log.INFO,
                         "stall resume positionMs=$resumeMs durationMs=$durationMs",
                     )
                     preserveAudioSelectionForReload("stall resume")
@@ -866,8 +868,8 @@ private fun ExoPlayerSurface(
                     else -> "UNKNOWN($playbackState)"
                 }
                 Log.d(TAG, "onPlaybackStateChanged: $stateName")
-                Log.i(
-                    PLAYER_DIAGNOSTIC_TAG,
+                diagnosticLog(
+                    Log.INFO,
                     "state=$stateName attempt=${playbackDiagnostics.attempt} " +
                         "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
                         "positionMs=${exoPlayer.currentPosition.coerceAtLeast(0L)} " +
@@ -896,8 +898,8 @@ private fun ExoPlayerSurface(
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                Log.i(
-                    PLAYER_DIAGNOSTIC_TAG,
+                diagnosticLog(
+                    Log.INFO,
                     "isPlaying=$isPlaying attempt=${playbackDiagnostics.attempt} " +
                         "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
                         "positionMs=${exoPlayer.currentPosition.coerceAtLeast(0L)}",
@@ -921,8 +923,8 @@ private fun ExoPlayerSurface(
 
             override fun onRenderedFirstFrame() {
                 if (fractionResume.seekIssued) releaseFractionResumeHold()
-                Log.i(
-                    PLAYER_DIAGNOSTIC_TAG,
+                diagnosticLog(
+                    Log.INFO,
                     "firstFrame attempt=${playbackDiagnostics.attempt} " +
                         "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
                         "positionMs=${exoPlayer.currentPosition.coerceAtLeast(0L)}",
@@ -1012,10 +1014,12 @@ private fun ExoPlayerSurface(
 
         }
         exoPlayer.addListener(listener)
+        exoPlayer.addAnalyticsListener(PlaybackReportListener)
         onDispose {
             PlayerPictureInPictureManager.registerPausePlaybackCallback(null)
             PlayerPictureInPictureManager.registerTogglePlaybackCallback(null)
             exoPlayer.removeListener(listener)
+            exoPlayer.removeAnalyticsListener(PlaybackReportListener)
             playerViewRef?.keepScreenOn = false
             subtitleSelectionJob?.cancel()
             sidecarController.stopSidecarAddonSubtitle(clearView = true)
@@ -1563,8 +1567,8 @@ private fun LibmpvPlayerSurface(
             }
             override fun eventProperty(property: String, value: Boolean) {
                 if (property == "eof-reached" && value) {
-                    Log.w(
-                        PLAYER_DIAGNOSTIC_TAG,
+                    diagnosticLog(
+                        Log.WARN,
                         "mpv_property=eof-reached value=true attempt=${playbackDiagnostics.attempt} " +
                             "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)}",
                     )
@@ -1598,8 +1602,8 @@ private fun LibmpvPlayerSurface(
                         view.onFileStarted()
                         errorLog.clear()
                         startupErrorReported.set(false)
-                        Log.i(
-                            PLAYER_DIAGNOSTIC_TAG,
+                        diagnosticLog(
+                            Log.INFO,
                             "mpv_event=START_FILE attempt=${playbackDiagnostics.attempt} " +
                                 "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)}",
                         )
@@ -1619,8 +1623,8 @@ private fun LibmpvPlayerSurface(
                         coroutineScope.launch(Dispatchers.Main.immediate) {
                             latestOnError.value(null)
                             val snapshot = view.snapshot()
-                            Log.i(
-                                PLAYER_DIAGNOSTIC_TAG,
+                            diagnosticLog(
+                                Log.INFO,
                                 "mpv_event=${if (eventId == MPV.mpvEvent.MPV_EVENT_FILE_LOADED) "FILE_LOADED" else "PLAYBACK_RESTART"} " +
                                     "attempt=${playbackDiagnostics.attempt} " +
                                     "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
@@ -1638,8 +1642,8 @@ private fun LibmpvPlayerSurface(
                         val capturedLogLine = errorLog.logLine()
                         coroutineScope.launch(Dispatchers.Main.immediate) {
                             val snapshot = view.snapshot()
-                            Log.w(
-                                PLAYER_DIAGNOSTIC_TAG,
+                            diagnosticLog(
+                                Log.WARN,
                                 "mpv_event=END_FILE attempt=${playbackDiagnostics.attempt} " +
                                     "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)} " +
                                     "positionMs=${snapshot.positionMs} bufferedMs=${snapshot.bufferedPositionMs} " +
@@ -1664,8 +1668,8 @@ private fun LibmpvPlayerSurface(
                                 latestOnSnapshot.value(snapshot)
                                 nowPlayingController?.syncPlayback(snapshot)
                                 view.keepScreenOn = snapshot.isPlaying || snapshot.isLoading
-                                Log.e(
-                                    PLAYER_DIAGNOSTIC_TAG,
+                                diagnosticLog(
+                                    Log.ERROR,
                                     "mpv_error attempt=${playbackDiagnostics.attempt} " +
                                         "fileError=${diagnosticPlayerMessage(fileError)}",
                                 )
@@ -1700,6 +1704,9 @@ private fun LibmpvPlayerSurface(
         }
         val logObserver = object : MPV.LogObserver {
             override fun logMessage(prefix: String, level: Int, text: String) {
+                if (level <= MPV.mpvLogLevel.MPV_LOG_LEVEL_WARN || mpvInfoLineIsUseful(text)) {
+                    com.notflix.mobile.player.NotflixPlaybackLog.add("mpv ${prefix.trim()}: ${diagnosticPlayerMessage(text)}")
+                }
                 Log.w(
                     PLAYER_DIAGNOSTIC_TAG,
                     "mpv_log level=$level prefix=${diagnosticPlayerMessage(prefix)} " +
@@ -1746,8 +1753,8 @@ private fun LibmpvPlayerSurface(
         startupErrorReported.set(false)
         playbackDiagnostics.attempt += 1
         playbackDiagnostics.prepareStartedAtMs = SystemClock.elapsedRealtime()
-        Log.i(
-            PLAYER_DIAGNOSTIC_TAG,
+        diagnosticLog(
+            Log.INFO,
             "mpv_prepare_begin attempt=${playbackDiagnostics.attempt} " +
                 "source=${diagnosticPlaybackSource(sourceUrl)} audioSource=${!sourceAudioUrl.isNullOrBlank()}",
         )
@@ -1852,8 +1859,8 @@ private fun LibmpvPlayerSurface(
             if (step.action != MpvStartupWatchdogPolicy.Action.Continue &&
                 startupErrorReported.compareAndSet(false, true)
             ) {
-                Log.e(
-                    PLAYER_DIAGNOSTIC_TAG,
+                diagnosticLog(
+                    Log.ERROR,
                     "mpv_startup_watchdog action=${step.action} attempt=${playbackDiagnostics.attempt} " +
                         "elapsedMs=${diagnosticElapsedSince(playbackDiagnostics.prepareStartedAtMs)}",
                 )
@@ -2126,7 +2133,7 @@ private class NuvioLibmpvView(
                 startedWithCachedFallbackUa = false
                 fallbackUserAgentRetried = true
                 currentRequestHeaders = originalRequestHeaders
-                Log.w(PLAYER_DIAGNOSTIC_TAG, "mpv_ua_cache_evict httpStatus=$httpStatus")
+                diagnosticLog(Log.WARN, "mpv_ua_cache_evict httpStatus=$httpStatus")
                 loadCurrentSourceNow(playWhenReady = playWhenReady, resumePositionMs = resumePositionMs, useInitialStart = true)
                 return@withContext true
             }
@@ -2140,7 +2147,7 @@ private class NuvioLibmpvView(
             }
             fallbackUserAgentRetried = true
             currentRequestHeaders = PlayerPlaybackNetworking.withFallbackUserAgent(currentRequestHeaders)
-            Log.w(PLAYER_DIAGNOSTIC_TAG, "mpv_ua_fallback_retry httpStatus=$httpStatus")
+            diagnosticLog(Log.WARN, "mpv_ua_fallback_retry httpStatus=$httpStatus")
             loadCurrentSourceNow(playWhenReady = playWhenReady, resumePositionMs = resumePositionMs, useInitialStart = true)
             true
         }
@@ -3723,6 +3730,39 @@ private fun isLoopbackPlaybackSource(value: String): Boolean = runCatching {
         else -> false
     }
 }.getOrDefault(false)
+
+/** To logcat and to the playback report the viewer can send. */
+private fun diagnosticLog(priority: Int, message: String, error: Throwable? = null) {
+    Log.println(priority, PLAYER_DIAGNOSTIC_TAG, if (error == null) message else "$message\n${Log.getStackTraceString(error)}")
+    com.notflix.mobile.player.NotflixPlaybackLog.add(message)
+}
+
+/** Decoders, formats and lost frames, for the playback report: what tells a black picture from a slow network. */
+@androidx.annotation.OptIn(UnstableApi::class)
+private object PlaybackReportListener : AnalyticsListener {
+    private fun add(line: String) = com.notflix.mobile.player.NotflixPlaybackLog.add(line)
+
+    override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) =
+        add("videoDecoder $decoderName in $initializationDurationMs ms")
+
+    override fun onAudioDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) =
+        add("audioDecoder $decoderName in $initializationDurationMs ms")
+
+    override fun onVideoInputFormatChanged(eventTime: AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: DecoderReuseEvaluation?) =
+        add("videoFormat ${format.sampleMimeType} ${format.codecs} ${format.width}x${format.height} ${format.frameRate} fps transfer=${format.colorInfo?.colorTransfer}")
+
+    override fun onAudioInputFormatChanged(eventTime: AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: DecoderReuseEvaluation?) =
+        add("audioFormat ${format.sampleMimeType} ${format.codecs} ${format.channelCount} ch ${format.sampleRate} Hz")
+
+    override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) =
+        add("droppedFrames $droppedFrames in $elapsedMs ms")
+
+    override fun onVideoCodecError(eventTime: AnalyticsListener.EventTime, videoCodecError: Exception) =
+        add("videoCodecError ${diagnosticThrowableChain(videoCodecError)}")
+
+    override fun onAudioSinkError(eventTime: AnalyticsListener.EventTime, audioSinkError: Exception) =
+        add("audioSinkError ${diagnosticThrowableChain(audioSinkError)}")
+}
 
 private fun diagnosticPlayerMessage(value: String?): String =
     value?.replace('\n', ' ')?.replace('\r', ' ')?.take(160) ?: "none"

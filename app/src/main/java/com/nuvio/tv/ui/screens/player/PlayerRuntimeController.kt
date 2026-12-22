@@ -268,6 +268,16 @@ class PlayerRuntimeController(
     fun getCurrentStreamUrl(): String = currentStreamUrl
     fun getCurrentHeaders(): Map<String, String> = currentHeaders
 
+    /** Keeps the report on the device for Settings > About, so it can be sent after leaving a film that played badly. */
+    internal fun saveReportOfThisPlayback() {
+        if (currentStreamUrl.isBlank()) return
+        val input = runCatching { buildPlaybackIssueReportInput() }.getOrNull() ?: return
+        // Outlives this screen's scope, which is cancelled right after leaving.
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { playbackIssueReportRepository.saveLocally(input) }
+        }
+    }
+
     fun stopAndRelease() {
         leavePartyPlayback()
         // Cache counters only reach the card on a natural finish, so capture them when the user exits too.
@@ -290,6 +300,7 @@ class PlayerRuntimeController(
                 runCatching { playerSettingsDataStore.setLastPlaybackDiagnostics(updated) }
             }
         }
+        saveReportOfThisPlayback()
         mediaSourceFactory.logVodCacheStats()
         releaseProcessWideReferences()
         mediaSourceFactory.evictCachedSession()
@@ -699,6 +710,8 @@ class PlayerRuntimeController(
     @Volatile internal var currentPlayerSettingsForReport: PlayerSettings = PlayerSettings()
 
     internal val dv7ToHevcForcedStreamUrls: MutableSet<String> = mutableSetOf()
+    // Dolby Vision streams that gave no picture or a decoder failure: played as plain HDR10 on the next attempt.
+    internal val hdr10BaseLayerForcedStreamUrls: MutableSet<String> = mutableSetOf()
     // Streams where manual Convert-to-DV8.1 mode 2 failed to play, so the next
     // attempt is forced to libdovi mode 1 before falling back to HDR10 base layer.
     internal val dv7Mode1ForcedStreamUrls: MutableSet<String> = mutableSetOf()

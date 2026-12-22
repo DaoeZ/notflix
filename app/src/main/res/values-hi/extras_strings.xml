@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">रिमाइंडर चालू</string>
     <string name="calendar_remind_added">%1$s के लिए रिमाइंडर जोड़ा गया</string>
     <string name="calendar_remind_removed">%1$s के लिए रिमाइंडर हटाया गया</string>
+    <string name="calendar_remind_due">अब उपलब्ध: %1$s</string>
     <string name="extras_country_title">देश / क्षेत्र (टॉप 10)</string>
     <string name="extras_country_subtitle">चुनें कि होम पर किस देश का टॉप 10 दिखाई दे</string>
     <string name="extras_country_auto">स्वचालित (%1$s)</string>

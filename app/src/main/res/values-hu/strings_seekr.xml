@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API-kulcs</string>
+    <string name="notflix_seekr_key_desc">Kész előnézetek tekeréskor filmekhez és sorozatokhoz a seekr.tv-ről. Ingyenes kulcs: seekr.tv/join. Hagyja üresen a kikapcsoláshoz.</string>
+</resources>

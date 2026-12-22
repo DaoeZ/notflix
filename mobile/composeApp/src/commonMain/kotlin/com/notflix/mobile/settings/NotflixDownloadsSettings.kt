@@ -24,6 +24,7 @@ import nuvio.composeapp.generated.resources.extras_smart_downloads_auto_delete
 import nuvio.composeapp.generated.resources.extras_smart_downloads_cap
 import nuvio.composeapp.generated.resources.extras_smart_downloads_cap_unlimited
 import nuvio.composeapp.generated.resources.extras_smart_downloads_desc
+import nuvio.composeapp.generated.resources.extras_smart_downloads_own_kept
 import nuvio.composeapp.generated.resources.extras_smart_downloads_title
 import nuvio.composeapp.generated.resources.extras_smart_downloads_wifi_only
 import org.jetbrains.compose.resources.stringResource
@@ -48,7 +49,7 @@ internal fun NotflixDownloadsSettings() {
 
     SettingsSwitchRow(
         title = stringResource(Res.string.extras_smart_downloads_auto_delete),
-        description = "",
+        description = stringResource(Res.string.extras_smart_downloads_own_kept),
         checked = settings.autoDeleteWatched,
         isTablet = false,
         onCheckedChange = { checked ->
@@ -73,7 +74,7 @@ internal fun NotflixDownloadsSettings() {
     }
     SettingsChipRow(
         title = capTitle,
-        description = "",
+        description = stringResource(Res.string.extras_smart_downloads_own_kept),
         isTablet = false,
     ) {
         STORAGE_CAP_OPTIONS_GB.forEach { gb ->

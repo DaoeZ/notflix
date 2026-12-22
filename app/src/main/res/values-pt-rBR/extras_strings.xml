@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Lembrete ativo</string>
     <string name="calendar_remind_added">Lembrete ativado para %1$s</string>
     <string name="calendar_remind_removed">Lembrete removido para %1$s</string>
+    <string name="calendar_remind_due">Já disponível: %1$s</string>
     <string name="extras_country_title">País / Região (Top 10)</string>
     <string name="extras_country_subtitle">Escolha o país do Top 10 exibido na tela inicial</string>
     <string name="extras_country_auto">Automático (%1$s)</string>

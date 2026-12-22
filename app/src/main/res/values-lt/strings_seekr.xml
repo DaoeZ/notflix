@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API raktas</string>
+    <string name="notflix_seekr_key_desc">Paruoštos persukimo peržiūros filmams ir serialams iš seekr.tv. Nemokamas raktas seekr.tv/join. Palikite tuščią, kad išjungtumėte.</string>
+</resources>

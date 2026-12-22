@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">通知オン</string>
     <string name="calendar_remind_added">%1$sの通知をオンにしました</string>
     <string name="calendar_remind_removed">%1$sの通知をオフにしました</string>
+    <string name="calendar_remind_due">配信開始: %1$s</string>
     <string name="extras_country_title">国 / 地域（トップ10）</string>
     <string name="extras_country_subtitle">ホームに表示するトップ10の国を選択</string>
     <string name="extras_country_auto">自動（%1$s）</string>

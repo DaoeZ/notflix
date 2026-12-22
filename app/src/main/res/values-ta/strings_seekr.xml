@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Seekr API விசை</string>
+    <string name="notflix_seekr_key_desc">seekr.tv இலிருந்து திரைப்படங்கள், தொடர்களுக்கான தயார் சீக் முன்னோட்டங்கள். seekr.tv/join இல் இலவச விசை பெறுங்கள். அணைக்க காலியாக விடுங்கள்.</string>
+</resources>

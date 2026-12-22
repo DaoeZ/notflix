@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Téléchargements intelligents</string>
     <string name="extras_smart_downloads_desc">Supprime les épisodes vus et prépare le suivant en Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Supprimer les épisodes vus</string>
+    <string name="extras_smart_downloads_own_kept">Uniquement les téléchargements automatiques. Les vôtres ne sont jamais supprimés.</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fi uniquement</string>
     <string name="extras_smart_downloads_cap">Limite d'espace : %1$d Go</string>
     <string name="extras_smart_downloads_used">Utilisé : %1$s</string>

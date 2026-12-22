@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Geen van je add-ons levert video's</string>
     <string name="notflix_sync_stream_priority">Prioriteit synchroniseren met andere apparaten</string>
     <string name="notflix_sync_stream_priority_sub">Uit: dit apparaat houdt zijn eigen add-on- en kwaliteitsprioriteit</string>
+    <string name="notflix_tmdb_token_warning">Dat is het TMDB-\"Read Access Token\" (de lange). Notflix gebruikt zijn eigen sleutel: plak in plaats daarvan de \"API Key\" (de korte).</string>
+    <string name="notflix_priority_max_size_title">Maximale bestandsgrootte</string>
+    <string name="notflix_priority_max_size_desc">Slaat grotere bestanden over. Bronnen zonder grootte tellen nog steeds mee.</string>
+    <string name="notflix_priority_max_size_none">Geen limiet</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Αναφορά αναπαραγωγής</string>
+    <string name="notflix_report_subtitle">Βοηθήστε μας να διορθώσουμε ένα βίντεο που αποτυγχάνει: στείλτε τα τεχνικά στοιχεία της τελευταίας αναπαραγωγής</string>
+    <string name="notflix_report_scan">Σαρώστε τον κωδικό με το κινητό σας, στο ίδιο Wi-Fi με την τηλεόραση, για να διαβάσετε την αναφορά και να μας τη στείλετε.</string>
+    <string name="notflix_report_send_help">Αντιγράψτε την αναφορά και επικολλήστε την στο ιδιωτικό μήνυμα προς την ομάδα του Notflix που ανοίγει στο Reddit. Περιέχει μόνο στοιχεία της συσκευής και της αναπαραγωγής: ποτέ τίτλους, συνδέσμους, κλειδιά ή τον λογαριασμό σας.</string>
+    <string name="notflix_report_send">Αντιγραφή και άνοιγμα Reddit</string>
+    <string name="notflix_report_gone">Αυτή η αναφορά δεν είναι πλέον διαθέσιμη. Ανοίξτε την ξανά στην τηλεόραση.</string>
+    <string name="notflix_report_none">Δεν υπάρχει ακόμη αναφορά. Παίξτε πρώτα κάτι και επιστρέψτε.</string>
+    <string name="notflix_report_no_network">Συνδέστε την τηλεόραση στο οικιακό σας δίκτυο για να εμφανιστεί ο κωδικός.</string>
+</resources>

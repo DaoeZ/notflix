@@ -196,7 +196,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Нова заставка під час запуску, зі звуком (можна вимкнути).</item>
         <item>Екрани входу та «Хто дивиться?» у стилі Notflix.</item>
-        <item>Прев’ю під час перемотування: видно сцену.</item>
+        <item>Звіт про відтворення: Допоможіть виправити відео, яке не працює: надішліть технічні дані останнього перегляду.</item>
         <item>Джерела вашою мовою аудіо йдуть першими, з позначкою «Останнє».</item>
         <item>Утримуйте OK для перегляду на швидкості 2×.</item>
         <item>Автовідтворення пропускає потоки Dolby Vision, HDR або 4K, які ваш телевізор не може показати.</item>
@@ -206,6 +206,7 @@
         <item>Швидше й легше: швидкий запуск і менше фонової роботи.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ключ Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Це «Read Access Token» TMDB (довгий). Notflix використовує власний ключ: вставте натомість «API Key» (короткий).</string>
     <string name="notflix_tmdb_attribution">Цей продукт використовує API TMDB, але не схвалений і не сертифікований TMDB.</string>
     <string name="notflix_no_stream_addons_title">Жодне з ваших доповнень не надає відео</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -216,4 +217,8 @@
     <string name="notflix_bug_report_post_body">Що сталося:\n\n\nЯк повторити:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Синхронізувати пріоритет з іншими пристроями</string>
     <string name="notflix_sync_stream_priority_sub">Вимк.: цей пристрій зберігає власний пріоритет доповнень і якості</string>
+    <string name="notflix_priority_max_size_title">Максимальний розмір файлу</string>
+    <string name="notflix_priority_max_size_desc">Пропускає більші файли. Джерела без зазначеного розміру й далі враховуються.</string>
+    <string name="notflix_priority_max_size_none">Без обмежень</string>
+    <string name="notflix_priority_max_size_gb">%1$d ГБ</string>
 </resources>

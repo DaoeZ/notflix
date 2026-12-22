@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Påminnelse på</string>
     <string name="calendar_remind_added">Påminnelse lagt til for %1$s</string>
     <string name="calendar_remind_removed">Påminnelse fjernet for %1$s</string>
+    <string name="calendar_remind_due">Ute nå: %1$s</string>
     <string name="extras_country_title">Land / region (Topp 10)</string>
     <string name="extras_country_subtitle">Velg hvilket lands Topp 10 som vises på Hjem</string>
     <string name="extras_country_auto">Automatisk (%1$s)</string>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">Khóa API Seekr</string>
+    <string name="notflix_seekr_key_desc">Ảnh xem trước khi tua có sẵn cho phim và series từ seekr.tv. Lấy khóa miễn phí tại seekr.tv/join. Để trống để tắt.</string>
+</resources>

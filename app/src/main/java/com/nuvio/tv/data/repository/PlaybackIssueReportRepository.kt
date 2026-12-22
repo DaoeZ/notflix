@@ -1,9 +1,12 @@
 package com.nuvio.tv.data.repository
 
+import android.app.ActivityManager
+import android.content.Context
 import android.net.Uri
 import android.os.Build
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import com.nuvio.tv.core.server.NotflixCompanionServer
 import com.nuvio.tv.data.remote.api.PlaybackIssueReportApi
 import com.nuvio.tv.data.remote.dto.PlaybackIssueAppDto
 import com.nuvio.tv.data.remote.dto.PlaybackIssueContentDto
@@ -22,9 +25,16 @@ import com.nuvio.tv.data.remote.dto.PlaybackIssuePlaybackLoadErrorDto
 import com.nuvio.tv.data.remote.dto.PlaybackIssuePlaybackSettingsDto
 import com.nuvio.tv.data.remote.dto.PlaybackIssueReportRequestDto
 import com.nuvio.tv.data.remote.dto.PlaybackIssueStreamDto
+import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
 import java.security.MessageDigest
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class PlaybackIssueReportInput(
     val diagnostics: LastPlaybackDiagnostics,
@@ -189,12 +199,37 @@ data class PlaybackIssuePlaybackSettingsInput(
 
 @Singleton
 class PlaybackIssueReportRepository @Inject constructor(
-    private val playbackIssueReportApi: PlaybackIssueReportApi
+    private val playbackIssueReportApi: PlaybackIssueReportApi,
+    @ApplicationContext private val context: Context
 ) {
+    private val savedReport get() = File(context.filesDir, "notflix_playback_report.txt")
+
+    /** The report of the last playback, or null. It stays on this device until the user sends it. */
+    suspend fun lastReport(): String? = withContext(Dispatchers.IO) {
+        runCatching { savedReport.readText().takeIf { it.isNotBlank() } }.getOrNull()
+    }
+
+    /** Writes the readable report of [input] on this device and returns its code. */
+    suspend fun saveLocally(input: PlaybackIssueReportInput): String = withContext(Dispatchers.IO) {
+        val id = NotflixCompanionServer.generateCode()
+        val memory = ActivityManager.MemoryInfo()
+            .also { (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }
+        val text = input.toReadableReport(
+            id = id,
+            date = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date()),
+            on = PlaybackReportDevice(
+                app = "Notflix TV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                device = "${Build.MANUFACTURER} ${Build.MODEL} (${Build.PRODUCT}) · Android ${Build.VERSION.RELEASE} · ${Build.SUPPORTED_ABIS.firstOrNull()}",
+                memoryMb = memory.totalMem / (1024 * 1024)
+            )
+        )
+        savedReport.writeText(text)
+        id
+    }
+
     suspend fun submit(input: PlaybackIssueReportInput): Result<String> = runCatching {
-        if (BuildConfig.PLAYBACK_REPORTS_BASE_URL.isBlank()) {
-            error("Playback report endpoint is not configured")
-        }
+        // Notflix has no report server: the user sends the report from their phone (NotflixReportHttp).
+        if (BuildConfig.PLAYBACK_REPORTS_BASE_URL.isBlank()) return@runCatching saveLocally(input)
         val response = playbackIssueReportApi.createPlaybackIssueReport(input.toDto())
         if (!response.isSuccessful) {
             error("Playback report upload failed: HTTP ${response.code()}")

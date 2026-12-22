@@ -201,6 +201,7 @@ object StreamAutoPlaySelector {
         val needCached = rules.any { it.cachedOnly }
         val onlyCached = needCached && rules.all { it.cachedOnly }
         val needAudio = rules.any { it.audioLanguage != null }
+        val needSize = rules.any { it.maxSizeGb != null }
         val allowInferredEnglish = rules.none { it.audioLanguage != null && it.audioLanguage != "en" }
         val addonKeys = rules.mapNotNull { it.addonName?.takeIf(String::isNotBlank)?.let(::priorityAddonKey) }.toSet()
         val anyAddon = rules.any { it.addonName.isNullOrBlank() }
@@ -215,6 +216,7 @@ object StreamAutoPlaySelector {
                 addonKey = priorityAddonKey(stream.addonName),
                 quality = streamPriorityQuality(stream),
                 cached = cached,
+                sizeBytes = if (needSize) com.nuvio.tv.core.debrid.StreamTextSizeParser.effectiveSizeBytes(stream) else null,
                 audio = if (needAudio) classifyPriorityAudio(stream)
                     else PriorityAudioClassification(emptySet(), englishFallback = false)
             )
@@ -225,6 +227,7 @@ object StreamAutoPlaySelector {
                 (addon.isEmpty() || candidate.addonKey == addon) &&
                     candidate.quality == rule.quality &&
                     (!rule.cachedOnly || candidate.cached) &&
+                    com.nuvio.tv.data.local.fitsPriorityMaxSize(candidate.sizeBytes, rule.maxSizeGb) &&
                     candidate.audio.matches(rule.audioLanguage, allowInferredEnglish)
             }
             if (match != null) {
@@ -241,6 +244,7 @@ object StreamAutoPlaySelector {
         val addonKey: String,
         val quality: StreamAutoPlayQuality,
         val cached: Boolean,
+        val sizeBytes: Long?,
         val audio: PriorityAudioClassification
     )
 

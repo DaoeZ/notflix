@@ -32,6 +32,7 @@ PlaybackAutoPlaySettings.autoplay_reuse_binge_group	app/src/main/java/com/nuvio/
 PlaybackAutoPlaySettings.autoplay_post_play_recommendations	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:309
 PlaybackAutoPlaySettings.autoplay_post_play_movie_threshold	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:317
 PlaybackAutoPlaySettings.autoplay_priority_cached_only_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:1062
+PlaybackAutoPlaySettings.notflix_priority_max_size_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt
 PlaybackAutoPlaySettings.autoplay_priority_audio_languages_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:1071
 PlaybackAutoPlaySettings.autoplay_priority_spanish_only_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:1079
 PlaybackAutoPlaySettings.autoplay_priority_priority_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:1093
@@ -283,3 +284,6 @@ SettingsScreen.integration_notflix	app/src/main/java/com/nuvio/tv/ui/screens/set
 SettingsScreen.experience_mode_switch_to_advanced	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1023
 PlaybackAutoPlaySettings.notflix_direct_play_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:102
 PlaybackAutoPlaySettings.notflix_sync_stream_priority	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:138
+PlaybackPlayerSettings.notflix_seek_previews	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:181
+AboutScreen.notflix_report_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/AboutScreen.kt:275
+NotflixProviderSettingsScreen.notflix_seekr_key_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixProviderSettingsScreen.kt:130

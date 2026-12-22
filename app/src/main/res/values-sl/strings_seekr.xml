@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_seekr_key_title">API ključ Seekr</string>
+    <string name="notflix_seekr_key_desc">Pripravljeni predogledi pri previjanju za filme in serije s seekr.tv. Brezplačen ključ na seekr.tv/join. Pustite prazno za izklop.</string>
+</resources>

@@ -69,6 +69,7 @@
     <string name="calendar_remind_active">Aviso activo</string>
     <string name="calendar_remind_added">Aviso activado para %1$s</string>
     <string name="calendar_remind_removed">Aviso desactivado para %1$s</string>
+    <string name="calendar_remind_due">Ya disponible: %1$s</string>
     <string name="extras_country_title">País o región (Top 10)</string>
     <string name="extras_country_subtitle">Elige el país del Top 10 que aparece en Inicio</string>
     <string name="extras_country_auto">Automático (%1$s)</string>

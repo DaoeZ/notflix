@@ -84,6 +84,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.action_retry
 import nuvio.composeapp.generated.resources.media_movie
 import nuvio.composeapp.generated.resources.media_series
 import nuvio.composeapp.generated.resources.notflix_details
@@ -199,6 +200,13 @@ private class FeedPages(
         } finally {
             loading = false
         }
+    }
+
+    /** Starts over after an empty feed, usually the network. */
+    fun retry() {
+        loaded = 0
+        emptyInARow = 0
+        exhausted = false
     }
 
     private companion object {
@@ -331,13 +339,23 @@ private fun TrailerPager(
             }
             return
         }
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
             Text(
                 text = stringResource(Res.string.notflix_trailers_empty),
                 color = NotflixColors.Secondary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(32.dp),
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp),
             )
+            // Nothing arrived at all (not "every trailer was unplayable"): loading again is worth a try.
+            if (items.isEmpty()) {
+                androidx.compose.material3.TextButton(onClick = feed::retry) {
+                    Text(stringResource(Res.string.action_retry), color = Color.White)
+                }
+            }
         }
         return
     }
@@ -484,7 +502,7 @@ private fun TrailerPage(
         Column(
             Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 16.dp, end = 88.dp, bottom = 24.dp),
+                .padding(start = 16.dp, end = 88.dp, bottom = 24.dp + com.nuvio.app.core.ui.LocalNuvioBottomNavigationOverlayPadding.current),
         ) {
             Text(
                 text = item.name,
@@ -512,7 +530,7 @@ private fun TrailerPage(
             }
         }
         Column(
-            Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 24.dp),
+            Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 24.dp + com.nuvio.app.core.ui.LocalNuvioBottomNavigationOverlayPadding.current),
             verticalArrangement = Arrangement.spacedBy(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

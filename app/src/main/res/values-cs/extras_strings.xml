@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Připomínka zap.</string>
     <string name="calendar_remind_added">Připomínka přidána pro %1$s</string>
     <string name="calendar_remind_removed">Připomínka odebrána pro %1$s</string>
+    <string name="calendar_remind_due">Už je k dispozici: %1$s</string>
     <string name="extras_country_title">Země / oblast (Top 10)</string>
     <string name="extras_country_subtitle">Vyberte zemi, jejíž žebříček Top 10 se zobrazí na Domovské obrazovce</string>
     <string name="extras_country_auto">Automaticky (%1$s)</string>

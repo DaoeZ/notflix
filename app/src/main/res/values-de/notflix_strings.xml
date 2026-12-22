@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Neues Start-Intro mit Ton (abschaltbar).</item>
         <item>Anmelde- und „Wer schaut?“-Bildschirme im Notflix-Stil.</item>
-        <item>Vorschau beim Vor- und Zurückspulen: Sie sehen die Szene.</item>
+        <item>Wiedergabebericht: Hilf uns, ein fehlerhaftes Video zu reparieren: Sende die technischen Daten der letzten Wiedergabe.</item>
         <item>Quellen in Ihrer Audiosprache stehen oben, mit der Markierung „Zuletzt verwendet“.</item>
         <item>OK gedrückt halten für 2× Geschwindigkeit.</item>
         <item>Autoplay überspringt Dolby-Vision-, HDR- oder 4K-Streams, die Ihr Fernseher nicht anzeigen kann.</item>
@@ -202,6 +202,7 @@
         <item>Schneller und leichter: kürzerer Start und weniger Arbeit im Hintergrund.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-Schlüssel</string>
+    <string name="notflix_provider_tmdb_token_warning">Das ist das TMDB-„Read Access Token“ (das lange). Notflix nutzt seinen eigenen Schlüssel: Füge stattdessen den „API Key“ (den kurzen) ein.</string>
     <string name="notflix_tmdb_attribution">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>
     <string name="notflix_no_stream_addons_title">Keines deiner Add-ons liefert Videos</string>
     <string name="notflix_show_watch_today_title">Schaltfläche „Was schauen?“ anzeigen</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Was ist passiert:\n\n\nSo lässt es sich wiederholen:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Priorität mit anderen Geräten synchronisieren</string>
     <string name="notflix_sync_stream_priority_sub">Aus: Dieses Gerät behält seine eigene Add-on- und Qualitätspriorität</string>
+    <string name="notflix_priority_max_size_title">Maximale Dateigröße</string>
+    <string name="notflix_priority_max_size_desc">Überspringt größere Dateien. Quellen ohne Größenangabe zählen weiterhin.</string>
+    <string name="notflix_priority_max_size_none">Kein Limit</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

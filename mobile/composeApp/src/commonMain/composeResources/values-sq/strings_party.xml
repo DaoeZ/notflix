@@ -12,4 +12,6 @@
     <string name="party_sync_adjusting">Po rregullohet…</string>
     <string name="party_sync_buffering">%1$s po ngarkon</string>
     <string name="party_share_invite">Ndaj ftesën</string>
+    <string name="party_title">Shiko bashkë</string>
+    <string name="party_settings_description">Bashkohu me miqtë me një kod grupi</string>
 </resources>

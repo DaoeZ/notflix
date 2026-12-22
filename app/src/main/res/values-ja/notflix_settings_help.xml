@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">シークバーのプレビュー</string>
+    <string name="notflix_seek_previews_sub">シークバーを動かすと動画の画像を表示します</string>
+    <string name="notflix_settings_help_seek_previews">シークバーを動かしている間、YouTube のように場面の小さな画像を表示します。画像は動画そのものから取り出すため、最初の数枚は少し時間がかかり、通信量も少し増えます。注意：一部のスマートテレビや性能の低い機器では、カクつきや再生エラーの原因になることがあります。おかしいと感じたらオフにしてください。</string>
 </resources>

@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Đã đặt nhắc</string>
     <string name="calendar_remind_added">Đã thêm nhắc nhở cho %1$s</string>
     <string name="calendar_remind_removed">Đã xóa nhắc nhở cho %1$s</string>
+    <string name="calendar_remind_due">Đã có: %1$s</string>
     <string name="extras_country_title">Quốc gia / Khu vực (Top 10)</string>
     <string name="extras_country_subtitle">Chọn quốc gia cho danh sách Top 10 hiển thị trên Trang chủ</string>
     <string name="extras_country_auto">Tự động (%1$s)</string>

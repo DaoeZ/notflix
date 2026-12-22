@@ -211,4 +211,9 @@
     <string name="notflix_no_stream_addons_title">אף אחת מההרחבות שלך לא מספקת סרטונים</string>
     <string name="notflix_sync_stream_priority">סנכרון עדיפות עם מכשירים אחרים</string>
     <string name="notflix_sync_stream_priority_sub">כבוי: המכשיר הזה שומר על עדיפות התוספים והאיכות שלו</string>
+    <string name="notflix_tmdb_token_warning">זה ה-„Read Access Token” של TMDB (הארוך). Notflix משתמש במפתח משלו: הדביקו במקומו את „API Key” (הקצר).</string>
+    <string name="notflix_priority_max_size_title">גודל קובץ מרבי</string>
+    <string name="notflix_priority_max_size_desc">מדלג על קבצים גדולים יותר. מקורות שלא מציגים את גודלם עדיין נחשבים.</string>
+    <string name="notflix_priority_max_size_none">ללא הגבלה</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

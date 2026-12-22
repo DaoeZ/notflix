@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Füge eine eigene Poster-URL (z. B. BetterPoster oder RPDB) für TV und Handy ein.</string>
     <string name="notflix_settings_help_experience">Wechsle zwischen übersichtlichem Basis-Modus und erweitertem Modus mit allen Optionen.</string>
     <string name="notflix_settings_help_config_transfer">Exportiere oder importiere lokale Einstellungen als JSON ohne Add-ons oder private Schlüssel.</string>
+    <string name="notflix_seek_previews">Vorschaubilder beim Spulen</string>
+    <string name="notflix_seek_previews_sub">Zeigt Bilder des Videos, während du dich auf der Zeitleiste bewegst</string>
+    <string name="notflix_settings_help_seek_previews">Zeigt ein kleines Bild der Szene, während du dich auf der Zeitleiste bewegst, wie bei YouTube. Die Bilder kommen aus dem Video selbst: Die ersten können etwas dauern und verbrauchen etwas mehr Daten. Vorsicht: Auf manchen Smart-TVs und schwächeren Geräten kann es zu Rucklern oder Wiedergabefehlern kommen. Wenn dir etwas auffällt, schalte es aus.</string>
 </resources>

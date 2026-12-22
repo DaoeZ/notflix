@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">播放报告</string>
+    <string name="notflix_report_subtitle">帮助我们修复无法播放的视频：发送您最近一次播放的技术信息</string>
+    <string name="notflix_report_send_help">复制报告，粘贴到在 Reddit 中打开的给 Notflix 团队的私信里。报告只包含设备和播放信息：绝不包含片名、链接、密钥或您的账户。</string>
+    <string name="notflix_report_send">复制并打开 Reddit</string>
+    <string name="notflix_report_none">还没有报告。请先播放内容再回来。</string>
+</resources>

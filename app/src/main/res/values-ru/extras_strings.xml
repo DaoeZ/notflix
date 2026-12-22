@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Напоминание вкл.</string>
     <string name="calendar_remind_added">Напоминание добавлено для %1$s</string>
     <string name="calendar_remind_removed">Напоминание удалено для %1$s</string>
+    <string name="calendar_remind_due">Уже доступно: %1$s</string>
     <string name="extras_country_title">Страна / регион (Топ-10)</string>
     <string name="extras_country_subtitle">Выберите страну для списка Топ-10 на главном экране</string>
     <string name="extras_country_auto">Автоматически (%1$s)</string>

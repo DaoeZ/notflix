@@ -1806,6 +1806,8 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
 
     playbackStartedForParentalGuide = false
     skipIntervals = emptyList()
+    subtitleCreditsLastDialogueEndMs = null
+    subtitleCreditsCheckedUrl = null
     skipIntroFetchedKey = null
     lastActiveSkipType = null
     autoSkippedIntervalKeys.clear()
@@ -1925,6 +1927,8 @@ private fun PlayerRuntimeController.switchToEpisodeStreamCommon(
 
     playbackStartedForParentalGuide = false
     skipIntervals = emptyList()
+    subtitleCreditsLastDialogueEndMs = null
+    subtitleCreditsCheckedUrl = null
     skipIntroFetchedKey = null
     lastActiveSkipType = null
     autoSkippedIntervalKeys.clear()

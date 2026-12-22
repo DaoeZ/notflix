@@ -18,9 +18,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** The seek preview box shared by the Android and iOS frame loaders. */
+/** The seek preview box shared by the Android and iOS frame loaders; dimmed when the picture is only a close one. */
 @Composable
-internal fun SeekThumbnailFrame(bitmap: ImageBitmap, positionMs: Long, modifier: Modifier) {
+internal fun SeekThumbnailFrame(bitmap: ImageBitmap, positionMs: Long, modifier: Modifier, exact: Boolean = true) {
     Box(
         modifier
             .size(192.dp, 108.dp)
@@ -32,6 +32,7 @@ internal fun SeekThumbnailFrame(bitmap: ImageBitmap, positionMs: Long, modifier:
             bitmap = bitmap,
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            alpha = if (exact) 1f else 0.6f,
             modifier = Modifier.matchParentSize(),
         )
         Text(

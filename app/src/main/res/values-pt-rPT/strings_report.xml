@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Relatório de reprodução</string>
+    <string name="notflix_report_subtitle">Ajude-nos a corrigir um vídeo que falha: envie os dados técnicos do que viu por último</string>
+    <string name="notflix_report_scan">Leia o código com o telemóvel, na mesma rede Wi-Fi da TV, para ver o relatório e enviá-lo para nós.</string>
+    <string name="notflix_report_send_help">Copie o relatório e cole-o na mensagem privada à equipa do Notflix que se abre no Reddit. Só tem dados do aparelho e da reprodução: nunca títulos, ligações, chaves nem a sua conta.</string>
+    <string name="notflix_report_send">Copiar e abrir o Reddit</string>
+    <string name="notflix_report_gone">Este relatório já não está disponível. Abra-o novamente na TV.</string>
+    <string name="notflix_report_none">Ainda não há nenhum relatório. Reproduza algo primeiro e volte.</string>
+    <string name="notflix_report_no_network">Ligue a TV à rede de casa para mostrar o código.</string>
+</resources>

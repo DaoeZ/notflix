@@ -13,6 +13,10 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -38,6 +42,8 @@ import nuvio.composeapp.generated.resources.compose_settings_root_about_section
 import nuvio.composeapp.generated.resources.compose_settings_root_check_updates_description
 import nuvio.composeapp.generated.resources.compose_settings_root_check_updates_title
 import nuvio.composeapp.generated.resources.compose_settings_root_privacy_policy_description
+import nuvio.composeapp.generated.resources.notflix_report_subtitle
+import nuvio.composeapp.generated.resources.notflix_report_title
 import nuvio.composeapp.generated.resources.updates_debug_test_description
 import nuvio.composeapp.generated.resources.updates_debug_test_title
 import org.jetbrains.compose.resources.stringResource
@@ -95,6 +101,20 @@ internal fun LazyListScope.aboutSettingsContent(
                         isTablet = isTablet,
                         onClick = { uriHandler.openUri(com.notflix.mobile.settings.NotflixBugReport.url(bugReportBody)) },
                     )
+                    SettingsGroupDivider(isTablet = isTablet)
+                    var showReport by remember { mutableStateOf(false) }
+                    SettingsNavigationRow(
+                        settingId = "AboutSettingsPage.notflix_report_title",
+                        title = stringResource(Res.string.notflix_report_title),
+                        description = stringResource(Res.string.notflix_report_subtitle),
+                        icon = Icons.Default.BugReport,
+                        isTablet = isTablet,
+                        onClick = { showReport = true },
+                    )
+                    if (showReport) {
+                        val report = remember { com.notflix.mobile.player.NotflixPlaybackReport.last() }
+                        com.notflix.mobile.player.NotflixPlaybackReportDialog(report) { showReport = false }
+                    }
                     SettingsGroupDivider(isTablet = isTablet)
                 }
                 SettingsNavigationRow(

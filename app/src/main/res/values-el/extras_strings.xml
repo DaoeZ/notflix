@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Ενεργή υπενθύμιση</string>
     <string name="calendar_remind_added">Προστέθηκε υπενθύμιση για %1$s</string>
     <string name="calendar_remind_removed">Αφαιρέθηκε η υπενθύμιση για %1$s</string>
+    <string name="calendar_remind_due">Διαθέσιμο τώρα: %1$s</string>
     <string name="extras_country_title">Χώρα / Περιοχή (Top 10)</string>
     <string name="extras_country_subtitle">Επιλέξτε το Top 10 ποιας χώρας εμφανίζεται στην Αρχική</string>
     <string name="extras_country_auto">Αυτόματα (%1$s)</string>

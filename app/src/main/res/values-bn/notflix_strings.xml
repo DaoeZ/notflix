@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>খোলার সময় নতুন ইন্ট্রো, শব্দসহ (বন্ধ করা যায়)।</item>
         <item>Notflix স্টাইলে সাইন-ইন ও “কে দেখছে?” স্ক্রিন।</item>
-        <item>সামনে বা পিছনে টানার সময় প্রিভিউ: দৃশ্যটি দেখতে পান।</item>
+        <item>প্লেব্যাক রিপোর্ট: যে ভিডিও চলছে না তা ঠিক করতে সাহায্য করুন: শেষ যা দেখেছেন তার প্রযুক্তিগত তথ্য পাঠান।</item>
         <item>আপনার অডিও ভাষার সোর্স আগে আসে, “শেষ ব্যবহৃত” ট্যাগসহ।</item>
         <item>২× গতিতে দেখতে OK চেপে ধরে রাখুন।</item>
         <item>অটো-প্লে সেই Dolby Vision, HDR বা 4K স্ট্রিম বাদ দেয় যা আপনার টিভি দেখাতে পারে না।</item>
@@ -202,6 +202,7 @@
         <item>আরও দ্রুত ও হালকা: দ্রুত চালু হয়, ব্যাকগ্রাউন্ডে কম কাজ।</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix কী</string>
+    <string name="notflix_provider_tmdb_token_warning">এটি TMDB-র «Read Access Token» (লম্বাটি)। Notflix নিজের কী ব্যবহার করছে: এর বদলে «API Key» (ছোটটি) দিন।</string>
     <string name="notflix_tmdb_attribution">এই পণ্যটি TMDB API ব্যবহার করে কিন্তু TMDB দ্বারা অনুমোদিত বা প্রত্যয়িত নয়।</string>
     <string name="notflix_no_stream_addons_title">আপনার কোনো অ্যাড-অন ভিডিও দেয় না</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">কী হয়েছে:\n\n\nকীভাবে আবার ঘটানো যায়:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">অন্যান্য ডিভাইসের সাথে অগ্রাধিকার সিঙ্ক করুন</string>
     <string name="notflix_sync_stream_priority_sub">বন্ধ: এই ডিভাইস নিজের অ্যাড-অন ও মানের অগ্রাধিকার রাখে</string>
+    <string name="notflix_priority_max_size_title">ফাইলের সর্বোচ্চ আকার</string>
+    <string name="notflix_priority_max_size_desc">বড় ফাইলগুলো বাদ দেয়। যেসব উৎস আকার দেখায় না সেগুলোও গণ্য হয়।</string>
+    <string name="notflix_priority_max_size_none">কোনো সীমা নেই</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

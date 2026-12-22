@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Eklentilerinin hiçbiri video sağlamıyor</string>
     <string name="notflix_sync_stream_priority">Önceliği diğer cihazlarla eşitle</string>
     <string name="notflix_sync_stream_priority_sub">Kapalı: bu cihaz kendi eklenti ve kalite önceliğini korur</string>
+    <string name="notflix_tmdb_token_warning">Bu, TMDB\'nin \"Read Access Token\"ı (uzun olan). Notflix kendi anahtarını kullanıyor: bunun yerine \"API Key\"i (kısa olan) yapıştırın.</string>
+    <string name="notflix_priority_max_size_title">En büyük dosya boyutu</string>
+    <string name="notflix_priority_max_size_desc">Daha büyük dosyaları atlar. Boyutunu göstermeyen kaynaklar yine de sayılır.</string>
+    <string name="notflix_priority_max_size_none">Sınır yok</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

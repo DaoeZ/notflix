@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">স্মার্ট ডাউনলোড</string>
     <string name="extras_smart_downloads_desc">দেখা পর্ব মুছুন এবং Wi-Fi-এ পরের পর্ব ডাউনলোড করুন</string>
     <string name="extras_smart_downloads_auto_delete">দেখা পর্ব মুছুন</string>
+    <string name="extras_smart_downloads_own_kept">শুধু স্বয়ংক্রিয় ডাউনলোড। আপনি নিজে যা ডাউনলোড করেন তা কখনও মোছা হয় না।</string>
     <string name="extras_smart_downloads_wifi_only">শুধুমাত্র Wi-Fi</string>
     <string name="extras_smart_downloads_cap">স্টোরেজ সীমা: %1$d GB</string>
     <string name="extras_smart_downloads_used">ব্যবহৃত: %1$s</string>

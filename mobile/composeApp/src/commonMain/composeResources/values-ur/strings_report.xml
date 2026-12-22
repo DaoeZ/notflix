@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">پلے بیک رپورٹ</string>
+    <string name="notflix_report_subtitle">جو ویڈیو نہیں چلتی اسے ٹھیک کرنے میں مدد کریں: آخری بار جو چلایا اس کی تکنیکی تفصیلات بھیجیں</string>
+    <string name="notflix_report_send_help">رپورٹ کاپی کریں اور Reddit میں کھلنے والے Notflix ٹیم کے نجی پیغام میں پیسٹ کریں۔ اس میں صرف ڈیوائس اور پلے بیک کی تفصیلات ہیں: کبھی عنوان، لنکس، کیز یا آپ کا اکاؤنٹ نہیں۔</string>
+    <string name="notflix_report_send">کاپی کریں اور Reddit کھولیں</string>
+    <string name="notflix_report_none">ابھی کوئی رپورٹ نہیں۔ پہلے کچھ چلائیں اور واپس آئیں۔</string>
+</resources>

@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Aucun de vos modules complémentaires ne fournit de vidéos</string>
     <string name="notflix_sync_stream_priority">Synchroniser la priorité avec les autres appareils</string>
     <string name="notflix_sync_stream_priority_sub">Désactivé : cet appareil garde sa propre priorité d'extensions et de qualité</string>
+    <string name="notflix_tmdb_token_warning">C\'est le « Read Access Token » de TMDB (le long). Notflix utilise sa propre clé : collez plutôt l\'« API Key » (la courte).</string>
+    <string name="notflix_priority_max_size_title">Taille maximale du fichier</string>
+    <string name="notflix_priority_max_size_desc">Ignore les fichiers plus gros. Les sources qui n\'indiquent pas leur taille restent prises en compte.</string>
+    <string name="notflix_priority_max_size_none">Sans limite</string>
+    <string name="notflix_priority_max_size_gb">%1$d Go</string>
 </resources>

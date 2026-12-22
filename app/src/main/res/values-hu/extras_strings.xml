@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Emlékeztető aktív</string>
     <string name="calendar_remind_added">Emlékeztető beállítva: %1$s</string>
     <string name="calendar_remind_removed">Emlékeztető törölve: %1$s</string>
+    <string name="calendar_remind_due">Már elérhető: %1$s</string>
     <string name="extras_country_title">Ország / régió (Top 10)</string>
     <string name="extras_country_subtitle">Válaszd ki, melyik ország Top 10 listája jelenjen meg a Kezdőlapon</string>
     <string name="extras_country_auto">Automatikus (%1$s)</string>

@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Pega una URL de pósters propios (como BetterPoster o RPDB) para sustituir las carátulas en TV y celular.</string>
     <string name="notflix_settings_help_experience">Elige entre la vista Esencial más limpia o el modo Avanzado con todos los controles visibles.</string>
     <string name="notflix_settings_help_config_transfer">Exporta o importa tus preferencias locales de Notflix en un archivo JSON. Nunca incluye complementos ni claves privadas.</string>
+    <string name="notflix_seek_previews">Miniaturas al avanzar</string>
+    <string name="notflix_seek_previews_sub">Muestra imágenes del video al moverte por la barra</string>
+    <string name="notflix_settings_help_seek_previews">Muestra una imagen pequeña de la escena mientras te mueves por la barra, como en YouTube. Las imágenes salen del propio video: las primeras pueden tardar un poco y usan algo más de datos. Cuidado: en algunos Smart TV y dispositivos poco potentes puede causar trabas o errores de reproducción. Si notas algo raro, apágalo.</string>
 </resources>

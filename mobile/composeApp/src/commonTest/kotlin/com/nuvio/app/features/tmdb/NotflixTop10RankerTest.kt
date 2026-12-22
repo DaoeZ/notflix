@@ -6,6 +6,25 @@ import kotlin.test.assertTrue
 
 class NotflixTop10RankerTest {
     @Test
+    fun aShortRankingIsCompletedWithoutRepeatingTitlesOrSagas() {
+        fun title(id: Int, name: String) = com.nuvio.app.features.home.MetaPreview("tmdb:$id", "movie", name)
+        val ranked = listOf(title(1, "Dune: Part One"), title(2, "Alpha"))
+        val popular = listOf(title(2, "Alpha"), title(3, "Dune: Part Two")) + (4..40).map { title(it, "Movie$it") }
+        val result = TmdbMetadataService.completeTop10(ranked, popular)
+        assertEquals(listOf("tmdb:1", "tmdb:2", "tmdb:4", "tmdb:5"), result.take(4).map { it.id })
+        assertEquals(20, result.size)
+    }
+
+    @Test
+    fun anEmptyAnswerIsTriedAgainAndThenGivesUp() = kotlinx.coroutines.test.runTest {
+        var calls = 0
+        assertEquals(listOf(1), com.notflix.mobile.home.retryWhileEmpty { if (++calls < 3) error("offline") else listOf(1) })
+        calls = 0
+        assertEquals(emptyList(), com.notflix.mobile.home.retryWhileEmpty<Int> { calls++; emptyList() })
+        assertEquals(4, calls)
+    }
+
+    @Test
     fun enforcesOnePerSagaAndCapsExclusivePlatformDominance() {
         val candidates = listOf(
             MobileTop10Candidate(1, "Dune: Part One", listOf("Netflix"), 1.9),

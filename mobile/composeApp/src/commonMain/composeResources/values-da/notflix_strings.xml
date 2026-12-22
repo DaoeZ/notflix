@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Ingen af dine tilføjelser leverer videoer</string>
     <string name="notflix_sync_stream_priority">Synkroniser prioritet med andre enheder</string>
     <string name="notflix_sync_stream_priority_sub">Fra: denne enhed beholder sin egen prioritet for tilføjelser og kvalitet</string>
+    <string name="notflix_tmdb_token_warning">Det er TMDB\'s \"Read Access Token\" (den lange). Notflix bruger sin egen nøgle: indsæt \"API Key\" (den korte) i stedet.</string>
+    <string name="notflix_priority_max_size_title">Maksimal filstørrelse</string>
+    <string name="notflix_priority_max_size_desc">Springer større filer over. Kilder, der ikke viser deres størrelse, tæller stadig med.</string>
+    <string name="notflix_priority_max_size_none">Ingen grænse</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

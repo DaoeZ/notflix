@@ -360,6 +360,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     },
                     pauseOverlayEnabled = settings.pauseOverlayEnabled,
                     osdClockEnabled = settings.osdClockEnabled,
+                    seekPreviewsEnabled = settings.seekPreviewsEnabled,
                     internalPlayerEngine = resolvedInternalPlayerEngine,
                     frameRateMatchingMode = settings.frameRateMatchingMode,
                     tunnelingEnabled = settings.effectiveTunnelingEnabled &&
@@ -769,6 +770,15 @@ internal fun PlayerRuntimeController.retryCurrentStreamWithDolbyVisionFallback(f
     scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs, clearResumeProgress = true)
 }
 
+internal fun PlayerRuntimeController.canPlayCurrentStreamAsHdr10(): Boolean =
+    PlayerFirstFrameCodecRecoveryPolicy.hasHdr10BaseLayer(currentVideoTrackMimeType, currentVideoTrackCodecs)
+
+/** The next start of this stream drops Dolby Vision; call it before the player is rebuilt. */
+internal fun PlayerRuntimeController.forceHdr10BaseLayerForCurrentStream() {
+    dv7ToHevcForcedStreamUrls.add(currentStreamUrl)
+    if (canPlayCurrentStreamAsHdr10()) hdr10BaseLayerForcedStreamUrls.add(currentStreamUrl)
+}
+
 internal fun PlayerRuntimeController.retryCurrentStreamWithDv7Mode1Fallback(fromPositionMs: Long) {
     scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs, clearResumeProgress = true)
 }
@@ -896,6 +906,9 @@ internal fun PlayerRuntimeController.maybeScheduleFirstFrameWatchdog() {
         ) {
             livePlayer.playWhenReady = true
             livePlayer.play()
+            // Look again: if there is still no picture, the recovery below has to run.
+            firstFrameWatchdogJob = null
+            maybeScheduleFirstFrameWatchdog()
             return@launch
         }
         if (!livePlayer.playWhenReady) return@launch
@@ -908,12 +921,22 @@ internal fun PlayerRuntimeController.maybeScheduleFirstFrameWatchdog() {
                     isManualDv81Mode2Active = isManualDv81Mode2ActiveForCurrentPlayback,
                     dv7Mode1AlreadyForced = dv7Mode1ForcedStreamUrls.contains(currentStreamUrl),
                     currentVideoTrackIsLikelyVc1 = currentVideoTrackIsLikelyVc1,
+                    canRetryHdr10BaseLayer = canPlayCurrentStreamAsHdr10() &&
+                        !hdr10BaseLayerForcedStreamUrls.contains(currentStreamUrl),
                 )
             )
         ) {
             PlayerFirstFrameCodecRecoveryPolicy.RecoveryAction.RetryDv7Mode1 -> {
                 dv7Mode1ForcedStreamUrls.add(currentStreamUrl)
                 retryCurrentStreamWithDv7Mode1Fallback(currentPosition)
+            }
+            PlayerFirstFrameCodecRecoveryPolicy.RecoveryAction.RetryHdr10BaseLayer -> {
+                Log.w(PlayerRuntimeController.TAG, "FIRST_FRAME_WATCHDOG: Dolby Vision gave no picture; retrying as HDR10")
+                playbackAnalyticsDiagnostics.recordRawEventLine(
+                    "FIRST_FRAME_WATCHDOG: no picture codecs=$currentVideoTrackCodecs; retrying as HDR10"
+                )
+                forceHdr10BaseLayerForCurrentStream()
+                retryCurrentStreamWithDolbyVisionFallback(currentPosition)
             }
             PlayerFirstFrameCodecRecoveryPolicy.RecoveryAction.FailVc1Unsupported -> {
                 val exoError = livePlayer.playerError ?: return@launch

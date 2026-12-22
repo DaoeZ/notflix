@@ -644,6 +644,13 @@ object TmdbMetadataService {
         top10Cache.load(cacheKey) { loadTop10(mediaType, region, normalizedLang, kidsOnly) }
     }
 
+    /** [ranked] then [popular], one title per saga; a few more than ten, so hidden or age-limited titles leave no gaps. */
+    internal fun completeTop10(ranked: List<MetaPreview>, popular: List<MetaPreview>): List<MetaPreview> =
+        (ranked + popular)
+            .distinctBy { it.id }
+            .distinctBy { NotflixTop10Ranker.sagaKey(it.name).ifBlank { it.id } }
+            .take(20)
+
     private suspend fun loadTop10(
         mediaType: TmdbEntityMediaType, region: String, normalizedLang: String, kidsOnly: Boolean
     ): List<MetaPreview> {
@@ -699,9 +706,8 @@ object TmdbMetadataService {
             } else emptyList()
         } else emptyList()
 
-        val mapped = if (rankedMapped.size >= 5) {
-            rankedMapped
-        } else {
+        // The ranking comes first; the region's most popular titles complete the list, never the user's catalogs.
+        val popular = run {
             val endpoint = when (mediaType) {
                 TmdbEntityMediaType.MOVIE -> "discover/movie"
                 TmdbEntityMediaType.TV -> "discover/tv"
@@ -745,7 +751,6 @@ object TmdbMetadataService {
                 )?.results.orEmpty()
                 (primary + fallback).distinctBy { it.id }
             }
-            val seenSagas = mutableSetOf<String>()
             raw
                 .filter { it.id > 0 }
                 .mapNotNull { item ->
@@ -758,14 +763,8 @@ object TmdbMetadataService {
                         if (kidsOnly && preview.ageRating.isNullOrBlank()) preview.copy(ageRating = "TP") else preview
                     }
                 }
-                .distinctBy { it.id }
-                .filter { preview ->
-                    val saga = NotflixTop10Ranker.sagaKey(preview.name).ifBlank { preview.id }
-                    seenSagas.add(saga)
-                }
-                .take(10)
         }
-        return mapped
+        return completeTop10(rankedMapped, popular)
     }
 
     /** Notflix trailer feed: what is trending this week, movies and series taking turns, in [language]. */

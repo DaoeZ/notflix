@@ -187,6 +187,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         deviceLocalPlayerPreferences.setTransparentLetterbox(enabled)
     }
 
+    suspend fun setSeekPreviewsEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setSeekPreviewsEnabled(enabled)
+    }
+
     suspend fun setSkipIntroEnabled(enabled: Boolean) {
         playerSettingsDataStore.setSkipIntroEnabled(enabled)
     }

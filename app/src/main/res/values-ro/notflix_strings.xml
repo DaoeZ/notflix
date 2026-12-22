@@ -194,7 +194,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Intro nou la pornire, cu sunet (se poate dezactiva).</item>
         <item>Ecrane de conectare și „Cine se uită?” în stil Notflix.</item>
-        <item>Previzualizare la derulare: vezi scena.</item>
+        <item>Raport de redare: Ajută-ne să reparăm un videoclip care nu merge: trimite datele tehnice ale ultimei redări.</item>
         <item>Sursele în limba ta audio apar primele, cu eticheta „Folosită ultima”.</item>
         <item>Ține apăsat OK pentru a viziona la 2×.</item>
         <item>Redarea automată sare peste fluxurile Dolby Vision, HDR sau 4K pe care televizorul tău nu le poate afișa.</item>
@@ -204,6 +204,7 @@
         <item>Mai rapidă și mai ușoară: pornire mai rapidă și mai puțină muncă în fundal.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Cheie Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Acesta este „Read Access Token” de la TMDB (cel lung). Notflix folosește propria cheie: lipește în schimb „API Key” (cea scurtă).</string>
     <string name="notflix_tmdb_attribution">Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>
     <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -214,4 +215,8 @@
     <string name="notflix_bug_report_post_body">Ce s-a întâmplat:\n\n\nCum se repetă:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Sincronizează prioritatea cu alte dispozitive</string>
     <string name="notflix_sync_stream_priority_sub">Dezactivat: acest dispozitiv își păstrează propria prioritate de suplimente și calitate</string>
+    <string name="notflix_priority_max_size_title">Dimensiunea maximă a fișierului</string>
+    <string name="notflix_priority_max_size_desc">Sare peste fișierele mai mari. Sursele care nu își arată dimensiunea contează în continuare.</string>
+    <string name="notflix_priority_max_size_none">Fără limită</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

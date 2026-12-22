@@ -79,7 +79,7 @@ internal fun NotflixCalendarScreen(onOpen: ((MetaPreview) -> Unit)?, onBack: () 
     val profile by ProfileRepository.state.collectAsStateWithLifecycle()
     val account by AuthRepository.state.collectAsStateWithLifecycle()
     val upcoming = remember(published, profile, account, NotflixCalendarState.owner) {
-        published.takeIf { NotflixCalendarState.owner?.isCurrent() == true }.orEmpty()
+        published.takeIf { NotflixCalendarState.owner?.isSameViewer() == true }.orEmpty()
     }
     val titleFilter = rememberTitleFilter()
     var attempt by remember { mutableIntStateOf(0) }

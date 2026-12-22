@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">ஸ்மார்ட் பதிவிறக்கங்கள்</string>
     <string name="extras_smart_downloads_desc">பார்த்த அத்தியாயங்களை நீக்கி Wi-Fi இல் அடுத்ததைப் பதிவிறக்கும்</string>
     <string name="extras_smart_downloads_auto_delete">பார்த்த அத்தியாயங்களை நீக்கு</string>
+    <string name="extras_smart_downloads_own_kept">தானியங்கி பதிவிறக்கங்கள் மட்டும். நீங்களே பதிவிறக்கியவை ஒருபோதும் நீக்கப்படாது.</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fi மட்டும்</string>
     <string name="extras_smart_downloads_cap">சேமிப்பு வரம்பு: %1$d GB</string>
     <string name="extras_smart_downloads_used">பயன்பாடு: %1$s</string>

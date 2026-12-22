@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>Đoạn giới thiệu mới khi mở, có âm thanh (có thể tắt).</item>
         <item>Màn hình đăng nhập và “Ai đang xem?” theo phong cách Notflix.</item>
-        <item>Xem trước khi tua: bạn thấy cảnh phim.</item>
+        <item>Báo cáo phát lại: Giúp chúng tôi sửa video bị lỗi: gửi thông tin kỹ thuật của lần phát gần nhất.</item>
         <item>Nguồn có ngôn ngữ âm thanh của bạn được xếp trước, với nhãn “Dùng gần nhất”.</item>
         <item>Giữ OK để xem ở tốc độ 2×.</item>
         <item>Tự động phát bỏ qua luồng Dolby Vision, HDR hoặc 4K mà TV của bạn không hiển thị được.</item>
@@ -202,6 +202,7 @@
         <item>Nhanh và nhẹ hơn: khởi động nhanh hơn, ít chạy nền hơn.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Khóa Notflix</string>
+    <string name="notflix_provider_tmdb_token_warning">Đây là \"Read Access Token\" của TMDB (mã dài). Notflix đang dùng khóa riêng: hãy dán \"API Key\" (mã ngắn) thay vào.</string>
     <string name="notflix_tmdb_attribution">Sản phẩm này sử dụng API của TMDB nhưng không được TMDB chứng thực hoặc công nhận.</string>
     <string name="notflix_no_stream_addons_title">Không tiện ích nào của bạn cung cấp video</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">Điều đã xảy ra:\n\n\nCách lặp lại:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Đồng bộ ưu tiên với thiết bị khác</string>
     <string name="notflix_sync_stream_priority_sub">Tắt: thiết bị này giữ ưu tiên tiện ích và chất lượng riêng</string>
+    <string name="notflix_priority_max_size_title">Dung lượng tệp tối đa</string>
+    <string name="notflix_priority_max_size_desc">Bỏ qua các tệp lớn hơn. Nguồn không hiển thị dung lượng vẫn được tính.</string>
+    <string name="notflix_priority_max_size_none">Không giới hạn</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

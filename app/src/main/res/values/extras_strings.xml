@@ -69,6 +69,7 @@
     <string name="calendar_remind_active">Reminder set</string>
     <string name="calendar_remind_added">Reminder added for %1$s</string>
     <string name="calendar_remind_removed">Reminder removed for %1$s</string>
+    <string name="calendar_remind_due">Out now: %1$s</string>
     <string name="extras_country_title">Country / Region (Top 10)</string>
     <string name="extras_country_subtitle">Choose which country\'s Top 10 appears on Home</string>
     <string name="extras_country_auto">Automatic (%1$s)</string>

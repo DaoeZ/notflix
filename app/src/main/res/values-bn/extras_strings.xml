@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">রিমাইন্ডার চালু</string>
     <string name="calendar_remind_added">%1$s-এর জন্য রিমাইন্ডার যোগ হয়েছে</string>
     <string name="calendar_remind_removed">%1$s-এর জন্য রিমাইন্ডার সরানো হয়েছে</string>
+    <string name="calendar_remind_due">এখন উপলব্ধ: %1$s</string>
     <string name="extras_country_title">দেশ / অঞ্চল (শীর্ষ ১০)</string>
     <string name="extras_country_subtitle">হোমে কোন দেশের শীর্ষ ১০ দেখাবে তা বেছে নিন</string>
     <string name="extras_country_auto">স্বয়ংক্রিয় (%1$s)</string>

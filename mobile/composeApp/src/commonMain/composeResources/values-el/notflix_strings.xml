@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Κανένα από τα πρόσθετά σου δεν παρέχει βίντεο</string>
     <string name="notflix_sync_stream_priority">Συγχρονισμός προτεραιότητας με άλλες συσκευές</string>
     <string name="notflix_sync_stream_priority_sub">Ανενεργό: αυτή η συσκευή κρατά τη δική της προτεραιότητα πρόσθετων και ποιότητας</string>
+    <string name="notflix_tmdb_token_warning">Αυτό είναι το «Read Access Token» του TMDB (το μεγάλο). Το Notflix χρησιμοποιεί δικό του κλειδί: επικολλήστε το «API Key» (το μικρό).</string>
+    <string name="notflix_priority_max_size_title">Μέγιστο μέγεθος αρχείου</string>
+    <string name="notflix_priority_max_size_desc">Παραλείπει τα μεγαλύτερα αρχεία. Οι πηγές που δεν δείχνουν μέγεθος μετράνε κανονικά.</string>
+    <string name="notflix_priority_max_size_none">Χωρίς όριο</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

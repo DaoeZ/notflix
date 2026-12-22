@@ -456,6 +456,21 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
     if (state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sending ||
         state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent
     ) return
+    val input = buildPlaybackIssueReportInput()
+
+    val requestVersion = playbackIssueReportRequestVersion.incrementAndGet()
+    _uiState.update {
+        it.copy(
+            playbackIssueReportStatus = PlaybackIssueReportStatus.Sending,
+            playbackIssueReportId = null,
+            playbackIssueReportError = null
+        )
+    }
+    sendPlaybackIssueReport(input, requestVersion)
+}
+
+internal fun PlayerRuntimeController.buildPlaybackIssueReportInput(): PlaybackIssueReportInput {
+    val state = _uiState.value
     val timeline = _playbackTimeline.value
     val diagnostics = lastPlaybackDiagnosticsForReport.takeIf { it.timestampMs > 0L }
         ?: LastPlaybackDiagnostics(
@@ -488,7 +503,7 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
         rebufferTotalMs = rebufferTotalMs,
         rebufferStartedAtMs = rebufferStartedAtMs
     ).copy(startupStages = loadingInput.events)
-    val input = PlaybackIssueReportInput(
+    return PlaybackIssueReportInput(
         diagnostics = diagnostics,
         error = reportError,
         title = title,
@@ -519,15 +534,9 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
         playbackSettings = buildPlaybackIssuePlaybackSettingsInput(),
         playbackAnalytics = playbackAnalyticsInput
     )
+}
 
-    val requestVersion = playbackIssueReportRequestVersion.incrementAndGet()
-    _uiState.update {
-        it.copy(
-            playbackIssueReportStatus = PlaybackIssueReportStatus.Sending,
-            playbackIssueReportId = null,
-            playbackIssueReportError = null
-        )
-    }
+private fun PlayerRuntimeController.sendPlaybackIssueReport(input: PlaybackIssueReportInput, requestVersion: Long) {
     scope.launch {
         val result = playbackIssueReportRepository.submit(input)
         _uiState.update { current ->
@@ -1865,6 +1874,10 @@ fun PlayerRuntimeController.onEvent(event: PlayerEvent) {
                 initializePlayer(currentStreamUrl, currentHeaders)
             }
         }
+        PlayerEvent.OnPlaybackReportClosed -> _uiState.update {
+            it.copy(playbackIssueReportStatus = PlaybackIssueReportStatus.Idle, playbackIssueReportId = null)
+        }
+
         PlayerEvent.OnReportPlaybackIssue -> {
             submitPlaybackIssueReport()
         }

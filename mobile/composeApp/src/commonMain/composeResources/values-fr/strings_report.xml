@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Rapport de lecture</string>
+    <string name="notflix_report_subtitle">Aidez-nous à réparer une vidéo qui échoue : envoyez les données techniques de votre dernière lecture</string>
+    <string name="notflix_report_send_help">Copiez le rapport et collez-le dans le message privé à l'équipe Notflix qui s'ouvre dans Reddit. Il ne contient que des données sur l'appareil et la lecture : jamais de titres, de liens, de clés ni votre compte.</string>
+    <string name="notflix_report_send">Copier et ouvrir Reddit</string>
+    <string name="notflix_report_none">Il n'y a pas encore de rapport. Lancez d'abord une lecture, puis revenez.</string>
+</resources>

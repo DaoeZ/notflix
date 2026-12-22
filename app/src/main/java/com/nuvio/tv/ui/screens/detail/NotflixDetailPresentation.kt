@@ -105,7 +105,8 @@ internal fun NotflixDetailHero(
     metadata: @Composable () -> Unit,
     ratings: @Composable () -> Unit,
     description: @Composable () -> Unit,
-    actions: @Composable () -> Unit
+    actions: @Composable () -> Unit,
+    wideActions: Boolean = false
 ) {
     Column(Modifier.fillMaxSize().padding(top = 32.dp, bottom = 34.dp),
         verticalArrangement = Arrangement.Bottom) {
@@ -142,7 +143,9 @@ internal fun NotflixDetailHero(
         Spacer(Modifier.height(12.dp))
         description()
         Spacer(Modifier.height(18.dp))
-        actions()
+        // Promoter 21-12: on movies the late trailer button pushed «Not for me» past the copy column and it was cut.
+        // The 300 dp to the right are empty for movies, so the buttons may use them; series keep their episode panel.
+        if (wideActions) Box(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) { actions() } else actions()
     }
 }
 

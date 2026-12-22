@@ -80,6 +80,8 @@ open class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge(
+            // The app is always dark: on a phone in light mode the default draws a black clock on black.
+            statusBarStyle = SystemBarStyle.dark(scrim = 0),
             navigationBarStyle = SystemBarStyle.dark(
                 scrim = 0xFF020404.toInt(),
             ),

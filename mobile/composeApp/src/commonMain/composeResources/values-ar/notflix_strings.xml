@@ -214,4 +214,9 @@
     <string name="notflix_no_stream_addons_title">لا توجد إضافة من إضافاتك توفر مقاطع فيديو</string>
     <string name="notflix_sync_stream_priority">مزامنة الأولوية مع الأجهزة الأخرى</string>
     <string name="notflix_sync_stream_priority_sub">عند الإيقاف: يحتفظ هذا الجهاز بأولوية الإضافات والجودة الخاصة به</string>
+    <string name="notflix_tmdb_token_warning">هذا هو «Read Access Token» من TMDB (الطويل). يستخدم Notflix مفتاحه الخاص: الصق «API Key» (القصير) بدلاً منه.</string>
+    <string name="notflix_priority_max_size_title">الحد الأقصى لحجم الملف</string>
+    <string name="notflix_priority_max_size_desc">يتخطى الملفات الأكبر. المصادر التي لا تُظهر حجمها تبقى ضمن الاختيار.</string>
+    <string name="notflix_priority_max_size_none">بلا حد</string>
+    <string name="notflix_priority_max_size_gb">%1$d غيغابايت</string>
 </resources>

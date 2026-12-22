@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">Không tiện ích nào của bạn cung cấp video</string>
     <string name="notflix_sync_stream_priority">Đồng bộ ưu tiên với thiết bị khác</string>
     <string name="notflix_sync_stream_priority_sub">Tắt: thiết bị này giữ ưu tiên tiện ích và chất lượng riêng</string>
+    <string name="notflix_tmdb_token_warning">Đây là \"Read Access Token\" của TMDB (mã dài). Notflix đang dùng khóa riêng: hãy dán \"API Key\" (mã ngắn) thay vào.</string>
+    <string name="notflix_priority_max_size_title">Dung lượng tệp tối đa</string>
+    <string name="notflix_priority_max_size_desc">Bỏ qua các tệp lớn hơn. Nguồn không hiển thị dung lượng vẫn được tính.</string>
+    <string name="notflix_priority_max_size_none">Không giới hạn</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

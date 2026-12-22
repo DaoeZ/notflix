@@ -57,7 +57,8 @@ object TmdbSettingsRepository {
         return _uiState.value
     }
 
-    fun effectiveApiKey(): String = snapshot().apiKey.ifBlank { TmdbConfig.API_KEY }
+    fun effectiveApiKey(): String =
+        com.notflix.mobile.tmdb.usableTmdbApiKey(snapshot().apiKey).ifBlank { TmdbConfig.API_KEY }
 
     fun setEnabled(value: Boolean) {
         ensureLoaded()
@@ -193,7 +194,7 @@ object TmdbSettingsRepository {
         hasLoaded = true
         // Notflix: on by default with the Notflix look when a build or profile key is present (as the TV).
         apiKey = TmdbSettingsStorage.loadApiKey()?.trim().orEmpty()
-        val effectiveKey = apiKey.ifBlank { TmdbConfig.API_KEY }
+        val effectiveKey = com.notflix.mobile.tmdb.usableTmdbApiKey(apiKey).ifBlank { TmdbConfig.API_KEY }
         enabled = TmdbSettingsStorage.loadEnabled() ?: com.notflix.mobile.tmdb.notflixTmdbEnabledByDefault(effectiveKey)
         val storedLanguage = TmdbSettingsStorage.loadLanguage()
         // Notflix: with the Notflix look TMDB follows the app language until the user picks one (as the TV).

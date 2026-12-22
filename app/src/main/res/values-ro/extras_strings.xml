@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Memento activ</string>
     <string name="calendar_remind_added">Memento activat pentru %1$s</string>
     <string name="calendar_remind_removed">Memento eliminat pentru %1$s</string>
+    <string name="calendar_remind_due">Disponibil acum: %1$s</string>
     <string name="extras_country_title">Țară / Regiune (Top 10)</string>
     <string name="extras_country_subtitle">Alege țara pentru lista Top 10 afișată pe ecranul principal</string>
     <string name="extras_country_auto">Automat (%1$s)</string>

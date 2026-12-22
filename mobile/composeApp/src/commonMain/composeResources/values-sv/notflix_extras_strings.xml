@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Smarta nedladdningar</string>
     <string name="extras_smart_downloads_desc">Tar bort sedda avsnitt och förbereder nästa via Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Ta bort sedda avsnitt</string>
+    <string name="extras_smart_downloads_own_kept">Bara automatiska nedladdningar. Det du laddar ner själv tas aldrig bort.</string>
     <string name="extras_smart_downloads_wifi_only">Endast Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Lagringsgräns: %1$d GB</string>
     <string name="extras_smart_downloads_used">Använt: %1$s</string>

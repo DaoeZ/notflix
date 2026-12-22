@@ -12,4 +12,6 @@
     <string name="party_sync_adjusting">Підлаштування…</string>
     <string name="party_sync_buffering">%1$s завантажує</string>
     <string name="party_share_invite">Поділитися запрошенням</string>
+    <string name="party_title">Дивитися разом</string>
+    <string name="party_settings_description">Приєднайтеся до друзів за кодом групи</string>
 </resources>

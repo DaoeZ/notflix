@@ -1345,6 +1345,7 @@ final class MPVPlayerViewController: UIViewController {
         guard level == "warn" || level == "error" || level == "fatal" else { return }
 
         let formatted = "[\(prefix)] \(trimmed)"
+        PlayerBridgeKt.logPlaybackEvent(line: "mpv \(formatted)")
         errorStateLock.lock()
         recentPlaybackLogs.append(formatted)
         if recentPlaybackLogs.count > 4 {
@@ -1389,6 +1390,7 @@ final class MPVPlayerViewController: UIViewController {
                         self.clearPlaybackError()
                         self.isPlayerLoading = false
                         self.isFileLoaded = true
+                        PlayerBridgeKt.logPlaybackEvent(line: "mpv file loaded")
                         let subtitles = self.startupSubtitles
                         self.startupSubtitles = []
                         subtitles.forEach { self.addSubtitle($0, mode: "auto") }
@@ -1412,6 +1414,7 @@ final class MPVPlayerViewController: UIViewController {
                         if endFile.reason == MPV_END_FILE_REASON_ERROR {
                             let errorText = String(cString: mpv_error_string(endFile.error))
                             self.setPlaybackError("[mpv] \(errorText)")
+                            PlayerBridgeKt.logPlaybackEvent(line: "mpv end of file: \(errorText)")
                             print("[MPV] End file error: \(errorText)")
                         }
                     }

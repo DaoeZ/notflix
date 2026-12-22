@@ -1,8 +1,5 @@
 package com.nuvio.tv.ui.screens.player
 
-import android.content.Context
-import android.graphics.Bitmap
-import android.net.ConnectivityManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,12 +30,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
-import com.nuvio.tv.core.player.SeekThumbnailLoader
+import com.nuvio.tv.core.player.seekpreview.SeekPicture
+import com.nuvio.tv.core.player.seekpreview.SeekThumbnailLoader
+import com.nuvio.tv.core.player.seekpreview.SeekPreviewTitle
+import com.nuvio.tv.core.player.seekpreview.SeekrStoryboard
+import com.nuvio.tv.core.player.seekpreview.readAhead
 import kotlinx.coroutines.delay
-import kotlin.math.abs
 
 /** Seek thumbnails (W1): the loader of the current stream, and whether the user is scrubbing right now. */
-internal class SeekThumbnailSource(val loader: SeekThumbnailLoader?, val previewing: Boolean)
+internal class SeekThumbnailSource(val loader: SeekThumbnailLoader?, val previewing: Boolean, val storyboard: SeekrStoryboard? = null)
 
 internal val LocalSeekThumbnailSource = compositionLocalOf { SeekThumbnailSource(null, false) }
 
@@ -55,16 +55,23 @@ internal fun SeekThumbnailSlot(positionMs: Long, durationMs: Long) {
     val loader = source.loader
     if (!source.previewing || loader == null || durationMs <= 0L) return
     val bucket = SeekThumbnailLoader.bucketOf(positionMs)
-    // xpoiled7 20-12, «no seek preview»: each D-pad step asked for a new frame and dropped the one still
-    // loading, so a scrub showed nothing. The nearest frame already read shows at once; the exact one
-    // replaces it when it arrives.
-    var frame by remember(loader, bucket) { mutableStateOf(loader.cached(positionMs) ?: loader.nearest(positionMs)) }
-    LaunchedEffect(loader, bucket) {
-        if (loader.cached(positionMs) != null) return@LaunchedEffect
-        delay(120)
-        loader.frameAt(positionMs)?.let { frame = it }
+    // The closest picture ready shows at once, dimmed when it is not of this very moment; the exact one
+    // replaces it when it arrives. The last one stays on screen between steps, so nothing blinks.
+    val storyboard = source.storyboard
+    var picture by remember(loader, storyboard) { mutableStateOf<SeekPicture?>(null) }
+    LaunchedEffect(loader, storyboard, bucket) {
+        storyboard?.tile(bucket)?.let {
+            picture = SeekPicture(it, exact = true)
+            return@LaunchedEffect
+        }
+        picture = loader.nearest(bucket)
+        if (!loader.usable || loader.covers(bucket)) return@LaunchedEffect
+        // With nothing to show yet, a held arrow must not keep cancelling the first picture.
+        if (picture != null) delay(150)
+        loader.load(bucket)
+        picture = loader.nearest(bucket)
     }
-    val bitmap = frame ?: return
+    val shown = picture ?: return
     BoxWithConstraints(Modifier.fillMaxWidth().height(0.dp)) {
         val fraction = (positionMs.toFloat() / durationMs).coerceIn(0f, 1f)
         val x = (maxWidth - THUMB_WIDTH) * fraction
@@ -78,9 +85,10 @@ internal fun SeekThumbnailSlot(positionMs: Long, durationMs: Long) {
                 .background(Color.Black)
         ) {
             Image(
-                bitmap = bitmap.asImageBitmap(),
+                bitmap = shown.bitmap.asImageBitmap(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                alpha = if (shown.exact) 1f else 0.6f,
                 modifier = Modifier.matchParentSize()
             )
             Text(
@@ -97,38 +105,44 @@ internal fun SeekThumbnailSlot(positionMs: Long, durationMs: Long) {
     }
 }
 
-/**
- * Frames along the whole title are read ahead while it plays, nearest to the playhead first, so a scrub
- * finds one ready (the phone's rule). Not on metered networks; it waits while the viewer scrubs.
- */
+/** The ready-made pictures of [title], with the viewer's own Seekr key; null without a key or when Seekr has none. */
 @Composable
-internal fun SeekThumbnailPrefetch(loader: SeekThumbnailLoader?, durationMs: Long, playheadMs: Long, scrubbing: Boolean) {
+internal fun rememberSeekrStoryboard(title: SeekPreviewTitle?, apiKey: String, durationMs: Long, playheadMs: Long): SeekrStoryboard? {
+    var storyboard by remember(title, apiKey) { mutableStateOf<SeekrStoryboard?>(null) }
+    val currentPlayhead by rememberUpdatedState(playheadMs)
+    LaunchedEffect(title, apiKey, durationMs > 0L) {
+        if (title == null || apiKey.isEmpty() || durationMs <= 0L) return@LaunchedEffect
+        val found = SeekrStoryboard.load(title, durationMs, apiKey) ?: return@LaunchedEffect
+        storyboard = found
+        found.prefetch(currentPlayhead)
+    }
+    return storyboard
+}
+
+/** Pictures are made ahead while the title plays, so a scrub finds one ready (see [readAhead]). */
+@Composable
+internal fun SeekThumbnailPrefetch(
+    loader: SeekThumbnailLoader?,
+    durationMs: Long,
+    playheadMs: Long,
+    scrubbing: Boolean,
+    playbackSteady: () -> Boolean,
+    videoWidth: () -> Int?
+) {
     val context = LocalContext.current
     val currentPlayhead by rememberUpdatedState(playheadMs)
     val currentScrubbing by rememberUpdatedState(scrubbing)
     LaunchedEffect(loader, durationMs > 0L) {
-        if (loader == null || durationMs <= 0L || isMetered(context)) return@LaunchedEffect
-        delay(8_000)
-        val step = if (durationMs > 3 * 3_600_000L) 90_000L else 60_000L
-        val grid = (0L..durationMs step step).map(SeekThumbnailLoader::bucketOf).distinct().toMutableList()
-        var misses = 0
-        while (grid.isNotEmpty() && loader.usable && misses < 5) {
-            if (currentScrubbing) {
-                delay(300)
-                continue
-            }
-            val next = grid.minBy { abs(it - currentPlayhead) }
-            grid.remove(next)
-            if (loader.cached(next) != null) continue
-            misses = if (loader.frameAt(next) == null) misses + 1 else 0
-            delay(400)
-        }
+        loader?.readAhead(
+            context = context,
+            durationMs = durationMs,
+            playheadMs = { currentPlayhead },
+            scrubbing = { currentScrubbing },
+            playbackSteady = playbackSteady,
+            videoWidth = { videoWidth() ?: 0 }
+        )
     }
 }
-
-private fun isMetered(context: Context): Boolean =
-    runCatching { (context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).isActiveNetworkMetered }
-        .getOrDefault(true)
 
 private fun formatSeekThumbnailTime(ms: Long): String {
     val total = ms.coerceAtLeast(0L) / 1000

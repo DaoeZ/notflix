@@ -69,6 +69,7 @@ class NotflixSettingsSyncServiceTest {
         val factory = ProfileDataStoreFactory(context).also { factories += it }
         val auth = mockk<AuthManager>(relaxed = true)
         every { auth.isAuthenticated } returns false
+        every { auth.authState } returns MutableStateFlow(com.nuvio.tv.domain.model.AuthState.SignedOut)
         val profiles = mockk<ProfileManager>(relaxed = true)
         every { profiles.activeProfileId } returns MutableStateFlow(1)
         val keys = MutableStateFlow(NotflixIntegrationCredentials()).also { keysByFactory[factory] = it }
@@ -309,5 +310,19 @@ class NotflixSettingsSyncServiceTest {
         tvA.get(1, layout).edit { it[stringPreferencesKey("custom_poster_url_pattern")] = "" }
         syncB.importFeatures(1, syncA.exportFeatures(1))
         assertEquals("", tvB.get(1, layout).data.first()[stringPreferencesKey("custom_poster_url_pattern")])
+    }
+
+    @Test fun anEditMadeOfflineKeepsNewerChangesFromThePhone() {
+        fun json(text: String) = Json.parseToJsonElement(text).jsonObject
+        val player = NotflixSettingsSyncService.PLAYER_FEATURE
+        val base = json("""{"$player":{"a":1,"b":1,"c":1,"d":1}}""")
+        val local = json("""{"$player":{"a":2,"b":1,"c":1,"e":5}}""") // edits a, removes d, adds e
+        val remote = json("""{"$player":{"a":1,"b":9,"d":1},"other":{"x":1}}""") // phone: edits b, removes c
+        assertEquals(
+            json("""{"$player":{"a":2,"b":9,"e":5},"other":{"x":1}}"""),
+            NotflixSettingsSyncService.keepLocalEdits(base, local, remote)
+        )
+        assertEquals(remote, NotflixSettingsSyncService.keepLocalEdits(null, local, remote))
+        assertEquals(remote, NotflixSettingsSyncService.keepLocalEdits(base, base, remote))
     }
 }

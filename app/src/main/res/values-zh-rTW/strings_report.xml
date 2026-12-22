@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">播放報告</string>
+    <string name="notflix_report_subtitle">協助我們修正無法播放的影片：傳送您最近一次播放的技術資訊</string>
+    <string name="notflix_report_scan">用手機掃描 QR 碼（與電視連上同一個 Wi-Fi），即可查看報告並傳送給我們。</string>
+    <string name="notflix_report_send_help">複製報告，貼到在 Reddit 開啟的給 Notflix 團隊的私人訊息中。報告只包含裝置與播放資訊：絕不包含片名、連結、金鑰或您的帳戶。</string>
+    <string name="notflix_report_send">複製並開啟 Reddit</string>
+    <string name="notflix_report_gone">此報告已無法使用。請在電視上重新開啟。</string>
+    <string name="notflix_report_none">目前還沒有報告。請先播放內容再回來。</string>
+    <string name="notflix_report_no_network">請將電視連上家中網路以顯示 QR 碼。</string>
+</resources>

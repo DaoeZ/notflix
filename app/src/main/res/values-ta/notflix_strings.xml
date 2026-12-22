@@ -192,7 +192,7 @@
     <string-array name="notflix_whats_new_items">
         <item>திறக்கும்போது ஒலியுடன் புதிய இன்ட்ரோ (அணைக்கலாம்).</item>
         <item>Notflix பாணியில் உள்நுழைவு மற்றும் “யார் பார்க்கிறார்கள்?” திரைகள்.</item>
-        <item>முன்னும் பின்னும் நகர்த்தும்போது முன்னோட்டம்: காட்சியைப் பார்க்கலாம்.</item>
+        <item>பிளேபேக் அறிக்கை: இயங்காத வீடியோவைச் சரிசெய்ய உதவுங்கள்: கடைசியாக நீங்கள் பார்த்ததன் தொழில்நுட்ப விவரங்களை அனுப்புங்கள்.</item>
         <item>உங்கள் ஆடியோ மொழியிலான மூலங்கள் முதலில் வரும், “கடைசியாகப் பயன்படுத்தியது” குறியுடன்.</item>
         <item>2× வேகத்தில் பார்க்க OK-ஐ அழுத்திப் பிடிக்கவும்.</item>
         <item>உங்கள் டிவி காட்ட முடியாத Dolby Vision, HDR அல்லது 4K ஸ்ட்ரீம்களைத் தானியங்கி இயக்கம் தவிர்க்கும்.</item>
@@ -202,6 +202,7 @@
         <item>வேகமானது, இலகுவானது: விரைவாகத் தொடங்கும், பின்னணியில் குறைந்த வேலை.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix விசை</string>
+    <string name="notflix_provider_tmdb_token_warning">இது TMDB-யின் «Read Access Token» (நீளமானது). Notflix தன் சொந்த விசையைப் பயன்படுத்துகிறது: பதிலாக «API Key» (குறுகியது) ஒட்டவும்.</string>
     <string name="notflix_tmdb_attribution">இந்தத் தயாரிப்பு TMDB API-ஐப் பயன்படுத்துகிறது, ஆனால் TMDB ஆல் அங்கீகரிக்கப்படவில்லை அல்லது சான்றளிக்கப்படவில்லை.</string>
     <string name="notflix_no_stream_addons_title">உங்கள் எந்த துணை நிரலும் வீடியோக்களை வழங்கவில்லை</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -212,4 +213,8 @@
     <string name="notflix_bug_report_post_body">என்ன நடந்தது:\n\n\nமீண்டும் நிகழ்த்துவது எப்படி:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">பிற சாதனங்களுடன் முன்னுரிமையை ஒத்திசை</string>
     <string name="notflix_sync_stream_priority_sub">முடக்கம்: இந்தச் சாதனம் தனது சொந்த துணைநிரல் மற்றும் தர முன்னுரிமையை வைத்திருக்கும்</string>
+    <string name="notflix_priority_max_size_title">அதிகபட்ச கோப்பு அளவு</string>
+    <string name="notflix_priority_max_size_desc">பெரிய கோப்புகளைத் தவிர்க்கும். அளவைக் காட்டாத மூலங்களும் கணக்கில் கொள்ளப்படும்.</string>
+    <string name="notflix_priority_max_size_none">வரம்பு இல்லை</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

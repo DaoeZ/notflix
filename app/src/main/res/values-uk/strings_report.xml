@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Звіт про відтворення</string>
+    <string name="notflix_report_subtitle">Допоможіть виправити відео, яке не працює: надішліть технічні дані останнього перегляду</string>
+    <string name="notflix_report_scan">Відскануйте код телефоном у тій самій мережі Wi-Fi, що й телевізор, щоб прочитати звіт і надіслати його нам.</string>
+    <string name="notflix_report_send_help">Скопіюйте звіт і вставте його в приватне повідомлення команді Notflix, яке відкриється в Reddit. У ньому лише дані про пристрій і відтворення: жодних назв, посилань, ключів чи вашого облікового запису.</string>
+    <string name="notflix_report_send">Скопіювати й відкрити Reddit</string>
+    <string name="notflix_report_gone">Цей звіт більше недоступний. Відкрийте його знову на телевізорі.</string>
+    <string name="notflix_report_none">Звіту ще немає. Спершу щось увімкніть і поверніться.</string>
+    <string name="notflix_report_no_network">Підключіть телевізор до домашньої мережі, щоб показати код.</string>
+</resources>

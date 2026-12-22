@@ -196,7 +196,7 @@
     <string-array name="notflix_whats_new_items">
         <item>New startup intro, with sound (you can turn it off).</item>
         <item>Notflix-style sign-in and “Who’s watching?” screens.</item>
-        <item>Seek previews: see the scene while you fast-forward or rewind.</item>
+        <item>Playback report: Help us fix a video that fails: send the technical details of the last thing you played.</item>
         <item>Sources in your audio language come first, with a “Last used” tag.</item>
         <item>Hold OK to watch at 2× speed.</item>
         <item>Auto-play skips Dolby Vision, HDR or 4K streams your TV can’t show.</item>
@@ -206,6 +206,7 @@
         <item>Faster and lighter: quicker start-up and less background work.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix key</string>
+    <string name="notflix_provider_tmdb_token_warning">That\'s the TMDB Read Access Token (the long one). Notflix is using its own key: paste the API Key (the short one) instead.</string>
     <string name="notflix_tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="notflix_no_stream_addons_title">None of your add-ons provides videos</string>
     <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
@@ -216,4 +217,8 @@
     <string name="notflix_bug_report_post_body">What happened:\n\n\nHow to repeat it:\n\n\n---\n%1$s</string>
     <string name="notflix_sync_stream_priority">Sync priority with other devices</string>
     <string name="notflix_sync_stream_priority_sub">Off: this device keeps its own addon and quality priority</string>
+    <string name="notflix_priority_max_size_title">Maximum file size</string>
+    <string name="notflix_priority_max_size_desc">Skips bigger files. Sources that don\'t show their size still count.</string>
+    <string name="notflix_priority_max_size_none">No limit</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

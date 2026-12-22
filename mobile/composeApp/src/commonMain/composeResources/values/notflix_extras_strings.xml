@@ -65,6 +65,7 @@
     <string name="extras_smart_downloads_title">Smart Downloads</string>
     <string name="extras_smart_downloads_desc">Pre-download the next episode while watching offline &amp; auto-delete watched ones</string>
     <string name="extras_smart_downloads_auto_delete">Delete watched episodes</string>
+    <string name="extras_smart_downloads_own_kept">Only automatic downloads. The ones you download yourself are never deleted.</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fi only</string>
     <string name="extras_smart_downloads_cap">Storage limit: %1$d GB</string>
     <string name="extras_smart_downloads_cap_unlimited">Storage limit: Unlimited</string>

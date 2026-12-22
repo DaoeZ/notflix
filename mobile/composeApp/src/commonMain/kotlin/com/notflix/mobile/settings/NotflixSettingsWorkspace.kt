@@ -252,7 +252,7 @@ private fun NotflixSettingsBody(
                                     link(SettingsPage.PlaybackSkipSegments.name)
                                     current.parts.filter { it.page == SettingsPage.PlaybackPlayer }.forEach(::render)
                                     item { com.notflix.mobile.player.NotflixPlayerButtonsRow(false) { com.notflix.mobile.shell.NotflixOpenScreens.buttons = true } }
-                                    item("notflix_seekr") { NotflixSeekrKeyRow() }
+                                    item("notflix_seek_previews") { NotflixSeekPreviewsRow() }
                                     link("PLAYBACK_ADVANCED")
                                 }
                                 "SUBTITLES" -> { current.parts.forEach(::render); link("SUBTITLES_ADVANCED") }
@@ -315,7 +315,8 @@ private fun NotflixSettingsBody(
                                     if (current.id == SettingsPage.PlaybackUpNext.name) item {
                                         com.notflix.mobile.personal.NotflixPersonalSettingsRows(false) { com.notflix.mobile.shell.NotflixOpenScreens.threshold = true }
                                     }
-                                    NotflixSettingsCatalog.children(current.id).forEach { link(it.id) }
+                                    // The About page already has its own rows for its sub-pages.
+                                    if (current.id != SettingsPage.About.name) NotflixSettingsCatalog.children(current.id).forEach { link(it.id) }
                                 }
                             }
                             if (current.parent == null) item("reset") {

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">再生レポート</string>
+    <string name="notflix_report_subtitle">再生できない動画の修正にご協力ください。最後に再生したものの技術情報を送信します</string>
+    <string name="notflix_report_scan">テレビと同じWi-Fiに接続したスマートフォンでコードを読み取ると、レポートを確認して送信できます。</string>
+    <string name="notflix_report_send_help">レポートをコピーし、Redditで開くNotflixチーム宛てのプライベートメッセージに貼り付けてください。含まれるのは端末と再生の情報だけです。タイトル、リンク、キー、アカウントは含まれません。</string>
+    <string name="notflix_report_send">コピーしてRedditを開く</string>
+    <string name="notflix_report_gone">このレポートは利用できなくなりました。テレビでもう一度開いてください。</string>
+    <string name="notflix_report_none">レポートはまだありません。先に何か再生してから戻ってください。</string>
+    <string name="notflix_report_no_network">コードを表示するには、テレビを自宅のネットワークに接続してください。</string>
+</resources>

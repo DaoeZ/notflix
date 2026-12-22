@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Afspeelrapport</string>
+    <string name="notflix_report_subtitle">Help ons een video te herstellen die niet werkt: stuur de technische gegevens van wat je het laatst hebt afgespeeld</string>
+    <string name="notflix_report_send_help">Kopieer het rapport en plak het in het privébericht aan het Notflix-team dat in Reddit wordt geopend. Er staan alleen gegevens over het apparaat en het afspelen in: nooit titels, links, sleutels of je account.</string>
+    <string name="notflix_report_send">Kopiëren en Reddit openen</string>
+    <string name="notflix_report_none">Er is nog geen rapport. Speel eerst iets af en kom dan terug.</string>
+</resources>

@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Herinnering aan</string>
     <string name="calendar_remind_added">Herinnering ingesteld voor %1$s</string>
     <string name="calendar_remind_removed">Herinnering verwijderd voor %1$s</string>
+    <string name="calendar_remind_due">Nu beschikbaar: %1$s</string>
     <string name="extras_country_title">Land / regio (Top 10)</string>
     <string name="extras_country_subtitle">Kies van welk land de Top 10 op het startscherm wordt getoond</string>
     <string name="extras_country_auto">Automatisch (%1$s)</string>

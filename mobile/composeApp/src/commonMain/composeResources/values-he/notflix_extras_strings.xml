@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">הורדות חכמות</string>
     <string name="extras_smart_downloads_desc">מוחק פרקים שנצפו ומוריד את הפרק הבא ב-Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">מחק פרקים שנצפו</string>
+    <string name="extras_smart_downloads_own_kept">רק הורדות אוטומטיות. מה שהורדת בעצמך לעולם לא נמחק.</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fi בלבד</string>
     <string name="extras_smart_downloads_cap">מגבלת אחסון: %1$d GB</string>
     <string name="extras_smart_downloads_used">בשימוש: %1$s</string>

@@ -108,4 +108,13 @@ class NotflixCreditsDetectorTest {
         assertTrue(NotflixCreditsDetector.isRealSpokenDialogue("Run!"))
         assertNull(NotflixCreditsDetector.extractLastDialogueEndMs(""))
     }
+
+    // The JVM engine never froze on this; Android's (ICU) did. Keep it free of repeated groups.
+    @Test
+    fun symbol_runs_and_mixed_sound_marks_are_classified() {
+        assertFalse(NotflixCreditsDetector.isRealSpokenDialogue("-".repeat(200)))
+        assertFalse(NotflixCreditsDetector.isRealSpokenDialogue("♪ la la la ♪ [door closes] (sighs) ..."))
+        assertTrue(NotflixCreditsDetector.isRealSpokenDialogue("-".repeat(200) + " Wait"))
+        assertTrue(NotflixCreditsDetector.isRealSpokenDialogue("[sighs] I know."))
+    }
 }

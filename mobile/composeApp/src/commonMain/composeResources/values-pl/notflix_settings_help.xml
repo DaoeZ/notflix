@@ -20,4 +20,7 @@
     <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
     <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
     <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+    <string name="notflix_seek_previews">Podgląd na pasku przewijania</string>
+    <string name="notflix_seek_previews_sub">Pokazuje obrazy z filmu podczas przesuwania po pasku</string>
+    <string name="notflix_settings_help_seek_previews">Pokazuje mały obraz sceny podczas przesuwania po pasku, jak na YouTube. Obrazy pochodzą z samego filmu: pierwsze mogą pojawić się po chwili i zużywają trochę więcej danych. Uwaga: na niektórych telewizorach Smart TV i słabszych urządzeniach może to powodować zacięcia lub błędy odtwarzania. Jeśli zauważysz coś dziwnego, wyłącz tę opcję.</string>
 </resources>

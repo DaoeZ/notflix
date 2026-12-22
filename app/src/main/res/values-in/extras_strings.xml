@@ -50,6 +50,7 @@
     <string name="calendar_remind_active">Pengingat aktif</string>
     <string name="calendar_remind_added">Pengingat ditambahkan untuk %1$s</string>
     <string name="calendar_remind_removed">Pengingat dihapus untuk %1$s</string>
+    <string name="calendar_remind_due">Sudah tersedia: %1$s</string>
     <string name="extras_country_title">Negara / Wilayah (Top 10)</string>
     <string name="extras_country_subtitle">Pilih negara untuk daftar Top 10 yang tampil di Beranda</string>
     <string name="extras_country_auto">Otomatis (%1$s)</string>

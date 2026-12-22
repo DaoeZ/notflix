@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_report_title">Laporan pemutaran</string>
+    <string name="notflix_report_subtitle">Bantu kami memperbaiki video yang gagal: kirim detail teknis dari yang terakhir Anda putar</string>
+    <string name="notflix_report_scan">Pindai kode dengan ponsel, di Wi-Fi yang sama dengan TV, untuk membaca laporan dan mengirimkannya kepada kami.</string>
+    <string name="notflix_report_send_help">Salin laporan dan tempelkan di pesan pribadi ke tim Notflix yang terbuka di Reddit. Isinya hanya detail perangkat dan pemutaran: tidak pernah judul, tautan, kunci, atau akun Anda.</string>
+    <string name="notflix_report_send">Salin dan buka Reddit</string>
+    <string name="notflix_report_gone">Laporan ini sudah tidak tersedia. Buka lagi di TV.</string>
+    <string name="notflix_report_none">Belum ada laporan. Putar sesuatu dulu, lalu kembali.</string>
+    <string name="notflix_report_no_network">Hubungkan TV ke jaringan rumah untuk menampilkan kode.</string>
+</resources>

@@ -50,6 +50,7 @@
     <string name="extras_smart_downloads_title">Tải xuống thông minh</string>
     <string name="extras_smart_downloads_desc">Tự xóa tập đã xem và tải tập tiếp theo qua Wi-Fi</string>
     <string name="extras_smart_downloads_auto_delete">Xóa tập đã xem</string>
+    <string name="extras_smart_downloads_own_kept">Chỉ các bản tải tự động. Những gì bạn tự tải không bao giờ bị xóa.</string>
     <string name="extras_smart_downloads_wifi_only">Chỉ qua Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Giới hạn lưu trữ: %1$d GB</string>
     <string name="extras_smart_downloads_used">Đã dùng: %1$s</string>

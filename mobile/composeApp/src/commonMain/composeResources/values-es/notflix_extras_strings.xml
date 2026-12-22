@@ -65,6 +65,7 @@
     <string name="extras_smart_downloads_title">Descargas inteligentes</string>
     <string name="extras_smart_downloads_desc">Descarga el siguiente episodio al ver uno descargado y borra los ya vistos</string>
     <string name="extras_smart_downloads_auto_delete">Borrar episodios ya vistos</string>
+    <string name="extras_smart_downloads_own_kept">Solo las descargas automáticas. Las que haces tú nunca se borran.</string>
     <string name="extras_smart_downloads_wifi_only">Solo por Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Límite de espacio: %1$d GB</string>
     <string name="extras_smart_downloads_cap_unlimited">Límite de espacio: Sin límite</string>

@@ -55,6 +55,10 @@ data class DownloadItem(
     // null preserves the network policy of transfers created outside the Notflix picker.
     val allowMobileData: Boolean? = null,
     val bingeGroup: String? = null,
+    /** Queued by Smart Downloads. Only these may be deleted automatically; the user's own never are. */
+    val automatic: Boolean = false,
+    /** Paused because iOS sent the app to the background, not by the user: it resumes on return. */
+    val pausedByApp: Boolean = false,
 ) {
     val isEpisode: Boolean
         get() = seasonNumber != null && episodeNumber != null

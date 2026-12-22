@@ -210,4 +210,9 @@
     <string name="notflix_no_stream_addons_title">আপনার কোনো অ্যাড-অন ভিডিও দেয় না</string>
     <string name="notflix_sync_stream_priority">অন্যান্য ডিভাইসের সাথে অগ্রাধিকার সিঙ্ক করুন</string>
     <string name="notflix_sync_stream_priority_sub">বন্ধ: এই ডিভাইস নিজের অ্যাড-অন ও মানের অগ্রাধিকার রাখে</string>
+    <string name="notflix_tmdb_token_warning">এটি TMDB-র «Read Access Token» (লম্বাটি)। Notflix নিজের কী ব্যবহার করছে: এর বদলে «API Key» (ছোটটি) দিন।</string>
+    <string name="notflix_priority_max_size_title">ফাইলের সর্বোচ্চ আকার</string>
+    <string name="notflix_priority_max_size_desc">বড় ফাইলগুলো বাদ দেয়। যেসব উৎস আকার দেখায় না সেগুলোও গণ্য হয়।</string>
+    <string name="notflix_priority_max_size_none">কোনো সীমা নেই</string>
+    <string name="notflix_priority_max_size_gb">%1$d GB</string>
 </resources>

@@ -8,4 +8,6 @@
     <string name="party_sync_adjusting">Derinama…</string>
     <string name="party_sync_buffering">%1$s įkelia</string>
     <string name="party_share_invite">Bendrinti kvietimą</string>
+    <string name="party_title">Žiūrėti kartu</string>
+    <string name="party_settings_description">Prisijunkite prie draugų su grupės kodu</string>
 </resources>

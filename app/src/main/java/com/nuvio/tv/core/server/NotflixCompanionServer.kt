@@ -45,6 +45,7 @@ class NotflixCompanionServer private constructor(
             val parsed by lazy { if (session.method == Method.POST) parseBodyJson(session) else null }
             return NotflixMatchHttp.serve(session) { parsed }
         }
+        if (NotflixReportHttp.handles(uri)) return NotflixReportHttp.serve(session)
         val suppliedCode = session.headers["x-notflix-code"]?.trim()
             ?: session.parms["code"]?.trim()
             ?: session.parms["t"]?.trim()
@@ -123,10 +124,17 @@ class NotflixCompanionServer private constructor(
 
     private fun parseBodyJson(session: IHTTPSession): JSONObject? {
         return try {
-            val files = HashMap<String, String>()
-            session.parseBody(files)
-            val body = files["postData"].orEmpty()
-            if (body.isBlank()) null else JSONObject(body)
+            // parseBody would read it as ASCII, and phones do not declare a charset: accents would break.
+            val length = session.headers["content-length"]?.toIntOrNull() ?: return null
+            if (length !in 1..MAX_BODY_BYTES) return null
+            val buffer = ByteArray(length)
+            var offset = 0
+            while (offset < length) {
+                val read = session.inputStream.read(buffer, offset, length - offset)
+                if (read <= 0) break
+                offset += read
+            }
+            JSONObject(String(buffer, 0, offset, Charsets.UTF_8))
         } catch (e: Exception) {
             Log.w(TAG, "Failed to parse companion body: ${e.message}")
             null
@@ -143,6 +151,7 @@ class NotflixCompanionServer private constructor(
     companion object {
         private const val TAG = "NotflixCompanionServer"
         private const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        private const val MAX_BODY_BYTES = 1024 * 1024
         private val random = SecureRandom()
 
         fun generateCode(length: Int = 6): String = buildString(length) {

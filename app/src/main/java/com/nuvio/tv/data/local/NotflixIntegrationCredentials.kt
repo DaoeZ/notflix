@@ -25,6 +25,8 @@ data class NotflixIntegrationCredentials(
     val introDbBaseUrl: String = "",
     val traktClientId: String = "",
     val traktClientSecret: String = "",
+    /** The viewer's own Seekr key (seekr.tv): ready-made seek previews. Empty means off. */
+    val seekrApiKey: String = "",
     /** S4: when these keys were last saved (epoch ms); across devices the newest save wins. 0 = never. */
     val updatedAt: Long = 0
 ) {
@@ -32,7 +34,8 @@ data class NotflixIntegrationCredentials(
         tmdbApiKey = tmdbApiKey.trim(),
         introDbBaseUrl = normalizeNotflixProviderUrl(introDbBaseUrl),
         traktClientId = traktClientId.trim(),
-        traktClientSecret = traktClientSecret.trim()
+        traktClientSecret = traktClientSecret.trim(),
+        seekrApiKey = seekrApiKey.trim()
     )
 }
 
@@ -129,11 +132,11 @@ class NotflixIntegrationConfig(
     private val source: NotflixIntegrationValuesSource
 ) {
     /** The user's key when typed, otherwise the build's. The two are never mixed. */
-    fun tmdbApiKey(): String = source.read().tmdbApiKey.trim().ifEmpty { builtInTmdbApiKey.trim() }
+    fun tmdbApiKey(): String = usableTmdbApiKey(source.read().tmdbApiKey).ifEmpty { builtInTmdbApiKey.trim() }
 
-    /** True when the key in use is Notflix's own: the user has not typed one and the build has it. */
+    /** True when the key in use is Notflix's own: the user has not typed a usable one and the build has it. */
     fun isTmdbBuiltInKeyInUse(): Boolean =
-        source.read().tmdbApiKey.isBlank() && builtInTmdbApiKey.isNotBlank()
+        usableTmdbApiKey(source.read().tmdbApiKey).isEmpty() && builtInTmdbApiKey.isNotBlank()
 
     /** The build ships a TMDB key, whether or not the user has typed their own. */
     fun hasBuiltInTmdbKey(): Boolean = builtInTmdbApiKey.isNotBlank()
@@ -193,3 +196,17 @@ internal fun normalizeNotflixProviderUrl(value: String): String {
 }
 
 const val DEFAULT_INTRODB_BASE_URL = "https://api.introdb.app"
+
+/**
+ * TMDB shows the short API Key and the long API Read Access Token (a JWT, "eyJ…") on the same page.
+ * Only the key works as ?api_key=, so a pasted token would silently break TMDB and the plugins.
+ */
+internal fun isTmdbReadAccessToken(value: String): Boolean {
+    val trimmed = value.trim()
+    return trimmed.startsWith("eyJ") && trimmed.count { it == '.' } == 2
+}
+
+/** The user's TMDB key, or empty when blank or when it is the Read Access Token by mistake. */
+internal fun usableTmdbApiKey(value: String): String =
+    value.trim().takeUnless { isTmdbReadAccessToken(it) }.orEmpty()
+

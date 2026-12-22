@@ -10,4 +10,6 @@
     <string name="party_sync_adjusting">Dolaďování…</string>
     <string name="party_sync_buffering">%1$s načítá</string>
     <string name="party_share_invite">Sdílet pozvánku</string>
+    <string name="party_title">Sledovat společně</string>
+    <string name="party_settings_description">Připojte se k přátelům pomocí kódu skupiny</string>
 </resources>
