@@ -3046,7 +3046,7 @@
     <string name="layout_hide_floating_pill_sub">ホーム画面のフローティングナビゲーションインジケーターを非表示にします。</string>
     <string name="layout_overall_ratings">総合評価</string>
     <string name="layout_overall_ratings_sub_on">標準評価とTMDB評価を表示します。</string>
-    <string name="layout_overall_ratings_sub_off">標準評価とTMDB評価は非表示です。詳細ページではMDBListプロバイダーの設定が優先されます。</string>
+    <string name="layout_overall_ratings_sub_off">総合評価は、MDBListの評価も含めてすべての場所で非表示です。</string>
     <string name="layout_episode_ratings">エピソードの評価</string>
     <string name="layout_episode_ratings_sub">表示するエピソードの評価を選択します。</string>
     <string name="layout_ratings_show">表示</string>

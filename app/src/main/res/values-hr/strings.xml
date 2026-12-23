@@ -1006,7 +1006,7 @@
     <string name="layout_section_detail_desc">Postavke za zaslone detalja i epizoda.</string>
     <string name="layout_overall_ratings">Ukupne ocjene</string>
     <string name="layout_overall_ratings_sub_on">Prikazuju se standardne i TMDB ocjene.</string>
-    <string name="layout_overall_ratings_sub_off">Standardne i TMDB ocjene su skrivene. Postavke MDBList pružatelja imaju prednost na stranicama detalja.</string>
+    <string name="layout_overall_ratings_sub_off">Ukupne ocjene skrivene su svugdje, uključujući i MDBList ocjene.</string>
     <string name="layout_episode_ratings">Ocjene epizoda</string>
     <string name="layout_episode_ratings_sub">Odaberi koje su ocjene epizoda vidljive.</string>
     <string name="layout_ratings_show">Prikaži</string>

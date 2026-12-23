@@ -2357,4 +2357,5 @@
     <string name="sub_on_rewind_desc">வசனங்கள் அணைக்கப்பட்டிருக்கும்போது ஒரு நிமிடம் வரை பின்னோக்கிச் சென்றால், முன்பிருந்த இடத்துக்கு வரும் வரை அவை தெரியும்</string>
     <string name="notflix_hold_speed">அழுத்திப் பிடிக்கும் வேகம்</string>
     <string name="notflix_hold_speed_sub">OK பொத்தானை அழுத்திப் பிடிக்கும்போது வேகம்</string>
+    <string name="layout_overall_ratings_sub_off">MDBList மதிப்பீடுகள் உட்பட ஒட்டுமொத்த மதிப்பீடுகள் எல்லா இடங்களிலும் மறைக்கப்பட்டுள்ளன.</string>
 </resources>

@@ -984,7 +984,7 @@
     <string name="layout_section_detail_desc">বিস্তারিত এবং পর্বের স্ক্রিনর জন্য সেটিংস।</string>
     <string name="layout_overall_ratings">সামগ্রিক রেটিং</string>
     <string name="layout_overall_ratings_sub_on">স্ট্যান্ডার্ড এবং TMDB রেটিং দেখানো হয়।</string>
-    <string name="layout_overall_ratings_sub_off">স্ট্যান্ডার্ড এবং TMDB রেটিং হাইড করা আছে। MDBList প্রদানকারী সেটিংস বিস্তারিত পৃষ্ঠাগুলিতে অগ্রাধিকার নেয়।</string>
+    <string name="layout_overall_ratings_sub_off">MDBList রেটিং সহ সামগ্রিক রেটিং সব জায়গায় লুকানো আছে।</string>
     <string name="layout_episode_ratings">পর্বের রেটিং</string>
     <string name="layout_episode_ratings_sub">কোনো পর্বের রেটিং দৃশ্যমান তা বাছুন।</string>
     <string name="layout_ratings_show">দেখান</string>

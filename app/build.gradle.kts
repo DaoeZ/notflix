@@ -153,7 +153,7 @@ android {
         minSdk = 24
         targetSdk = 36
         // Above the published Notflix 1.0.1 (1079) so every build updates in place.
-        versionCode = 1096
+        versionCode = 1097
         versionName = "1.1.0-beta.5"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")

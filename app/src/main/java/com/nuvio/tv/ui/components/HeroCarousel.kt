@@ -87,7 +87,7 @@ fun HeroCarousel(
     onItemFocus: (MetaPreview) -> Unit = {},
     onActiveItemChanged: (MetaPreview) -> Unit = {},
     focusRequester: FocusRequester? = null,
-    showImdbRatings: Boolean = true,
+    showImdbRatings: Boolean = com.nuvio.tv.ui.screens.home.LocalShowPosterRatings.current,
     showBackdrop: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,
     initialActiveIndex: Int = 0,
@@ -291,7 +291,7 @@ private fun HeroCarouselSlide(
             ?.takeIf { showImdbRatings }
             ?.let { String.format("%.1f", it) }
     }
-    val hasMdbListRatings = mdbListShowOnHero && item.mdbListRatings?.isEmpty() == false
+    val hasMdbListRatings = showImdbRatings && mdbListShowOnHero && item.mdbListRatings?.isEmpty() == false
     val hasMetaBadge = ageRatingBadge != null || statusBadge != null
     // As in the Modern hero: MDBList replaces the IMDb entry, and badges pull IMDb into the second row.
     val showImdb = ratingText != null && !hasMdbListRatings

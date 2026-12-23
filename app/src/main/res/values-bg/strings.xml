@@ -3032,7 +3032,7 @@
     <string name="layout_hide_floating_pill_sub">Скриване на плаващия индикатор за навигация на началния екран.</string>
     <string name="layout_overall_ratings">Общи оценки</string>
     <string name="layout_overall_ratings_sub_on">Показват се стандартни и TMDB оценки.</string>
-    <string name="layout_overall_ratings_sub_off">Стандартните и TMDB оценките са скрити. Настройките на доставчика на MDBList имат приоритет на страниците с подробности.</string>
+    <string name="layout_overall_ratings_sub_off">Общите оценки са скрити навсякъде, включително тези от MDBList.</string>
     <string name="layout_episode_ratings">Рейтинги на епизодите</string>
     <string name="layout_episode_ratings_sub">Изберете кои оценки на епизодите да са видими.</string>
     <string name="layout_ratings_show">Покажи</string>

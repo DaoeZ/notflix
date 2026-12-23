@@ -877,7 +877,7 @@
     <string name="layout_section_detail_desc">Cilësimet për ekranet e detajeve dhe episodeve.</string>
     <string name="layout_overall_ratings">Vlerësimet e përgjithshme</string>
     <string name="layout_overall_ratings_sub_on">Shfaqen vlerësimet standarde dhe TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Vlerësimet standarde dhe TMDB fshihen. Cilësimet e ofruesit MDBList kanë përparësi në faqet e detajeve.</string>
+    <string name="layout_overall_ratings_sub_off">Vlerësimet e përgjithshme janë të fshehura kudo, përfshirë ato të MDBList.</string>
     <string name="layout_episode_ratings">Vlerësimet e episodeve</string>
     <string name="layout_episode_ratings_sub">Zgjidh cilat vlerësime të episodeve janë të dukshme.</string>
     <string name="layout_ratings_show">Shfaq</string>

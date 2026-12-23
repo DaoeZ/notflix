@@ -988,7 +988,7 @@
     <string name="layout_section_detail_desc">详情和剧集画面的设置。</string>
     <string name="layout_overall_ratings">总体评分</string>
     <string name="layout_overall_ratings_sub_on">显示标准评分和 TMDB 评分。</string>
-    <string name="layout_overall_ratings_sub_off">标准评分和 TMDB 评分已隐藏。详情页面优先使用 MDBList 提供者设置。</string>
+    <string name="layout_overall_ratings_sub_off">所有位置的总体评分均已隐藏，包括 MDBList 评分。</string>
     <string name="layout_episode_ratings">剧集评分</string>
     <string name="layout_episode_ratings_sub">选择显示哪些剧集评分。</string>
     <string name="layout_ratings_show">显示</string>

@@ -982,7 +982,7 @@
     <string name="layout_section_detail_desc">Podešavanja za ekrane sa detaljima i epizodama.</string>
     <string name="layout_overall_ratings">Ukupne ocene</string>
     <string name="layout_overall_ratings_sub_on">Standardne i TMDB ocene su prikazane.</string>
-    <string name="layout_overall_ratings_sub_off">Standardne i TMDB ocene su sakrivene. Podešavanja MDBList provajdera imaju prioritet na stranicama sa detaljima.</string>
+    <string name="layout_overall_ratings_sub_off">Ukupne ocene su sakrivene svuda, uključujući i MDBList ocene.</string>
     <string name="layout_episode_ratings">Ocene epizoda</string>
     <string name="layout_episode_ratings_sub">Izaberite koje su ocene epizoda vidljive.</string>
     <string name="layout_ratings_show">Prikaži</string>

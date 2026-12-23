@@ -93,7 +93,7 @@ fun ContentCard(
     focusRequester: FocusRequester? = null,
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     showLabels: Boolean = true,
-    showImdbRatings: Boolean = true,
+    showImdbRatings: Boolean = com.nuvio.tv.ui.screens.home.LocalShowPosterRatings.current,
     placeholderShimmerOffsetState: State<Float>? = null,
     focusedPosterBackdropExpandEnabled: Boolean = false,
     focusedPosterBackdropExpandDelaySeconds: Int = 3,

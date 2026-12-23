@@ -1034,7 +1034,7 @@
     <string name="layout_section_detail_desc">Personalize as telas de títulos e episódios.</string>
     <string name="layout_overall_ratings">Avaliações gerais</string>
     <string name="layout_overall_ratings_sub_on">Mostra as avaliações padrão e do TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Oculta as avaliações padrão e do TMDB. As configurações do provedor MDBList têm prioridade nas páginas de detalhes.</string>
+    <string name="layout_overall_ratings_sub_off">As avaliações gerais ficam ocultas em todo o app, inclusive as do MDBList.</string>
     <string name="layout_episode_ratings">Avaliações de episódios</string>
     <string name="layout_episode_ratings_sub">Escolha quais avaliações de episódios ficam visíveis.</string>
     <string name="layout_ratings_show">Mostrar</string>

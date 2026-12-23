@@ -1740,7 +1740,7 @@
     <string name="layout_discover_location_in_sidebar_desc">Discover को साइड पैनल में अपना अलग आइटम मिलता है।</string>
     <string name="layout_overall_ratings">कुल रेटिंग</string>
     <string name="layout_overall_ratings_sub_on">स्टैंडर्ड और TMDB रेटिंग दिखती हैं।</string>
-    <string name="layout_overall_ratings_sub_off">स्टैंडर्ड और TMDB रेटिंग छिपी हैं। जानकारी पेजों पर MDBList प्रोवाइडर सेटिंग्स को प्राथमिकता मिलती है।</string>
+    <string name="layout_overall_ratings_sub_off">MDBList रेटिंग सहित कुल रेटिंग हर जगह छिपी हैं।</string>
     <string name="layout_episode_ratings">एपिसोड रेटिंग</string>
     <string name="layout_episode_ratings_sub">चुनें कि कौन सी एपिसोड रेटिंग दिखें।</string>
     <string name="layout_ratings_show">दिखाएँ</string>

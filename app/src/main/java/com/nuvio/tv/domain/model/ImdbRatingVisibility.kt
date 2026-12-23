@@ -9,6 +9,9 @@ enum class HomeImdbRatingsVisibility {
 
     fun showStandardDetailRatings(isMdbListActive: Boolean): Boolean =
         showRatings && !isMdbListActive
+
+    fun showMdbListRatings(isMdbListActive: Boolean): Boolean =
+        showRatings && isMdbListActive
 }
 
 enum class DetailImdbRatingsVisibility {

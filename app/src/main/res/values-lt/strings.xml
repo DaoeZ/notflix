@@ -1744,7 +1744,7 @@ Klaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis gr
     <string name="layout_discover_location_in_sidebar_desc">„Atrasti“ turi atskirą elementą šoninėje juostoje.</string>
     <string name="layout_overall_ratings">Bendri įvertinimai</string>
     <string name="layout_overall_ratings_sub_on">Standartiniai ir TMDB įvertinimai rodomi.</string>
-    <string name="layout_overall_ratings_sub_off">Standartiniai ir TMDB įvertinimai paslėpti. Informacijos puslapiuose pirmenybė teikiama MDBList teikėjų nustatymams.</string>
+    <string name="layout_overall_ratings_sub_off">Bendri įvertinimai paslėpti visur, įskaitant MDBList įvertinimus.</string>
     <string name="layout_episode_ratings">Serijų įvertinimai</string>
     <string name="layout_episode_ratings_sub">Pasirinkite, kuriuos serijų įvertinimus rodyti.</string>
     <string name="layout_ratings_show">Rodyti</string>

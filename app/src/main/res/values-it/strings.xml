@@ -951,7 +951,7 @@
 <string name="layout_section_detail_desc">Impostazioni per le schermate dei dettagli e degli episodi.</string>
 <string name="layout_overall_ratings">Valutazioni generali</string>
 <string name="layout_overall_ratings_sub_on">Le valutazioni standard e TMDB vengono mostrate.</string>
-<string name="layout_overall_ratings_sub_off">Le valutazioni standard e TMDB sono nascoste. Le impostazioni del provider MDBList hanno priorità nelle pagine dei dettagli.</string>
+<string name="layout_overall_ratings_sub_off">Le valutazioni generali sono nascoste ovunque, comprese quelle di MDBList.</string>
 <string name="layout_episode_ratings">Valutazioni episodi</string>
 <string name="layout_episode_ratings_sub">Scegli quali valutazioni degli episodi sono visibili.</string>
 <string name="layout_ratings_show">Mostra</string>

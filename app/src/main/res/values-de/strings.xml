@@ -2660,7 +2660,7 @@
     <string name="layout_hide_floating_pill_sub">Die schwebende Navigationsanzeige auf dem Startbildschirm ausblenden.</string>
     <string name="layout_overall_ratings">Gesamtbewertungen</string>
     <string name="layout_overall_ratings_sub_on">Standard- und TMDB-Bewertungen werden angezeigt.</string>
-    <string name="layout_overall_ratings_sub_off">Standard- und TMDB-Bewertungen sind ausgeblendet. Die MDBList-Anbietereinstellungen haben auf Detailseiten Vorrang.</string>
+    <string name="layout_overall_ratings_sub_off">Gesamtbewertungen sind überall ausgeblendet, auch die von MDBList.</string>
     <string name="layout_episode_ratings">Folgenbewertungen</string>
     <string name="layout_episode_ratings_sub">Wählen Sie, welche Folgenbewertungen sichtbar sind.</string>
     <string name="layout_ratings_show">Anzeigen</string>

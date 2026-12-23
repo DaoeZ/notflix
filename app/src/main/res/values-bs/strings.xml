@@ -1593,4 +1593,5 @@
     <string name="sub_on_rewind_desc">Kada su titlovi isključeni, vraćanje do jedne minute ih prikazuje dok se ne vratiš gdje si bio</string>
     <string name="notflix_hold_speed">Brzina pri držanju</string>
     <string name="notflix_hold_speed_sub">Brzina dok držite dugme OK</string>
+    <string name="layout_overall_ratings_sub_off">Ukupne ocjene su skrivene svugdje, uključujući i MDBList ocjene.</string>
 </resources>

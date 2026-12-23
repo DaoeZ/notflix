@@ -1035,7 +1035,7 @@
     <string name="layout_section_detail_desc">Paramètres des écrans de détail et d’épisodes.</string>
     <string name="layout_overall_ratings">Notes globales</string>
     <string name="layout_overall_ratings_sub_on">Les notes standard et TMDB sont affichées.</string>
-    <string name="layout_overall_ratings_sub_off">Les notes standard et TMDB sont masquées. Les paramètres du fournisseur MDBList sont prioritaires sur les pages de détail.</string>
+    <string name="layout_overall_ratings_sub_off">Les notes générales sont masquées partout, y compris celles de MDBList.</string>
     <string name="layout_episode_ratings">Notes des épisodes</string>
     <string name="layout_episode_ratings_sub">Choisir quelles notes d’épisodes sont visibles.</string>
     <string name="layout_ratings_show">Afficher</string>

@@ -87,7 +87,7 @@ fun CatalogRowSection(
     seeAllLabel: String? = null,
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     showPosterLabels: Boolean = true,
-    showImdbRatings: Boolean = true,
+    showImdbRatings: Boolean = com.nuvio.tv.ui.screens.home.LocalShowPosterRatings.current,
     showAddonName: Boolean = true,
     showCatalogTypeSuffix: Boolean = true,
     focusedPosterBackdropExpandEnabled: Boolean = false,

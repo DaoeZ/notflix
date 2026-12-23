@@ -94,7 +94,7 @@ internal class PostPlayRecommendationController(
     )
 
     private data class RatingPreferences(
-        val isMdbListActive: Boolean,
+        val showMdbListRatings: Boolean,
         val showStandardRatings: Boolean
     )
 
@@ -513,7 +513,7 @@ internal class PostPlayRecommendationController(
                 val ratings = loadRatings(
                     candidate = candidate,
                     meta = resolvedCandidate.meta,
-                    enabled = preferences.isMdbListActive
+                    enabled = preferences.showMdbListRatings
                 )
                 updateCachedRecommendation(index) {
                     it.copy(mdbListRatings = ratings)
@@ -580,7 +580,7 @@ internal class PostPlayRecommendationController(
         val isMdbListActive = mdbListRepository.isAvailable(settings)
         val visibility = layoutPreferenceDataStore.homeImdbRatingsVisibility.first()
         return RatingPreferences(
-            isMdbListActive = isMdbListActive,
+            showMdbListRatings = visibility.showMdbListRatings(isMdbListActive),
             showStandardRatings = visibility.showStandardDetailRatings(isMdbListActive)
         )
     }

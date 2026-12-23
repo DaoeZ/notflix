@@ -1039,7 +1039,7 @@
     <string name="layout_section_detail_desc">הגדרות למסכי פרטים ופרקים.</string>
     <string name="layout_overall_ratings">דירוגים כלליים</string>
     <string name="layout_overall_ratings_sub_on">הדירוגים הרגילים ודירוגי TMDB מוצגים.</string>
-    <string name="layout_overall_ratings_sub_off">הדירוגים הרגילים ודירוגי TMDB מוסתרים. הגדרות ספק MDBList מקבלות עדיפות בעמודי הפרטים.</string>
+    <string name="layout_overall_ratings_sub_off">הדירוגים הכלליים מוסתרים בכל מקום, כולל דירוגי MDBList.</string>
     <string name="layout_episode_ratings">דירוגי פרקים</string>
     <string name="layout_episode_ratings_sub">קביעת מיקום הדירוגים בפרקים</string>
     <string name="layout_ratings_show">הצגה</string>

@@ -1085,7 +1085,7 @@
     <string name="layout_section_detail_desc">Configuración para pantallas de detalles y episodios.</string>
     <string name="layout_overall_ratings">Calificaciones generales</string>
     <string name="layout_overall_ratings_sub_on">Se muestran las calificaciones estándar y de TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Las calificaciones estándar y de TMDB están ocultas. La configuración de proveedor de MDBList tiene prioridad en las páginas de detalles.</string>
+    <string name="layout_overall_ratings_sub_off">Las calificaciones generales están ocultas en toda la app, incluidas las de MDBList.</string>
     <string name="layout_episode_ratings">Calificaciones de episodios</string>
     <string name="layout_episode_ratings_sub">Elige qué calificaciones de episodios son visibles.</string>
     <string name="layout_ratings_show">Mostrar</string>

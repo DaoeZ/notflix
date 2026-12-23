@@ -988,7 +988,7 @@
     <string name="layout_section_detail_desc">詳情和集數畫面的設定。</string>
     <string name="layout_overall_ratings">整體評分</string>
     <string name="layout_overall_ratings_sub_on">顯示標準評分和 TMDB 評分。</string>
-    <string name="layout_overall_ratings_sub_off">標準評分和 TMDB 評分已隱藏。詳情頁面優先使用 MDBList 提供者設定。</string>
+    <string name="layout_overall_ratings_sub_off">所有位置的整體評分均已隱藏，包括 MDBList 評分。</string>
     <string name="layout_episode_ratings">集數評分</string>
     <string name="layout_episode_ratings_sub">選擇顯示哪些集數評分。</string>
     <string name="layout_ratings_show">顯示</string>

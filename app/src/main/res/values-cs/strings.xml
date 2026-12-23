@@ -2933,4 +2933,5 @@
     <string name="sub_on_rewind_desc">Když jsou titulky vypnuté, přetočení zpět až o minutu je zobrazí, dokud se nevrátíte tam, kde jste byli</string>
     <string name="notflix_hold_speed">Rychlost při podržení</string>
     <string name="notflix_hold_speed_sub">Rychlost při podržení tlačítka OK</string>
+    <string name="layout_overall_ratings_sub_off">Celková hodnocení jsou skrytá všude, včetně hodnocení z MDBList.</string>
 </resources>

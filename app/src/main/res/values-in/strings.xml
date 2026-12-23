@@ -2828,7 +2828,7 @@
     <string name="layout_hide_floating_pill_sub">Sembunyikan indikator navigasi mengambang di layar utama.</string>
     <string name="layout_overall_ratings">Rating Keseluruhan</string>
     <string name="layout_overall_ratings_sub_on">Rating standar dan TMDB ditampilkan.</string>
-    <string name="layout_overall_ratings_sub_off">Rating standar dan TMDB disembunyikan. Pengaturan penyedia MDBList lebih diprioritaskan di halaman detail.</string>
+    <string name="layout_overall_ratings_sub_off">Rating keseluruhan disembunyikan di semua tempat, termasuk rating MDBList.</string>
     <string name="layout_episode_ratings">Rating Episode</string>
     <string name="layout_episode_ratings_sub">Pilih rating episode mana yang terlihat.</string>
     <string name="layout_ratings_show">Tampilkan</string>

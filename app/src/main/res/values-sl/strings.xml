@@ -2272,4 +2272,5 @@
     <string name="sub_on_rewind_desc">Ko so podnapisi izklopljeni, jih previjanje nazaj do ene minute prikaže, dokler se ne vrneš tja, kjer si bil</string>
     <string name="notflix_hold_speed">Hitrost ob držanju</string>
     <string name="notflix_hold_speed_sub">Hitrost, ko držite gumb OK</string>
+    <string name="layout_overall_ratings_sub_off">Skupne ocene so skrite povsod, tudi ocene MDBList.</string>
 </resources>

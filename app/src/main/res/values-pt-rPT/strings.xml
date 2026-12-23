@@ -2930,7 +2930,7 @@
     <string name="layout_hide_floating_pill_sub">Oculta o indicador de navegação flutuante no ecrã inicial.</string>
     <string name="layout_overall_ratings">Classificações gerais</string>
     <string name="layout_overall_ratings_sub_on">São mostradas as classificações padrão e do TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">As classificações padrão e do TMDB estão ocultas. As definições do fornecedor MDBList têm prioridade nas páginas de detalhes.</string>
+    <string name="layout_overall_ratings_sub_off">As classificações gerais estão ocultas em toda a aplicação, incluindo as do MDBList.</string>
     <string name="layout_episode_ratings">Classificações de episódios</string>
     <string name="layout_episode_ratings_sub">Escolhe quais as classificações de episódios visíveis.</string>
     <string name="layout_ratings_show">Mostrar</string>

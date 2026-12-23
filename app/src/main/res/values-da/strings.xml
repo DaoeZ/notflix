@@ -2798,4 +2798,5 @@
     <string name="sub_on_rewind_desc">Når undertekster er slået fra, vises de ved et spring tilbage på op til et minut, indtil du er tilbage, hvor du var</string>
     <string name="notflix_hold_speed">Hastighed ved hold</string>
     <string name="notflix_hold_speed_sub">Hastighed mens du holder OK nede</string>
+    <string name="layout_overall_ratings_sub_off">Samlede bedømmelser er skjult overalt, også bedømmelser fra MDBList.</string>
 </resources>

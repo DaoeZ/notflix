@@ -39,6 +39,13 @@ class ImdbRatingVisibilityTest {
     }
 
     @Test
+    fun `overall visibility off hides mdblist ratings too`() {
+        assertTrue(HomeImdbRatingsVisibility.SHOW_ALL.showMdbListRatings(isMdbListActive = true))
+        assertFalse(HomeImdbRatingsVisibility.SHOW_ALL.showMdbListRatings(isMdbListActive = false))
+        assertFalse(HomeImdbRatingsVisibility.HIDE_ALL.showMdbListRatings(isMdbListActive = true))
+    }
+
+    @Test
     fun `episode visibility exposes only the three supported behaviours`() {
         assertTrue(DetailImdbRatingsVisibility.SHOW_ALL.showEpisodeRatings)
         assertTrue(DetailImdbRatingsVisibility.HIDE_UNWATCHED_EPISODES.showEpisodeRatings)

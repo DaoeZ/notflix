@@ -2968,7 +2968,7 @@
     <string name="autoplay_next_episode_fallback_sub">Automaticky vybrať prvý dostupný stream, ak sa nenájde binge skupina; keď je možnosť vypnutá, zobrazí sa namiesto toho výber streamu.</string>
     <string name="layout_overall_ratings">Celkové hodnotenia</string>
     <string name="layout_overall_ratings_sub_on">Zobrazujú sa štandardné hodnotenia a hodnotenia TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Štandardné hodnotenia a hodnotenia TMDB sú skryté. Na stránkach detailov majú prioritu nastavenia poskytovateľa MDBList.</string>
+    <string name="layout_overall_ratings_sub_off">Celkové hodnotenia sú skryté všade vrátane hodnotení z MDBList.</string>
     <string name="layout_episode_ratings">Hodnotenia epizód</string>
     <string name="layout_episode_ratings_sub">Vyberte, ktoré hodnotenia epizód budú viditeľné.</string>
     <string name="layout_ratings_show">Zobraziť</string>

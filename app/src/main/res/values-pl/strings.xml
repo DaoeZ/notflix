@@ -3251,7 +3251,7 @@
 
     <string name="layout_overall_ratings">Ogólne oceny</string>
     <string name="layout_overall_ratings_sub_on">Standardowe oceny i TMDB są wyświetlane.</string>
-    <string name="layout_overall_ratings_sub_off">Standardowe oceny i TMDB są ukryte. Ustawienia MDBList mają priorytet na stronach szczegółów.</string>
+    <string name="layout_overall_ratings_sub_off">Oceny ogólne są ukryte wszędzie, także oceny z MDBList.</string>
     <string name="layout_episode_ratings">Oceny odcinków</string>
     <string name="layout_episode_ratings_sub">Wybierz, które oceny odcinków mają być widoczne.</string>
     <string name="layout_ratings_show">Pokaż</string>
