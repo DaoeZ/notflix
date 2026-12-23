@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">पिछली बार इस्तेमाल</string>
+    <string name="notflix_pause_addon_name">पॉज़ करने पर ऐडऑन का नाम दिखाएं</string>
+    <string name="notflix_pause_addon_name_sub">फ़िल्मों के लिए। एपिसोड में इसकी जगह सीज़न और एपिसोड दिखता है।</string>
 </resources>

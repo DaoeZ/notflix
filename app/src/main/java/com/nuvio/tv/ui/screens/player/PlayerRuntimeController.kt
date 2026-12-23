@@ -503,6 +503,7 @@ class PlayerRuntimeController(
     internal val loadingDiagnosticRawEventLines: ArrayDeque<String> = ArrayDeque()
     internal val pendingPlaybackRawEventLines: ArrayDeque<String> = ArrayDeque()
     internal var loadingDiagnosticsStartedAtMs: Long = 0L
+    internal var loadingDiagnosticsStreamUrl: String? = null
     internal var currentLoadingPhase: String = "idle"
     internal var currentLoadingPhaseStartedAtMs: Long = 0L
     internal var currentLoadingMessageForReport: String? = null
@@ -584,6 +585,8 @@ class PlayerRuntimeController(
     internal var autoSwitchInternalPlayerOnErrorEnabled: Boolean = false
     internal var startupEngineFailoverTriggered: Boolean = false
     internal var runtimeInternalPlayerEngineOverride: InternalPlayerEngine? = null
+    /** Frees the hardware decoder a trailer may hold; called right before a film's player is built. */
+    internal var releaseTrailerDecoder: () -> Unit = {}
     internal var resolvedAutoPlayerEngine: InternalPlayerEngine? = null
     internal var currentInternalPlayerEngine: InternalPlayerEngine = InternalPlayerEngine.EXOPLAYER
     internal var streamAutoPlayModeSetting: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL

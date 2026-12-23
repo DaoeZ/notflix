@@ -115,7 +115,7 @@ class TrailerService(
         }
 
         try {
-            Log.d(TAG, "Searching trailer: title=$title, year=$year, tmdbId=$tmdbId, type=$type")
+            Log.d(TAG, "Searching trailer: year=$year, tmdbId=$tmdbId, type=$type")
 
             // TMDB-first path. Gated on `useTrailers` above so the
             // user's toggle in TMDB enrichment settings is honored.
@@ -147,7 +147,7 @@ class TrailerService(
             // miss for the rest of the process, so the trailer button stayed gone.
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "Error fetching trailer for $title: ${e.message}", e)
+            Log.e(TAG, "Error fetching trailer: ${e.message}", e)
             null
         }
     }

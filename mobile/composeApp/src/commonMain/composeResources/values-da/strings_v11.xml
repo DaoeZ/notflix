@@ -3,4 +3,6 @@
     <string name="stream_last_used">Senest brugt</string>
     <string name="settings_appearance_amoled_black">AMOLED-sort</string>
     <string name="settings_appearance_amoled_description">Brug helt sort baggrund på OLED-skærme.</string>
+    <string name="notflix_pause_addon_name">Vis addonets navn ved pause</string>
+    <string name="notflix_pause_addon_name_sub">For film. Ved afsnit vises sæson og afsnit i stedet.</string>
 </resources>

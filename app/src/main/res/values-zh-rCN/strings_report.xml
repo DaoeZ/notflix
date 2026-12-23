@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">此报告已不可用。请在电视上重新打开。</string>
     <string name="notflix_report_none">还没有报告。请先播放内容再回来。</string>
     <string name="notflix_report_no_network">请将电视连接到家庭网络以显示二维码。</string>
+    <string name="notflix_log_title">导出应用日志</string>
+    <string name="notflix_log_subtitle">供技术支持使用：应用最近的所有操作，用于查找故障</string>
+    <string name="notflix_log_scan">用与电视连接同一 Wi-Fi 的手机扫描二维码，下载日志。</string>
+    <string name="notflix_log_help">下载文件并发送给 Notflix 团队。它显示应用做过什么，不包含链接、密钥或您的账户。</string>
+    <string name="notflix_log_download">下载日志</string>
+    <string name="notflix_log_preparing">正在准备日志…</string>
 </resources>

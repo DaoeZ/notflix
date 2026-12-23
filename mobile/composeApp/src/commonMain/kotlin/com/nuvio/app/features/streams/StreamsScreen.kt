@@ -721,20 +721,7 @@ internal fun StreamList(
             }
             .toSet()
     }
-    val (filteredGroups, preferredStreams) = remember(uiState.filteredGroups, preferredAudioCodes) {
-        if (preferredAudioCodes.isEmpty()) {
-            uiState.filteredGroups to emptySet<StreamItem>()
-        } else {
-            val wanted = normalizeAudioLanguageCodes(preferredAudioCodes)
-            val preferred = uiState.filteredGroups.asSequence().flatMap { it.streams }
-                .filter { stream -> streamAudioLanguages(stream).any { it in wanted } }
-                .toHashSet()
-            uiState.filteredGroups.map { group ->
-                val (first, rest) = group.streams.partition { it in preferred }
-                if (first.isEmpty() || rest.isEmpty()) group else group.copy(streams = first + rest)
-            } to preferred
-        }
-    }
+    val (filteredGroups, preferredStreams) = rememberAudioFirstStreams(uiState.filteredGroups, preferredAudioCodes)
     val hasGroups = filteredGroups.isNotEmpty()
     val hasAnyStreams = filteredGroups.any { it.streams.isNotEmpty() }
     val anyLoading = filteredGroups.any { it.isLoading }
@@ -792,7 +779,8 @@ internal fun StreamList(
             }
         }
         when {
-            hasGroups && anyLoading && !hasAnyStreams -> {
+            // Also while the sources that just arrived are being put in order.
+            !hasAnyStreams && (hasGroups && anyLoading || uiState.filteredGroups.any { it.streams.isNotEmpty() }) -> {
                 item {
                     LoadingStateBlock(findingStreamsText = findingStreamsText)
                 }

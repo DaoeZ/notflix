@@ -3,4 +3,6 @@
     <string name="stream_last_used">Використано минулого разу</string>
     <string name="settings_appearance_amoled_black">AMOLED чорний</string>
     <string name="settings_appearance_amoled_description">Використовувати повністю чорне тло для OLED-екранів.</string>
+    <string name="notflix_pause_addon_name">Показувати назву адона на паузі</string>
+    <string name="notflix_pause_addon_name_sub">Для фільмів. Для серій показуються сезон і серія.</string>
 </resources>

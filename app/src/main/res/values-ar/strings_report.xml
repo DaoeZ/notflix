@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">لم يعد هذا التقرير متاحًا. افتحه مرة أخرى على التلفاز.</string>
     <string name="notflix_report_none">لا يوجد تقرير بعد. شغّل شيئًا أولًا ثم عُد.</string>
     <string name="notflix_report_no_network">صِل التلفاز بشبكة المنزل لعرض الرمز.</string>
+    <string name="notflix_log_title">تصدير سجل التطبيق</string>
+    <string name="notflix_log_subtitle">للدعم: كل ما فعله التطبيق مؤخرًا، للعثور على الخلل</string>
+    <string name="notflix_log_scan">امسح الرمز بهاتفك، على شبكة Wi-Fi نفسها التي يتصل بها التلفزيون، لتنزيل السجل.</string>
+    <string name="notflix_log_help">نزّل الملف وأرسله إلى فريق Notflix. يوضح ما كان التطبيق يفعله، من دون روابط أو مفاتيح أو حسابك.</string>
+    <string name="notflix_log_download">تنزيل السجل</string>
+    <string name="notflix_log_preparing">جارٍ تحضير السجل…</string>
 </resources>

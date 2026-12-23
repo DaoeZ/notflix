@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.PlaybackException
@@ -14,6 +15,7 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.source.LoadEventInfo
 import androidx.media3.exoplayer.source.MediaLoadData
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackAnalyticsInput
+import com.nuvio.tv.data.repository.QUIET_EVENTS
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackEventInput
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackFormatInput
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackHealthSnapshotInput
@@ -58,7 +60,8 @@ internal class PlayerPlaybackAnalyticsDiagnostics {
 
     private var droppedFrames: Int = 0
     private var maxDroppedFramesInEvent: Int = 0
-    private var videoDecoderName: String? = null
+    internal var videoDecoderName: String? = null
+        private set
     private var videoDecoderInitMs: Long? = null
     private var videoDecoderReleaseCount: Int = 0
     private var videoRenderedOutputBuffers: Int? = null
@@ -821,6 +824,10 @@ internal class PlayerPlaybackAnalyticsDiagnostics {
         eventCount += 1
         val position = eventTime?.currentPlaybackPositionMs.safeTimeMs() ?: positionMs
         val bufferedPosition = eventTime?.bufferedPositionMs() ?: bufferedPositionMs
+        // Load events come several times a second and would push everything else out of the app log.
+        if (name !in QUIET_EVENTS) {
+            Log.i(PlayerRuntimeController.TAG, "event=$name state=$playbackStateName position=$position buffered=$bufferedPosition ${details - setOf("host", "label")}")
+        }
         recordRawEventLine(
             buildRawEventLine(
                 name = name,

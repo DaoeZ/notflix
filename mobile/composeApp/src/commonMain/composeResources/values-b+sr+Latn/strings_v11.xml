@@ -3,4 +3,6 @@
     <string name="stream_last_used">Poslednje korišćen</string>
     <string name="settings_appearance_amoled_black">AMOLED crna</string>
     <string name="settings_appearance_amoled_description">Koristi potpuno crnu pozadinu za OLED ekrane.</string>
+    <string name="notflix_pause_addon_name">Prikaži naziv dodatka pri pauzi</string>
+    <string name="notflix_pause_addon_name_sub">Za filmove. Kod epizoda se prikazuju sezona i epizoda.</string>
 </resources>

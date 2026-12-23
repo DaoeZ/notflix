@@ -210,6 +210,10 @@ class PlayerViewModel @Inject constructor(
         scope = viewModelScope
     )
 
+    init {
+        controller.releaseTrailerDecoder = { trailerPlayerPool.yield() }
+    }
+
     val uiState: StateFlow<PlayerUiState>
         get() = controller.uiState
 

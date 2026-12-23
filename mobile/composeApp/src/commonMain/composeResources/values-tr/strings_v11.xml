@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Son kullanılan</string>
+    <string name="notflix_pause_addon_name">Duraklatınca eklenti adını göster</string>
+    <string name="notflix_pause_addon_name_sub">Filmler için. Bölümlerde bunun yerine sezon ve bölüm görünür.</string>
 </resources>

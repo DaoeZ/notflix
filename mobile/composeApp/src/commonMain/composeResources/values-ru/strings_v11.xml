@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Использовался в прошлый раз</string>
+    <string name="notflix_pause_addon_name">Показывать название аддона на паузе</string>
+    <string name="notflix_pause_addon_name_sub">Для фильмов. У серий показываются сезон и серия.</string>
 </resources>

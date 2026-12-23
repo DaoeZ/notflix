@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import android.os.StrictMode
+import android.util.Log
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import com.nuvio.tv.core.image.CustomPosterFallbackInterceptor
@@ -20,6 +21,7 @@ import coil3.request.allowRgb565
 import coil3.bitmapFactoryMaxParallelism
 
 import okio.Path.Companion.toOkioPath
+import com.nuvio.tv.core.diagnostics.NotflixAppLog
 import com.nuvio.tv.core.diagnostics.SentryInitializer
 import com.nuvio.tv.core.image.StaleWhileRevalidateCacheStrategy
 import com.nuvio.tv.core.runtime.PluginRuntimeHooks
@@ -86,6 +88,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        NotflixAppLog.start(this)
+        Log.i("NotflixApp", "Started ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) on ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
         SentryInitializer.start(this, sentrySettingsDataStore)
         PluginRuntimeHooks.onApplicationCreate(this)
         serverUserStateProjection.start()
@@ -105,6 +109,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.initialize(this)
         com.nuvio.tv.data.local.NotflixWatchLog.initialize(this)
         com.nuvio.tv.data.local.NotflixDirectPlayPreference.initialize(this)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        Log.w("NotflixApp", "Android asks for memory: level=$level")
     }
 
     override fun newImageLoader(context: android.content.Context): ImageLoader {

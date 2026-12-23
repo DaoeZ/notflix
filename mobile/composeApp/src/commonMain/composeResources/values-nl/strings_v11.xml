@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Laatst gebruikt</string>
+    <string name="notflix_pause_addon_name">Naam van add-on tonen bij pauze</string>
+    <string name="notflix_pause_addon_name_sub">Voor films. Bij afleveringen zie je het seizoen en de aflevering.</string>
 </resources>

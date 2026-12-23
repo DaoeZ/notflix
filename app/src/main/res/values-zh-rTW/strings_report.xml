@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">此報告已無法使用。請在電視上重新開啟。</string>
     <string name="notflix_report_none">目前還沒有報告。請先播放內容再回來。</string>
     <string name="notflix_report_no_network">請將電視連上家中網路以顯示 QR 碼。</string>
+    <string name="notflix_log_title">匯出應用程式記錄</string>
+    <string name="notflix_log_subtitle">供技術支援使用：應用程式最近的所有動作，用於找出故障</string>
+    <string name="notflix_log_scan">用與電視連接相同 Wi-Fi 的手機掃描條碼，下載記錄。</string>
+    <string name="notflix_log_help">下載檔案並傳送給 Notflix 團隊。它顯示應用程式做過什麼，不包含連結、金鑰或您的帳戶。</string>
+    <string name="notflix_log_download">下載記錄</string>
+    <string name="notflix_log_preparing">正在準備記錄…</string>
 </resources>

@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Този отчет вече не е наличен. Отворете го отново на телевизора.</string>
     <string name="notflix_report_none">Още няма отчет. Първо пуснете нещо и се върнете.</string>
     <string name="notflix_report_no_network">Свържете телевизора към домашната мрежа, за да се покаже кодът.</string>
+    <string name="notflix_log_title">Експортиране на дневника</string>
+    <string name="notflix_log_subtitle">За поддръжка: всичко, което приложението е правило напоследък, за да се открие проблем</string>
+    <string name="notflix_log_scan">Сканирайте кода с телефона си в същата Wi-Fi мрежа като телевизора, за да изтеглите дневника.</string>
+    <string name="notflix_log_help">Изтеглете файла и го изпратете на екипа на Notflix. Показва какво е правило приложението, без връзки, ключове или акаунта ви.</string>
+    <string name="notflix_log_download">Изтегляне на дневника</string>
+    <string name="notflix_log_preparing">Подготвяне на дневника…</string>
 </resources>

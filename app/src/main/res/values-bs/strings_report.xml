@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Ovaj izvještaj više nije dostupan. Otvorite ga ponovo na TV-u.</string>
     <string name="notflix_report_none">Još nema izvještaja. Prvo pustite nešto, pa se vratite.</string>
     <string name="notflix_report_no_network">Povežite TV s kućnom mrežom da bi se kod prikazao.</string>
+    <string name="notflix_log_title">Izvezi zapisnik aplikacije</string>
+    <string name="notflix_log_subtitle">Za podršku: sve što je aplikacija nedavno radila, da se pronađe greška</string>
+    <string name="notflix_log_scan">Skenirajte kod telefonom, na istoj Wi-Fi mreži kao TV, da preuzmete zapisnik.</string>
+    <string name="notflix_log_help">Preuzmite datoteku i pošaljite je timu Notflix. Pokazuje šta je aplikacija radila, bez linkova, ključeva i vašeg računa.</string>
+    <string name="notflix_log_download">Preuzmi zapisnik</string>
+    <string name="notflix_log_preparing">Priprema zapisnika…</string>
 </resources>

@@ -118,7 +118,11 @@ object NotflixStreamPriority {
         }
     }
 
-    internal fun classifyPriorityAudio(stream: StreamItem): PriorityAudioClassification {
+    /** [among] limits the languages looked for; `englishFallback` only means something with all of them. */
+    internal fun classifyPriorityAudio(
+        stream: StreamItem,
+        among: List<AudioLanguageEntry> = AUDIO_LANGUAGES,
+    ): PriorityAudioClassification {
         val raw = withoutStreamSites(
             listOfNotNull(stream.name, stream.title, stream.description, stream.priorityFilename()).joinToString("\n")
         )
@@ -126,7 +130,7 @@ object NotflixStreamPriority {
         val shortCodes = shortStreamAudioCodes(
             text, withoutSubtitleLabels(withoutStreamSites(stream.description.orEmpty()))
         )
-        val explicit = AUDIO_LANGUAGES.asSequence()
+        val explicit = among.asSequence()
             .filter { language ->
                 when (language.code) {
                     "es" -> if (VOSE_PATTERN.containsMatchIn(raw)) SPANISH_DUB_PATTERN.containsMatchIn(text)

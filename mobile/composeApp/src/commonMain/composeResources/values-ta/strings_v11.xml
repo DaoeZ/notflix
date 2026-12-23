@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">கடைசியாகப் பயன்படுத்தியது</string>
+    <string name="notflix_pause_addon_name">இடைநிறுத்தும்போது அட்ஆன் பெயரைக் காட்டு</string>
+    <string name="notflix_pause_addon_name_sub">திரைப்படங்களுக்கு. எபிசோடுகளில் சீசனும் எபிசோடும் காட்டப்படும்.</string>
 </resources>

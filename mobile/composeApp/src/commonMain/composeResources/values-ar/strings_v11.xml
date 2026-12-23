@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">آخر ما استُخدم</string>
+    <string name="notflix_pause_addon_name">إظهار اسم الإضافة عند الإيقاف المؤقت</string>
+    <string name="notflix_pause_addon_name_sub">للأفلام. تعرض الحلقات الموسم والحلقة بدلاً منه.</string>
 </resources>

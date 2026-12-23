@@ -6,7 +6,7 @@ internal data class PlaybackReportDevice(val app: String, val device: String, va
 /** The Reddit message box takes 10,000 characters. */
 internal const val PLAYBACK_REPORT_MAX_CHARS = 9_000
 
-private val QUIET_EVENTS = setOf(
+internal val QUIET_EVENTS = setOf(
     "load_started", "load_completed", "load_canceled", "bandwidth_estimate", "is_loading",
     "video_frame_processing_offset", "playback_parameters"
 )
@@ -27,8 +27,20 @@ private val DOMAIN = Regex(
     RegexOption.IGNORE_CASE
 )
 private val IP = Regex("""\b\d{1,3}(\.\d{1,3}){3}\b""")
-private val SECRET_FIELD = Regex("""\b(authorization|cookie|set-cookie|bearer|token|api_?key)\b\s*[:=]?\s*\S+""", RegexOption.IGNORE_CASE)
+private val SECRET_FIELD = Regex(
+    """\b(authorization|cookie|set-cookie|bearer|\w*token|api_?key|password|userCode|deviceCode)\b\s*[:=]?\s*(?:bearer\s+)?\S+""",
+    RegexOption.IGNORE_CASE
+)
+private val EMAIL = Regex("""[\w.+-]+@[\w-]+\.[\w.-]+""")
+/** Catalogue ids say what someone watches as clearly as the title. */
+private val CONTENT_ID = Regex("""\b(?:tt\d{5,}|(?:tmdb|tvdb|kitsu|mal|anilist|trakt|simkl)[:=]\d+)""", RegexOption.IGNORE_CASE)
 private val LONG_KEY = Regex("""\b(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{24,}\b""")
+
+/** Leaves out links, file names, servers, keys, e-mail addresses and what is being watched. */
+internal fun String.withoutPrivateData(): String =
+    replace(URL, "[link]").replace(FILE, "[file]").replace(SECRET_FIELD, "$1 [hidden]").replace(EMAIL, "[hidden]")
+        .replace(CONTENT_ID, "[id]").replace(HOST, "$1 [hidden]").replace(DOMAIN, "[hidden]").replace(IP, "[ip]")
+        .replace(LONG_KEY, "[hidden]")
 
 /**
  * The report as the user reads it before sending it. Only what helps to find a playback fault goes in: never the
@@ -44,9 +56,7 @@ internal fun PlaybackIssueReportInput.toReadableReport(id: String, date: String,
     fun clean(value: String?): String? {
         var text = value?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
         known.forEach { text = text.replace(it, "[hidden]", ignoreCase = true) }
-        text = text.replace(URL, "[link]").replace(FILE, "[file]").replace(SECRET_FIELD, "$1 [hidden]")
-            .replace(HOST, "$1 [hidden]").replace(DOMAIN, "[hidden]").replace(IP, "[ip]").replace(LONG_KEY, "[hidden]")
-        return text.take(300).takeIf { it.isNotBlank() }
+        return text.withoutPrivateData().take(300).takeIf { it.isNotBlank() }
     }
 
     val head = buildList {

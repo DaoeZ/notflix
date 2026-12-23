@@ -101,20 +101,19 @@ internal fun NotflixSeasonDownloadSheet(
     val availableAddons = remember(sampleStreams) {
         sampleStreams.map { it.addonName.trim() }.filter { it.isNotBlank() }.distinct()
     }
-    val availableLanguages = remember(sampleStreams) {
+    val sourceAudio = com.nuvio.app.features.streams.rememberSourceAudio(sampleStreams)
+    val availableLanguages = remember(sampleStreams, sourceAudio) {
         val codes = linkedSetOf<String>()
-        sampleStreams.forEach { stream ->
-            val cls = com.notflix.mobile.streams.NotflixStreamPriority.classifyPriorityAudio(stream)
+        sampleStreams.mapNotNull(sourceAudio::get).forEach { cls ->
             codes += cls.languages
             if (cls.englishFallback) codes += "en"
         }
         com.notflix.mobile.streams.AUDIO_LANGUAGES.filter { it.code in codes }
     }
-    val filteredSampleStreams = remember(sampleStreams, selectedAddon, selectedLanguage) {
+    val filteredSampleStreams = remember(sampleStreams, sourceAudio, selectedAddon, selectedLanguage) {
         sampleStreams.filter { stream ->
             val addonOk = selectedAddon == null || stream.addonName.trim().equals(selectedAddon, ignoreCase = true)
-            val langOk = selectedLanguage == null ||
-                com.notflix.mobile.streams.NotflixStreamPriority.matchesAudioLanguages(stream, setOf(selectedLanguage!!))
+            val langOk = selectedLanguage == null || sourceAudio[stream]?.matches(selectedLanguage) == true
             addonOk && langOk
         }
     }

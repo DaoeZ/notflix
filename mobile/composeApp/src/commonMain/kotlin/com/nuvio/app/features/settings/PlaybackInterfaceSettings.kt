@@ -80,6 +80,16 @@ internal fun PlaybackInterfaceSettings(
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(
+                    settingId = "PlaybackInterfaceSettings.notflix_pause_addon_name",
+                    title = stringResource(Res.string.notflix_pause_addon_name),
+                    description = stringResource(Res.string.notflix_pause_addon_name_sub),
+                    checked = settings.pauseOverlayShowAddon,
+                    enabled = settings.pauseOverlayEnabled,
+                    isTablet = isTablet,
+                    onCheckedChange = PlayerSettingsRepository::setPauseOverlayShowAddon,
+                )
+                SettingsGroupDivider(isTablet = isTablet)
+                SettingsSwitchRow(
                     settingId = "PlaybackInterfaceSettings.settings_playback_parental_guide",
                     title = stringResource(Res.string.settings_playback_parental_guide),
                     description = stringResource(Res.string.settings_playback_parental_guide_description),

@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Ez a jelentés már nem érhető el. Nyisd meg újra a tévén.</string>
     <string name="notflix_report_none">Még nincs jelentés. Előbb játssz le valamit, aztán gyere vissza.</string>
     <string name="notflix_report_no_network">Csatlakoztasd a tévét az otthoni hálózathoz a kód megjelenítéséhez.</string>
+    <string name="notflix_log_title">Alkalmazásnapló exportálása</string>
+    <string name="notflix_log_subtitle">Támogatáshoz: minden, amit az alkalmazás mostanában csinált, a hiba megtalálásához</string>
+    <string name="notflix_log_scan">A napló letöltéséhez olvasd be a kódot a telefonoddal, a tévével azonos Wi-Fi-n.</string>
+    <string name="notflix_log_help">Töltsd le a fájlt, és küldd el a Notflix csapatának. Azt mutatja, mit csinált az alkalmazás, linkek, kulcsok és a fiókod nélkül.</string>
+    <string name="notflix_log_download">Napló letöltése</string>
+    <string name="notflix_log_preparing">Napló előkészítése…</string>
 </resources>

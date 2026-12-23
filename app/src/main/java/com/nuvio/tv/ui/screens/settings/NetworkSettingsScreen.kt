@@ -354,6 +354,8 @@ fun AdvancedSettingsContent(
     val redesignedSettings = LocalNotflixSettingsFrame.current
     var showExperienceModeConfirmation by remember { mutableStateOf(false) }
     var showSentryDialog by remember { mutableStateOf(false) }
+    var showAppLog by remember { mutableStateOf(false) }
+    val appLogFocus = remember { FocusRequester() }
     Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
         state = networkListState,
@@ -526,6 +528,12 @@ fun AdvancedSettingsContent(
                             )
                         )
                     }
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.notflix_log_title),
+                    subtitle = stringResource(R.string.notflix_log_subtitle),
+                    onClick = { showAppLog = true },
+                    modifier = Modifier.focusRequester(appLogFocus)
                 )
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_player_stats_hud),
@@ -817,6 +825,15 @@ fun AdvancedSettingsContent(
                 )
             },
             onDismiss = { showSentryDialog = false }
+        )
+    }
+    if (showAppLog) {
+        NotflixPlaybackReportPanel(
+            onDismiss = {
+                showAppLog = false
+                runCatching { appLogFocus.requestFocus() }
+            },
+            wholeLog = true
         )
     }
 }

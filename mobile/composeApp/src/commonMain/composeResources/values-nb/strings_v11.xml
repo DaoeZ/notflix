@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Sist brukt</string>
+    <string name="notflix_pause_addon_name">Vis navnet på tillegget ved pause</string>
+    <string name="notflix_pause_addon_name_sub">For filmer. Episoder viser sesong og episode i stedet.</string>
 </resources>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Dùng lần trước</string>
+    <string name="notflix_pause_addon_name">Hiện tên tiện ích khi tạm dừng</string>
+    <string name="notflix_pause_addon_name_sub">Dành cho phim lẻ. Tập phim sẽ hiện mùa và tập.</string>
 </resources>

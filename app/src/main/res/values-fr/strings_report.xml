@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Ce rapport n\'est plus disponible. Ouvrez-le à nouveau sur la TV.</string>
     <string name="notflix_report_none">Il n\'y a pas encore de rapport. Lancez d\'abord une lecture, puis revenez.</string>
     <string name="notflix_report_no_network">Connectez la TV à votre réseau domestique pour afficher le code.</string>
+    <string name="notflix_log_title">Exporter le journal de l\'app</string>
+    <string name="notflix_log_subtitle">Pour l\'assistance : tout ce que l\'app a fait récemment, pour trouver une panne</string>
+    <string name="notflix_log_scan">Scannez le code avec votre téléphone, sur le même Wi-Fi que la télé, pour télécharger le journal.</string>
+    <string name="notflix_log_help">Téléchargez le fichier et envoyez-le à l\'équipe Notflix. Il montre ce que l\'app a fait, sans liens, clés ni votre compte.</string>
+    <string name="notflix_log_download">Télécharger le journal</string>
+    <string name="notflix_log_preparing">Préparation du journal…</string>
 </resources>

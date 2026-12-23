@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Folosită ultima dată</string>
+    <string name="notflix_pause_addon_name">Afișează numele complementului la pauză</string>
+    <string name="notflix_pause_addon_name_sub">Pentru filme. La episoade apar sezonul și episodul.</string>
 </resources>

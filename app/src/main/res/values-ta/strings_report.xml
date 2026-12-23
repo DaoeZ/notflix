@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">இந்த அறிக்கை இனி கிடைக்காது. டிவியில் மீண்டும் திறக்கவும்.</string>
     <string name="notflix_report_none">இன்னும் அறிக்கை இல்லை. முதலில் எதையாவது இயக்கிவிட்டுத் திரும்பவும்.</string>
     <string name="notflix_report_no_network">குறியீட்டைக் காட்ட டிவியை வீட்டு நெட்வொர்க்குடன் இணைக்கவும்.</string>
+    <string name="notflix_log_title">செயலி பதிவை ஏற்றுமதி செய்</string>
+    <string name="notflix_log_subtitle">ஆதரவுக்கு: கோளாறைக் கண்டறிய, செயலி சமீபத்தில் செய்த அனைத்தும்</string>
+    <string name="notflix_log_scan">பதிவைப் பதிவிறக்க, டிவி உள்ள அதே Wi-Fi-இல் உங்கள் ஃபோனால் குறியீட்டை ஸ்கேன் செய்யுங்கள்.</string>
+    <string name="notflix_log_help">கோப்பைப் பதிவிறக்கி Notflix குழுவுக்கு அனுப்புங்கள். செயலி என்ன செய்தது என்பதை அது காட்டும்; இணைப்புகள், விசைகள், உங்கள் கணக்கு இருக்காது.</string>
+    <string name="notflix_log_download">பதிவைப் பதிவிறக்கு</string>
+    <string name="notflix_log_preparing">பதிவு தயாராகிறது…</string>
 </resources>

@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Цей звіт більше недоступний. Відкрийте його знову на телевізорі.</string>
     <string name="notflix_report_none">Звіту ще немає. Спершу щось увімкніть і поверніться.</string>
     <string name="notflix_report_no_network">Підключіть телевізор до домашньої мережі, щоб показати код.</string>
+    <string name="notflix_log_title">Експорт журналу застосунку</string>
+    <string name="notflix_log_subtitle">Для підтримки: усе, що застосунок робив останнім часом, щоб знайти збій</string>
+    <string name="notflix_log_scan">Відскануйте код телефоном у тій самій мережі Wi-Fi, що й телевізор, щоб завантажити журнал.</string>
+    <string name="notflix_log_help">Завантажте файл і надішліть його команді Notflix. У ньому видно, що робив застосунок, без посилань, ключів і вашого облікового запису.</string>
+    <string name="notflix_log_download">Завантажити журнал</string>
+    <string name="notflix_log_preparing">Підготовка журналу…</string>
 </resources>

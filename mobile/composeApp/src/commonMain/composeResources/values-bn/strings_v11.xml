@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">শেষবার ব্যবহৃত</string>
+    <string name="notflix_pause_addon_name">পজ করলে অ্যাডনের নাম দেখান</string>
+    <string name="notflix_pause_addon_name_sub">সিনেমার জন্য। পর্বে তার বদলে সিজন ও পর্ব দেখায়।</string>
 </resources>

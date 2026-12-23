@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Ši ataskaita nebepasiekiama. Atidarykite ją dar kartą televizoriuje.</string>
     <string name="notflix_report_none">Ataskaitos dar nėra. Pirmiausia ką nors paleiskite ir grįžkite.</string>
     <string name="notflix_report_no_network">Prijunkite televizorių prie namų tinklo, kad būtų rodomas kodas.</string>
+    <string name="notflix_log_title">Eksportuoti programos žurnalą</string>
+    <string name="notflix_log_subtitle">Pagalbai: viskas, ką programa pastaruoju metu darė, kad būtų rasta klaida</string>
+    <string name="notflix_log_scan">Nuskaitykite kodą telefonu, prijungtu prie to paties „Wi-Fi“ kaip televizorius, ir atsisiųskite žurnalą.</string>
+    <string name="notflix_log_help">Atsisiųskite failą ir nusiųskite jį „Notflix“ komandai. Jame matyti, ką programa darė, be nuorodų, raktų ir jūsų paskyros.</string>
+    <string name="notflix_log_download">Atsisiųsti žurnalą</string>
+    <string name="notflix_log_preparing">Ruošiamas žurnalas…</string>
 </resources>

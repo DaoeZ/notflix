@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Terakhir dipakai</string>
+    <string name="notflix_pause_addon_name">Tampilkan nama addon saat dijeda</string>
+    <string name="notflix_pause_addon_name_sub">Untuk film. Episode menampilkan musim dan episode.</string>
 </resources>

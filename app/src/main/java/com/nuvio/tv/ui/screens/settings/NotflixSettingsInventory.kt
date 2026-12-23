@@ -201,6 +201,7 @@ internal fun notflixSettingsInventory(): List<NotflixSettingLocation> = listOf(
     NotflixSettingLocation("NetworkSettingsScreen.advanced_confirm_exit", NotflixSettingsPage.SYSTEM_ADVANCED),
     NotflixSettingLocation("NetworkSettingsScreen.advanced_sentry_reports", NotflixSettingsPage.SYSTEM_ADVANCED),
     NotflixSettingLocation("NetworkSettingsScreen.advanced_playback_issue_reports", NotflixSettingsPage.SYSTEM_ADVANCED),
+    NotflixSettingLocation("NetworkSettingsScreen.notflix_log_title", NotflixSettingsPage.SYSTEM_ADVANCED),
     NotflixSettingLocation("NetworkSettingsScreen.advanced_player_stats_hud", NotflixSettingsPage.SYSTEM_ADVANCED),
     NotflixSettingLocation("NetworkSettingsScreen.advanced_clear_cw_cache", NotflixSettingsPage.SYSTEM_ADVANCED),
     NotflixSettingLocation("NetworkSettingsScreen.dv7_libdovi_mode_row_title", NotflixSettingsPage.SYSTEM_ADVANCED),

@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">This report is no longer available. Open it again on the TV.</string>
     <string name="notflix_report_none">There is no report yet. Play something first and come back.</string>
     <string name="notflix_report_no_network">Connect the TV to your home network to show the code.</string>
+    <string name="notflix_log_title">Export app log</string>
+    <string name="notflix_log_subtitle">For support: everything the app has done lately, to find a fault</string>
+    <string name="notflix_log_scan">Scan the code with your phone, on the same Wi-Fi as the TV, to download the log.</string>
+    <string name="notflix_log_help">Download the file and send it to the Notflix team. It shows what the app has been doing, without links, keys or your account.</string>
+    <string name="notflix_log_download">Download the log</string>
+    <string name="notflix_log_preparing">Preparing the log…</string>
 </resources>

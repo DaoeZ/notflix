@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Zadnje korišteno</string>
+    <string name="notflix_pause_addon_name">Prikaži naziv dodatka pri pauzi</string>
+    <string name="notflix_pause_addon_name_sub">Za filmove. Kod epizoda se prikazuju sezona i epizoda.</string>
 </resources>

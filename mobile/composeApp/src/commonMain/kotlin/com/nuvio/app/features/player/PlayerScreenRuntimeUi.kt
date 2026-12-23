@@ -309,7 +309,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                 episodeNumber = activeEpisodeNumber,
                 episodeTitle = activeEpisodeTitle,
                 pauseDescription = activePauseDescription ?: activeStreamSubtitle,
-                providerName = activeProviderName,
+                providerName = activeProviderName.takeIf { playerSettingsUiState.pauseOverlayShowAddon },
                 metrics = metrics,
                 horizontalSafePadding = horizontalSafePadding,
                 modifier = Modifier.fillMaxSize(),

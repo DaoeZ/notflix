@@ -159,7 +159,8 @@ internal fun PauseMetadataOverlay(
     episodeNumber: Int?,
     episodeTitle: String?,
     pauseDescription: String?,
-    providerName: String,
+    /** Null when the user hides it. */
+    providerName: String?,
     metrics: PlayerLayoutMetrics,
     horizontalSafePadding: Dp,
     modifier: Modifier = Modifier,
@@ -247,12 +248,14 @@ internal fun PauseMetadataOverlay(
                 providerName
             }
 
-            Text(
-                text = episodeInfo,
-                style = MaterialTheme.nuvioTypeScale.bodyLg,
-                color = Color(0xFFCCCCCC),
-                modifier = Modifier.padding(top = if (compactHeight) 6.dp else 8.dp),
-            )
+            if (episodeInfo != null) {
+                Text(
+                    text = episodeInfo,
+                    style = MaterialTheme.nuvioTypeScale.bodyLg,
+                    color = Color(0xFFCCCCCC),
+                    modifier = Modifier.padding(top = if (compactHeight) 6.dp else 8.dp),
+                )
+            }
 
             if (!episodeTitle.isNullOrBlank()) {
                 Text(

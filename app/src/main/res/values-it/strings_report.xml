@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Questo rapporto non è più disponibile. Aprilo di nuovo sulla TV.</string>
     <string name="notflix_report_none">Non c\'è ancora nessun rapporto. Riproduci prima qualcosa e poi torna.</string>
     <string name="notflix_report_no_network">Collega la TV alla rete di casa per mostrare il codice.</string>
+    <string name="notflix_log_title">Esporta il registro dell\'app</string>
+    <string name="notflix_log_subtitle">Per l\'assistenza: tutto ciò che l\'app ha fatto di recente, per trovare un problema</string>
+    <string name="notflix_log_scan">Scansiona il codice con il telefono, sulla stessa rete Wi-Fi della TV, per scaricare il registro.</string>
+    <string name="notflix_log_help">Scarica il file e invialo al team di Notflix. Mostra cosa ha fatto l\'app, senza link, chiavi o il tuo account.</string>
+    <string name="notflix_log_download">Scarica il registro</string>
+    <string name="notflix_log_preparing">Preparazione del registro…</string>
 </resources>

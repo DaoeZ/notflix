@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Legutóbb használt</string>
+    <string name="notflix_pause_addon_name">Bővítmény nevének megjelenítése szünetnél</string>
+    <string name="notflix_pause_addon_name_sub">Filmeknél. Az epizódoknál az évad és az epizód látszik.</string>
 </resources>

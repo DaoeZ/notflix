@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Dieser Bericht ist nicht mehr verfügbar. Öffne ihn erneut auf dem Fernseher.</string>
     <string name="notflix_report_none">Es gibt noch keinen Bericht. Spiele zuerst etwas ab und komm dann zurück.</string>
     <string name="notflix_report_no_network">Verbinde den Fernseher mit deinem Heimnetz, um den Code anzuzeigen.</string>
+    <string name="notflix_log_title">App-Protokoll exportieren</string>
+    <string name="notflix_log_subtitle">Für den Support: alles, was die App zuletzt getan hat, um einen Fehler zu finden</string>
+    <string name="notflix_log_scan">Scanne den Code mit deinem Handy im selben WLAN wie der Fernseher, um das Protokoll herunterzuladen.</string>
+    <string name="notflix_log_help">Lade die Datei herunter und schicke sie dem Notflix-Team. Sie zeigt, was die App getan hat, ohne Links, Schlüssel oder dein Konto.</string>
+    <string name="notflix_log_download">Protokoll herunterladen</string>
+    <string name="notflix_log_preparing">Protokoll wird vorbereitet…</string>
 </resources>

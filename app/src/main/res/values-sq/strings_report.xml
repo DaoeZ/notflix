@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Ky raport nuk është më i disponueshëm. Hape përsëri në televizor.</string>
     <string name="notflix_report_none">Ende nuk ka raport. Luaj diçka më parë dhe kthehu.</string>
     <string name="notflix_report_no_network">Lidhe televizorin me rrjetin e shtëpisë për të shfaqur kodin.</string>
+    <string name="notflix_log_title">Eksporto regjistrin e aplikacionit</string>
+    <string name="notflix_log_subtitle">Për ndihmën: gjithçka që aplikacioni ka bërë së fundi, për të gjetur një defekt</string>
+    <string name="notflix_log_scan">Skano kodin me telefon, në të njëjtin Wi-Fi si televizori, për të shkarkuar regjistrin.</string>
+    <string name="notflix_log_help">Shkarko skedarin dhe dërgoja ekipit të Notflix. Tregon çfarë ka bërë aplikacioni, pa lidhje, çelësa apo llogarinë tënde.</string>
+    <string name="notflix_log_download">Shkarko regjistrin</string>
+    <string name="notflix_log_preparing">Po përgatitet regjistri…</string>
 </resources>

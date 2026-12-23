@@ -191,6 +191,7 @@ NetworkSettingsScreen.advanced_remember_last_profile	app/src/main/java/com/nuvio
 NetworkSettingsScreen.advanced_confirm_exit	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:481
 NetworkSettingsScreen.advanced_sentry_reports	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:499
 NetworkSettingsScreen.advanced_playback_issue_reports	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:505
+NetworkSettingsScreen.notflix_log_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:530
 NetworkSettingsScreen.advanced_player_stats_hud	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:517
 NetworkSettingsScreen.advanced_clear_cw_cache	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:708
 NetworkSettingsScreen.dv7_libdovi_mode_row_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt:756

@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.diagnostics.NotflixAppLog
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.core.server.NotflixCompanionServer
 import com.nuvio.tv.data.remote.api.PlaybackIssueReportApi
@@ -207,6 +208,14 @@ class PlaybackIssueReportRepository @Inject constructor(
     /** The report of the last playback, or null. It stays on this device until the user sends it. */
     suspend fun lastReport(): String? = withContext(Dispatchers.IO) {
         runCatching { savedReport.readText().takeIf { it.isNotBlank() } }.getOrNull()
+    }
+
+    /** The whole app's log, with the last playback report on top, ready to leave the TV. */
+    suspend fun exportAppLog(): File = withContext(Dispatchers.IO) {
+        NotflixAppLog.start(context)
+        val app = "Notflix TV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
+        val head = "NOTFLIX LOG · $app · ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE}"
+        NotflixAppLog.export(context, listOfNotNull(head, lastReport()).joinToString("\n\n"))
     }
 
     /** Writes the readable report of [input] on this device and returns its code. */

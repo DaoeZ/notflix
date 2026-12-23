@@ -3,4 +3,6 @@
     <string name="stream_last_used">שימוש אחרון</string>
     <string name="settings_appearance_amoled_black">שחור AMOLED</string>
     <string name="settings_appearance_amoled_description">רקע שחור מלא למסכי OLED.</string>
+    <string name="notflix_pause_addon_name">הצגת שם התוסף בהשהיה</string>
+    <string name="notflix_pause_addon_name_sub">לסרטים. בפרקים מוצגים העונה והפרק במקום.</string>
 </resources>

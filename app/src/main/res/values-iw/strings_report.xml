@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">הדוח הזה כבר לא זמין. פתחו אותו שוב בטלוויזיה.</string>
     <string name="notflix_report_none">עדיין אין דוח. הפעילו משהו קודם וחזרו.</string>
     <string name="notflix_report_no_network">חברו את הטלוויזיה לרשת הביתית כדי להציג את הקוד.</string>
+    <string name="notflix_log_title">ייצוא יומן האפליקציה</string>
+    <string name="notflix_log_subtitle">לתמיכה: כל מה שהאפליקציה עשתה לאחרונה, כדי למצוא תקלה</string>
+    <string name="notflix_log_scan">סרקו את הקוד בטלפון, באותה רשת Wi-Fi כמו הטלוויזיה, כדי להוריד את היומן.</string>
+    <string name="notflix_log_help">הורידו את הקובץ ושלחו אותו לצוות Notflix. הוא מראה מה האפליקציה עשתה, בלי קישורים, מפתחות או החשבון שלכם.</string>
+    <string name="notflix_log_download">הורדת היומן</string>
+    <string name="notflix_log_preparing">היומן בהכנה…</string>
 </resources>

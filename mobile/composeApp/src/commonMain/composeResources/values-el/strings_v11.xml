@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Χρησιμοποιήθηκε τελευταία</string>
+    <string name="notflix_pause_addon_name">Εμφάνιση ονόματος πρόσθετου στην παύση</string>
+    <string name="notflix_pause_addon_name_sub">Για ταινίες. Στα επεισόδια εμφανίζονται η σεζόν και το επεισόδιο.</string>
 </resources>

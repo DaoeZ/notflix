@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">前回使用</string>
+    <string name="notflix_pause_addon_name">一時停止中にアドオン名を表示</string>
+    <string name="notflix_pause_addon_name_sub">映画で表示されます。エピソードではシーズンと話数を表示します。</string>
 </resources>

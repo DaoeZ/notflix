@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Dit rapport is niet meer beschikbaar. Open het opnieuw op de tv.</string>
     <string name="notflix_report_none">Er is nog geen rapport. Speel eerst iets af en kom dan terug.</string>
     <string name="notflix_report_no_network">Verbind de tv met je thuisnetwerk om de code te tonen.</string>
+    <string name="notflix_log_title">App-logboek exporteren</string>
+    <string name="notflix_log_subtitle">Voor ondersteuning: alles wat de app onlangs heeft gedaan, om een fout te vinden</string>
+    <string name="notflix_log_scan">Scan de code met je telefoon, op dezelfde wifi als de tv, om het logboek te downloaden.</string>
+    <string name="notflix_log_help">Download het bestand en stuur het naar het Notflix-team. Het laat zien wat de app heeft gedaan, zonder links, sleutels of je account.</string>
+    <string name="notflix_log_download">Logboek downloaden</string>
+    <string name="notflix_log_preparing">Logboek voorbereiden…</string>
 </resources>

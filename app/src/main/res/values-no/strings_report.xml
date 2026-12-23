@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Denne rapporten er ikke lenger tilgjengelig. Åpne den igjen på TV-en.</string>
     <string name="notflix_report_none">Det finnes ingen rapport ennå. Spill av noe først, og kom tilbake.</string>
     <string name="notflix_report_no_network">Koble TV-en til hjemmenettverket for å vise koden.</string>
+    <string name="notflix_log_title">Eksporter applogg</string>
+    <string name="notflix_log_subtitle">For brukerstøtte: alt appen har gjort i det siste, for å finne en feil</string>
+    <string name="notflix_log_scan">Skann koden med telefonen, på samme Wi-Fi som TV-en, for å laste ned loggen.</string>
+    <string name="notflix_log_help">Last ned filen og send den til Notflix-teamet. Den viser hva appen har gjort, uten lenker, nøkler eller kontoen din.</string>
+    <string name="notflix_log_download">Last ned loggen</string>
+    <string name="notflix_log_preparing">Klargjør loggen…</string>
 </resources>

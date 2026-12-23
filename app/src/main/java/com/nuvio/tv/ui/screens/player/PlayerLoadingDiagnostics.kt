@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.net.Uri
 import android.os.SystemClock
+import android.util.Log
 import androidx.media3.common.Player
 import com.nuvio.tv.data.repository.PlaybackIssueLoadingEventInput
 import com.nuvio.tv.data.repository.PlaybackIssueLoadingInput
@@ -9,7 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-private const val LOADING_ISSUE_REPORT_DELAY_MS = 45_000L
+internal const val LOADING_ISSUE_REPORT_DELAY_MS = 20_000L
 private const val LOADING_EVENT_LIMIT = 80
 private const val LOADING_RAW_EVENT_LIMIT = 120
 
@@ -27,7 +28,14 @@ internal fun PlayerRuntimeController.resetLoadingDiagnostics(
     message: String? = null,
     progress: Float? = null
 ) {
+    if (continuesLoadingWait(loadingDiagnosticsStreamUrl, currentStreamUrl, hasRenderedFirstFrame)) {
+        // The player restarts by itself while the user still waits: keep the clock and what the first try recorded.
+        recordLoadingDiagnosticEvent(phase = phase, message = message, progress = progress, detail = "restart")
+        scheduleLoadingIssueReportAvailability()
+        return
+    }
     val now = SystemClock.elapsedRealtime()
+    loadingDiagnosticsStreamUrl = currentStreamUrl
     loadingDiagnosticsStartedAtMs = now
     currentLoadingPhase = phase
     currentLoadingPhaseStartedAtMs = now
@@ -121,7 +129,7 @@ internal fun PlayerRuntimeController.finishLoadingDiagnostics(phase: String) {
 internal fun PlayerRuntimeController.scheduleLoadingIssueReportAvailability() {
     startupLoadingReportJob?.cancel()
     startupLoadingReportJob = scope.launch {
-        delay(LOADING_ISSUE_REPORT_DELAY_MS)
+        delay(loadingReportDelayMs(loadingDiagnosticsStartedAtMs, SystemClock.elapsedRealtime()))
         val state = _uiState.value
         if (state.playbackIssueReportsEnabled && !hasRenderedFirstFrame && state.error == null && state.showLoadingOverlay) {
             val elapsedMs = (SystemClock.elapsedRealtime() - loadingDiagnosticsStartedAtMs).coerceAtLeast(0L)
@@ -133,6 +141,31 @@ internal fun PlayerRuntimeController.scheduleLoadingIssueReportAvailability() {
             }
         }
     }
+}
+
+/** Same stream as the last start and still no picture: an automatic restart, not a new playback. */
+internal fun continuesLoadingWait(startedUrl: String?, url: String, hasRenderedFirstFrame: Boolean): Boolean =
+    url.isNotBlank() && startedUrl == url && !hasRenderedFirstFrame
+
+internal fun loadingReportDelayMs(startedAtMs: Long, nowMs: Long): Long =
+    (startedAtMs + LOADING_ISSUE_REPORT_DELAY_MS - nowMs).coerceIn(0L, LOADING_ISSUE_REPORT_DELAY_MS)
+
+/** What the video path was doing while the screen stays on the loading picture; each restart loses it otherwise. */
+internal fun PlayerRuntimeController.recordNoPictureState() {
+    val player = _exoPlayer ?: return
+    if (hasRenderedFirstFrame) return
+    val counters = player.videoDecoderCounters
+    recordLoadingDiagnosticEvent(
+        phase = "no_picture",
+        message = currentLoadingMessageForReport,
+        progress = currentLoadingProgressForReport,
+        detail = "state=${player.playbackState.playbackStateName()} play=${player.playWhenReady} " +
+            "surface=${player.surfaceSize.width}x${player.surfaceSize.height} " +
+            "video=${currentVideoTrackCodecs ?: currentVideoTrackMimeType} selected=$currentVideoTrackSelected " +
+            "decoder=${playbackAnalyticsDiagnostics.videoDecoderName} inits=${counters?.decoderInitCount} " +
+            "in=${counters?.queuedInputBufferCount} shown=${counters?.renderedOutputBufferCount} " +
+            "dropped=${counters?.droppedBufferCount} aheadMs=${player.totalBufferedDuration}"
+    )
 }
 
 internal fun PlayerRuntimeController.buildPlaybackIssueLoadingInput(reportReason: String): PlaybackIssueLoadingInput {
@@ -182,6 +215,7 @@ internal fun PlayerRuntimeController.buildPlaybackIssueLoadingInput(reportReason
 }
 
 private fun PlayerRuntimeController.recordLoadingDiagnosticRawEventLine(line: String) {
+    Log.i(PlayerRuntimeController.TAG, line)
     loadingDiagnosticRawEventLines.addLast(line.rawLoadingEventLine())
     while (loadingDiagnosticRawEventLines.size > LOADING_RAW_EVENT_LIMIT) {
         loadingDiagnosticRawEventLines.removeFirst()

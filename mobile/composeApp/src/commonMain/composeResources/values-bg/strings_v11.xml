@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Последно използван</string>
+    <string name="notflix_pause_addon_name">Показване на добавката при пауза</string>
+    <string name="notflix_pause_addon_name_sub">За филми. При епизодите се показват сезонът и епизодът.</string>
 </resources>

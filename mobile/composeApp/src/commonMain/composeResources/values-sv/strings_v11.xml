@@ -3,4 +3,6 @@
     <string name="stream_last_used">Senast använd</string>
     <string name="settings_appearance_amoled_black">AMOLED-svart</string>
     <string name="settings_appearance_amoled_description">Använd helsvart bakgrund för OLED-skärmar.</string>
+    <string name="notflix_pause_addon_name">Visa tilläggets namn vid paus</string>
+    <string name="notflix_pause_addon_name_sub">För filmer. För avsnitt visas säsong och avsnitt i stället.</string>
 </resources>

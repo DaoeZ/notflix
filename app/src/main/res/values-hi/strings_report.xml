@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">यह रिपोर्ट अब उपलब्ध नहीं है। इसे टीवी पर फिर से खोलें।</string>
     <string name="notflix_report_none">अभी कोई रिपोर्ट नहीं है। पहले कुछ चलाएँ और वापस आएँ।</string>
     <string name="notflix_report_no_network">कोड दिखाने के लिए टीवी को अपने घर के नेटवर्क से जोड़ें।</string>
+    <string name="notflix_log_title">ऐप लॉग एक्सपोर्ट करें</string>
+    <string name="notflix_log_subtitle">सहायता के लिए: गड़बड़ी ढूँढने के लिए ऐप ने हाल में जो कुछ किया</string>
+    <string name="notflix_log_scan">लॉग डाउनलोड करने के लिए टीवी वाले Wi-Fi पर अपने फ़ोन से कोड स्कैन करें।</string>
+    <string name="notflix_log_help">फ़ाइल डाउनलोड करके Notflix टीम को भेजें। इसमें दिखता है कि ऐप क्या कर रहा था, बिना लिंक, कुंजी या आपके खाते के।</string>
+    <string name="notflix_log_download">लॉग डाउनलोड करें</string>
+    <string name="notflix_log_preparing">लॉग तैयार हो रहा है…</string>
 </resources>

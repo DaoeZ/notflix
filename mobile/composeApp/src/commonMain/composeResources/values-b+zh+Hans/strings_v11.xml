@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">上次使用</string>
+    <string name="notflix_pause_addon_name">暂停时显示扩展名称</string>
+    <string name="notflix_pause_addon_name_sub">适用于电影。剧集则显示季数和集数。</string>
 </resources>

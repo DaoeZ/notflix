@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Usada la última vez</string>
+    <string name="notflix_pause_addon_name">Mostrar el complemento al pausar</string>
+    <string name="notflix_pause_addon_name_sub">En películas. En los episodios se ven la temporada y el episodio.</string>
 </resources>

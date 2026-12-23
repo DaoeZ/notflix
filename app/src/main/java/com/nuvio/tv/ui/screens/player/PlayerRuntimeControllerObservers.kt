@@ -714,7 +714,10 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
 }
 
 internal fun PlayerRuntimeController.resolvePendingInitialResumePosition(): Long {
-    val saved = pendingResumeProgress ?: return 0L
+    // A restart keeps its place in pendingSeekPosition: open there instead of opening at 0 and seeking before the first picture.
+    val saved = pendingResumeProgress
+        ?: return (_uiState.value.pendingSeekPosition ?: 0L).coerceAtLeast(0L)
+            .also { if (it == 0L) clearPendingInitialResumePosition() }
     val target = when {
         saved.duration > 0L -> saved.resolveResumePosition(saved.duration)
         saved.position > 0L -> saved.position
@@ -892,6 +895,7 @@ internal fun PlayerRuntimeController.maybeScheduleFirstFrameWatchdog() {
 
         val livePlayer = _exoPlayer ?: return@launch
         if (hasRenderedFirstFrame) return@launch
+        recordNoPictureState()
         if (livePlayer.playbackState != Player.STATE_READY) return@launch
 
         if (PlayerFirstFrameWatchdogPolicy.evaluate(
@@ -931,12 +935,16 @@ internal fun PlayerRuntimeController.maybeScheduleFirstFrameWatchdog() {
                 retryCurrentStreamWithDv7Mode1Fallback(currentPosition)
             }
             PlayerFirstFrameCodecRecoveryPolicy.RecoveryAction.RetryHdr10BaseLayer -> {
+                // A slow box can need this long to open a 4K remux; starting over would only double the wait.
+                delay(PlayerRuntimeController.FIRST_FRAME_TIMEOUT_MS)
+                if (hasRenderedFirstFrame || livePlayer !== _exoPlayer) return@launch
+                if (livePlayer.playbackState != Player.STATE_READY || !livePlayer.playWhenReady) return@launch
                 Log.w(PlayerRuntimeController.TAG, "FIRST_FRAME_WATCHDOG: Dolby Vision gave no picture; retrying as HDR10")
                 playbackAnalyticsDiagnostics.recordRawEventLine(
                     "FIRST_FRAME_WATCHDOG: no picture codecs=$currentVideoTrackCodecs; retrying as HDR10"
                 )
                 forceHdr10BaseLayerForCurrentStream()
-                retryCurrentStreamWithDolbyVisionFallback(currentPosition)
+                retryCurrentStreamWithDolbyVisionFallback(livePlayer.currentPosition)
             }
             PlayerFirstFrameCodecRecoveryPolicy.RecoveryAction.FailVc1Unsupported -> {
                 val exoError = livePlayer.playerError ?: return@launch
@@ -995,7 +1003,7 @@ internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
         yield()
         runCatching {
             releasePlayer(flushPlaybackState = true, keepTorrentStream = true)
-            initializePlayer(currentStreamUrl, currentHeaders)
+            reinitializeCurrentStream()
         }.onFailure { e ->
             _uiState.update {
                 it.copy(

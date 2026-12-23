@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Αυτή η αναφορά δεν είναι πλέον διαθέσιμη. Ανοίξτε την ξανά στην τηλεόραση.</string>
     <string name="notflix_report_none">Δεν υπάρχει ακόμη αναφορά. Παίξτε πρώτα κάτι και επιστρέψτε.</string>
     <string name="notflix_report_no_network">Συνδέστε την τηλεόραση στο οικιακό σας δίκτυο για να εμφανιστεί ο κωδικός.</string>
+    <string name="notflix_log_title">Εξαγωγή αρχείου καταγραφής</string>
+    <string name="notflix_log_subtitle">Για υποστήριξη: όλα όσα έκανε πρόσφατα η εφαρμογή, για να βρεθεί το σφάλμα</string>
+    <string name="notflix_log_scan">Σαρώστε τον κωδικό με το κινητό σας, στο ίδιο Wi-Fi με την τηλεόραση, για λήψη του αρχείου.</string>
+    <string name="notflix_log_help">Κατεβάστε το αρχείο και στείλτε το στην ομάδα του Notflix. Δείχνει τι έκανε η εφαρμογή, χωρίς συνδέσμους, κλειδιά ή τον λογαριασμό σας.</string>
+    <string name="notflix_log_download">Λήψη αρχείου</string>
+    <string name="notflix_log_preparing">Προετοιμασία αρχείου…</string>
 </resources>

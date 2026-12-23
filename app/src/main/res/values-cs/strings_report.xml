@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Tato zpráva už není dostupná. Otevřete ji znovu na televizi.</string>
     <string name="notflix_report_none">Zatím tu není žádná zpráva. Nejdřív něco přehrajte a vraťte se.</string>
     <string name="notflix_report_no_network">Připojte televizi k domácí síti, aby se kód zobrazil.</string>
+    <string name="notflix_log_title">Exportovat protokol aplikace</string>
+    <string name="notflix_log_subtitle">Pro podporu: vše, co aplikace v poslední době dělala, aby se našla chyba</string>
+    <string name="notflix_log_scan">Naskenujte kód telefonem ve stejné síti Wi-Fi jako televize a stáhněte protokol.</string>
+    <string name="notflix_log_help">Stáhněte soubor a pošlete ho týmu Notflix. Ukazuje, co aplikace dělala, bez odkazů, klíčů a vašeho účtu.</string>
+    <string name="notflix_log_download">Stáhnout protokol</string>
+    <string name="notflix_log_preparing">Připravuje se protokol…</string>
 </resources>

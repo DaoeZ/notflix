@@ -18,21 +18,29 @@ internal data class AudioLanguageEntry(
     val dubMarks: List<String> = emptyList(),
     val originalVersionMarkers: List<String> = emptyList()
 ) {
-    private val markPattern = tokenPattern(codes + englishName + nativeName + names)
+    private val words = codes + englishName + nativeName + names
+    private val markPattern = tokenPattern(words)
     private val dubPattern = tokenPattern(dubMarks)
     private val originalPattern = tokenPattern(originalVersionMarkers)
-    private val explicitDubPattern = explicitDubPattern(codes + englishName + nativeName + names)
+    private val explicitDubPattern = explicitDubPattern(words)
 
     fun matches(text: String, raw: String, hasShortCode: Boolean = false): Boolean {
+        // The plain search goes first: running every language's regex on every source is slow.
         // A separately named dub remains audio even on a line that also lists subtitles.
-        if (explicitDubPattern?.containsMatchIn(raw) == true) return true
+        if (raw.containsAny(DUB_WORDS) && raw.containsAny(words) &&
+            explicitDubPattern?.containsMatchIn(raw) == true
+        ) return true
         if (originalPattern?.containsMatchIn(raw) == true) {
             return dubPattern?.containsMatchIn(text) == true
         }
-        if (hasShortCode || markPattern?.containsMatchIn(text) == true) return true
+        if (hasShortCode || (text.containsAny(words) && markPattern?.containsMatchIn(text) == true)) return true
         return flags.any { text.contains(it) }
     }
 }
+
+private val DUB_WORDS = listOf("dub", "doubl", "audio")
+
+private fun String.containsAny(words: List<String>): Boolean = words.any { contains(it, ignoreCase = true) }
 
 internal fun audioLanguagesFor(codes: Set<String>): List<AudioLanguageEntry> =
     AUDIO_LANGUAGES.filter { it.code in codes }

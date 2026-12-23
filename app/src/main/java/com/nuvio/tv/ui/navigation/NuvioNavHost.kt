@@ -107,6 +107,8 @@ private fun PlaybackNavHost(
     LaunchedEffect(currentDestinationRoute) {
         val previous = lastDestinationRoute
         lastDestinationRoute = currentDestinationRoute
+        // The route's pattern only: its arguments say what is being watched.
+        android.util.Log.i("NotflixScreen", "screen=${currentDestinationRoute?.substringBefore('?')}")
         if (previous != null && currentDestinationRoute != null && previous != currentDestinationRoute) {
             notflixSoundPlayer.play(UiSoundEvent.OPEN_SCREEN)
         }

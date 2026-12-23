@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Bu rapor artık yok. TV\'de yeniden aç.</string>
     <string name="notflix_report_none">Henüz rapor yok. Önce bir şey oynat ve geri dön.</string>
     <string name="notflix_report_no_network">Kodu göstermek için TV\'yi ev ağına bağla.</string>
+    <string name="notflix_log_title">Uygulama günlüğünü dışa aktar</string>
+    <string name="notflix_log_subtitle">Destek için: bir hatayı bulmak üzere uygulamanın son zamanlarda yaptığı her şey</string>
+    <string name="notflix_log_scan">Günlüğü indirmek için kodu, TV ile aynı Wi-Fi ağındaki telefonunla tara.</string>
+    <string name="notflix_log_help">Dosyayı indir ve Notflix ekibine gönder. Uygulamanın neler yaptığını gösterir; bağlantı, anahtar veya hesabın yer almaz.</string>
+    <string name="notflix_log_download">Günlüğü indir</string>
+    <string name="notflix_log_preparing">Günlük hazırlanıyor…</string>
 </resources>

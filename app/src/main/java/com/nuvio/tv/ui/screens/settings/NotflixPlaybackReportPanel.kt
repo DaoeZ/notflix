@@ -57,10 +57,11 @@ internal class PlaybackReportViewModel @Inject constructor(
     private val _ui = MutableStateFlow<PlaybackReportUi>(PlaybackReportUi.Loading)
     val ui = _ui.asStateFlow()
 
-    fun open(strings: ReportWebStrings) {
+    fun open(strings: ReportWebStrings, wholeLog: Boolean) {
         _ui.value = PlaybackReportUi.Loading
         viewModelScope.launch {
-            val text = reports.lastReport() ?: run {
+            val log = if (wholeLog) runCatching { reports.exportAppLog() }.getOrNull() else null
+            val text = if (log != null) "" else reports.lastReport().takeUnless { wholeLog } ?: run {
                 _ui.value = PlaybackReportUi.NoReport
                 return@launch
             }
@@ -75,27 +76,28 @@ internal class PlaybackReportViewModel @Inject constructor(
                 return@launch
             }
             val token = NotflixMatchRoom.newId(12)
-            NotflixReportHttp.page = NotflixReportHttp.Page(token, text, strings)
+            NotflixReportHttp.page = NotflixReportHttp.Page(token, text, strings, log)
             _ui.value = PlaybackReportUi.Ready("$base/report?r=$token")
         }
     }
 }
 
-/** The report of the last playback as a QR code: the phone reads it from the TV and the user sends it. */
+/** The report of the last playback, or the [wholeLog] of the app, as a QR code: the phone gets it from the TV and the user sends it. */
 @Composable
-internal fun NotflixPlaybackReportPanel(onDismiss: () -> Unit) {
+internal fun NotflixPlaybackReportPanel(onDismiss: () -> Unit, wholeLog: Boolean = false) {
     val viewModel: PlaybackReportViewModel = hiltViewModel()
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     val strings = ReportWebStrings(
         langTag = LocalConfiguration.current.locales[0].toLanguageTag(),
-        title = stringResource(R.string.notflix_report_title),
-        help = stringResource(R.string.notflix_report_send_help),
-        send = stringResource(R.string.notflix_report_send),
+        title = stringResource(if (wholeLog) R.string.notflix_log_title else R.string.notflix_report_title),
+        help = stringResource(if (wholeLog) R.string.notflix_log_help else R.string.notflix_report_send_help),
+        send = stringResource(if (wholeLog) R.string.notflix_log_download else R.string.notflix_report_send),
         gone = stringResource(R.string.notflix_report_gone),
     )
+    val scanText = stringResource(if (wholeLog) R.string.notflix_log_scan else R.string.notflix_report_scan)
     val closeFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
-        viewModel.open(strings)
+        viewModel.open(strings, wholeLog)
         repeat(2) { withFrameNanos { } }
         runCatching { closeFocus.requestFocus() }
     }
@@ -111,16 +113,16 @@ internal fun NotflixPlaybackReportPanel(onDismiss: () -> Unit) {
             if (qr != null) {
                 Image(
                     bitmap = qr.asImageBitmap(),
-                    contentDescription = stringResource(R.string.notflix_report_scan),
+                    contentDescription = scanText,
                     modifier = Modifier.size(200.dp)
                 )
             }
             Text(
                 text = when (ui) {
-                    PlaybackReportUi.Loading -> ""
+                    PlaybackReportUi.Loading -> if (wholeLog) stringResource(R.string.notflix_log_preparing) else ""
                     PlaybackReportUi.NoReport -> stringResource(R.string.notflix_report_none)
                     PlaybackReportUi.NoNetwork -> stringResource(R.string.notflix_report_no_network)
-                    is PlaybackReportUi.Ready -> stringResource(R.string.notflix_report_scan)
+                    is PlaybackReportUi.Ready -> scanText
                 },
                 color = Spec.Secondary,
                 fontFamily = Spec.BodyFont,

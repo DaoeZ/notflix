@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Этот отчёт больше недоступен. Откройте его снова на телевизоре.</string>
     <string name="notflix_report_none">Отчёта пока нет. Сначала включите что-нибудь и вернитесь.</string>
     <string name="notflix_report_no_network">Подключите телевизор к домашней сети, чтобы показать код.</string>
+    <string name="notflix_log_title">Экспорт журнала приложения</string>
+    <string name="notflix_log_subtitle">Для поддержки: всё, что приложение делало в последнее время, чтобы найти сбой</string>
+    <string name="notflix_log_scan">Отсканируйте код телефоном в той же сети Wi-Fi, что и телевизор, чтобы скачать журнал.</string>
+    <string name="notflix_log_help">Скачайте файл и отправьте его команде Notflix. В нём видно, что делало приложение, без ссылок, ключей и вашего аккаунта.</string>
+    <string name="notflix_log_download">Скачать журнал</string>
+    <string name="notflix_log_preparing">Подготовка журнала…</string>
 </resources>

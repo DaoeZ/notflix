@@ -3,4 +3,6 @@
     <string name="stream_last_used">Përdorur herën e fundit</string>
     <string name="settings_appearance_amoled_black">E zezë AMOLED</string>
     <string name="settings_appearance_amoled_description">Përdor sfond plotësisht të zi për ekranet OLED.</string>
+    <string name="notflix_pause_addon_name">Shfaq emrin e shtesës në pauzë</string>
+    <string name="notflix_pause_addon_name_sub">Për filmat. Te episodet shfaqen sezoni dhe episodi.</string>
 </resources>

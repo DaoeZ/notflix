@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Naposledy použité</string>
+    <string name="notflix_pause_addon_name">Zobraziť názov doplnku pri pozastavení</string>
+    <string name="notflix_pause_addon_name_sub">Pri filmoch. Pri epizódach sa zobrazuje séria a epizóda.</string>
 </resources>

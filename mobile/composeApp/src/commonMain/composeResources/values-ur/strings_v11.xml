@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">آخری بار استعمال شدہ</string>
+    <string name="notflix_pause_addon_name">توقف پر ایڈ آن کا نام دکھائیں</string>
+    <string name="notflix_pause_addon_name_sub">فلموں کے لیے۔ اقساط میں اس کی جگہ سیزن اور قسط دکھائی دیتی ہے۔</string>
 </resources>

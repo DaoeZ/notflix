@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">Báo cáo này không còn nữa. Hãy mở lại trên TV.</string>
     <string name="notflix_report_none">Chưa có báo cáo nào. Hãy phát gì đó trước rồi quay lại.</string>
     <string name="notflix_report_no_network">Kết nối TV với mạng gia đình để hiện mã.</string>
+    <string name="notflix_log_title">Xuất nhật ký ứng dụng</string>
+    <string name="notflix_log_subtitle">Dành cho hỗ trợ: mọi việc ứng dụng đã làm gần đây, để tìm ra lỗi</string>
+    <string name="notflix_log_scan">Quét mã bằng điện thoại dùng cùng mạng Wi-Fi với TV để tải nhật ký.</string>
+    <string name="notflix_log_help">Tải tệp xuống và gửi cho nhóm Notflix. Tệp cho thấy ứng dụng đã làm gì, không có liên kết, khóa hay tài khoản của bạn.</string>
+    <string name="notflix_log_download">Tải nhật ký</string>
+    <string name="notflix_log_preparing">Đang chuẩn bị nhật ký…</string>
 </resources>

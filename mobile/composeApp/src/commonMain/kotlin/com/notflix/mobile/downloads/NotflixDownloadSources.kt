@@ -115,10 +115,10 @@ internal fun NotflixDownloadSources(
             ?: com.nuvio.app.features.player.PlayerSettingsRepository.uiState.value.preferredAudioLanguage
                 .takeIf { it.isNotBlank() && !it.equals("auto", ignoreCase = true) }
     }
-    val availableLanguages = remember(allCandidates) {
+    val sourceAudio = com.nuvio.app.features.streams.rememberSourceAudio(allCandidates)
+    val availableLanguages = remember(allCandidates, sourceAudio) {
         val codes = linkedSetOf<String>()
-        allCandidates.forEach { stream ->
-            val cls = com.notflix.mobile.streams.NotflixStreamPriority.classifyPriorityAudio(stream)
+        allCandidates.mapNotNull(sourceAudio::get).forEach { cls ->
             codes += cls.languages
             if (cls.englishFallback) codes += "en"
         }
@@ -131,9 +131,9 @@ internal fun NotflixDownloadSources(
     ) {
         selectedLanguage = availableLanguages.first { it.code.equals(preferredLanguage, ignoreCase = true) }.code
     }
-    val candidates = remember(allCandidates, selectedLanguage) {
+    val candidates = remember(allCandidates, sourceAudio, selectedLanguage) {
         val code = selectedLanguage ?: return@remember allCandidates
-        allCandidates.filter { com.notflix.mobile.streams.NotflixStreamPriority.matchesAudioLanguages(it, setOf(code)) }
+        allCandidates.filter { sourceAudio[it]?.matches(code) == true }
     }
 
     fun download(stream: StreamItem) {

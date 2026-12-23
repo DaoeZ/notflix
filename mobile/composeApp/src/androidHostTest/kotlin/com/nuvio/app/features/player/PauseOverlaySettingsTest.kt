@@ -47,6 +47,23 @@ class PauseOverlaySettingsTest {
     }
 
     @Test
+    fun addonNameIsShownByDefaultAndTheChoiceSurvivesReloadAndSync() {
+        PlayerSettingsRepository.ensureLoaded()
+        assertTrue(PlayerSettingsRepository.uiState.value.pauseOverlayShowAddon)
+
+        PlayerSettingsRepository.setPauseOverlayShowAddon(false)
+        val payload = PlayerSettingsStorage.exportToSyncPayload()
+        PlayerSettingsRepository.onProfileChanged()
+        assertFalse(PlayerSettingsRepository.uiState.value.pauseOverlayShowAddon)
+
+        PlayerSettingsRepository.setPauseOverlayShowAddon(true)
+        PlayerSettingsStorage.replaceFromSyncPayload(payload)
+        PlayerSettingsRepository.onProfileChanged()
+        assertFalse(PlayerSettingsRepository.uiState.value.pauseOverlayShowAddon)
+        assertTrue(PlayerSettingsRepository.uiState.value.pauseOverlayEnabled)
+    }
+
+    @Test
     fun loadingAndPauseOverlaysCanBeToggledIndependently() {
         PlayerSettingsRepository.setShowLoadingOverlay(false)
         PlayerSettingsRepository.setPauseOverlayEnabled(false)

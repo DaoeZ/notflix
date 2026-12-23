@@ -495,6 +495,7 @@ internal fun PlayerRuntimeController.buildPlaybackIssueReportInput(): PlaybackIs
         hasRenderedFirstFrame = hasRenderedFirstFrame,
         error = state.error,
     )
+    recordNoPictureState()
     val loadingInput = buildPlaybackIssueLoadingInput(reportReason)
     val playbackAnalyticsInput = playbackAnalyticsDiagnostics.snapshot(
         player = _exoPlayer,
@@ -1827,6 +1828,7 @@ fun PlayerRuntimeController.onEvent(event: PlayerEvent) {
             scheduleHideControls()
         }
         PlayerEvent.OnRetry -> {
+            loadingDiagnosticsStreamUrl = null
             hasRenderedFirstFrame = false
             endDetectionArmed = false
             mpvEofSeenClear = false
@@ -1871,7 +1873,7 @@ fun PlayerRuntimeController.onEvent(event: PlayerEvent) {
                 )
             } else {
                 releasePlayer()
-                initializePlayer(currentStreamUrl, currentHeaders)
+                reinitializeCurrentStream()
             }
         }
         PlayerEvent.OnPlaybackReportClosed -> _uiState.update {

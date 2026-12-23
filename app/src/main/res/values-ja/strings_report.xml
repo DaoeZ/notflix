@@ -8,4 +8,10 @@
     <string name="notflix_report_gone">このレポートは利用できなくなりました。テレビでもう一度開いてください。</string>
     <string name="notflix_report_none">レポートはまだありません。先に何か再生してから戻ってください。</string>
     <string name="notflix_report_no_network">コードを表示するには、テレビを自宅のネットワークに接続してください。</string>
+    <string name="notflix_log_title">アプリのログを書き出す</string>
+    <string name="notflix_log_subtitle">サポート用：不具合を見つけるため、アプリの最近の動作をすべて記録したもの</string>
+    <string name="notflix_log_scan">テレビと同じWi-Fiにつないだスマートフォンでコードを読み取り、ログをダウンロードしてください。</string>
+    <string name="notflix_log_help">ファイルをダウンロードしてNotflixチームに送ってください。アプリの動作の記録です。リンク、キー、アカウントは含まれません。</string>
+    <string name="notflix_log_download">ログをダウンロード</string>
+    <string name="notflix_log_preparing">ログを準備しています…</string>
 </resources>

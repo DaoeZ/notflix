@@ -582,6 +582,11 @@ internal fun settingsSearchEntries(
                 stringResource(Res.string.settings_playback_pause_overlay_description),
             ),
             PlaybackSearchRow(
+                "pause-overlay-addon",
+                stringResource(Res.string.notflix_pause_addon_name),
+                stringResource(Res.string.notflix_pause_addon_name_sub),
+            ),
+            PlaybackSearchRow(
                 "external-player",
                 stringResource(Res.string.settings_playback_external_player),
                 stringResource(Res.string.settings_playback_external_player_description_android),
