@@ -1,0 +1,41 @@
+name: tvOS device archive
+on:
+  push:
+    branches: [tvos-beta-build]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: macos-26
+    timeout-minutes: 105
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: bobsupra/NuvioTVOS
+          ref: c1372e7bc4801e9713253b5905047d9d33c751f4
+          path: source
+          persist-credentials: false
+      - name: Apply reviewed tvOS changes
+        working-directory: source
+        run: |
+          git apply --index ../tvos.patch
+          python3 -B tvosApp/NotflixTools/check-ipa.py --self-test
+          xcodebuild -version
+          command -v mise >/dev/null || brew install mise
+      - name: Archive Apple TV device build without client secrets
+        working-directory: source
+        env:
+          NUVIO_IPA_OUTPUT_DIR: ${{ runner.temp }}/NotflixIPA
+        run: mise exec tuist@4.207.0 -- bash scripts/build-ipa.sh
+      - name: Encrypt archive for the maintainer
+        run: node seal.cjs "$RUNNER_TEMP"/NotflixIPA/*.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tvos-encrypted-${{ github.run_id }}
+          path: tvos.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
