@@ -98,10 +98,15 @@ final class CaptureUITests: XCTestCase {
         key(.left, 1)
         key(.down, 1.8)
         shot("07_filas")
+        let nav = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "notflix.header.")).firstMatch
+        print("NF_SHOT header_visible=\(nav.exists)")
         let play = app.buttons["home.preview.play"]
         print("NF_SHOT preview_visible=\(play.waitForExistence(timeout: 4) && play.isHittable)")
         hold(6)
         shot("26_tarjeta")
+        XCTAssertTrue(play.exists)
+        XCTAssertTrue(app.buttons["home.preview.hide"].exists)
+        XCTAssertTrue(nav.exists)
         key(.down, 1.1)
         shot("27_acciones")
         let info = app.buttons["home.preview.info"]
@@ -115,6 +120,12 @@ final class CaptureUITests: XCTestCase {
         shot("28_lista")
         key(.right, 1.2)
         shot("29_visto")
+        key(.right, 0.75)
+        shot("50_sonido")
+        key(.right, 0.75)
+        shot("51_ocultar")
+        key(.left, 0.4)
+        key(.left, 0.4)
         key(.down, 2.4)
         shot("08_navegacion")
         hold(4)
