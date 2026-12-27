@@ -36,8 +36,10 @@ final class CaptureUITests: XCTestCase {
     }
 
     func test00Intro() {
-        let app = start("intro", wait: 4.5)
-        for i in 0..<6 {
+        let app = start("intro", wait: 0.1)
+        let started = app.buttons["intro.skip"].waitForExistence(timeout: 12)
+        print("NF_SHOT intro_started=\(started)")
+        for i in 0..<7 {
             shot("00_intro" + String(i))
             hold(0.35)
         }
@@ -67,10 +69,20 @@ final class CaptureUITests: XCTestCase {
         hold(1.4)
         shot("06_inicio")
         print("NF_SHOT hero_visible=\(mounted && hero.isHittable)")
+        let initialTitle = mounted ? hero.label.components(separatedBy: ", ").last : nil
         hold(5)
         shot("21_banner")
         hold(6)
         shot("22_rotacion")
+        if mounted && hero.isHittable, let initialTitle {
+            let changed = hero.label.components(separatedBy: ", ").last != initialTitle
+            print("NF_SHOT rotated=\(changed)")
+            if !changed {
+                hold(5)
+                shot("43_espera")
+                XCTAssertNotEqual(hero.label.components(separatedBy: ", ").last, initialTitle)
+            }
+        }
         if !mounted || !hero.isHittable {
             key(.up, 2)
             shot("23_recuperacion")
