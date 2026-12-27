@@ -153,15 +153,21 @@ final class CaptureUITests: XCTestCase {
         if !home.hasFocus { key(.menu, 1) }
         shot("52_barra")
         print("NF_SHOT header_focus=\(home.hasFocus)")
+        XCTAssertTrue(home.hasFocus)
         if home.hasFocus {
             key(.right, 1)
             let search = app.buttons["notflix.header.Search"]
             print("NF_SHOT search_focus=\(search.hasFocus)")
+            XCTAssertTrue(search.hasFocus)
             if search.hasFocus {
                 key(.select, 2)
                 shot("53_buscar")
                 key(.menu, 1)
                 shot("54_volver")
+                XCTAssertEqual(app.state, .runningForeground)
+                XCTAssertTrue(home.waitForExistence(timeout: 4) && home.hasFocus)
+                XCTAssertTrue(hero.waitForExistence(timeout: 4) && hero.isHittable)
+                print("NF_SHOT header_return=\(app.state == .runningForeground && home.hasFocus && hero.isHittable)")
             }
         }
         app.terminate()
