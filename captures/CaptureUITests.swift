@@ -98,6 +98,20 @@ final class CaptureUITests: XCTestCase {
         key(.up, 2)
         key(.up, 2)
         shot("31_regreso")
+        key(.down, 0.22)
+        key(.right, 0.2)
+        key(.right, 2)
+        shot("39_rapido")
+        key(.up, 1)
+        key(.down, 2)
+        shot("40_origen")
+        let info = app.buttons["home.preview.info"]
+        if info.exists && info.hasFocus {
+            key(.select, 6)
+            shot("41_ficha")
+            key(.menu, 3)
+            shot("42_retorno")
+        }
         app.terminate()
     }
 

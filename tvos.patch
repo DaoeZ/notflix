@@ -36876,7 +36876,7 @@ index 5e683c9035db574b70c9393e7483eb2f0e677309..89f27a0616983f76c9bc46040ff9d0b7
      /// episodes. Matches `progressKeyForEntry` in the phone app so both
      /// platforms upsert the same row instead of forking parallel ones.
 diff --git a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
-index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98187da3ed 100644
+index 79f45e347445bdb7612748374605afc1323656de..2e5effee007aea9aaff026afd3ac4c7aadbd7c33 100644
 --- a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 +++ b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 @@ -18,6 +18,8 @@ import AetherEngine
@@ -38628,7 +38628,7 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
 -        let genres = Array((item.genres ?? []).prefix(2))
 -        var list: [String] = [typeLabel]
 -        list.append(contentsOf: genres)
-+        var list = Array((item.genres ?? []).filter { !$0.isEmpty }.prefix(3))
++        var list = (item.genres ?? []).filter { !$0.isEmpty }.prefix(3).map { NotflixHomeCopy.genre($0) }
          if let year = item.year {
              list.append(String(year))
 -        } else if let runtime = NuvioRuntimeDisplay.formatted(item.runtime) {
@@ -38658,6 +38658,34 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
  
              if let cert = item.certification, !cert.isEmpty {
                  heroBadge(cert)
+@@ -20454,7 +20661,7 @@ private struct TVGridHeroSlideshowView: View {
+ 
+     @ViewBuilder
+     private func heroActionButtons(_ item: NuvioMeta, playTarget: TvDetailsPlayTarget?) -> some View {
+-        HStack(spacing: 26) {
++        HStack(spacing: 22) {
+             // Primary Button (Watch Now / Play)
+             Button {
+                 onPlay(item)
+@@ -20465,14 +20672,14 @@ private struct TVGridHeroSlideshowView: View {
+                         .accessibilityHidden(true)
+ 
+                     Text(playTarget?.label ?? L10n.string("action_play", fallback: "Play"))
+-                        .font(.appFont(size: 32, weight: .medium))
++                        .font(.appFont(size: 30, weight: .semibold))
+                         .lineLimit(1)
++                        .minimumScaleFactor(0.65)
+                         .accessibilityHidden(true)
+                 }
+                 .foregroundColor(.black)
+-                .padding(.horizontal, 44)
+-                .frame(minWidth: 228, minHeight: 98)
+-                .frame(height: 98)
++                .padding(.horizontal, 24)
++                .frame(width: 316, height: 98)
+                 .modifier(TvDetailsGlassBackground(filled: true, shape: Capsule()))
+                 .shadow(
+                     color: .black.opacity(focusedTarget == .play ? 0.35 : 0.18),
 @@ -20483,11 +20690,13 @@ private struct TVGridHeroSlideshowView: View {
              .buttonStyle(TvHeroActionButtonStyle(onNativeFocusChange: { isFocused in
                  nativeFocusTracker.update(target: .play, isFocused: isFocused)
@@ -38691,8 +38719,8 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
 +                }
 +                    .font(.appFont(size: 29, weight: .semibold))
 +                    .foregroundColor(focusedTarget == .info ? .black : .white)
-+                    .padding(.horizontal, 34)
-+                    .frame(height: 98)
++                    .padding(.horizontal, 22)
++                    .frame(width: 240, height: 98)
 +                    .modifier(TvDetailsGlassBackground(filled: focusedTarget == .info, shape: Capsule()))
 +                    .shadow(
 +                        color: .black.opacity(focusedTarget == .info ? 0.35 : 0.18),
@@ -38773,7 +38801,17 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
                  .overlay(alignment: .trailing) {
                      // Invisible trailing focus trap: catches Right press on Next button to advance slide
                      Color.clear
-@@ -20621,7 +20856,7 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20589,7 +20824,8 @@ private struct TVGridHeroSlideshowView: View {
+         if isInLibraryCache {
+             return L10n.string("details_in_library", fallback: "In your library")
+         }
+-        return "4K Ultra HD • HDR • Dolby Atmos"
++        // The catalog cannot establish HDR, resolution or the audio format of a future stream.
++        return nil
+     }
+ 
+     private func updateLibraryStatus() {
+@@ -20621,7 +20857,7 @@ private struct TVGridHeroSlideshowView: View {
      }
  
      private func setIndex(_ newIndex: Int) {
@@ -38782,7 +38820,7 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
              selectedIndex = newIndex
          }
      }
-@@ -20719,7 +20954,14 @@ struct CachedHeroLogo: View {
+@@ -20719,7 +20955,14 @@ struct CachedHeroLogo: View {
              }
          }
          .task(id: url) {
@@ -38798,7 +38836,7 @@ index 79f45e347445bdb7612748374605afc1323656de..74ba0df2d3e77c92e01847d23a8dcd98
                  outgoingImage = nil
                  outgoingOpacity = 0
                  return
-@@ -20732,6 +20974,7 @@ struct CachedHeroLogo: View {
+@@ -20732,6 +20975,7 @@ struct CachedHeroLogo: View {
                  outgoingOpacity = 0
                  return
              }
@@ -42253,10 +42291,10 @@ index 0000000000000000000000000000000000000000..525307bf2d1ba4880a20fd9e7fc4efea
 +}
 diff --git a/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift b/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c52775779fa9
+index 0000000000000000000000000000000000000000..25364b955561ec06f898e35d33df88760e7bc4b5
 --- /dev/null
 +++ b/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift
-@@ -0,0 +1,270 @@
+@@ -0,0 +1,314 @@
 +import SwiftUI
 +
 +/// The original poster keeps native focus, Select, long press and the row's restore key.
@@ -42302,6 +42340,9 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +    var body: some View {
 +        ZStack(alignment: .topLeading) {
 +            poster({ entered = true }, { entered = false })
++                // Keep the native button as the focus anchor without its scaled outline peeking out.
++                .scaleEffect(expanded ? 0.90 : 1, anchor: .center)
++                .accessibilityIdentifier(expanded ? "home.preview.info" : "home.poster.\(meta.id)")
 +            if expanded {
 +                artwork
 +                    .frame(width: width, height: height)
@@ -42389,8 +42430,10 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +                    Text(meta.name).font(.appFont(size: 28, weight: .bold)).lineLimit(1)
 +                }
 +                Text(facts).font(.appFont(size: 19, weight: .semibold)).lineLimit(1)
-+                if height > 275, let genres = meta.genres, !genres.isEmpty {
-+                    Text(genres.prefix(3).joined(separator: "  ·  "))
++                if let hint = actionHint {
++                    Text(hint).font(.appFont(size: 18, weight: .bold)).lineLimit(1)
++                } else if height > 275, let genres = meta.genres, !genres.isEmpty {
++                    Text(genres.prefix(3).map { NotflixHomeCopy.genre($0) }.joined(separator: "  ·  "))
 +                        .font(.appFont(size: 18, weight: .medium)).foregroundStyle(.white.opacity(0.84)).lineLimit(1)
 +                }
 +            }
@@ -42413,6 +42456,17 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +        if let length = meta.runtime, !length.isEmpty { parts.append(length) }
 +        if let score = meta.rating, score > 0 { parts.append(String(format: "★ %.1f", score)) }
 +        return parts.joined(separator: "    ")
++    }
++
++    private var actionHint: String? {
++        switch action {
++        case .play: return L10n.string("action_play", fallback: "Play")
++        case .library: return inLibrary ? "Quitar de Mi Lista" : "Añadir a Mi Lista"
++        case .watched: return watched ? "Marcar como no visto" : "Marcar como visto"
++        case .rate: return "Valorar"
++        case .sound: return sound ? "Silenciar" : "Activar sonido"
++        case nil: return nil
++        }
 +    }
 +
 +    private var controls: some View {
@@ -42462,8 +42516,13 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +                .font(.system(size: 24, weight: .semibold))
 +                .frame(width: 58, height: 58)
 +                .foregroundStyle(action == key ? Color.black : Color.white)
-+                .modifier(LiquidGlassSurface(cornerRadius: 29))
-+                .background(action == key ? Color.white : Color.clear, in: Circle())
++                .background {
++                    if action == key {
++                        Circle().fill(.white)
++                    } else {
++                        Color.clear.modifier(LiquidGlassSurface(cornerRadius: 29))
++                    }
++                }
 +                .overlay {
 +                    if pending == key {
 +                        ProgressView().frame(width: 58, height: 58).background(.black, in: Circle())
@@ -42472,17 +42531,10 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +                .overlay(Circle().strokeBorder(.white.opacity(0.5), lineWidth: 1.5))
 +                .scaleEffect(action == key && !reduced ? 1.14 : 1)
 +        }
-+        .buttonStyle(.plain)
++        .buttonStyle(PosterCardButtonStyle())
 +        .focused($action, equals: key)
 +        .focusEffectDisabledIfAvailable()
-+        .overlay(alignment: .top) {
-+            if action == key {
-+                Text(label).font(.appFont(size: 17, weight: .semibold)).fixedSize()
-+                    .padding(.horizontal, 12).padding(.vertical, 6)
-+                    .background(.black.opacity(0.9), in: Capsule())
-+                    .offset(y: -44).allowsHitTesting(false)
-+            }
-+        }
++        .animation(motion, value: action)
 +        .accessibilityLabel(label)
 +        .accessibilityIdentifier("home.preview.\(key)")
 +    }
@@ -42527,6 +42579,36 @@ index 0000000000000000000000000000000000000000..0ba612a72e0d3dcfa2b3d2bdc886c527
 +        }
 +    }
 +}
++
++/// Localize the fixed Cinemeta labels only. Never translate titles or a provider's custom catalog.
++enum NotflixHomeCopy {
++    static func genre(_ value: String) -> String {
++        guard L10n.activeLocale.identifier.hasPrefix("es") else { return value }
++        return genres[value] ?? value
++    }
++
++    static func row(_ value: String, addon: String?) -> String {
++        guard L10n.activeLocale.identifier.hasPrefix("es"), addon?.lowercased() == "cinemeta" else { return value }
++        switch value {
++        case "Popular - Movies": return "Películas populares"
++        case "Popular - Series": return "Series populares"
++        case "Top Rated - Movies": return "Películas mejor valoradas"
++        case "Top Rated - Series": return "Series mejor valoradas"
++        case "Featured - Movies": return "Películas destacadas"
++        case "Featured - Series": return "Series destacadas"
++        default: return value
++        }
++    }
++
++    private static let genres = [
++        "Animation": "Animación", "Action": "Acción", "Adventure": "Aventura",
++        "Crime": "Crimen", "Thriller": "Suspense", "Horror": "Terror",
++        "Comedy": "Comedia", "Documentary": "Documental", "Family": "Familiar",
++        "Fantasy": "Fantasía", "History": "Historia", "Mystery": "Misterio",
++        "Music": "Música", "Science Fiction": "Ciencia ficción", "Sci-Fi": "Ciencia ficción",
++        "War": "Bélica", "Biography": "Biografía", "Sport": "Deportes"
++    ]
++}
 diff --git a/tvosApp/NuvioTV/Sources/UI/Home/TVCAStrip.swift b/tvosApp/NuvioTV/Sources/UI/Home/TVCAStrip.swift
 index 51564911d4292bfe36e49ff45ae5ccd9d27e07cb..08fa190cf5ba87cfb803dad518299aa15507a5b3 100644
 --- a/tvosApp/NuvioTV/Sources/UI/Home/TVCAStrip.swift
@@ -42560,7 +42642,7 @@ index 51564911d4292bfe36e49ff45ae5ccd9d27e07cb..08fa190cf5ba87cfb803dad518299aa1
      }
  }
 diff --git a/tvosApp/NuvioTV/Sources/UI/Home/TVCatalogRow.swift b/tvosApp/NuvioTV/Sources/UI/Home/TVCatalogRow.swift
-index 3fdd85de07f9c5a47056b0967625094c689f5d65..15858ea03eede8fdf482525b0a1bfb5ca01a5d0b 100644
+index 3fdd85de07f9c5a47056b0967625094c689f5d65..482a820bccc6e4c1483898682940f255e12bb468 100644
 --- a/tvosApp/NuvioTV/Sources/UI/Home/TVCatalogRow.swift
 +++ b/tvosApp/NuvioTV/Sources/UI/Home/TVCatalogRow.swift
 @@ -590,11 +590,13 @@ struct TVLoadingCatalogRow: View {
@@ -42702,6 +42784,15 @@ index 3fdd85de07f9c5a47056b0967625094c689f5d65..15858ea03eede8fdf482525b0a1bfb5c
          }
          .disabled(restrictFocusToCardKey != nil && restrictFocusToCardKey != cardKey)
          .id(cardKey)
+@@ -1607,7 +1625,7 @@ struct TVHomeCatalogGridSection: View {
+     var body: some View {
+         VStack(alignment: .leading, spacing: 18) {
+             HStack(alignment: .center, spacing: 14) {
+-                Text(section.title)
++                Text(NotflixHomeCopy.row(section.title, addon: section.addonName))
+                     .font(.appFont(size: 30, weight: .bold))
+                     .foregroundColor(.white)
+ 
 @@ -1633,7 +1651,7 @@ struct TVHomeCatalogGridSection: View {
                              alignment: .top,
                              spacing: TVHomeGridLayout.itemSpacing
