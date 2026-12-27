@@ -20,7 +20,7 @@ insert(src / "Core/Auth/AuthManager.swift", "    func startQrLogin(force: Bool =
             return
         }''')
 app = src / "NuvioTVApp.swift"
-insert(app, '            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {', '''            if let mode = ProcessInfo.processInfo.environment["NF_CAPTURE"], ["sources", "pause", "controls"].contains(mode) {
+insert(app, '            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {', '''            if let mode = ProcessInfo.processInfo.environment["NF_CAPTURE"], ["sources", "pause", "controls", "intro"].contains(mode) {
                 CaptureControls(mode: mode)
             } else if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil && ProcessInfo.processInfo.environment["NF_CAPTURE"] == nil {''')
 insert(app, '            resolvedInitialScreen = true', '''            resolvedInitialScreen = true
@@ -34,6 +34,7 @@ insert(app, '    private var activeAgeContext: NotflixAgeContext {', '''    priv
         ]
         profileViewModel.applyRemoteProfiles(profiles)
         AppLocaleManager.shared.setLanguage(.spanish)
+        ProfileSettings.current.set(false, forKey: SettingsKey.backgroundTrailersEnabled)
         if mode == "profiles" {
             activeScreen = .profileSelection
             return true

@@ -32,7 +32,7 @@ def visit(v):
         for item in v: visit(item)
     elif isinstance(v,dict):
         if 'exportedFileName' in v:
-            name=re.search(r'NF_(\d\d_[a-z]+)',v.get("suggestedHumanReadableName",""))
+            name=re.search(r'NF_(\d\d_[a-z]+[0-9]?(?:_[a-z]+)?)',v.get("suggestedHumanReadableName",""))
             file=src/Path(v["exportedFileName"]).name
             if name and file.is_file():
                 shutil.copyfile(file,dst/(name[1]+'.png'))

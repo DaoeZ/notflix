@@ -13,7 +13,7 @@ final class CaptureUITests: XCTestCase {
             "-nuvio.tv.settings.appearance.language", "es",
             "-nuvio.auth.skippedLogin", mode == "login" ? "NO" : "YES",
             "-nuvio.tv.device.nuvioBranding", "YES",
-            "-notflix.tv.intro.enabled", mode == "login" ? "YES" : "NO",
+            "-notflix.tv.intro.enabled", mode == "intro" ? "YES" : "NO",
             "-notflix.tv.intro.sound", "NO"]
         app.launch()
         hold(wait)
@@ -35,10 +35,18 @@ final class CaptureUITests: XCTestCase {
         hold(seconds)
     }
 
+    func test00Intro() {
+        let app = start("intro", wait: 4.5)
+        for i in 0..<6 {
+            shot("00_intro" + String(i))
+            hold(0.35)
+        }
+        app.terminate()
+    }
+
     func test01Login() {
         let app = start("login", wait: 0.35)
-        shot("01_intro")
-        hold(6)
+        hold(3)
         shot("02_acceso")
         key(.down)
         shot("03_acceso_opciones")
@@ -67,7 +75,7 @@ final class CaptureUITests: XCTestCase {
     }
 
     func test03Film() {
-        let app = start("movie", wait: 12)
+        let app = start("movie", wait: 7)
         shot("09_pelicula")
         key(.right)
         key(.down, 2)
@@ -76,7 +84,7 @@ final class CaptureUITests: XCTestCase {
     }
 
     func test04Series() {
-        let app = start("series", wait: 12)
+        let app = start("series", wait: 7)
         shot("11_serie")
         key(.down)
         key(.down)
