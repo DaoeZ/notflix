@@ -24,24 +24,6 @@ jobs:
         run: |
           git apply --index ../tvos.patch
           python3 -B ../captures/prepare.py
-      - name: Configure simulator metadata
-        working-directory: source
-        env:
-          CLIENT_KEY: ${{ secrets.TVOS_GALLERY_TMDB }}
-        run: |
-          python3 - <<'PY'
-          import os, plistlib, re, pathlib
-          key = os.environ["CLIENT_KEY"]
-          if not re.fullmatch(r"[a-zA-Z0-9]{32}", key):
-              raise SystemExit("Missing simulator TMDB configuration")
-          path = pathlib.Path("tvosApp/NuvioTV/Info.plist")
-          info = plistlib.loads(path.read_bytes())
-          info["TMDB_API_KEY"] = key
-          path.write_bytes(plistlib.dumps(info))
-          PY
-      - name: Generate project
-        working-directory: source
-        run: |
           xcodebuild -version
           command -v mise >/dev/null || brew install mise
           mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
