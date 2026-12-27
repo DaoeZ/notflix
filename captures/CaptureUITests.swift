@@ -90,7 +90,12 @@ final class CaptureUITests: XCTestCase {
         key(.left, 2)
         shot("24_anterior")
         hold(6)
-        shot("25_trailer")
+        shot("25_portada")
+        key(.right, 1)
+        let details = app.buttons["home.billboard.info"]
+        XCTAssertTrue(details.exists && details.hasFocus)
+        shot("49_info")
+        key(.left, 1)
         key(.down, 1.8)
         shot("07_filas")
         let play = app.buttons["home.preview.play"]
