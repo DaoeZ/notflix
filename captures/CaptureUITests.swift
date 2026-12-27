@@ -148,6 +148,22 @@ final class CaptureUITests: XCTestCase {
             key(.menu, 3)
             shot("42_retorno")
         }
+        key(.menu, 1)
+        let home = app.buttons["notflix.header.Home"]
+        if !home.hasFocus { key(.menu, 1) }
+        shot("52_barra")
+        print("NF_SHOT header_focus=\(home.hasFocus)")
+        if home.hasFocus {
+            key(.right, 1)
+            let search = app.buttons["notflix.header.Search"]
+            print("NF_SHOT search_focus=\(search.hasFocus)")
+            if search.hasFocus {
+                key(.select, 2)
+                shot("53_buscar")
+                key(.menu, 1)
+                shot("54_volver")
+            }
+        }
         app.terminate()
     }
 

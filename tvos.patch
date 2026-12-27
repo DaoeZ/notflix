@@ -36876,7 +36876,7 @@ index 5e683c9035db574b70c9393e7483eb2f0e677309..89f27a0616983f76c9bc46040ff9d0b7
      /// episodes. Matches `progressKeyForEntry` in the phone app so both
      /// platforms upsert the same row instead of forking parallel ones.
 diff --git a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
-index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f452a60e7 100644
+index 79f45e347445bdb7612748374605afc1323656de..c2bbdff5fc8437016a06c9570fcb7ee57c28f3a2 100644
 --- a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 +++ b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 @@ -18,6 +18,8 @@ import AetherEngine
@@ -37751,7 +37751,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
 +        guard classicGrid else { return .top }
 +        // Keep the row header near y=250 while leaving room for larger user-selected posters.
 +        let rowHeight = 622 * cardAppearance.sizeScale + (posterLabels ? 134 : 74)
-+        return UnitPoint(x: 0.5, y: min(0.90, 250 / max(1, 1080 - rowHeight)))
++        return UnitPoint(x: 0.5, y: min(0.90, 253 / max(1, 1080 - rowHeight)))
 +    }
      /// Suppress the one focus/layout animation caused by returning to Home from
      /// another tab. Normal left/right focus animations remain enabled.
@@ -39054,12 +39054,9 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
 -            else if selectedIndex >= count { selectedIndex = count - 1 }
 -            trailerPlaybackProgress = 0
 -            fallbackCountdownProgress = 0
-+        .onChange(of: slideKeys) { old, new in
-+            let next = NotflixHomeDefaults.retainedIndex(previous: selectedIndex, old: old, new: new)
-+            if selectedIndex != next { selectedIndex = next }
-         }
-     }
- 
+-        }
+-    }
+-
 -    @MainActor
 -    private func activateTrailerPreviewAfterDelay() async {
 -        activeTrailerPreviewIdentity = nil
@@ -39118,7 +39115,10 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
 -            try await Task.sleep(nanoseconds: 15_000_000_000)
 -        } catch {
 -            return
--        }
++        .onChange(of: slideKeys) { old, new in
++            let next = NotflixHomeDefaults.retainedIndex(previous: selectedIndex, old: old, new: new)
++            if selectedIndex != next { selectedIndex = next }
+         }
 -
 -        guard !Task.isCancelled,
 -              readyTrailerPreviewIdentity != identity,
@@ -39137,8 +39137,8 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
 -        readyTrailerPreviewIdentity = nil
 -        activeTrailerPreviewIdentity = nil
 -        trailerPlaybackProgress = 0
--    }
--
+     }
+ 
      @ViewBuilder
      private func gridHeroContent(_ item: NuvioMeta) -> some View {
          VStack(alignment: .leading, spacing: 14) {
@@ -39324,7 +39324,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
  
              if let cert = item.certification, !cert.isEmpty {
                  heroBadge(cert)
-@@ -20454,26 +20785,26 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20454,26 +20785,27 @@ private struct TVGridHeroSlideshowView: View {
  
      @ViewBuilder
      private func heroActionButtons(_ item: NuvioMeta, playTarget: TvDetailsPlayTarget?) -> some View {
@@ -39341,8 +39341,10 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
 +                        .font(.system(size: appearance.isNotflix ? 22 : 30, weight: .bold))
                          .accessibilityHidden(true)
  
-                     Text(playTarget?.label ?? L10n.string("action_play", fallback: "Play"))
+-                    Text(playTarget?.label ?? L10n.string("action_play", fallback: "Play"))
 -                        .font(.appFont(size: 32, weight: .medium))
++                    Text(appearance.isNotflix ? L10n.string("action_play", fallback: "Play") :
++                        (playTarget?.label ?? L10n.string("action_play", fallback: "Play")))
 +                        .font(.appFont(size: appearance.isNotflix ? 28 : 30, weight: .semibold))
                          .lineLimit(1)
 +                        .minimumScaleFactor(0.65)
@@ -39359,7 +39361,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
                  .shadow(
                      color: .black.opacity(focusedTarget == .play ? 0.35 : 0.18),
                      radius: focusedTarget == .play ? 18 : 7,
-@@ -20483,16 +20814,18 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20483,16 +20815,18 @@ private struct TVGridHeroSlideshowView: View {
              .buttonStyle(TvHeroActionButtonStyle(onNativeFocusChange: { isFocused in
                  nativeFocusTracker.update(target: .play, isFocused: isFocused)
              }))
@@ -39381,7 +39383,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
                          .offset(x: -16)
                          .focusable()
                          .focused($focusedTarget, equals: .leadingTrap)
-@@ -20501,38 +20834,22 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20501,38 +20835,22 @@ private struct TVGridHeroSlideshowView: View {
                  }
              }
  
@@ -39432,7 +39434,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
                      .shadow(
                          color: .black.opacity(focusedTarget == .info ? 0.35 : 0.18),
                          radius: focusedTarget == .info ? 18 : 7,
-@@ -20544,41 +20861,108 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20544,41 +20862,108 @@ private struct TVGridHeroSlideshowView: View {
              }))
              .focused($focusedTarget, equals: .info)
              .focusEffectDisabledIfAvailable()
@@ -39565,7 +39567,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
                  }
              }
          }
-@@ -20589,7 +20973,8 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20589,7 +20974,8 @@ private struct TVGridHeroSlideshowView: View {
          if isInLibraryCache {
              return L10n.string("details_in_library", fallback: "In your library")
          }
@@ -39575,7 +39577,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
      }
  
      private func updateLibraryStatus() {
-@@ -20621,7 +21006,7 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20621,7 +21007,7 @@ private struct TVGridHeroSlideshowView: View {
      }
  
      private func setIndex(_ newIndex: Int) {
@@ -39584,7 +39586,42 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
              selectedIndex = newIndex
          }
      }
-@@ -20719,7 +21104,14 @@ struct CachedHeroLogo: View {
+@@ -20634,6 +21020,7 @@ struct CachedHeroLogo: View {
+     /// season would otherwise look like its first.
+     var nameBelow: String? = nil
+     var logoMaxHeight: CGFloat = 136
++    var logoMaxWidth: CGFloat = 520
+ 
+     @State private var image: UIImage?
+     /// The part of `image` that is logo, without its transparent margins.
+@@ -20648,7 +21035,7 @@ struct CachedHeroLogo: View {
+         image != nil || outgoingImage != nil
+     }
+ 
+-    private static let logoMaxWidth: CGFloat = 520
++
+ 
+     /// `image` offset so that its `visible` part fills a frame of the size HeroLogoLayout
+     /// gives that shape.
+@@ -20659,7 +21046,7 @@ struct CachedHeroLogo: View {
+         if shown.width > 0, shown.height > 0 {
+             let size = HeroLogoLayout.size(
+                 aspect: shown.width / shown.height,
+-                maxWidth: Self.logoMaxWidth,
++                maxWidth: logoMaxWidth,
+                 maxHeight: logoMaxHeight
+             )
+             let scale = size.width / shown.width
+@@ -20696,7 +21083,7 @@ struct CachedHeroLogo: View {
+                                 .id(loadedURL)
+                         }
+                     }
+-                    .frame(maxWidth: Self.logoMaxWidth, maxHeight: logoMaxHeight, alignment: .bottomLeading)
++                    .frame(maxWidth: logoMaxWidth, maxHeight: logoMaxHeight, alignment: .bottomLeading)
+ 
+                     if let nameBelow, !nameBelow.isEmpty {
+                         // Whole, on up to two lines; a very long name gets a smaller font
+@@ -20719,7 +21106,14 @@ struct CachedHeroLogo: View {
              }
          }
          .task(id: url) {
@@ -39600,7 +39637,7 @@ index 79f45e347445bdb7612748374605afc1323656de..a08c71dd37f8a55952c03e1c37cfbe5f
                  outgoingImage = nil
                  outgoingOpacity = 0
                  return
-@@ -20732,6 +21124,7 @@ struct CachedHeroLogo: View {
+@@ -20732,6 +21126,7 @@ struct CachedHeroLogo: View {
                  outgoingOpacity = 0
                  return
              }
@@ -43175,10 +43212,10 @@ index 0000000000000000000000000000000000000000..525307bf2d1ba4880a20fd9e7fc4efea
 +}
 diff --git a/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift b/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..2510c7d9ab357aa9a26cc1de7bfd4420329335ba
+index 0000000000000000000000000000000000000000..bfdbbf6b44765f8665d980c3218d2874de4e5d33
 --- /dev/null
 +++ b/tvosApp/NuvioTV/Sources/UI/Home/NotflixSpotlight.swift
-@@ -0,0 +1,425 @@
+@@ -0,0 +1,427 @@
 +import SwiftUI
 +
 +/// The original poster keeps native focus, Select, long press and the row's restore key.
@@ -43257,6 +43294,8 @@ index 0000000000000000000000000000000000000000..2510c7d9ab357aa9a26cc1de7bfd4420
 +        // Keep the focus subtree mounted while clipping the panel at its animated leading edge.
 +        .clipShape(RoundedRectangle(cornerRadius: classic && expanded ? 10 : 0)
 +            .inset(by: classic && expanded ? 0 : -40))
++        // Scale after clipping so the focus frame grows with the artwork and panel.
++        .scaleEffect(classic && expanded && !reduced && appearance.smoothFocus ? 1.025 : 1)
 +        .zIndex(expanded ? 2 : 0)
 +        .task(id: "\(active)-\(appearance.opening)-\(classic)") {
 +            do {
@@ -43385,15 +43424,15 @@ index 0000000000000000000000000000000000000000..2510c7d9ab357aa9a26cc1de7bfd4420
 +                    LinearGradient(colors: [.clear, .black.opacity(0.76)], startPoint: .center, endPoint: .bottom)
 +                    Group {
 +                        if let url = meta.logoUrl, !url.isEmpty {
-+                            CachedHeroLogo(url: url, title: meta.name, logoMaxHeight: min(112, artHeight * 0.4))
-+                                .frame(maxWidth: width * 0.60, maxHeight: min(112, artHeight * 0.4), alignment: .bottomLeading)
++                            CachedHeroLogo(url: url, title: meta.name, logoMaxHeight: min(80, artHeight * 0.4), logoMaxWidth: 340)
++                                .frame(maxWidth: min(340, width * 0.60), maxHeight: min(80, artHeight * 0.4), alignment: .bottomLeading)
 +                        } else {
-+                            Text(meta.name).font(.appFont(size: 42, weight: .bold))
++                            Text(meta.name).font(.appFont(size: 30, weight: .semibold))
 +                                .foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
 +                        }
 +                    }
 +                    .shadow(color: .black, radius: 5)
-+                    .padding(18)
++                    .padding(20)
 +                }
 +            } else {
 +                LinearGradient(colors: [.clear, .black.opacity(0.15), .black.opacity(0.94)],
