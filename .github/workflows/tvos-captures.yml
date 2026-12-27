@@ -1,0 +1,46 @@
+name: tvOS simulator gallery
+on:
+  push:
+    branches: [tvos-captures]
+permissions:
+  contents: read
+jobs:
+  gallery:
+    if: github.repository == 'DaoeZ/notflix' && !github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: bobsupra/NuvioTVOS
+          ref: c1372e7bc4801e9713253b5905047d9d33c751f4
+          path: source
+          persist-credentials: false
+      - name: Prepare simulator with guest data
+        working-directory: source
+        run: |
+          git apply --index ../tvos.patch
+          python3 -B ../captures/prepare.py
+          xcodebuild -version
+          command -v mise >/dev/null || brew install mise
+          mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
+      - name: Capture the interface and remote navigation
+        working-directory: source
+        run: bash ../captures/capture.sh
+      - name: Seal simulator media
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/screens.tar" ]; then
+            node seal.cjs "$RUNNER_TEMP/screens.tar"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('tvos.enc') != ''
+        with:
+          name: gallery-${{ github.run_id }}
+          path: tvos.enc
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
