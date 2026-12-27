@@ -101,9 +101,11 @@ final class CaptureUITests: XCTestCase {
         shot("27_acciones")
         let info = app.buttons["home.preview.info"]
         print("NF_SHOT down_play=\(play.exists && play.hasFocus)")
+        XCTAssertTrue(play.exists && play.hasFocus)
         key(.right, 1.2)
         shot("44_info")
         print("NF_SHOT right_info=\(info.exists && info.hasFocus)")
+        XCTAssertTrue(info.exists && info.hasFocus)
         key(.right, 1.2)
         shot("28_lista")
         key(.right, 1.2)
@@ -141,6 +143,7 @@ final class CaptureUITests: XCTestCase {
         hold(5)
         shot("47_video")
         print("NF_SHOT glass_visible=\(app.buttons["home.preview.play"].exists)")
+        XCTAssertTrue(app.buttons["home.preview.play"].exists)
         app.terminate()
     }
 
@@ -148,6 +151,10 @@ final class CaptureUITests: XCTestCase {
         let app = start("never", wait: 7)
         key(.down, 3)
         shot("48_poster")
+        let poster = app.buttons.matching(NSPredicate(
+            format: "(identifier BEGINSWITH %@ OR identifier BEGINSWITH %@) AND hasFocus == true", "poster-card-", "home.poster."
+        )).firstMatch
+        XCTAssertTrue(poster.waitForExistence(timeout: 4), "Down must leave the billboard")
         XCTAssertFalse(app.buttons["home.preview.play"].exists)
         app.terminate()
     }
