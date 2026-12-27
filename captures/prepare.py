@@ -24,26 +24,31 @@ insert(app, '            if ProcessInfo.processInfo.environment["XCTestConfigura
                 CaptureControls(mode: mode)
             } else if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil && ProcessInfo.processInfo.environment["NF_CAPTURE"] == nil {''')
 insert(app, '            resolvedInitialScreen = true', '''            resolvedInitialScreen = true
-            if let mode = ProcessInfo.processInfo.environment["NF_CAPTURE"], mode != "login" {
-                profileViewModel.applyRemoteProfiles([
-                    Profile(id: "1", name: "Alex"),
-                    Profile(id: "2", name: "Luna"),
-                    Profile(id: "3", name: "Dani")
-                ])
-                AppLocaleManager.shared.setLanguage(.spanish)
-                if mode == "profiles" {
-                    activeScreen = .profileSelection
-                } else {
-                    selectedTab = mode == "settings" ? .settings : (mode == "search" ? .search : .home)
-                    activeScreen = .main
-                    if mode == "movie" || mode == "series" {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                            self.openDetailsRoot(id: mode == "movie" ? "tt0816692" : "tt0903747",
-                                                 type: mode == "movie" ? "movie" : "series")
-                        }
-                    }
-                }
-                return
-            }''')
+            if prepareCapture() { return }''')
+insert(app, '    private var activeAgeContext: NotflixAgeContext {', '''    private func prepareCapture() -> Bool {
+        guard let mode = ProcessInfo.processInfo.environment["NF_CAPTURE"], mode != "login" else { return false }
+        let profiles: [Profile] = [
+            Profile(id: "1", name: "Alex"),
+            Profile(id: "2", name: "Luna"),
+            Profile(id: "3", name: "Dani")
+        ]
+        profileViewModel.applyRemoteProfiles(profiles)
+        AppLocaleManager.shared.setLanguage(.spanish)
+        if mode == "profiles" {
+            activeScreen = .profileSelection
+            return true
+        }
+        activeScreen = .main
+        switch mode {
+        case "settings": selectedTab = .settings
+        case "search": selectedTab = .search
+        case "movie": openDetailsRoot(id: "tt0816692", type: "movie")
+        case "series": openDetailsRoot(id: "tt0903747", type: "series")
+        default: selectedTab = .home
+        }
+        return true
+    }
+
+    private var activeAgeContext: NotflixAgeContext {''')
 shutil.copyfile(here / "CaptureControls.swift", src / "CaptureControls.swift")
 shutil.copyfile(here / "CaptureUITests.swift", "tvosApp/NuvioTVUITests/CaptureUITests.swift")
