@@ -34,11 +34,17 @@ insert(app, '    private var activeAgeContext: NotflixAgeContext {', '''    priv
         ]
         profileViewModel.applyRemoteProfiles(profiles)
         AppLocaleManager.shared.setLanguage(.spanish)
-        ProfileSettings.current.set(false, forKey: SettingsKey.backgroundTrailersEnabled)
+        for store in [ProfileSettings.current, ProfileSettings.store(for: "1")] {
+            store.set(true, forKey: SettingsKey.backgroundTrailersEnabled)
+            store.set(true, forKey: SettingsKey.trailersEnabled)
+            store.set(false, forKey: SettingsKey.trailerSound)
+            store.set(false, forKey: SettingsKey.trailerPreviewSound)
+        }
         if mode == "profiles" {
             activeScreen = .profileSelection
             return true
         }
+        ProfileSettings.setActiveProfile("1", isPrimary: true)
         activeScreen = .main
         switch mode {
         case "settings": selectedTab = .settings
