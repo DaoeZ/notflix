@@ -97,33 +97,58 @@ final class CaptureUITests: XCTestCase {
         print("NF_SHOT preview_visible=\(play.waitForExistence(timeout: 4) && play.isHittable)")
         hold(6)
         shot("26_tarjeta")
-        key(.right, 1.3)
+        key(.down, 1.1)
         shot("27_acciones")
+        let info = app.buttons["home.preview.info"]
+        print("NF_SHOT down_play=\(play.exists && play.hasFocus)")
+        key(.right, 1.2)
+        shot("44_info")
+        print("NF_SHOT right_info=\(info.exists && info.hasFocus)")
         key(.right, 1.2)
         shot("28_lista")
-        key(.right, 1.3)
+        key(.right, 1.2)
         shot("29_visto")
-        key(.down, 2)
+        key(.down, 2.4)
         shot("08_navegacion")
-        hold(6)
+        hold(4)
         shot("30_segunda")
         key(.up, 2)
         key(.up, 2)
         shot("31_regreso")
-        key(.down, 0.22)
+        key(.down, 0.3)
         key(.right, 0.2)
         key(.right, 2)
         shot("39_rapido")
         key(.up, 1)
         key(.down, 2)
         shot("40_origen")
-        let info = app.buttons["home.preview.info"]
+        key(.down, 1)
+        if play.exists && play.hasFocus { key(.right, 1) }
         if info.exists && info.hasFocus {
             key(.select, 6)
             shot("41_ficha")
             key(.menu, 3)
             shot("42_retorno")
         }
+        app.terminate()
+    }
+
+    func test02bGlass() {
+        let app = start("glass", wait: 7)
+        shot("45_cristal")
+        key(.down, 2.4)
+        shot("46_panoramica")
+        hold(5)
+        shot("47_video")
+        print("NF_SHOT glass_visible=\(app.buttons["home.preview.play"].exists)")
+        app.terminate()
+    }
+
+    func test02cNoExpansion() {
+        let app = start("never", wait: 7)
+        key(.down, 3)
+        shot("48_poster")
+        XCTAssertFalse(app.buttons["home.preview.play"].exists)
         app.terminate()
     }
 

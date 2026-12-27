@@ -35,6 +35,8 @@ insert(app, '    private var activeAgeContext: NotflixAgeContext {', '''    priv
         profileViewModel.applyRemoteProfiles(profiles)
         AppLocaleManager.shared.setLanguage(.spanish)
         for store in [ProfileSettings.current, ProfileSettings.store(for: "1")] {
+            store.set(mode == "glass" ? NotflixPresentation.glass : NotflixPresentation.standard, forKey: NotflixPresentation.styleKey)
+            store.set(mode == "never" ? "never" : "normal", forKey: NotflixPresentation.openingKey)
             store.set(true, forKey: SettingsKey.backgroundTrailersEnabled)
             store.set(true, forKey: SettingsKey.trailersEnabled)
             store.set(false, forKey: SettingsKey.trailerSound)
