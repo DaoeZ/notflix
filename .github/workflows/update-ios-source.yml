@@ -1,5 +1,5 @@
 # Adapted from NuvioMedia/NuvioMobile .github/workflows/update-store-source.yml (GPL-3.0).
-# When a release with exactly one unsigned .ipa is published, adds it to the
+# When a release with Notflix.ipa is published, adds that iPhone IPA to the
 # AltStore / SideStore sources: ios/store-beta.json always, ios/store.json only
 # for non-prerelease releases. Users add the raw URL of the source once and get
 # every update inside AltStore or SideStore. Name the asset Notflix.ipa: the
@@ -27,6 +27,7 @@ concurrency:
 jobs:
   update:
     name: Update iOS sources
+    if: ${{ !startsWith(inputs.tag || github.event.release.tag_name, 'tvos-') }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -51,15 +52,15 @@ jobs:
             exit 1
           fi
 
-          mapfile -t ipa_names < <(jq -r '.assets[] | select(.name | endswith(".ipa")) | .name' "${release_json}")
+          mapfile -t ipa_names < <(jq -r '.assets[] | select(.name == "Notflix.ipa") | .name' "${release_json}")
           if (( ${#ipa_names[@]} == 0 )); then
             # TV/Android-only releases are normal: nothing to add.
-            echo "No IPA in ${RELEASE_TAG}; sources left unchanged."
+            echo "No Notflix.ipa in ${RELEASE_TAG}; sources left unchanged."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if (( ${#ipa_names[@]} != 1 )); then
-            echo "Expected exactly one published IPA, found ${#ipa_names[@]}." >&2
+            echo "Expected exactly one Notflix.ipa, found ${#ipa_names[@]}." >&2
             exit 1
           fi
 
