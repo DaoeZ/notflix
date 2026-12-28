@@ -298,7 +298,7 @@ internal fun NotflixPriorityRow(isTablet: Boolean, onClick: () -> Unit) {
             isTablet = isTablet,
             onClick = onClick,
         )
-        // Reddit (xpoiled7): a 1080p tablet and a 4K TV may want different priorities.
+        // Reddit: a 1080p tablet and a 4K TV may want different priorities.
         com.nuvio.app.features.settings.SettingsSwitchRow(
             title = stringResource(Res.string.notflix_sync_stream_priority),
             description = stringResource(Res.string.notflix_sync_stream_priority_sub),

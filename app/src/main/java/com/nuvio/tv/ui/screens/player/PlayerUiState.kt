@@ -97,6 +97,7 @@ data class PlayerUiState(
     val loadingIssueReportVisible: Boolean = false,
     val loadingIssueElapsedMs: Long = 0L,
     val pauseOverlayEnabled: Boolean = true,
+    val pauseShowAddon: Boolean = true,
     val osdClockEnabled: Boolean = true,
     val seekPreviewsEnabled: Boolean = false,
     val transparentLetterbox: Boolean = false,

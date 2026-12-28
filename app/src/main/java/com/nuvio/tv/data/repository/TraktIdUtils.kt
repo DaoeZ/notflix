@@ -61,9 +61,11 @@ internal fun toTraktPathId(contentId: String): String {
     }
 }
 
+private val FOUR_DIGITS = Regex("(\\d{4})")
+
 internal fun extractYear(value: String?): Int? {
     if (value.isNullOrBlank()) return null
-    return Regex("(\\d{4})").find(value)?.groupValues?.getOrNull(1)?.toIntOrNull()
+    return FOUR_DIGITS.find(value)?.groupValues?.getOrNull(1)?.toIntOrNull()
 }
 
 internal fun parseIsoToMillis(value: String?): Long {

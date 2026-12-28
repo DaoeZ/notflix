@@ -165,6 +165,14 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setPauseOverlayEnabled(!settings.pauseOverlayEnabled) } },
         enabled = internalPlayer
     )
+    SettingsToggleRow(
+        settingId = "PlaybackPlayerSettings.notflix_pause_addon_name",
+        title = stringResource(R.string.notflix_pause_addon_name),
+        subtitle = null,
+        checked = settings.pauseShowAddon,
+        onToggle = { onUpdate { setPauseShowAddon(!settings.pauseShowAddon) } },
+        enabled = internalPlayer
+    )
     SliderSettingsItem(
         settingId = "PlaybackPlayerSettings.notflix_hold_speed",
         title = stringResource(R.string.notflix_hold_speed),

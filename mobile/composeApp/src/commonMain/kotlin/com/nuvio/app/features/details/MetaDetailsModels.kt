@@ -77,6 +77,8 @@ data class MetaPerson(
     val role: String? = null,
     val photo: String? = null,
     val tmdbId: Int? = null,
+    /** Director, creator or writer listed ahead of the actors. */
+    val isCrew: Boolean = false,
 )
 
 data class MetaCompany(

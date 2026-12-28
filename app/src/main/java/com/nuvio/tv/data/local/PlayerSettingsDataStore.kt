@@ -292,8 +292,10 @@ data class PlayerSettings(
     val showPlayerLoadingStatus: Boolean = true,
     val playbackIssueReportsEnabled: Boolean = true,
     val pauseOverlayEnabled: Boolean = true,
+    /** «via …» under the title while paused (Reddit 25-12), as on the phone. */
+    val pauseShowAddon: Boolean = true,
     val osdClockEnabled: Boolean = true,
-    /** Speed while the centre button is held (xpoiled7 21-12: 2× or 3× like the phone). */
+    /** Speed while the centre button is held: 2× or 3×, like the phone. */
     val holdSpeed: Float = 2f,
     /** Pictures over the seek bar. Off by default (promoter 22-12): some TVs cannot decode them beside the film. */
     val seekPreviewsEnabled: Boolean = false,
@@ -332,7 +334,7 @@ data class PlayerSettings(
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
-    /** Reddit (xpoiled7): off keeps this device's addon/quality priority out of the TV-phone sync. */
+    /** Reddit: off keeps this device's addon/quality priority out of the TV-phone sync. */
     val syncStreamPriority: Boolean = true,
     val streamAutoPlayTimeoutSeconds: Int = 10,
     val preloadNextEpisodeSources: Boolean = true,
@@ -601,6 +603,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val showPlayerLoadingStatusKey = booleanPreferencesKey("show_player_loading_status")
     private val playbackIssueReportsEnabledKey = booleanPreferencesKey("playback_issue_reports_enabled")
     private val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
+    private val pauseShowAddonKey = booleanPreferencesKey("pause_show_addon")
     private val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
     private val holdSpeedKey = floatPreferencesKey("notflix_hold_speed")
     private val seekPreviewsEnabledKey = booleanPreferencesKey("notflix_seek_previews")
@@ -1009,6 +1012,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 showPlayerLoadingStatus = prefs[showPlayerLoadingStatusKey] ?: true,
                 playbackIssueReportsEnabled = prefs[playbackIssueReportsEnabledKey] ?: true,
                 pauseOverlayEnabled = prefs[pauseOverlayEnabledKey] ?: true,
+                pauseShowAddon = prefs[pauseShowAddonKey] ?: true,
                 osdClockEnabled = prefs[osdClockEnabledKey] ?: true,
                 holdSpeed = (prefs[holdSpeedKey] ?: 2f).coerceIn(1.25f, 3f),
                 seekPreviewsEnabled = prefs[seekPreviewsEnabledKey] ?: false,
@@ -1340,6 +1344,12 @@ class PlayerSettingsDataStore @Inject constructor(
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[pauseOverlayEnabledKey] = enabled
+        }
+    }
+
+    suspend fun setPauseShowAddon(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[pauseShowAddonKey] = enabled
         }
     }
 

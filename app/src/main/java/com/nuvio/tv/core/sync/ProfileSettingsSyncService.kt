@@ -66,6 +66,7 @@ private const val FOREGROUND_PULL_DELAY_MS = 2500L
 private const val FOREGROUND_PULL_MIN_INTERVAL_MS = 60_000L
 private const val SETTINGS_SYNC_PLATFORM = "tv"
 private const val PLAYER_SETTINGS_FEATURE = "player_settings"
+private const val HOME_RATINGS_KEY = "home_imdb_ratings_visibility"
 
 private val catalogKeysExcludedFromProfileSettingsBlob = setOf(
     "home_catalog_order_keys",
@@ -270,7 +271,7 @@ class ProfileSettingsSyncService @Inject constructor(
                     return@withLock Result.success(inheritedPluginSettingsApplied)
                 }
 
-                val featuresJson = blob["features"]?.jsonObject
+                val featuresJson = blob["features"]?.jsonObject?.let { keepLocalRatings(profileId, it) }
                     ?: return@withLock Result.success(inheritedPluginSettingsApplied)
                 val remoteSignature = buildSettingsSignature(featuresJson)
                 val localSignature = buildSettingsSignature(profileId)
@@ -428,6 +429,16 @@ class ProfileSettingsSyncService @Inject constructor(
             postgrest.rpc("sync_pull_profile_settings_blob", params)
         }
         return response.decodeList<SupabaseProfileSettingsBlob>().firstOrNull()?.settingsJson
+    }
+
+    /** Notflix: Nuvio shares this blob, so its value must not switch back on the ratings hidden on this TV. */
+    private suspend fun keepLocalRatings(profileId: Int, features: JsonObject): JsonObject {
+        val layout = features["layout_settings"] as? JsonObject ?: return features
+        val local = profileDataStoreFactory.get(profileId, "layout_settings").data.first()[
+            stringPreferencesKey(HOME_RATINGS_KEY)
+        ]
+        val encoded = encodePreferenceValue(local) ?: return features
+        return JsonObject(features + ("layout_settings" to JsonObject(layout + (HOME_RATINGS_KEY to encoded))))
     }
 
     private suspend fun applySettingsBlob(

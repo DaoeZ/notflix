@@ -211,7 +211,7 @@ fun GridContentCard(
                     val builder = ImageRequest.Builder(context)
                         .data(effectiveImageUrl)
                         .crossfade(imageCrossfade)
-                        .size(width = requestWidthPx, height = requestHeightPx)
+                        .size(com.nuvio.tv.ui.util.CardImageSize(requestWidthPx, requestHeightPx))
                         .memoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v$revalidationKey")
                     if (revalidationKey > 0) {
                         builder.placeholderMemoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v${revalidationKey - 1}")

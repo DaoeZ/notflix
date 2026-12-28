@@ -251,8 +251,12 @@ fun MetaDetailsScreen(
         WatchProgressRepository.ensureLoaded()
         WatchProgressRepository.uiState
     }.collectAsStateWithLifecycle()
-    val progressByVideoId = remember(watchProgressUiState.entries, id) {
-        watchProgressUiState.byVideoIdForContent(id)
+    // Notflix: the Home opens titles as "tmdb:…" while progress is saved under the loaded title's id.
+    val titleIds = remember(id, displayedMeta?.id, displayedMeta?.imdbId) {
+        listOfNotNull(id, displayedMeta?.id, displayedMeta?.imdbId?.takeIf(String::isNotBlank)).distinct()
+    }
+    val progressByVideoId = remember(watchProgressUiState.entries, titleIds) {
+        watchProgressUiState.byVideoIdForContent(*titleIds.toTypedArray())
     }
     val playerSettingsUiState by remember {
         PlayerSettingsRepository.ensureLoaded()
@@ -694,8 +698,9 @@ fun MetaDetailsScreen(
                         )
                     }
                 }
-                val movieProgress = progressByVideoId[meta.id]
-                    ?.takeUnless { it.isCompleted }
+                val movieProgress = remember(watchProgressUiState.entries, titleIds) {
+                    watchProgressUiState.newestMovieProgress(titleIds)
+                }?.takeUnless { it.isCompleted }
                 val cwPrefs by ContinueWatchingPreferencesRepository.uiState.collectAsStateWithLifecycle()
                 val shuffleSettings = shuffleProfile.settings(meta.id, meta.type)
                 val hasShuffleEpisodes = remember(meta.videos) {
@@ -933,7 +938,7 @@ fun MetaDetailsScreen(
                             onPlay?.invoke(
                                 meta.type,
                                 meta.id,
-                                meta.id,
+                                movieProgress?.parentMetaId ?: meta.id,
                                 meta.type,
                                 meta.name,
                                 meta.logo,
@@ -979,7 +984,7 @@ fun MetaDetailsScreen(
                                     manualPlay(
                                         meta.type,
                                         meta.id,
-                                        meta.id,
+                                        movieProgress?.parentMetaId ?: meta.id,
                                         meta.type,
                                         meta.name,
                                         meta.logo,
@@ -1286,7 +1291,7 @@ fun MetaDetailsScreen(
                                     meta = meta,
                                     playLabel = playButtonLabel,
                                     playEnabled = isPrimaryPlayEnabled,
-                                    playProgress = (progressByVideoId[primaryVideoId] ?: progressByVideoId[meta.id])?.progressFraction,
+                                    playProgress = (progressByVideoId[primaryVideoId] ?: movieProgress)?.progressFraction,
                                     isSaved = isSaved,
                                     isWatched = isWatched,
                                     preferredSeason = seriesAction?.seasonNumber,

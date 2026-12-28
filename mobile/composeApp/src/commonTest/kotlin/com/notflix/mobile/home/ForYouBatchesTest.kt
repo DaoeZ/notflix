@@ -30,6 +30,11 @@ class ForYouBatchesTest {
         assertEquals(listOf(listOf(1), listOf(1, 3)), rows)
     }
 
+    @Test fun relatedTitlesDoNotWaitForTheAddons() = runTest {
+        assertEquals(listOf(1), forYouRelated({ listOf(1) }, { awaitCancellation() }))
+        assertEquals(listOf(2), forYouRelated({ emptyList() }, { listOf(2) }))
+    }
+
     @Test fun noRequestsWithoutAnchorsOrAfterProfileSwitch() = runTest {
         var requests = 0
         for (ids in listOf(emptyList(), listOf(1, 2, 3))) {

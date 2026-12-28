@@ -101,7 +101,7 @@ internal fun StreamItem(
         stream.addonLogo?.let { logo ->
             ImageRequest.Builder(context)
                 .data(logo)
-                .size(width = logoDecodeSize, height = logoDecodeSize)
+                .size(com.nuvio.tv.ui.util.CardImageSize(logoDecodeSize, logoDecodeSize))
                 .memoryCacheKey("${logo}_${logoDecodeSize}x${logoDecodeSize}")
                 .crossfade(true)
                 .build()

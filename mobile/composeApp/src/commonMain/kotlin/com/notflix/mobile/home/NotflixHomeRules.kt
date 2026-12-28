@@ -185,7 +185,7 @@ object NotflixHomeRules {
 
     /**
      * Continue watching: Card and Wide show landscape cards with the episode image; only Poster keeps
-     * the vertical poster (Reddit xpoiled7, vlad_skz: Card looked identical to Poster).
+     * the vertical poster (Reddit: Card looked identical to Poster).
      */
     fun wideContinueCards(style: com.nuvio.app.features.watchprogress.ContinueWatchingSectionStyle): Boolean =
         style != com.nuvio.app.features.watchprogress.ContinueWatchingSectionStyle.Poster
@@ -200,6 +200,10 @@ object NotflixHomeRules {
         }
         return NotflixProgressLabel.None
     }
+
+    /** What is in progress of the title known by any of [ids]. */
+    fun startedItem(items: List<ContinueWatchingItem>, vararg ids: String?): ContinueWatchingItem? =
+        items.firstOrNull { it.parentMetaId in ids }
 
     /** Episode that Play starts when nothing is in progress: the first of season 1, else the first there is. */
     fun firstEpisode(episodesBySeason: Map<Int, List<MetaVideo>>): MetaVideo? {
@@ -234,6 +238,10 @@ object NotflixHomeRules {
         if (movies.size <= 6) return movies
         return (0..5).map { movies[it * movies.lastIndex / 5] }
     }
+
+    /** «For you» of a profile with no activity: the first titles of each Top 10, films and series in turn. */
+    internal fun forYouStarterAnchors(top10: List<List<MetaPreview>>, maxAnchors: Int = 6): List<Pair<String, String>> =
+        (0 until maxAnchors).flatMap { rank -> top10.mapNotNull { it.getOrNull(rank) } }.take(maxAnchors).map { it.type to it.id }
 
     /**
      * Builds a diverse, taste-representative set of up to 8 (type, id) anchors across the user's

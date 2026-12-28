@@ -1732,9 +1732,11 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
+    private val yearRegex = Regex("\\b(19|20)\\d{2}\\b")
+
     private fun extractYear(releaseInfo: String?): String? {
         if (releaseInfo.isNullOrBlank()) return null
-        return Regex("\\b(19|20)\\d{2}\\b").find(releaseInfo)?.value
+        return yearRegex.find(releaseInfo)?.value
     }
 
     private fun publishEnrichedPreview(itemId: String, item: MetaPreview) {

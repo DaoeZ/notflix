@@ -387,6 +387,10 @@ private fun NotflixHomeBody(
             deviceLocale.toLanguageTag()
         }
     }
+    val countryOverride by NotflixCountryPreference.selectedCountry.collectAsStateWithLifecycle()
+    val countryCode = remember(deviceLocale, countryOverride) {
+        NotflixCountryPreference.resolveCountryCode(deviceLocale.region, countryOverride)
+    }
     val myList by produceState(rawMyList, rawMyList, activeLanguageTag) {
         value = rawMyList
         if (rawMyList.isNotEmpty()) {
@@ -446,7 +450,7 @@ private fun NotflixHomeBody(
     val homeRowsRevision by NotflixHomeRowsPreference.revision.collectAsStateWithLifecycle()
     val showForYouRow = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showForYou(context.profileId) }
     val initialSimilar = remember(context, anchorKeys, feedbackRevision, showForYouRow) {
-        if (showForYouRow && anchorKeys.isNotEmpty() && NotflixHomeScrollMemory.forYouOwner?.isCurrent() == true) {
+        if (showForYouRow && NotflixHomeScrollMemory.forYouOwner?.isCurrent() == true) {
             if (NotflixHomeScrollMemory.forYouSources.isNotEmpty()) {
                 NotflixHomeRules.forYouRecommendationsWeighted(
                     sources = NotflixHomeScrollMemory.forYouSources,
@@ -467,59 +471,73 @@ private fun NotflixHomeBody(
     val similar by androidx.compose.runtime.key(context, anchorKeys, feedbackRevision, showForYouRow) {
         produceState(initialSimilar) {
             if (!showForYouRow || exactCacheHit) return@produceState
-            loadForYouBatches(
-                anchors = anchorKeys,
-                isCurrent = context::isCurrent,
-                feedback = {
-                    coroutineScope {
-                        dislikedEntries.take(3).map { (dType, dId) ->
-                            async {
-                                withTimeoutOrNull(4_000L) {
-                                    runCatching { MetaDetailsRepository.fetch(dType, dId)?.moreLikeThis }
-                                        .onFailure { error -> if (error is CancellationException) throw error }.getOrNull()
-                                }.orEmpty().map(MetaPreview::stableKey)
-                            }
-                        }.awaitAll().flatten().toSet()
-                    }
-                },
-                fetch = { batch ->
-                    coroutineScope {
-                        batch.map { (anchorType, anchorId) ->
-                            async {
-                                val items = withTimeoutOrNull(5_000L) {
-                                    runCatching { MetaDetailsRepository.fetch(anchorType, anchorId)?.moreLikeThis }
-                                        .onFailure { error -> if (error is CancellationException) throw error }.getOrNull()
-                                }.orEmpty()
-                                val id = anchorId.trim().lowercase()
-                                val weight = when (id) {
-                                    in likedAnchorIds -> NotflixHomeRules.FOR_YOU_WEIGHT_LIKED
-                                    in myListOnlyIds -> NotflixHomeRules.FOR_YOU_WEIGHT_MY_LIST
-                                    else -> NotflixHomeRules.FOR_YOU_WEIGHT_WATCHED
-                                }
-                                items to weight
-                            }
-                        }.awaitAll()
+            // Nothing watched, liked or saved: start from the country's Top 10. The history may still be loading, so wait a little.
+            if (anchorKeys.isEmpty()) kotlinx.coroutines.delay(3_000L)
+            retryWhileEmpty {
+                val starters = if (anchorKeys.isNotEmpty()) emptyList() else {
+                    val types = if (kids) listOf(com.nuvio.app.features.tmdb.TmdbEntityMediaType.MOVIE)
+                    else listOf(com.nuvio.app.features.tmdb.TmdbEntityMediaType.MOVIE, com.nuvio.app.features.tmdb.TmdbEntityMediaType.TV)
+                    types.map { type ->
+                        com.nuvio.app.features.tmdb.TmdbMetadataService.fetchTop10ByCountry(type, countryCode, activeLanguageTag, kidsOnly = kids)
                     }
                 }
-            ) { weightedLists, dislikedRelatedKeys ->
-                currentCoroutineContext().ensureActive()
-                // A full row is already on screen (re-ranked at once): swap it only for the complete result, never a shorter partial one.
-                if (initialSimilar.isNotEmpty() && weightedLists.size < anchorKeys.size) return@loadForYouBatches
-                val merged = NotflixHomeRules.forYouRecommendationsWeighted(
-                    sources = weightedLists,
-                    dislikedIds = dislikedIds,
-                    dislikedRelatedKeys = dislikedRelatedKeys,
-                    likedGenres = likedGenres,
-                    dislikedGenres = dislikedGenres,
-                )
-                value = merged
-                NotflixHomeScrollMemory.forYouOwner = context
-                // An interrupted partial row can be displayed but must not suppress the next fetch.
-                NotflixHomeScrollMemory.forYouAnchors = anchorKeys.take(weightedLists.size)
-                NotflixHomeScrollMemory.forYouItems = merged
-                NotflixHomeScrollMemory.forYouFeedback = likedEntries to dislikedEntries
-                NotflixHomeScrollMemory.forYouSources = weightedLists
-                NotflixHomeScrollMemory.forYouPenalty = dislikedRelatedKeys
+                // Those titles already have their own row.
+                val starterKeys = starters.flatten().mapTo(mutableSetOf(), MetaPreview::stableKey)
+                loadForYouBatches(
+                    anchors = anchorKeys.ifEmpty { NotflixHomeRules.forYouStarterAnchors(starters) },
+                    isCurrent = context::isCurrent,
+                    feedback = {
+                        coroutineScope {
+                            dislikedEntries.take(3).map { (dType, dId) ->
+                                async {
+                                    withTimeoutOrNull(4_000L) {
+                                        runCatching { relatedTitles(dType, dId) }
+                                            .onFailure { error -> if (error is CancellationException) throw error }.getOrNull()
+                                    }.orEmpty().map(MetaPreview::stableKey)
+                                }
+                            }.awaitAll().flatten().toSet()
+                        }
+                    },
+                    fetch = { batch ->
+                        coroutineScope {
+                            batch.map { (anchorType, anchorId) ->
+                                async {
+                                    val items = withTimeoutOrNull(5_000L) {
+                                        runCatching { relatedTitles(anchorType, anchorId) }
+                                            .onFailure { error -> if (error is CancellationException) throw error }.getOrNull()
+                                    }.orEmpty().filterNot { it.stableKey() in starterKeys }
+                                    val id = anchorId.trim().lowercase()
+                                    val weight = when (id) {
+                                        in likedAnchorIds -> NotflixHomeRules.FOR_YOU_WEIGHT_LIKED
+                                        in myListOnlyIds -> NotflixHomeRules.FOR_YOU_WEIGHT_MY_LIST
+                                        else -> NotflixHomeRules.FOR_YOU_WEIGHT_WATCHED
+                                    }
+                                    items to weight
+                                }
+                            }.awaitAll()
+                        }
+                    }
+                ) { weightedLists, dislikedRelatedKeys ->
+                    currentCoroutineContext().ensureActive()
+                    // A full row is already on screen (re-ranked at once): swap it only for the complete result, never a shorter partial one.
+                    if (initialSimilar.isNotEmpty() && weightedLists.size < anchorKeys.size) return@loadForYouBatches
+                    val merged = NotflixHomeRules.forYouRecommendationsWeighted(
+                        sources = weightedLists,
+                        dislikedIds = dislikedIds,
+                        dislikedRelatedKeys = dislikedRelatedKeys,
+                        likedGenres = likedGenres,
+                        dislikedGenres = dislikedGenres,
+                    )
+                    value = merged
+                    NotflixHomeScrollMemory.forYouOwner = context
+                    // An interrupted partial row can be displayed but must not suppress the next fetch.
+                    NotflixHomeScrollMemory.forYouAnchors = anchorKeys.take(weightedLists.size)
+                    NotflixHomeScrollMemory.forYouItems = merged
+                    NotflixHomeScrollMemory.forYouFeedback = likedEntries to dislikedEntries
+                    NotflixHomeScrollMemory.forYouSources = weightedLists
+                    NotflixHomeScrollMemory.forYouPenalty = dislikedRelatedKeys
+                }
+                value
             }
         }
     }
@@ -560,10 +578,6 @@ private fun NotflixHomeBody(
     }
     val shownBecause = remember(showForYouRow, because, homePosterPattern) {
         if (showForYouRow) because.reapplyCustomPosterUrls(homePosterPattern) else emptyList()
-    }
-    val countryOverride by NotflixCountryPreference.selectedCountry.collectAsStateWithLifecycle()
-    val countryCode = remember(deviceLocale, countryOverride) {
-        NotflixCountryPreference.resolveCountryCode(deviceLocale.region, countryOverride)
     }
     val countryDisplayName = remember(countryCode, activeLanguageTag) {
         localizedCountryName(countryCode, activeLanguageTag)
@@ -678,19 +692,26 @@ private fun NotflixHomeBody(
             }
             guarded
         }
-        val started = continueWatching.firstOrNull { it.parentMetaId == item.id }
-        when {
-            play == null -> onPosterClick?.invoke(item)
-            started != null -> play(
+        val resume: (ContentPlayAction, ContinueWatchingItem) -> Unit = { launch, started ->
+            launch(
                 started.parentMetaType, started.videoId, started.parentMetaId, started.parentMetaType, started.title,
                 started.logo, started.poster, started.background, started.seasonNumber, started.episodeNumber,
                 started.episodeTitle, started.episodeThumbnail, started.pauseDescription,
                 started.resumePositionMs.takeIf { it > 0 },
             )
-            item.type.equals("movie", ignoreCase = true) -> play(
+        }
+        val isMovie = item.type.equals("movie", ignoreCase = true)
+        val playMovie: (ContentPlayAction) -> Unit = { launch ->
+            launch(
                 item.type, item.id, item.id, item.type, item.name, item.logo, item.poster, item.banner,
                 null, null, null, null, item.description, null,
             )
+        }
+        val started = NotflixHomeRules.startedItem(continueWatching, item.id)
+        when {
+            play == null -> onPosterClick?.invoke(item)
+            started != null -> resume(play, started)
+            isMovie && (item.id.startsWith("tt") || continueWatching.none { it.parentMetaType.equals("movie", ignoreCase = true) }) -> playMovie(play)
             !heroBusy -> {
                 heroBusy = true
                 val owner = ProfileRepository.state.value
@@ -700,8 +721,15 @@ private fun NotflixHomeBody(
                             .onFailure { if (it is CancellationException) throw it }.getOrNull()
                         currentCoroutineContext().ensureActive()
                         if (ProfileRepository.state.value !== owner) return@launch
-                        val episode = meta?.let { NotflixHomeRules.firstEpisode(it.groupedEpisodesForDisplay()) }
-                        if (meta != null && episode != null) {
+                        // The Top 10 names a title "tmdb:…" and its progress is kept under the loaded title's own id.
+                        val startedByOtherId = NotflixHomeRules.startedItem(continueWatching, meta?.id, meta?.imdbId)
+                        val episode = meta?.takeIf { !isMovie }
+                            ?.let { NotflixHomeRules.firstEpisode(it.groupedEpisodesForDisplay()) }
+                        if (startedByOtherId != null) {
+                            resume(play, startedByOtherId)
+                        } else if (isMovie) {
+                            playMovie(play)
+                        } else if (meta != null && episode != null) {
                             play(
                                 meta.type, episode.id, meta.id, meta.type, meta.name, meta.logo, meta.poster,
                                 meta.background, episode.season, episode.episode, episode.title, episode.thumbnail,
@@ -1699,7 +1727,7 @@ private fun CollectionRow(
                         val blurRequest = remember(cover, platformContext) {
                             coil3.request.ImageRequest.Builder(platformContext)
                                 .data(cover)
-                                .size(64, 64)
+                                .size(com.nuvio.app.core.ui.CardImageSize(64, 64))
                                 .precision(coil3.size.Precision.INEXACT)
                                 .build()
                         }
@@ -1839,7 +1867,7 @@ internal fun ContinueCard(
             val cardRequest = remember(cardImage, item.rawPosterUrl, cwW, cwH, platformContext) {
                 cardImage?.let { url ->
                     coil3.request.ImageRequest.Builder(platformContext).data(url)
-                        .size(cwW, cwH)
+                        .size(com.nuvio.app.core.ui.CardImageSize(cwW, cwH))
                         .precision(coil3.size.Precision.INEXACT)
                         .apply {
                             item.rawPosterUrl?.takeIf { it.isNotBlank() && it != url }?.let { fallback ->
@@ -2056,6 +2084,11 @@ private fun NotflixBillboardDots(count: Int, currentPage: () -> Int) {
 }
 
 /** The list [load] gives; an empty answer or a failure (the network still waking up) is tried again a few times. */
+private suspend fun relatedTitles(type: String, id: String): List<MetaPreview> = forYouRelated(
+    fromTmdb = { com.nuvio.app.features.tmdb.TmdbMetadataService.fetchRelatedTitles(type, id) },
+    fromDetails = { MetaDetailsRepository.fetch(type, id)?.moreLikeThis.orEmpty() },
+)
+
 internal suspend fun <T> retryWhileEmpty(
     waitsMs: List<Long> = listOf(4_000L, 15_000L, 60_000L),
     load: suspend () -> List<T>,

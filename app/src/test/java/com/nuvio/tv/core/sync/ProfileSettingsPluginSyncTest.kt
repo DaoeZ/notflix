@@ -254,6 +254,37 @@ class ProfileSettingsPluginSyncTest {
     }
 
     @Test
+    fun `ratings switched off on this TV survive a pull written by Nuvio`() = runTest(dispatcher) {
+        val harness = harness()
+        val ratings = stringPreferencesKey("home_imdb_ratings_visibility")
+        val other = stringPreferencesKey("other_layout_setting")
+        fun fromNuvio(value: String) = buildJsonObject {
+            put("version", 1)
+            put("features", buildJsonObject {
+                put("layout_settings", buildJsonObject {
+                    put(ratings.name, encodedString("SHOW_ALL"))
+                    put(other.name, encodedString(value))
+                })
+            })
+        }
+        val layout = harness.store(1, "layout_settings")
+
+        harness.remote[1] = fromNuvio("first")
+        harness.service.pullCurrentProfileFromRemote().getOrThrow()
+        assertEquals("SHOW_ALL", layout.value[ratings])
+
+        layout.edit { it[ratings] = "HIDE_ALL" }
+        harness.remote[1] = fromNuvio("second")
+        harness.service.pullCurrentProfileFromRemote().getOrThrow()
+        assertEquals("HIDE_ALL", layout.value[ratings])
+        assertEquals("second", layout.value[other])
+
+        harness.store(2, "layout_settings").edit { it[ratings] = "SHOW_ALL" }
+        harness.service.copyProfileSetup(1, 2).getOrThrow()
+        assertEquals("HIDE_ALL", harness.store(2, "layout_settings").value[ratings])
+    }
+
+    @Test
     fun `switching profiles does not push the newly active profile's local settings`() = runTest(dispatcher) {
         val harness = harness(authenticated = true)
         harness.store(2, "theme_settings").edit { it[stringPreferencesKey("theme")] = "stale local theme" }

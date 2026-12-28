@@ -1227,7 +1227,7 @@ private fun ModernCarouselCard(
                 .data(it)
                 .crossfade(true)
                 .memoryCacheKey(cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey))
-                .size(width = requestWidthPx, height = requestHeightPx)
+                .size(com.nuvio.tv.ui.util.CardImageSize(requestWidthPx, requestHeightPx))
             if (revalidationKey > 0) {
                 builder.placeholderMemoryCacheKey(
                     cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey - 1)
@@ -1250,7 +1250,7 @@ private fun ModernCarouselCard(
                 .data(it)
                 .crossfade(true)
                 .memoryCacheKey("${it}_${maxLogoWidthPx}x${logoHeightPx}")
-                .size(width = maxLogoWidthPx, height = logoHeightPx)
+                .size(com.nuvio.tv.ui.util.CardImageSize(maxLogoWidthPx, logoHeightPx))
                 .build()
         }
     }
@@ -1444,7 +1444,7 @@ private fun ModernCarouselCard(
                             ImageRequest.Builder(context)
                                 .data(focusGifUrl)
                                 .memoryCacheKey("${focusGifUrl}_${requestWidthPx}x${requestHeightPx}")
-                                .size(width = requestWidthPx, height = requestHeightPx)
+                                .size(com.nuvio.tv.ui.util.CardImageSize(requestWidthPx, requestHeightPx))
                                 .build()
                         }
                         var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }

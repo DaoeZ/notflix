@@ -40,9 +40,9 @@ object NotflixDetailRules {
         }
     }
 
-    /** Names for the "Reparto:" line. */
+    /** Names for the "Reparto:" line; the crew has its own. */
     fun castLine(meta: MetaDetails, limit: Int = 4): String? =
-        meta.cast.map { it.name.trim() }.filter { it.isNotEmpty() }.distinct().take(limit)
+        meta.cast.filterNot { it.isCrew }.map { it.name.trim() }.filter { it.isNotEmpty() }.distinct().take(limit)
             .takeIf { it.isNotEmpty() }?.joinToString(", ")
 
     private fun names(values: List<String>, limit: Int): String? =

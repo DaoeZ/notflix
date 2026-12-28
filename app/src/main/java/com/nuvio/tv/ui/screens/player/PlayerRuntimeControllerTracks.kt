@@ -510,9 +510,11 @@ private fun Tracks.hasDolbyVisionConvertibleVideoTrack(): Boolean {
     return false
 }
 
+private val TRACK_WHITESPACE = Regex("\\s+")
+
 internal fun PlayerRuntimeController.normalizeTrackMatchValue(value: String?): String? = value
     ?.lowercase()
-    ?.replace(Regex("\\s+"), " ")
+    ?.replace(TRACK_WHITESPACE, " ")
     ?.trim()
     ?.takeIf { it.isNotBlank() }
 

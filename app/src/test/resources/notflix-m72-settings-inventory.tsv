@@ -288,3 +288,4 @@ PlaybackAutoPlaySettings.notflix_sync_stream_priority	app/src/main/java/com/nuvi
 PlaybackPlayerSettings.notflix_seek_previews	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:181
 AboutScreen.notflix_report_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/AboutScreen.kt:275
 NotflixProviderSettingsScreen.notflix_seekr_key_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixProviderSettingsScreen.kt:130
+PlaybackPlayerSettings.notflix_pause_addon_name	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:167

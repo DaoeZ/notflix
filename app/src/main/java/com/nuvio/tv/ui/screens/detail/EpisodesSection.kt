@@ -818,7 +818,7 @@ private fun EpisodeCard(
         ImageRequest.Builder(context)
             .data(episode.thumbnail)
             .crossfade(true)
-            .size(width = thumbnailWidthPx, height = thumbnailHeightPx)
+            .size(com.nuvio.tv.ui.util.CardImageSize(thumbnailWidthPx, thumbnailHeightPx))
             .apply {
                 if (shouldBlur) {
                     transformations(com.nuvio.tv.ui.util.BlurTransformation())

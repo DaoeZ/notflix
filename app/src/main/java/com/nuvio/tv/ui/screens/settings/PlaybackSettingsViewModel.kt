@@ -175,6 +175,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setPauseOverlayEnabled(enabled)
     }
 
+    suspend fun setPauseShowAddon(enabled: Boolean) {
+        playerSettingsDataStore.setPauseShowAddon(enabled)
+    }
+
     suspend fun setOsdClockEnabled(enabled: Boolean) {
         playerSettingsDataStore.setOsdClockEnabled(enabled)
     }

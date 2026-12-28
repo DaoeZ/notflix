@@ -8,6 +8,8 @@ import com.nuvio.tv.ui.util.LANGUAGE_OVERRIDES
 import com.nuvio.tv.ui.util.resolveLanguageNameAlias
 
 internal object PlayerSubtitleUtils {
+    private val WHITESPACE = Regex("\\s+")
+
     fun normalizeLanguageCode(lang: String): String {
         val code = lang.trim().lowercase()
         if (code.isBlank()) return ""
@@ -17,7 +19,7 @@ internal object PlayerSubtitleUtils {
             .replace('-', ' ')
             .replace('.', ' ')
             .replace('/', ' ')
-            .replace(Regex("\\s+"), " ")
+            .replace(WHITESPACE, " ")
             .trim()
 
         fun containsAny(vararg values: String): Boolean = values.any { value ->

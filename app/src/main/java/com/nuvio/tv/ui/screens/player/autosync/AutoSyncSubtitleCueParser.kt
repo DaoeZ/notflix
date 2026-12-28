@@ -10,6 +10,17 @@ import kotlin.math.max
  */
 internal object AutoSyncSubtitleCueParser {
     private val timestampRegex = Regex("""(?:(\d+):)?(\d{1,2}):(\d{2})([.,](\d+))?""")
+    private val blankLineRegex = Regex("""\n\s*\n""")
+    private val karaokeTimeRegex = Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>""")
+    private val tagRegex = Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>""")
+    private val spacesRegex = Regex("""[ \t]+""")
+    private val assOverrideRegex = Regex("""\{[^}]*\}""")
+    private val ttmlCueRegex = Regex("""(?is)<p\b([^>]*)>(.*?)</p>""")
+    private val ttmlBreakRegex = Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE)
+    private val ttmlOffsetRegex = Regex("""^([0-9]+(?:\.[0-9]+)?)(ms|h|m|s)$""", RegexOption.IGNORE_CASE)
+    private val beginAttribute = attributeRegex("begin")
+    private val startAttribute = attributeRegex("start")
+    private val endAttribute = attributeRegex("end")
     private const val CANCELLATION_CHECK_INTERVAL = 64
 
     fun parse(text: String, sourceUrl: String? = null): List<SubtitleSyncCue> =
@@ -73,7 +84,7 @@ internal object AutoSyncSubtitleCueParser {
         text: String,
         cancellationCheck: (() -> Unit)? = null,
     ): List<SubtitleSyncCue> {
-        val blocks = text.split(Regex("""\n\s*\n"""))
+        val blocks = text.split(blankLineRegex)
         val cues = mutableListOf<SubtitleSyncCue>()
         var cancellationCounter = 0
         for (block in blocks) {
@@ -231,7 +242,7 @@ internal object AutoSyncSubtitleCueParser {
         if (end - start <= 0) return null
         val body = normalizeCueText(
             parts[textIndex]
-                .replace(Regex("""\{[^}]*}"""), "")
+                .replace(assOverrideRegex, "")
                 .replace("\\N", "\n")
                 .replace("\\n", "\n")
                 .replace("\\h", " ")
@@ -245,21 +256,21 @@ internal object AutoSyncSubtitleCueParser {
     ): List<SubtitleSyncCue> {
         val frameRate = parseTtmlFrameRate(text)
         var cancellationCounter = 0
-        val cues = Regex("""(?is)<p\b([^>]*)>(.*?)</p>""")
+        val cues = ttmlCueRegex
             .findAll(text)
             .mapNotNull { match ->
                 checkCancellation(cancellationCounter++, cancellationCheck)
                 val attrs = match.groupValues[1]
-                val startRaw = attrs.attributeValue("begin")
-                    ?: attrs.attributeValue("start")
+                val startRaw = attrs.attributeValue(beginAttribute)
+                    ?: attrs.attributeValue(startAttribute)
                     ?: return@mapNotNull null
-                val endRaw = attrs.attributeValue("end")
+                val endRaw = attrs.attributeValue(endAttribute)
                 val start = parseTtmlTimestamp(startRaw, frameRate) ?: return@mapNotNull null
                 val end = endRaw?.let { parseTtmlTimestamp(it, frameRate) } ?: (start + 3000L)
                 if (end - start <= 0) return@mapNotNull null
                 val body = normalizeCueText(
                     match.groupValues[2]
-                        .replace(Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE), "\n")
+                        .replace(ttmlBreakRegex, "\n")
                 )
                 if (body.isBlank()) null else SubtitleSyncCue(startTimeMs = start, endTimeMs = end, text = body)
             }
@@ -275,12 +286,12 @@ internal object AutoSyncSubtitleCueParser {
             ?.getOrNull(1)
             .orEmpty()
         val baseFrameRate =
-            rootAttributes.attributeValue("ttp:frameRate")?.toDoubleOrNull()
-                ?: rootAttributes.attributeValue("frameRate")?.toDoubleOrNull()
+            rootAttributes.attributeValue(attributeRegex("ttp:frameRate"))?.toDoubleOrNull()
+                ?: rootAttributes.attributeValue(attributeRegex("frameRate"))?.toDoubleOrNull()
                 ?: 30.0
         val multiplierRaw =
-            rootAttributes.attributeValue("ttp:frameRateMultiplier")
-                ?: rootAttributes.attributeValue("frameRateMultiplier")
+            rootAttributes.attributeValue(attributeRegex("ttp:frameRateMultiplier"))
+                ?: rootAttributes.attributeValue(attributeRegex("frameRateMultiplier"))
         val multiplier = multiplierRaw
             ?.trim()
             ?.split(Regex("""\s+"""))
@@ -306,7 +317,7 @@ internal object AutoSyncSubtitleCueParser {
         parseClockTimeWithFrames(cleaned, frameRate)?.let { return it }
         parseTimestampMs(cleaned)?.let { return it }
 
-        val match = Regex("""^([0-9]+(?:\.[0-9]+)?)(ms|h|m|s)$""", RegexOption.IGNORE_CASE)
+        val match = ttmlOffsetRegex
             .matchEntire(cleaned)
             ?: return null
         val value = match.groupValues[1].toDoubleOrNull() ?: return null
@@ -390,24 +401,26 @@ internal object AutoSyncSubtitleCueParser {
     private fun List<String>.indexOfField(name: String): Int =
         indexOfFirst { it.equals(name, ignoreCase = true) }
 
-    private fun String.attributeValue(name: String): String? =
+    private fun attributeRegex(name: String): Regex =
         Regex("""\b${Regex.escape(name)}\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
-            .find(this)
+
+    private fun String.attributeValue(attribute: Regex): String? =
+        attribute.find(this)
             ?.groupValues
             ?.getOrNull(1)
             ?.takeIf { it.isNotBlank() }
 
     private fun normalizeCueText(text: String): String {
         return text
-            .replace(Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>"""), "")
-            .replace(Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>"""), "")
+            .replace(karaokeTimeRegex, "")
+            .replace(tagRegex, "")
             .replace("&nbsp;", " ")
             .replace("&amp;", "&")
             .replace("&lt;", "<")
             .replace("&gt;", ">")
             .replace("&quot;", "\"")
             .lines()
-            .map { it.replace(Regex("""[ \t]+"""), " ").trim() }
+            .map { it.replace(spacesRegex, " ").trim() }
             .filter { it.isNotBlank() }
             .joinToString("\n")
     }

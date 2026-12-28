@@ -330,7 +330,7 @@ internal fun NotflixQuickPickScreen(
                         qpUrl?.takeIf { it.isNotBlank() }?.let { url ->
                             coil3.request.ImageRequest.Builder(qpContext)
                                 .data(url)
-                                .size(720, 405)
+                                .size(com.nuvio.app.core.ui.CardImageSize(720, 405))
                                 .precision(coil3.size.Precision.INEXACT)
                                 .build()
                         }

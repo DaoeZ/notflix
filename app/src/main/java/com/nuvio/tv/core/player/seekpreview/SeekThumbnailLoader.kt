@@ -14,8 +14,13 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.HttpDataSource
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -29,9 +34,9 @@ import kotlin.math.abs
 internal class SeekPicture(val bitmap: Bitmap, val exact: Boolean)
 
 /**
- * Seek previews of one stream (promoter 22-12: rebuilt without a second player). Everything heavy happens
- * on one background thread of its own: read a keyframe, decode it, keep it as a small JPEG in memory and on
- * disk. The disk copy is filed under the file's size and length, so another link to the same file finds it.
+ * Seek previews of one stream (promoter 22-12: rebuilt without a second player). Keyframes are downloaded a
+ * few at a time (promoter 25-12: nearly instant); the rest happens on one background thread of its own:
+ * decode it, keep it as a small JPEG in memory and on disk. The disk copy is filed under the file's size and length, so another link to the same file finds it.
  *
  * Nothing here may reach the player: any failure means no picture, and after a few in a row, or as soon as
  * the server asks to slow down, the loader stops for this stream.
@@ -76,6 +81,9 @@ internal class SeekThumbnailLoader(
     /** A torrent or local proxy: reading all over the file would take pieces from what is playing. */
     val readsAhead: Boolean = uri.host.orEmpty().lowercase() !in setOf("127.0.0.1", "localhost", "::1", "[::1]")
 
+    /** Pictures the viewer waits for never queue behind those read ahead. */
+    private val wanted = Semaphore(if (readsAhead) 2 else 1)
+
     fun covers(positionMs: Long): Boolean = nearestKey(positionMs)?.let { abs(it - positionMs) <= COVERED_MS } == true
 
     /** The closest picture ready, if it is close enough to help. */
@@ -91,32 +99,43 @@ internal class SeekThumbnailLoader(
     suspend fun prepare() = withContext(dispatcher) { guarded { ready() } }
 
     /** Reads the picture of the keyframe nearest to [positionMs]; [ahead] when nobody is waiting for it. */
-    suspend fun load(positionMs: Long, ahead: Boolean = false) = withContext(dispatcher) {
-        guarded {
-            if (!ready()) return@guarded
-            val keyframeUs = reader.keyframeTimeUs(positionMs * 1_000L) ?: return@guarded
-            val key = keyframeUs / 1_000L
-            if (pictures.containsKey(key)) return@guarded
-            val jpeg = reader.read(keyframeUs)?.let(decoder::decode)?.toJpeg()
-            if (jpeg == null) {
-                miss("no picture")
-            } else {
-                misses = 0
-                pictures[key] = jpeg
-                folder?.let { runCatching { File(it, "$key.jpg").writeBytes(jpeg) } }
+    suspend fun load(positionMs: Long, ahead: Boolean = false) {
+        var keyframeUs: Long? = null
+        withContext(dispatcher) {
+            guarded {
+                if (ready()) keyframeUs = reader.keyframeTimeUs(positionMs * 1_000L)?.takeIf { !pictures.containsKey(it / 1_000L) }
             }
-            closeDecoderSoon(atOnce = ahead && decoder.usesHardware)
+        }
+        val timeUs = keyframeUs ?: return
+        if (ahead) fetchAndKeep(timeUs, ahead = true) else wanted.withPermit { fetchAndKeep(timeUs, ahead = false) }
+    }
+
+    /** Once started it ends, even if the finger has moved on: its picture serves the way back. */
+    private suspend fun fetchAndKeep(keyframeUs: Long, ahead: Boolean) = withContext(NonCancellable) {
+        val key = keyframeUs / 1_000L
+        val fetched = withContext(Dispatchers.IO) { runCatching { reader.fetch(keyframeUs) } }
+        withContext(dispatcher) {
+            guarded {
+                keep(key, fetched.getOrThrow()?.let(reader::read)?.let(decoder::decode)?.toJpeg())
+                closeDecoderSoon(if (ahead && decoder.usesHardware) AHEAD_IDLE_MS else IDLE_MS)
+            }
         }
     }
 
-    /** The video chip is given back at once when reading ahead, and shortly after the last scrub. */
-    private fun closeDecoderSoon(atOnce: Boolean) {
-        idle?.cancel(false)
-        if (atOnce) {
-            decoder.close()
+    private fun keep(key: Long, jpeg: ByteArray?) {
+        if (jpeg == null) {
+            miss("no picture")
         } else {
-            idle = executor.schedule({ decoder.close() }, IDLE_SECONDS, TimeUnit.SECONDS)
+            misses = 0
+            pictures[key] = jpeg
+            folder?.let { runCatching { File(it, "$key.jpg").writeBytes(jpeg) } }
         }
+    }
+
+    /** The video chip is given back between the groups read ahead, and shortly after the last scrub. */
+    private fun closeDecoderSoon(idleMs: Long) {
+        idle?.cancel(false)
+        idle = executor.schedule({ decoder.close() }, idleMs, TimeUnit.MILLISECONDS)
     }
 
     fun release() {
@@ -199,9 +218,11 @@ internal class SeekThumbnailLoader(
         private const val COVERED_MS = 5_000L
         private const val EXACT_MS = 10_000L
         private const val NEAREST_WINDOW_MS = 150_000L
-        private const val MAX_MISSES = 6
+        // Several are read at once, so a short network cut costs a few in a moment.
+        private const val MAX_MISSES = 12
         private const val MAX_OPEN_TRIES = 2
-        private const val IDLE_SECONDS = 3L
+        private const val IDLE_MS = 3_000L
+        private const val AHEAD_IDLE_MS = 250L
         private const val KEPT_TITLES = 20
 
         fun bucketOf(positionMs: Long): Long = positionMs.coerceAtLeast(0L) / BUCKET_MS * BUCKET_MS
@@ -222,8 +243,10 @@ internal suspend fun SeekThumbnailLoader.readAhead(
     videoWidth: () -> Int,
 ) {
     if (durationMs <= 0L || !readsAhead || isMetered(context)) return
-    awaitSteady(playbackSteady)
+    // The index first, so that a scrub in the first seconds finds it read.
+    awaitSteady(playbackSteady, SECONDS_BEFORE_INDEX)
     prepare()
+    awaitSteady(playbackSteady)
     if (!seekReadAheadAllowed(totalRamBytes(context), videoWidth())) return
     val stepMs = if (durationMs > 3 * 3_600_000L) 90_000L else 60_000L
     val pending = (0L until durationMs step stepMs).toMutableSet()
@@ -236,10 +259,14 @@ internal suspend fun SeekThumbnailLoader.readAhead(
             awaitSteady(playbackSteady)
             continue
         }
-        val next = seekReadAheadNext(pending, stepMs, playheadMs())
-        pending -= next
-        if (covers(next)) continue
-        load(next, ahead = true)
+        val group = ArrayList<Long>(READ_AHEAD_TOGETHER)
+        while (group.size < READ_AHEAD_TOGETHER && pending.isNotEmpty()) {
+            val next = seekReadAheadNext(pending, stepMs, playheadMs())
+            pending -= next
+            if (!covers(next)) group += next
+        }
+        if (group.isEmpty()) continue
+        coroutineScope { group.forEach { launch { load(it, ahead = true) } } }
         delay(if (videoWidth() in 1 until 3_000) 400L else 1_200L)
     }
 }
@@ -257,11 +284,13 @@ internal fun seekReadAheadAllowed(totalRamBytes: Long, videoWidth: Int): Boolean
 
 // Devices sold with 3 GB report a little less; the 2 GB ones stay under this.
 private const val MIN_RAM_FOR_4K_READ_AHEAD = 2_500_000_000L
-private const val STEADY_SECONDS_BEFORE_READ_AHEAD = 8
+private const val STEADY_SECONDS_BEFORE_READ_AHEAD = 6
+private const val SECONDS_BEFORE_INDEX = 2
+private const val READ_AHEAD_TOGETHER = 3
 
-private suspend fun awaitSteady(playbackSteady: () -> Boolean) {
+private suspend fun awaitSteady(playbackSteady: () -> Boolean, wanted: Int = STEADY_SECONDS_BEFORE_READ_AHEAD) {
     var seconds = 0
-    while (seconds < STEADY_SECONDS_BEFORE_READ_AHEAD) {
+    while (seconds < wanted) {
         delay(1_000)
         seconds = if (playbackSteady()) seconds + 1 else 0
     }

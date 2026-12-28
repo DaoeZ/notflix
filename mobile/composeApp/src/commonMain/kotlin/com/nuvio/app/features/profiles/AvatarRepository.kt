@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
@@ -164,8 +165,10 @@ object AvatarRepository {
         if (standardFetchInFlight) return
         standardFetchInFlight = true
         try {
-            val result = SupabaseProvider.client.postgrest.rpc("get_avatar_catalog")
-            val items = result.decodeList<AvatarCatalogItem>()
+            // The first use of the client takes about 300 ms, and the profile gate asks from the main thread.
+            val items = withContext(Dispatchers.Default) {
+                SupabaseProvider.client.postgrest.rpc("get_avatar_catalog").decodeList<AvatarCatalogItem>()
+            }
             standardCatalog = items.filter { it.isActive }.sortedWith(
                 compareBy({ it.category }, { it.sortOrder }),
             )

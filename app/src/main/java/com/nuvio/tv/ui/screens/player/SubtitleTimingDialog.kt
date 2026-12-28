@@ -394,13 +394,15 @@ private fun CueRow(
     }
 }
 
+private val CUE_WHITESPACE_REGEX = Regex("""\s+""")
+
 private fun sanitizeCuePreviewText(text: String): String {
     val cleaned = text
         .replace(ASS_OVERRIDE_TAG_REGEX, "")
         .replace("\\N", " ")
         .replace("\\n", " ")
         .replace("\n", " ")
-        .replace(Regex("""\s+"""), " ")
+        .replace(CUE_WHITESPACE_REGEX, " ")
         .trim()
     return if (cleaned.isNotBlank()) cleaned else text.trim()
 }

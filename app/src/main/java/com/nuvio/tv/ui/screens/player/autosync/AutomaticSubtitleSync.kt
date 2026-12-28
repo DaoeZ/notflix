@@ -1727,10 +1727,12 @@ internal object AutomaticSubtitleSync {
         return out
     }
 
+    private val cueWhitespaceRegex = Regex("\\s+")
+
     private fun normalizedCueText(text: String): String =
         text.replace('\r', ' ')
             .replace('\n', ' ')
-            .replace(Regex("\\s+"), " ")
+            .replace(cueWhitespaceRegex, " ")
             .trim()
             .lowercase()
 

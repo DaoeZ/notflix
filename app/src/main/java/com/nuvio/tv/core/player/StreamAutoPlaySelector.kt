@@ -2,10 +2,12 @@ package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.AUDIO_LANGUAGES
+import com.nuvio.tv.data.local.AudioLanguageEntry
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
 import com.nuvio.tv.data.local.StreamAutoPlayQuality
 import com.nuvio.tv.data.local.StreamAutoPlaySource
+import com.nuvio.tv.data.local.audioLanguagesFor
 import com.nuvio.tv.data.local.normalizeAudioLanguageCodes
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
@@ -298,8 +300,10 @@ object StreamAutoPlaySelector {
      */
     internal fun matchesAudioLanguages(stream: Stream, codes: Set<String>): Boolean {
         if (codes.isEmpty()) return true
-        val classification = classifyPriorityAudio(stream)
-        return normalizeAudioLanguageCodes(codes).any { classification.matches(it) }
+        val wanted = normalizeAudioLanguageCodes(codes)
+        if (classifyPriorityAudio(stream, audioLanguagesFor(wanted)).languages.isNotEmpty()) return true
+        // Only the English fallback needs the whole table: it means that no language is named at all.
+        return "en" in wanted && classifyPriorityAudio(stream).englishFallback
     }
 
     /** M65: one classification per stream, reused by every rule. */
@@ -314,7 +318,11 @@ object StreamAutoPlaySelector {
         }
     }
 
-    internal fun classifyPriorityAudio(stream: Stream): PriorityAudioClassification {
+    /** [among] limits the languages looked for; `englishFallback` only means something with all of them. */
+    internal fun classifyPriorityAudio(
+        stream: Stream,
+        among: List<AudioLanguageEntry> = AUDIO_LANGUAGES
+    ): PriorityAudioClassification {
         val raw = withoutStreamSites(
             listOfNotNull(stream.name, stream.title, stream.description, stream.priorityFilename()).joinToString("\n")
         )
@@ -322,7 +330,7 @@ object StreamAutoPlaySelector {
         val shortCodes = shortStreamAudioCodes(
             text, withoutSubtitleLabels(withoutStreamSites(stream.description.orEmpty()))
         )
-        val explicit = AUDIO_LANGUAGES.asSequence()
+        val explicit = among.asSequence()
             .filter { language ->
                 when (language.code) {
                     "es" -> if (VOSE_PATTERN.containsMatchIn(raw)) SPANISH_DUB_PATTERN.containsMatchIn(text)
@@ -343,7 +351,7 @@ object StreamAutoPlaySelector {
         )
     }
 
-    private fun Stream.priorityFilename(): String? =
+    internal fun Stream.priorityFilename(): String? =
         behaviorHints?.filename?.takeIf { it.isNotBlank() }
             ?: clientResolve?.filename?.takeIf { it.isNotBlank() }
             ?: clientResolve?.stream?.raw?.filename

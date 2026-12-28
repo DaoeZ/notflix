@@ -76,6 +76,29 @@ class ActiveProfileKidsGateTest {
         } finally { close(gate) }
     }
 
+    @Test fun aSharedLinkOrPartyCannotOpenATitleAboveTheProfileLimit() = runBlocking {
+        val ratings = mapOf("adult" to AgeLevel.A18, "family" to AgeLevel.TP)
+        val source = object : TmdbAgeRatingSource {
+            override suspend fun lookup(apiType: String, id: String, fallbackImdbId: String?) =
+                AgeRatingLookup(ratings[id], cacheable = true)
+        }
+        val active = MutableStateFlow(2)
+        val profiles = mockk<ProfileManager> { every { activeProfileId } returns active }
+        val limits = mockk<ProfileAgeLimitStore> {
+            every { observe(1) } returns flowOf(null)
+            every { observe(2) } returns flowOf(AgeLevel.TP)
+        }
+        val cache = mockk<AgeRatingCache>(relaxed = true) { coEvery { all(any()) } returns emptyMap() }
+        val gate = ActiveProfileAgeGate(profiles, limits, AgeRatingResolver(source, cache) { true })
+        try {
+            assertFalse(gate.mayOpen("movie", "adult"))
+            assertFalse(gate.mayOpen("movie", "unrated"))
+            assertTrue(gate.mayOpen("movie", "family"))
+            active.value = 1
+            assertTrue(gate.mayOpen("movie", "adult"))
+        } finally { close(gate) }
+    }
+
     @Test fun aStoredLimitArrivingAfterAProfileSwitchCannotAuthorizeTheOldKidsRoute() = runBlocking {
         val active = MutableStateFlow(2)
         val first = MutableSharedFlow<AgeLevel?>()

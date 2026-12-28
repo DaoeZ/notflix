@@ -277,7 +277,7 @@ fun ContentCard(
                 .data(imageUrl)
                 .crossfade(true)
                 .memoryCacheKey("${imageUrl}_${requestWidthPx}x${requestHeightPx}_v$revalidationKey")
-                .size(width = requestWidthPx, height = requestHeightPx)
+                .size(com.nuvio.tv.ui.util.CardImageSize(requestWidthPx, requestHeightPx))
             if (revalidationKey > 0) {
                 builder.placeholderMemoryCacheKey("${imageUrl}_${requestWidthPx}x${requestHeightPx}_v${revalidationKey - 1}")
             }
@@ -298,7 +298,7 @@ fun ContentCard(
                     .data(logoUrl)
                     .crossfade(false)
                     .memoryCacheKey("${logoUrl}_${logoRequestWidthPx}x${logoRequestHeightPx}")
-                    .size(width = logoRequestWidthPx, height = logoRequestHeightPx)
+                    .size(com.nuvio.tv.ui.util.CardImageSize(logoRequestWidthPx, logoRequestHeightPx))
                     .build()
             }
         }

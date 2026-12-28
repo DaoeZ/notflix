@@ -159,11 +159,17 @@ data class WatchProgressUiState(
             }
             .toMap()
 
-    fun byVideoIdForContent(parentMetaId: String): Map<String, WatchProgressEntry> =
+    fun byVideoIdForContent(vararg parentMetaIds: String): Map<String, WatchProgressEntry> =
         entries
-            .filter { entry -> entry.parentMetaId == parentMetaId }
+            .filter { entry -> entry.parentMetaId in parentMetaIds }
             .groupBy(WatchProgressEntry::videoId)
             .mapValues { (_, candidates) -> candidates.maxWith(watchProgressEntryFreshnessComparator) }
+
+    /** A film may be saved under "tmdb:…" and opened as "tt…", or the other way round. */
+    fun newestMovieProgress(ids: Collection<String>): WatchProgressEntry? =
+        entries
+            .filter { it.seasonNumber == null && it.episodeNumber == null && it.parentMetaId in ids }
+            .maxWithOrNull(watchProgressEntryFreshnessComparator)
 
     fun progressForVideo(
         videoId: String,

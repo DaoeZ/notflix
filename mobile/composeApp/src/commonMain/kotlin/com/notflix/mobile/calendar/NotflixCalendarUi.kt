@@ -214,7 +214,7 @@ private fun CalendarCard(
                 val calRequest = remember(entry.poster, calContext) {
                     coil3.request.ImageRequest.Builder(calContext)
                         .data(entry.poster)
-                        .size(240, 360)
+                        .size(com.nuvio.app.core.ui.CardImageSize(240, 360))
                         .precision(coil3.size.Precision.INEXACT)
                         .build()
                 }

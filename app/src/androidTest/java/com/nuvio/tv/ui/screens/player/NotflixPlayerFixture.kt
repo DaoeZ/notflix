@@ -21,6 +21,7 @@ internal class PlayerFixtureState {
     var ui by mutableStateOf(PlayerUiState(title = "Synthetic film", releaseYear = "2024",
         isPlaying = true, isBuffering = false, currentStreamName = "Synthetic provider"))
     var timeline by mutableStateOf(PlaybackTimelineState(currentPosition = 30_000L, duration = 120_000L, bufferedPosition = 60_000L))
+    var badges by mutableStateOf(emptyList<com.nuvio.tv.domain.model.StreamBadge>())
     val events = mutableListOf<String>()
     val preview = mutableListOf<Long>()
     var commits = 0; var timerResets = 0; var clearance = 0f; var progressClearance = 0f; var titleRight = -1f
@@ -41,7 +42,7 @@ internal fun PlayerFixture(s: PlayerFixtureState) {
         NotflixPresentationTheme(s.active) {
             Box(Modifier.fillMaxSize().background(Color(0xFF303039))) {
                 if (s.visible) {
-                    PlayerControlsContent(uiState = s.ui, playbackTimeline = s.timeline, playerBadges = emptyList(),
+                    PlayerControlsContent(uiState = s.ui, playbackTimeline = s.timeline, playerBadges = s.badges,
                         progressContent = { up, down, hide, reset, click ->
                             PlayerControlsProgressContent(s.timeline, s.ui.chapters, s.progress, up, down, hide, reset, click,
                                 onSeekPreview = { s.preview += it }, onSeekCommit = { s.commits++ })

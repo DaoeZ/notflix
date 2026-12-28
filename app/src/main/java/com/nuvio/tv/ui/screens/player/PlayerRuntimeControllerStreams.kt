@@ -9,6 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
+import com.nuvio.tv.core.streams.badgeBatches
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
@@ -41,7 +42,7 @@ private const val CLOUD_LIBRARY_AUTO_NEXT_TIMEOUT_MS = 65_000L
 
 /**
  * Schedules incremental badge matching for source streams in the background.
- * Only processes addon groups not yet badged, emits UI update every 5 streams.
+ * Only processes addon groups not yet badged, emits a UI update per batch.
  */
 internal fun PlayerRuntimeController.scheduleSourceBadgeApplication() {
     val state = _uiState.value
@@ -56,8 +57,7 @@ internal fun PlayerRuntimeController.scheduleSourceBadgeApplication() {
             sourceBadgedAddonNames = sourceBadgedAddonNames + newAddons.toSet()
             return@launch
         }
-        val chunks = allNewStreams.chunked(5)
-        for (chunk in chunks) {
+        for (chunk in allNewStreams.badgeBatches()) {
             val chunkGroup = com.nuvio.tv.domain.model.AddonStreams(addonName = "", addonLogo = null, streams = chunk)
             val badgedChunk = streamBadgePresentation.apply(listOf(chunkGroup))
                 .firstOrNull()?.streams ?: chunk

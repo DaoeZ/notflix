@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.mapper
 
+import com.nuvio.tv.core.util.parseRuntimeMinutes
 import com.nuvio.tv.data.remote.dto.MetaDto
 import com.nuvio.tv.data.remote.dto.MetaLinkDto
 import com.nuvio.tv.data.remote.dto.VideoDto
@@ -80,7 +81,7 @@ fun VideoDto.toDomain(episodeLabel: String = "Episode"): Video {
         season = season,
         episode = episode ?: number,
         overview = overview ?: description,
-        runtime = parseEpisodeRuntimeMinutes(runtime),
+        runtime = parseRuntimeMinutes(runtime),
         rating = rating?.trim()?.toDoubleOrNull()?.takeIf { it > 0.0 },
         available = available
     )
@@ -96,15 +97,3 @@ fun MetaLinkDto.toDomain(): MetaLink? {
     }
 }
 
-private fun parseEpisodeRuntimeMinutes(runtime: String?): Int? {
-    val normalized = runtime?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: return null
-    val hourMatch = "(\\d+)\\s*h".toRegex().find(normalized)
-    val minuteMatch = "(\\d+)\\s*m(?:in)?".toRegex().find(normalized)
-    val hours = hourMatch?.groupValues?.getOrNull(1)?.toIntOrNull()
-    val minutes = minuteMatch?.groupValues?.getOrNull(1)?.toIntOrNull()
-    if (hours != null || minutes != null) {
-        return (hours ?: 0) * 60 + (minutes ?: 0)
-    }
-
-    return normalized.filter(Char::isDigit).toIntOrNull()
-}

@@ -274,7 +274,7 @@ private fun CalendarCard(
             if (!poster.isNullOrBlank()) {
                 val ctx = androidx.compose.ui.platform.LocalContext.current
                 val request = remember(ctx, poster) {
-                    coil3.request.ImageRequest.Builder(ctx).data(poster).size(240, 360).build()
+                    coil3.request.ImageRequest.Builder(ctx).data(poster).size(com.nuvio.tv.ui.util.CardImageSize(240, 360)).build()
                 }
                 AsyncImage(
                     model = request,

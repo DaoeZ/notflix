@@ -423,7 +423,7 @@ internal fun MetaPreview.hasHeroArtwork(): Boolean {
 
 internal fun HomeViewModel.extractYear(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null
-    return Regex("\\b(19|20)\\d{2}\\b").find(releaseInfo)?.value
+    return YEAR_REGEX.find(releaseInfo)?.value
 }
 
 private fun buildAddonKeyOwnerMap(addons: List<Addon>): Map<String, String> {

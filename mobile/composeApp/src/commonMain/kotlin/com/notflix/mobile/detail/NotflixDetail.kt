@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -72,6 +73,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -190,6 +192,8 @@ fun NotflixDetailContent(
     var savedTab by rememberSaveable(meta.id) { mutableStateOf<String?>(null) }
     val tab = NotflixDetailRules.selectedTab(savedTab, tabs)
     var savedSeason by rememberSaveable(meta.id) { mutableStateOf<Int?>(null) }
+    var scrollToEpisode by remember(meta.id) { mutableStateOf<MetaVideo?>(null) }
+    val listState = rememberLazyListState()
     var showSeasonDownloadSheet by remember(meta.id) { mutableStateOf(false) }
     val season = savedSeason?.takeIf { it in episodesBySeason } ?: NotflixDetailRules.initialSeason(seasons, preferredSeason)
     val episodes = season?.let { episodesBySeason[it] }.orEmpty()
@@ -354,6 +358,11 @@ fun NotflixDetailContent(
                                         episodesBySeason = episodesBySeason,
                                         ratings = episodeRatings,
                                         onBack = { com.notflix.mobile.shell.NotflixOpenScreens.ratingsGrid = false },
+                                        onEpisode = { video ->
+                                            com.notflix.mobile.shell.NotflixOpenScreens.ratingsGrid = false
+                                            savedSeason = video.season
+                                            scrollToEpisode = video
+                                        },
                                     )
                                 }
                             }
@@ -462,7 +471,7 @@ fun NotflixDetailContent(
                                         similarUrl?.takeIf { it.isNotBlank() }?.let { url ->
                                             coil3.request.ImageRequest.Builder(similarContext)
                                                 .data(url)
-                                                .size(320, 480)
+                                                .size(com.nuvio.app.core.ui.CardImageSize(320, 480))
                                                 .precision(coil3.size.Precision.INEXACT)
                                                 .build()
                                         }
@@ -499,7 +508,15 @@ fun NotflixDetailContent(
             .background(NotflixColors.Background)
             .testTag("notflix-detail"),
     ) {
-        if (NotflixDetailRules.useTwoPanes(maxWidth.value, maxHeight.value, tabs.size)) {
+        val twoPanes = NotflixDetailRules.useTwoPanes(maxWidth.value, maxHeight.value, tabs.size)
+        val episodeTopGap = with(LocalDensity.current) { 96.dp.roundToPx() }
+        LaunchedEffect(scrollToEpisode, episodes) {
+            val index = scrollToEpisode?.let { episodes.indexOf(it) }?.takeIf { it >= 0 } ?: return@LaunchedEffect
+            // Items above the episodes: tab bar and season row, plus header and Wikipedia in one pane.
+            listState.scrollToItem(index + if (twoPanes) 2 else 4, -episodeTopGap)
+            scrollToEpisode = null
+        }
+        if (twoPanes) {
             // Keep both panes clear of the side navigation bar.
             Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
                 Column(Modifier.fillMaxHeight().fillMaxWidth(0.44f).verticalScroll(rememberScrollState())) {
@@ -510,11 +527,12 @@ fun NotflixDetailContent(
                 Box(Modifier.fillMaxHeight().width(1.dp).background(NotflixColors.Divider))
                 LazyColumn(
                     Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).testTag("notflix-detail-tabs-pane"),
+                    state = listState,
                     content = tabItems,
                 )
             }
         } else {
-            LazyColumn(Modifier.fillMaxSize().testTag("notflix-detail-list")) {
+            LazyColumn(Modifier.fillMaxSize().testTag("notflix-detail-list"), state = listState) {
                 item(key = "notflix_header", contentType = "header") { header(false) }
                 item(key = "notflix_wikipedia", contentType = "wikipedia") { NotflixWikipediaBlock(meta, Side) }
                 tabItems()
@@ -586,7 +604,7 @@ private fun DetailHeader(
                 headerImageUrl?.takeIf { it.isNotBlank() }?.let { url ->
                     coil3.request.ImageRequest.Builder(platformContext)
                         .data(url)
-                        .size(1280, 720)
+                        .size(com.nuvio.app.core.ui.CardImageSize(1280, 720))
                         .precision(coil3.size.Precision.INEXACT)
                         .build()
                 }
@@ -1023,7 +1041,7 @@ private fun EpisodeRow(
                     video.thumbnail?.takeIf { it.isNotBlank() }?.let { url ->
                         coil3.request.ImageRequest.Builder(epContext)
                             .data(url)
-                            .size(360, 204)
+                            .size(com.nuvio.app.core.ui.CardImageSize(360, 204))
                             .precision(coil3.size.Precision.INEXACT)
                             .build()
                     }

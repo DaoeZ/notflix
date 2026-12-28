@@ -134,7 +134,7 @@ internal fun PlaybackStreamSelectionSection(
             ),
             onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_PRIORITY) }
         )
-        // Reddit (xpoiled7): a 1080p tablet and a 4K TV may want different priorities.
+        // Reddit: a 1080p tablet and a 4K TV may want different priorities.
         SettingsToggleRow(
             settingId = "PlaybackAutoPlaySettings.notflix_sync_stream_priority",
             title = stringResource(R.string.notflix_sync_stream_priority),

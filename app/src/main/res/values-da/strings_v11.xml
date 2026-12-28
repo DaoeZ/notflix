@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_last_used">Senest brugt</string>
+    <string name="notflix_pause_addon_name">Vis addonets navn ved pause</string>
 </resources>

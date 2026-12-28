@@ -1,6 +1,7 @@
 package com.notflix.mobile.detail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,7 +32,7 @@ import com.nuvio.app.features.details.MetaVideo
 
 /**
  * W4: seasons across, episodes down, each cell the episode's IMDb rating coloured by score
- * (the usual "series graph" view). Display only; the numbers need no translation.
+ * (the usual "series graph" view). Tapping a cell goes to that episode in the list.
  */
 @Composable
 internal fun NotflixEpisodeRatingsGrid(
@@ -37,6 +41,7 @@ internal fun NotflixEpisodeRatingsGrid(
     episodesBySeason: Map<Int, List<MetaVideo>>,
     ratings: Map<Pair<Int, Int>, Double>,
     onBack: () -> Unit,
+    onEpisode: (MetaVideo) -> Unit,
 ) {
     NotflixFullScreen(title = "IMDb · $title", onBack = onBack) {
         val maxEpisode = remember(seasons, episodesBySeason) {
@@ -59,8 +64,14 @@ internal fun NotflixEpisodeRatingsGrid(
                 Row(horizontalArrangement = Arrangement.spacedBy(CellGap)) {
                     HeaderCell("$episode")
                     seasons.forEach { season ->
-                        val exists = episodesBySeason[season].orEmpty().any { it.episode == episode }
-                        RatingCell(if (exists) ratings[season to episode] else null, exists)
+                        val video = episodesBySeason[season].orEmpty().firstOrNull { it.episode == episode }
+                        RatingCell(
+                            rating = if (video != null) ratings[season to episode] else null,
+                            exists = video != null,
+                            modifier = if (video == null) Modifier else Modifier
+                                .clickable(role = Role.Button) { onEpisode(video) }
+                                .semantics { contentDescription = "S$season E$episode" },
+                        )
                     }
                 }
             }
@@ -80,12 +91,13 @@ private fun HeaderCell(text: String) {
 }
 
 @Composable
-private fun RatingCell(rating: Double?, exists: Boolean) {
+private fun RatingCell(rating: Double?, exists: Boolean, modifier: Modifier = Modifier) {
     Box(
         Modifier
             .size(CellWidth, CellHeight)
             .clip(RoundedCornerShape(4.dp))
-            .background(if (exists) ratingTierColor(rating) else Color.Transparent),
+            .background(if (exists) ratingTierColor(rating) else Color.Transparent)
+            .then(modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (rating != null) {

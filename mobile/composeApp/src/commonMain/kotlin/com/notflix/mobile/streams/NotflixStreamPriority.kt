@@ -266,7 +266,7 @@ object NotflixStreamPriorityRepository {
         _revision.value++
     }
 
-    /** Reddit (xpoiled7): device-only switch (never synced); off keeps this device's priority out of the TV-phone sync. */
+    /** Reddit: device-only switch (never synced); off keeps this device's priority out of the TV-phone sync. */
     const val SYNC_KEY = "notflix_sync_stream_priority"
 
     fun syncEnabled(profileId: Int = ProfileRepository.activeProfileId): Boolean =

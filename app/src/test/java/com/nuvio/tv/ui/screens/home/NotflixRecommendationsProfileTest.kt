@@ -71,6 +71,52 @@ class NotflixRecommendationsProfileTest {
         }
     }
 
+    @Test fun aProfileWithoutAnyAddonDetailsStillGetsTheRowFromTmdb() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val owner = ViewModelStore()
+        try {
+            val progress = WatchProgress("tt1", "movie", "Anchor", null, null, null, "tt1", null, null, null,
+                position = 5, duration = 10, lastWatched = 1)
+            val vm = NotflixPersonalRowsViewModel(
+                libraryRepository = mockk(relaxed = true),
+                watchProgressRepository = mockk {
+                    every { allProgress } returns MutableStateFlow(listOf(progress))
+                    every { observeWatchedMovieIds() } returns flowOf(emptySet())
+                },
+                metaRepository = mockk {
+                    every { getCachedMeta(any(), any()) } returns null
+                    every { getMetaFromAllAddons(any(), any(), any()) } returns flowOf(com.nuvio.tv.core.network.NetworkResult.Error("none"))
+                },
+                tmdbService = mockk(relaxed = true) { coEvery { ensureTmdbId("tt1", any(), any()) } returns "10" },
+                tmdbMetadataService = mockk(relaxed = true) {
+                    coEvery { fetchMoreLikeThis("10", ContentType.MOVIE, any(), any()) } returns listOf(preview("a", "G"))
+                },
+                tmdbSettingsDataStore = mockk(relaxed = true) { every { settings } returns MutableStateFlow(TmdbSettings(enabled = true)) },
+                traktRelatedService = mockk(relaxed = true),
+                traktAuthDataStore = mockk { every { isAuthenticated } returns flowOf(true) },
+                traktSettingsDataStore = mockk { every { moreLikeThisSource } returns flowOf(MoreLikeThisSourcePreference.TRAKT) },
+                simklRelatedService = mockk(relaxed = true), simklAuthRepository = mockk(relaxed = true),
+                layoutPreferenceDataStore = mockk { every { hideUnreleasedContent } returns flowOf(false) },
+                watchedSeriesStateHolder = mockk { every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet()) },
+                ageGate = mockk {
+                    every { limit } returns MutableStateFlow(null)
+                    every { snapshot } returns MutableStateFlow(AgeGateSnapshot(null, emptyMap()))
+                    coEvery { currentLimitFromStore() } returns null
+                },
+                profileManager = mockk { every { activeProfileId } returns MutableStateFlow(2) },
+                hiddenTitlesRepository = mockk { every { observe(2) } returns flowOf(emptySet()) })
+            owner.put("recommendations", vm)
+            val subscription = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.becauseYouWatched.collect() }
+            runCurrent()
+            assertEquals(listOf("a"), vm.becauseYouWatched.value?.items?.map { it.id })
+            subscription.cancelAndJoin()
+        } finally {
+            owner.clear()
+            runCurrent()
+            Dispatchers.resetMain()
+        }
+    }
+
     // M70 on the TV: hiding from this row reloaded it empty first, so focus fell to the next row.
     @Test fun hidingATitleFiltersTheLoadedRowWithoutReloadingOrEmptyingIt() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))

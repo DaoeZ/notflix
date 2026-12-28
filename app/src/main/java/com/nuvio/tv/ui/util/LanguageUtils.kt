@@ -229,6 +229,8 @@ internal fun resolveLanguageNameAlias(tokenized: String): String? {
         ?.value
 }
 
+private val WHITESPACE = Regex("\\s+")
+
 fun languageCodeToName(code: String): String {
     val lowerCode = code.lowercase()
     if (lowerCode == "none") return "None"
@@ -241,7 +243,7 @@ fun languageCodeToName(code: String): String {
         .replace('-', ' ')
         .replace('.', ' ')
         .replace('/', ' ')
-        .replace(Regex("\\s+"), " ")
+        .replace(WHITESPACE, " ")
         .trim()
     val bcp47 = LANGUAGE_OVERRIDES[lowerCode]
         ?: resolveLanguageNameAlias(tokenized)

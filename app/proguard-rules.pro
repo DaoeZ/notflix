@@ -83,10 +83,10 @@
 
 # ── ExoPlayer / Media3 ────────────────────────────────────────────────────────
 -dontwarn androidx.media3.**
-# Lab experiment 09-11 (r8-analyzer): the media3 AARs ship their own consumer rules for the classes
-# they load by reflection, and the default file keeps native method names, so the package-wide keeps
-# that stopped R8 shrinking media3 are off. Restore them from the 2026-11-09_0922 checkpoint if
-# playback breaks. The narrow rules below cover what neither the AARs nor the default file keep.
+# Keep Media3 whole, as Nuvio does. BitrateAwareLoadControl reads Media3 fields by name to lower the memory use on
+# 2 GB boxes; without this R8 renames them and that code silently does nothing in releases.
+-keep class androidx.media3.** { *; }
+-keep interface androidx.media3.** { *; }
 # libffmpegJNI calls this private method from C++; the FFmpeg AAR ships no consumer rules.
 -keep class androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder {
     private java.nio.ByteBuffer growOutputBuffer(androidx.media3.decoder.SimpleDecoderOutputBuffer, int);

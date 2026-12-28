@@ -254,7 +254,7 @@ private fun CompanyLogoCard(
             ImageRequest.Builder(context)
                 .data(logo)
                 .crossfade(true)
-                .size(width = logoWidthPx, height = logoHeightPx)
+                .size(com.nuvio.tv.ui.util.CardImageSize(logoWidthPx, logoHeightPx))
                 .build()
         }
     }

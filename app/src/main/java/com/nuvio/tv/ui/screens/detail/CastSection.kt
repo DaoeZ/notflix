@@ -445,7 +445,7 @@ private fun CastMemberItem(
             ImageRequest.Builder(context)
                 .data(url)
                 .crossfade(false)
-                .size(width = cardSizePx, height = cardSizePx)
+                .size(com.nuvio.tv.ui.util.CardImageSize(cardSizePx, cardSizePx))
                 .build()
         }
     }

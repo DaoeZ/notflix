@@ -1,10 +1,24 @@
 package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.domain.model.WatchProgress
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class NextToWatchProgressTest {
+
+    @Test
+    fun `film finds the newest progress under any of its ids`() = runBlocking {
+        fun film(id: String, lastWatched: Long) = progress(id, 1, 1, 500L, 1000L, lastWatched, 50f)
+            .copy(contentId = id, contentType = "movie", season = null, episode = null)
+        val saved = mapOf("tmdb:7" to film("tmdb:7", 1L), "tt7" to film("tt7", 2L))
+
+        assertEquals(saved["tt7"], newestMovieProgress(listOf("tmdb:7", "tt7")) { flowOf(saved[it]) }.first())
+        assertEquals(saved["tmdb:7"], newestMovieProgress(listOf("tt8", "tmdb:7")) { flowOf(saved[it]) }.first())
+        assertEquals(null, newestMovieProgress(listOf("tt8")) { flowOf(saved[it]) }.first())
+    }
 
     @Test
     fun `resume half watched earlier season wins over completed later season mark`() {

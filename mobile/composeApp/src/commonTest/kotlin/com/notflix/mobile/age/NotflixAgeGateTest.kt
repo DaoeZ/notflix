@@ -58,6 +58,17 @@ class NotflixAgeGateTest {
     }
 
     @Test
+    fun a_watch_party_cannot_open_a_title_above_the_profile_limit() = runTest {
+        val resolver = AgeRatingResolver { _, id ->
+            AgeRatingLookup(mapOf("adult" to AgeLevel.A18, "family" to AgeLevel.TP)[id], cacheable = true)
+        }
+        assertFalse(resolver.mayOpen(AgeLevel.TP, "movie", "adult"))
+        assertFalse(resolver.mayOpen(AgeLevel.TP, "movie", "unrated"))
+        assertTrue(resolver.mayOpen(AgeLevel.TP, "movie", "family"))
+        assertTrue(resolver.mayOpen(null, "movie", "adult"))
+    }
+
+    @Test
     fun a_failing_source_gives_no_rating_and_is_not_remembered() = runTest {
         var calls = 0
         val resolver = AgeRatingResolver { _, _ ->

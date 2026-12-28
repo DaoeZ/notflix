@@ -89,15 +89,24 @@ internal fun notflixAnchor(progress: List<WatchProgress>): WatchProgress? = prog
     .filter { it.contentId.isNotBlank() && resolvePostPlayContentType(it.contentType) != null }
     .maxByOrNull { it.lastWatched }
 
+/** Movies across the whole history; the newest series fill the places left, so a profile that only watches shows gets the row. */
 internal fun notflixForYouAnchors(progress: List<WatchProgress>): List<WatchProgress> {
-    val movies = progress.asSequence()
-        .filter { it.contentId.isNotBlank() && resolvePostPlayContentType(it.contentType) == ContentType.MOVIE }
+    val (movies, series) = progress
+        .filter { it.contentId.isNotBlank() && resolvePostPlayContentType(it.contentType) != null }
         .sortedByDescending { it.lastWatched }
         .distinctBy { it.contentId.trim().lowercase() }
-        .toList()
-    if (movies.size <= 6) return movies
+        .partition { resolvePostPlayContentType(it.contentType) == ContentType.MOVIE }
+    if (movies.size <= 6) return (movies + series).take(6)
     return (0..5).map { movies[it * movies.lastIndex / 5] }
 }
+
+/** «Para ti» of a profile with no activity: the first titles of each Top 10, films and series in turn. */
+internal fun notflixForYouStarterAnchors(top10: List<List<MetaPreview>>): List<WatchProgress> =
+    (0 until 6).flatMap { rank -> top10.mapNotNull { it.getOrNull(rank) } }.take(6).map { forYouAnchor(it.apiType, it.id) }
+
+private fun forYouAnchor(type: String, id: String, lastWatched: Long = 0L) = WatchProgress(contentId = id, contentType = type,
+    name = "", poster = null, backdrop = null, logo = null, videoId = id, season = null, episode = null, episodeTitle = null,
+    position = 0L, duration = 0L, lastWatched = lastWatched)
 
 private data class ForYouHistory(
     val anchors: List<WatchProgress>,
@@ -134,7 +143,7 @@ internal fun notflixPersonalRow(key: String, title: String, items: List<MetaPrev
 
 /**
  * Personal rows from official data only. Recommendation source follows the official post-play rule:
- * Simkl or Trakt when connected and chosen, otherwise TMDB «More like this» when enabled; nothing invented.
+ * Simkl or Trakt when connected and chosen, otherwise TMDB «More like this»; nothing invented.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -270,30 +279,13 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         val likedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.likedEntries(profile)
         val dislikedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.dislikedEntries(profile)
         val dislikedIds = dislikedEntries.mapTo(mutableSetOf()) { it.second }
-        val likedAnchors = likedEntries.take(4).map { (type, id) ->
-            WatchProgress(
-                contentId = id,
-                contentType = type,
-                name = "",
-                poster = null,
-                backdrop = null,
-                logo = null,
-                videoId = id,
-                season = null,
-                episode = null,
-                episodeTitle = null,
-                position = 0L,
-                duration = 0L,
-                lastWatched = Long.MAX_VALUE
-            )
-        }
+        val likedAnchors = likedEntries.take(4).map { (type, id) -> forYouAnchor(type, id, lastWatched = Long.MAX_VALUE) }
         val watchedAnchors = notflixForYouAnchors(progress)
             .filterNot { it.contentId.trim().lowercase() in dislikedIds }
         // The two newest My List titles go last, so they only fill places liked and watched titles leave.
         val listAnchors = myListEntries
             .filterNot { (_, id) -> id.trim().lowercase() in dislikedIds }
-            .map { (type, id) -> WatchProgress(contentId = id, contentType = type, name = "", poster = null, backdrop = null,
-                logo = null, videoId = id, season = null, episode = null, episodeTitle = null, position = 0L, duration = 0L, lastWatched = 0L) }
+            .map { (type, id) -> forYouAnchor(type, id) }
         val mergedAnchors = (likedAnchors + watchedAnchors)
             .distinctBy { it.contentId.trim().lowercase() }
             .take(8)
@@ -325,8 +317,15 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         .transformLatest { (history, _, _) ->
             emit(ForYouLoadedData(emptyList(), emptySet()))
             val limit = ageGate.currentLimitFromStore()
+            // Nothing watched, liked or saved: start from the country's Top 10. The history may still be loading, so wait a little.
+            val starters = if (history.anchors.isNotEmpty()) emptyList() else {
+                kotlinx.coroutines.delay(3_000L)
+                retryWhileEmpty { loadStarters(limit) }
+            }
+            // Those titles already have their own row.
+            val excludedIds = history.watchedIds + starters.flatten().map { it.id.trim().lowercase() }
             loadForYouBatches(
-                anchors = history.anchors,
+                anchors = history.anchors.ifEmpty { notflixForYouStarterAnchors(starters) },
                 isCurrent = { profileManager.activeProfileId.value == profile },
                 feedback = {
                     coroutineScope {
@@ -350,7 +349,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
                             .map { anchor ->
                                 async {
                                     try {
-                                        val result = withTimeoutOrNull(14_000L) { load(anchor, limit, history.watchedIds) }
+                                        val result = withTimeoutOrNull(14_000L) { load(anchor, limit, excludedIds) }
                                         val key = anchor.contentId.trim().lowercase()
                                         val weight = when (key) {
                                             in history.likedAnchorKeys -> FOR_YOU_WEIGHT_LIKED
@@ -396,6 +395,17 @@ class NotflixPersonalRowsViewModel @Inject constructor(
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    /** The Top 10 lists of the user's country (films and series, or the kids one); empty when none loaded. */
+    private suspend fun loadStarters(limit: AgeLevel?): List<List<MetaPreview>> {
+        val locale = java.util.Locale.getDefault()
+        val country = NotflixCountryPreference.resolveCountryCode(locale, NotflixCountryPreference.selectedCountry.first())
+        val lang = tmdbSettingsDataStore.settings.first().language.takeIf { it.isNotBlank() } ?: locale.toLanguageTag()
+        val kids = com.nuvio.tv.core.profile.isKidsAgeLimit(limit)
+        return (if (kids) listOf("movie") else listOf("movie", "tv"))
+            .map { tmdbService.fetchTop10ByCountry(it, country, lang, kidsOnly = kids) }
+            .filter { it.isNotEmpty() }
+    }
+
     private suspend fun loadRelatedKeys(type: String, id: String): Set<Pair<String, String>> {
         val meta: Meta = metaRepository.getCachedMeta(type, id) ?: withTimeoutOrNull(4_000L) {
             (metaRepository.getMetaFromAllAddons(type = type, id = id).first { it !is NetworkResult.Loading }
@@ -403,7 +413,6 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         } ?: return emptySet()
         val contentType = resolvePostPlayContentType(type, meta.type) ?: return emptySet()
         val settings = tmdbSettingsDataStore.settings.first()
-        if (!settings.enabled || !settings.useMoreLikeThis) return emptySet()
         val lookup = contentType.toApiString(type)
         val tmdbId = tmdbService.ensureTmdbId(meta.id, lookup, fallbackImdbId = meta.imdbId)
             ?: tmdbService.ensureTmdbId(id, lookup, fallbackImdbId = meta.imdbId)
@@ -414,35 +423,36 @@ class NotflixPersonalRowsViewModel @Inject constructor(
 
     private suspend fun load(anchor: WatchProgress, limit: AgeLevel?, historyIds: Set<String>): NotflixBecause? {
         val type = anchor.contentType
-        val meta: Meta = metaRepository.getCachedMeta(type, anchor.contentId) ?: withTimeoutOrNull(5_000L) {
+        // A secondary profile may have no add-on with details: the title's own id is enough for TMDB.
+        val meta: Meta? = metaRepository.getCachedMeta(type, anchor.contentId) ?: withTimeoutOrNull(5_000L) {
             (metaRepository.getMetaFromAllAddons(type = type, id = anchor.contentId).first { it !is NetworkResult.Loading }
                 as? NetworkResult.Success)?.data
-        } ?: return null
+        }
         if (limit != null) {
-            val anchorRating = ageLevelOf(meta.ageRating) ?: ageGate.ratingFor(type, anchor.contentId, meta.ageRating)
+            val anchorRating = ageLevelOf(meta?.ageRating) ?: ageGate.ratingFor(type, anchor.contentId, meta?.ageRating)
             if (!isAllowed(limit, anchorRating)) return null
         }
-        val contentType = resolvePostPlayContentType(type, meta.type) ?: return null
+        val contentType = resolvePostPlayContentType(type, meta?.type) ?: return null
         val candidates = withTimeoutOrNull(7_000L) {
             val source = traktSettingsDataStore.moreLikeThisSource.first()
             when {
-                source == MoreLikeThisSourcePreference.SIMKL && simklAuthRepository.state.value.isAuthenticated ->
+                meta != null && source == MoreLikeThisSourcePreference.SIMKL && simklAuthRepository.state.value.isAuthenticated ->
                     simklRelatedService.getRelated(meta = meta, fallbackItemId = anchor.contentId, fallbackItemType = type)
-                source == MoreLikeThisSourcePreference.TRAKT && traktAuthDataStore.isAuthenticated.first() ->
+                meta != null && source == MoreLikeThisSourcePreference.TRAKT && traktAuthDataStore.isAuthenticated.first() ->
                     traktRelatedService.getRelated(meta = meta, fallbackItemId = anchor.contentId, fallbackItemType = type)
                 else -> {
+                    // As the Top 10, the TMDB switch does not hide the row: it has its own.
                     val settings = tmdbSettingsDataStore.settings.first()
-                    if (!settings.enabled || !settings.useMoreLikeThis) return@withTimeoutOrNull emptyList()
                     val lookup = contentType.toApiString(type)
-                    val tmdbId = tmdbService.ensureTmdbId(meta.id, lookup, fallbackImdbId = meta.imdbId)
-                        ?: tmdbService.ensureTmdbId(anchor.contentId, lookup, fallbackImdbId = meta.imdbId)
+                    val tmdbId = meta?.let { tmdbService.ensureTmdbId(it.id, lookup, fallbackImdbId = it.imdbId) }
+                        ?: tmdbService.ensureTmdbId(anchor.contentId, lookup, fallbackImdbId = meta?.imdbId)
                         ?: return@withTimeoutOrNull emptyList()
                     tmdbMetadataService.fetchMoreLikeThis(tmdbId = tmdbId, contentType = contentType, language = settings.language)
                 }
             }
         }.orEmpty()
         val watched = combine(watchProgressRepository.observeWatchedMovieIds(), watchedSeriesStateHolder.fullyWatchedSeriesIds) { m, s -> m to s }.first()
-        val base = notflixBecauseCandidates(candidates, historyIds + meta.id.trim().lowercase(),
+        val base = notflixBecauseCandidates(candidates, historyIds + (meta?.id ?: anchor.contentId).trim().lowercase(),
             watched.first, watched.second, layoutPreferenceDataStore.hideUnreleasedContent.first(), LocalDate.now(),
             maxItems = NOTFLIX_PERSONAL_ROW_LIMIT * 3)
         // Keep a spare pool so hiding titles later still leaves a full row.
@@ -452,7 +462,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             }
         }
         return items.takeIf { it.isNotEmpty() }?.let {
-            NotflixBecause(anchor.name.ifBlank { meta.name }, hiddenTitleKey(type, anchor.contentId), it)
+            NotflixBecause(anchor.name.ifBlank { meta?.name.orEmpty() }, hiddenTitleKey(type, anchor.contentId), it)
         }
     }
 }

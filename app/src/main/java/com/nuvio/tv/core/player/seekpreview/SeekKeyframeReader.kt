@@ -19,9 +19,12 @@ import androidx.media3.extractor.PositionHolder
 import androidx.media3.extractor.SeekMap
 import androidx.media3.extractor.SeekPoint
 import androidx.media3.extractor.TrackOutput
+import androidx.media3.extractor.mkv.MatroskaExtractor
+import java.io.ByteArrayOutputStream
 import java.io.EOFException
 import java.io.IOException
 import java.io.InterruptedIOException
+import java.nio.ByteBuffer
 import kotlin.math.abs
 
 /**
@@ -29,7 +32,7 @@ import kotlin.math.abs
  * (MKV cues, MP4 tables, TS timestamps) says where each keyframe is and only those bytes are asked for, in
  * bounded ranges. Media3's extractors do the parsing. Playlists (HLS, DASH) have no such index: [open] is false.
  *
- * Not thread-safe; only [close] may come from another thread.
+ * Not thread-safe, except [fetch] once open, and [close].
  */
 @OptIn(UnstableApi::class)
 internal class SeekKeyframeReader(
@@ -43,8 +46,12 @@ internal class SeekKeyframeReader(
     private val http = uri.scheme.orEmpty().startsWith("http", ignoreCase = true)
     private val output = VideoOutput()
     private var extractor: Extractor? = null
-    private var target = uri
-    private var chunkBytes = MIN_CHUNK_BYTES
+    @Volatile private var target = uri
+    @Volatile private var chunkBytes = MIN_CHUNK_BYTES
+    /** An MKV's own index of the video track, and where its positions count from. Empty for anything else. */
+    private var cues = emptyList<SeekCue>()
+    private var cuesOrigin = 0L
+    private var headerCopy: ByteArrayOutputStream? = null
     @Volatile private var closed = false
 
     /** The file's size, known once [open] succeeds. */
@@ -54,6 +61,7 @@ internal class SeekKeyframeReader(
 
     /** Reads the file's header and index; false when it has none this reader can use. */
     fun open(): Boolean {
+        headerCopy = ByteArrayOutputStream()
         val first = Segment(0L)
         try {
             val input = first.input
@@ -70,26 +78,41 @@ internal class SeekKeyframeReader(
             first.close()
             throw e
         }
+        if (extractor?.underlyingImplementation !is MatroskaExtractor) headerCopy = null
         pump(first, MAX_HEADER_BYTES) { output.seekMap != null && output.tracksEnded }
+        readCues()
         return extractor != null && output.hasVideo && output.seekMap?.isSeekable == true
     }
 
     /** When the keyframe nearest to [positionUs] is shown, without reading it. */
     fun keyframeTimeUs(positionUs: Long): Long? = pointFor(positionUs)?.timeUs
 
-    fun read(positionUs: Long): Keyframe? {
+    /** The first bytes of a keyframe, on their way to [read]. */
+    inner class Fetched internal constructor(internal val point: SeekPoint, internal val segment: Segment)
+
+    /** Downloads the start of the keyframe nearest to [positionUs]; several may run at once. */
+    fun fetch(positionUs: Long): Fetched? {
         val point = pointFor(positionUs) ?: return null
+        // A cluster is several MB and its keyframe can be anywhere in it: go straight there when the index says where.
+        cues.firstOrNull { it.timeUs == point.timeUs }?.block?.let { block ->
+            val direct = Segment(point.position + CLUSTER_ID_BYTES + 1 + block)
+            if (direct.preload { seekBlockInCluster(it, checkNotNull(output.videoId)) }) return Fetched(point, direct)
+        }
+        return Fetched(point, Segment(point.position).also { it.preload { bytes -> bytes } })
+    }
+
+    fun read(fetched: Fetched): Keyframe? {
         val source = extractor ?: return null
-        source.seek(point.position, point.timeUs)
+        source.seek(fetched.point.position, fetched.point.timeUs)
         output.startCapture()
         try {
-            pump(Segment(point.position), MAX_FRAME_BYTES) { output.keyframe != null }
+            pump(fetched.segment, MAX_FRAME_BYTES) { output.keyframe != null }
         } finally {
             output.stopCapture()
         }
         return output.keyframe?.also {
             // One request brings a whole keyframe of this file, with little to spare.
-            chunkBytes = (it.data.size + CHUNK_MARGIN_BYTES).coerceIn(MIN_CHUNK_BYTES, MAX_CHUNK_BYTES)
+            chunkBytes = (it.data.size + CHUNK_MARGIN_BYTES).coerceIn(chunkBytes, MAX_FIRST_CHUNK_BYTES)
         }
     }
 
@@ -97,7 +120,20 @@ internal class SeekKeyframeReader(
         closed = true
     }
 
+    private fun readCues() {
+        val copy = headerCopy?.toByteArray()
+        headerCopy = null
+        val found = seekCues(copy ?: return, output.videoId ?: return)
+        // Trusted only where it agrees with the extractor's reading of the same index.
+        val origin = found.firstNotNullOfOrNull { cue ->
+            output.seekMap?.getSeekPoints(cue.timeUs)?.first?.takeIf { it.timeUs == cue.timeUs }?.let { it.position - cue.cluster }
+        } ?: return
+        cuesOrigin = origin
+        cues = found
+    }
+
     private fun pointFor(positionUs: Long): SeekPoint? {
+        cues.minByOrNull { abs(it.timeUs - positionUs) }?.let { return SeekPoint(it.timeUs, cuesOrigin + it.cluster) }
         val points = output.seekMap?.takeIf { it.isSeekable }?.getSeekPoints(positionUs.coerceAtLeast(0L)) ?: return null
         return if (abs(points.second.timeUs - positionUs) < abs(points.first.timeUs - positionUs)) points.second else points.first
     }
@@ -127,11 +163,13 @@ internal class SeekKeyframeReader(
     }
 
     /** The file from [start] on, fetched in ranges that grow while they are read to their end. */
-    private inner class Segment(private val start: Long) : DataReader {
+    internal inner class Segment(private val start: Long) : DataReader {
         private var position = start
         private var left = 0L
         private var nextChunk = chunkBytes
         private var source: DataSource? = null
+        private var ready = ByteArray(0)
+        private var readyUsed = 0
         var bytesRead = 0L
             private set
 
@@ -142,6 +180,12 @@ internal class SeekKeyframeReader(
 
         override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
             if (length == 0) return 0
+            if (readyUsed < ready.size) {
+                val count = minOf(length, ready.size - readyUsed)
+                ready.copyInto(buffer, offset, readyUsed, readyUsed + count)
+                readyUsed += count
+                return count
+            }
             if (left == 0L && !connect()) return C.RESULT_END_OF_INPUT
             val open = source ?: return C.RESULT_END_OF_INPUT
             val count = open.read(buffer, offset, minOf(length.toLong(), left).toInt())
@@ -149,7 +193,22 @@ internal class SeekKeyframeReader(
             position += count
             left -= count
             bytesRead += count
+            headerCopy?.let { if (it.size() + count > MAX_CUES_BYTES) headerCopy = null else it.write(buffer, offset, count) }
             return count
+        }
+
+        /** Brings the first bytes into memory, as [prepare] leaves them; false when that is null. */
+        fun preload(prepare: (ByteArray) -> ByteArray?): Boolean {
+            try {
+                if (!connect()) return false
+                val bytes = ByteArray(minOf(left, chunkBytes.toLong()).toInt())
+                var got = 0
+                while (got < bytes.size) got += read(bytes, got, bytes.size - got)
+                ready = prepare(bytes) ?: return false
+                return true
+            } finally {
+                close()
+            }
         }
 
         fun close() {
@@ -202,7 +261,8 @@ internal class SeekKeyframeReader(
         var keyframe: Keyframe? = null
             private set
         val hasVideo: Boolean get() = videoId != null
-        private var videoId: Int? = null
+        var videoId: Int? = null
+            private set
         private var format: Format? = null
         private var capturing = false
         private var bytes = ByteArray(0)
@@ -270,7 +330,7 @@ internal class SeekKeyframeReader(
             val start = end - size
             val known = format
             if (flags and C.BUFFER_FLAG_KEY_FRAME != 0 && cryptoData == null && known != null && size > 0 && start >= 0) {
-                keyframe = Keyframe(known, timeUs, bytes.copyOfRange(start, end))
+                keyframe = Keyframe(known, timeUs, seekPlainSample(bytes, start, end, flags))
                 capturing = false
             } else {
                 // Not a keyframe: only the bytes of the samples after it are kept.
@@ -287,13 +347,28 @@ internal class SeekKeyframeReader(
     }
 
     private companion object {
-        const val MIN_CHUNK_BYTES = 256 * 1024
+        const val MIN_CHUNK_BYTES = 384 * 1024
+        const val MAX_FIRST_CHUNK_BYTES = 1024 * 1024
         const val MAX_CHUNK_BYTES = 4 * 1024 * 1024
         const val CHUNK_MARGIN_BYTES = 64 * 1024
         const val MAX_FRAME_BYTES = 16 * 1024 * 1024
         // A long MP4 keeps tens of MB of tables in its header.
         const val MAX_HEADER_BYTES = 48 * 1024 * 1024
         const val MAX_JUMPS = 300
+        const val MAX_CUES_BYTES = 8 * 1024 * 1024
+        const val CLUSTER_ID_BYTES = 4
         val EXPIRED_LINK = setOf(401, 403, 404, 410)
     }
+}
+
+/**
+ * The picture's own bytes. MKV tracks that announce extra data per block (Dolby Vision, HDR10+) come as
+ * size (4 bytes), picture, extra data; decoders that are handed the size as well give no picture at all.
+ */
+@OptIn(UnstableApi::class)
+internal fun seekPlainSample(bytes: ByteArray, start: Int, end: Int, flags: Int): ByteArray {
+    if (flags and C.BUFFER_FLAG_HAS_SUPPLEMENTAL_DATA == 0) return bytes.copyOfRange(start, end)
+    val size = if (end - start > 4) ByteBuffer.wrap(bytes, start, 4).int else 0
+    if (size !in 1..end - start - 4) throw IOException("bad sample size")
+    return bytes.copyOfRange(start + 4, start + 4 + size)
 }

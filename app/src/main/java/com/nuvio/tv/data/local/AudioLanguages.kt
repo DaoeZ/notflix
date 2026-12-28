@@ -40,7 +40,7 @@ internal data class AudioLanguageEntry(
 
 private val DUB_WORDS = listOf("dub", "doubl", "audio")
 
-private fun String.containsAny(words: List<String>): Boolean = words.any { contains(it, ignoreCase = true) }
+internal fun String.containsAny(words: List<String>): Boolean = words.any { contains(it, ignoreCase = true) }
 
 internal fun audioLanguagesFor(codes: Set<String>): List<AudioLanguageEntry> =
     AUDIO_LANGUAGES.filter { it.code in codes }

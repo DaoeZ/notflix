@@ -4,6 +4,13 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 
+/**
+ * TMDB first: a secondary profile reloads its add-ons on entry (or has none with details), and a title
+ * whose details did not arrive in time left «For you» empty until Home was opened again.
+ */
+internal suspend fun <T> forYouRelated(fromTmdb: suspend () -> List<T>, fromDetails: suspend () -> List<T>): List<T> =
+    fromTmdb().ifEmpty { fromDetails() }
+
 // Overlap feedback with the first pair only. Never publish unranked or cancelled results.
 internal suspend fun <A, R, F> loadForYouBatches(
     anchors: List<A>,

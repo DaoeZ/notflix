@@ -11,6 +11,21 @@ import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Every badge batch rewrites the whole list on screen: the first ones are small so badges show at
+ * once, and each is twice the last so hundreds of sources need only a few rewrites.
+ */
+internal fun <T> List<T>.badgeBatches(): Sequence<List<T>> = sequence {
+    var start = 0
+    var size = 5
+    while (start < this@badgeBatches.size) {
+        val end = minOf(start + size, this@badgeBatches.size)
+        yield(subList(start, end))
+        start = end
+        size *= 2
+    }
+}
+
 @Singleton
 class StreamBadgePresentation @Inject constructor(
     private val dataStore: StreamBadgeSettingsDataStore

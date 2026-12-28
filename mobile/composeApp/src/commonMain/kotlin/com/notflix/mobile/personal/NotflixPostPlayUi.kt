@@ -161,7 +161,7 @@ fun NotflixRecommendationsHost(
                             item.poster?.takeIf { it.isNotBlank() }?.let { url ->
                                 coil3.request.ImageRequest.Builder(ppContext)
                                     .data(url)
-                                    .size(320, 480)
+                                    .size(com.nuvio.app.core.ui.CardImageSize(320, 480))
                                     .precision(coil3.size.Precision.INEXACT)
                                     .build()
                             }

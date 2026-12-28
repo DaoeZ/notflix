@@ -2,6 +2,10 @@ package com.nuvio.tv.ui.screens.player
 
 internal object PlayerSubtitleCueParser {
     private val timestampRegex = Regex("""(?:(\d+):)?(\d{1,2}):(\d{2})([.,](\d+))?""")
+    private val blankLineRegex = Regex("""\n\s*\n""")
+    private val karaokeTimeRegex = Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>""")
+    private val tagRegex = Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>""")
+    private val spacesRegex = Regex("""[ \t]+""")
 
     fun parseFromText(rawText: String, sourceUrl: String): List<SubtitleSyncCue> {
         val cleanedText = rawText
@@ -23,7 +27,7 @@ internal object PlayerSubtitleCueParser {
     }
 
     private fun parseSrt(text: String): List<SubtitleSyncCue> {
-        val blocks = text.split(Regex("""\n\s*\n"""))
+        val blocks = text.split(blankLineRegex)
         val cues = mutableListOf<SubtitleSyncCue>()
         for (block in blocks) {
             val lines = block
@@ -160,15 +164,15 @@ internal object PlayerSubtitleCueParser {
     private fun normalizeCueText(text: String): String {
         return SubtitleMojibakeSanitizer.sanitize(
             text
-                .replace(Regex("""<(?:\d+:)?\d{1,2}:\d{2}(?:[.,]\d+)?>"""), "")
-                .replace(Regex("""</?[a-zA-Z0-9._-]+(?: [^>]*)?>"""), "")
+                .replace(karaokeTimeRegex, "")
+                .replace(tagRegex, "")
                 .replace("&nbsp;", " ")
                 .replace("&amp;", "&")
                 .replace("&lt;", "<")
                 .replace("&gt;", ">")
                 .replace("&quot;", "\"")
                 .lines()
-                .map { it.replace(Regex("""[ \t]+"""), " ").trim() }
+                .map { it.replace(spacesRegex, " ").trim() }
                 .filter { it.isNotBlank() }
                 .joinToString("\n")
         ).toString()

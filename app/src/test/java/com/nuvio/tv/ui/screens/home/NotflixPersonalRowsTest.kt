@@ -41,6 +41,21 @@ class NotflixPersonalRowsTest {
         assertEquals(listOf("tt11", "tt9", "tt7", "tt5", "tt3", "tt1"), notflixForYouAnchors(history).map { it.contentId })
     }
 
+    @Test fun `for you uses the newest series when movies leave free places`() {
+        val series = (1..8).map { progress("s$it", it.toLong(), "series") }
+        assertEquals(listOf("s8", "s7", "s6", "s5", "s4", "s3"), notflixForYouAnchors(series + series).map { it.contentId })
+        assertEquals(listOf("m1", "s8", "s7", "s6", "s5", "s4"),
+            notflixForYouAnchors(series + progress("m1", 1) + progress("c1", 99, "channel")).map { it.contentId })
+    }
+
+    @Test fun `an empty profile starts for you from the top 10, films and series in turn`() {
+        val movies = (1..10).map { meta("m$it") }
+        val series = (1..2).map { meta("s$it", ContentType.SERIES) }
+        assertEquals(listOf("m1", "s1", "m2", "s2", "m3", "m4"),
+            notflixForYouStarterAnchors(listOf(movies, series)).map { it.contentId })
+        assertTrue(notflixForYouStarterAnchors(emptyList()).isEmpty())
+    }
+
     @Test fun `my list anchors weigh less than watched and place at most two titles`() {
         val watched = listOf("w1", "w2", "w3").map { meta(it) }
         val listed = listOf("l1", "l2", "l3", "l4").map { meta(it) }
@@ -147,7 +162,7 @@ class NotflixPersonalRowsTest {
             episodePattern = "T%d E%d", seeAll = "Ver todo", myListRow = myList, top10MoviesRow = top10,
             landscapePosters = true)
         assertTrue(landscapeRows.first { it.key == "cw" }.wide)
-        // Reddit (vlad_skz, xpoiled7): the default Card style is a landscape card with the episode image.
+        // Reddit: the default Card style is a landscape card with the episode image.
         val cardStyleRows = notflixRows(state.copy(continueWatchingCardStyle = com.nuvio.tv.domain.model.ContinueWatchingCardStyle.CARD),
             keepPendingCw = false, cwTitle = "Continuar viendo", episodePattern = "T%d E%d", seeAll = "Ver todo",
             myListRow = myList, top10MoviesRow = top10, landscapePosters = false)

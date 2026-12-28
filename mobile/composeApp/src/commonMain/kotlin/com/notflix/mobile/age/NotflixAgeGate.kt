@@ -80,6 +80,10 @@ class AgeRatingResolver(private val source: AgeRatingSource) {
     }
 }
 
+/** For titles that skip the filtered rows and the title page; with a limit, an unknown rating does not pass. */
+internal suspend fun AgeRatingResolver.mayOpen(limit: AgeLevel?, type: String, id: String): Boolean =
+    limit == null || isAllowed(limit, resolve(type, id))
+
 /** The profile's limit and the ratings known so far. */
 data class AgeGateSnapshot(val limit: AgeLevel?, val ratings: Map<String, AgeLevel?> = emptyMap()) {
     fun ratingOf(apiType: String, id: String, ownRating: String?): AgeLevel? =
@@ -161,7 +165,9 @@ object NotflixAgeRatings {
         if (hit) {
             return@AgeRatingResolver AgeRatingLookup(persisted, cacheable = true)
         }
-        val tmdbId = id.takeIf { it.startsWith("tmdb:") }?.substringAfter(':')?.toIntOrNull()
+        // As the TV, IMDb ids too: the add-ons' details may carry no rating, and the title would stay hidden.
+        val tmdbId = id.takeIf { it.startsWith("tmdb:") || it.startsWith("tt") }
+            ?.let { com.nuvio.app.features.tmdb.TmdbService.ensureTmdbId(it, type) }?.toIntOrNull()
         val media = when (type) {
             "movie" -> com.nuvio.app.features.tmdb.TmdbEntityMediaType.MOVIE
             "series" -> com.nuvio.app.features.tmdb.TmdbEntityMediaType.TV
@@ -170,7 +176,7 @@ object NotflixAgeRatings {
         val certification = if (tmdbId != null && media != null) {
             com.nuvio.app.features.tmdb.TmdbMetadataService.fetchAgeCertification(tmdbId, media)
         } else null
-        if (certification != null) {
+        if (certification != null && (certification.rating != null || id.startsWith("tmdb:"))) {
             val level = ageLevelOf(certification.rating)
             savePersisted(cacheKey, level)
             return@AgeRatingResolver AgeRatingLookup(level, cacheable = true)
@@ -199,6 +205,16 @@ object NotflixAgeRatings {
 
     /** A title's rating by id; the player shows it when IMDb has no parents guide (promoter, 28-11). */
     suspend fun resolve(type: String, id: String): AgeLevel? = resolver.resolve(type, id)
+
+    /** Whether the active profile may open a title that a watch party brings. */
+    suspend fun mayOpen(type: String, id: String): Boolean = resolver.mayOpen(NotflixAgeLimit.limit(), type, id)
+
+    /** As [mayOpen], but an unknown rating passes: without a connection a child would lose their own downloads. */
+    suspend fun mayPlayDownload(type: String, id: String): Boolean {
+        val limit = NotflixAgeLimit.limit() ?: return true
+        val rating = kotlinx.coroutines.withTimeoutOrNull(5_000) { resolve(type, id) } ?: return true
+        return isAllowed(limit, rating)
+    }
 
     /** Starts the lookups in the background; the rows refresh when the answers arrive. Without a limit nothing is asked. */
     fun prefetch(items: List<MetaPreview>, limit: AgeLevel?) {

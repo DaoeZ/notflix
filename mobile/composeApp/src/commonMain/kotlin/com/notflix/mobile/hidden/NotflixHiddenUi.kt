@@ -161,7 +161,7 @@ internal fun NotflixHiddenTitlesDialog(onDismiss: () -> Unit) {
                             val hidRequest = remember(item.poster, hidContext) {
                                 coil3.request.ImageRequest.Builder(hidContext)
                                     .data(item.poster)
-                                    .size(240, 360)
+                                    .size(com.nuvio.app.core.ui.CardImageSize(240, 360))
                                     .precision(coil3.size.Precision.INEXACT)
                                     .build()
                             }

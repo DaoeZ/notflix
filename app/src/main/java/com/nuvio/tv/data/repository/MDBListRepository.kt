@@ -139,10 +139,11 @@ class MDBListRepository internal constructor(
         return null
     }
 
+    private val imdbIdRegex = Regex("tt\\d+")
+
     private fun extractImdbId(rawId: String?): String? {
         if (rawId.isNullOrBlank()) return null
-        val regex = Regex("tt\\d+")
-        return regex.find(rawId)?.value
+        return imdbIdRegex.find(rawId)?.value
     }
 
     private fun extractPrefixedId(rawId: String?, prefix: String): String? {

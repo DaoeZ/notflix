@@ -210,7 +210,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
                             p.poster, p.thumbnail?.takeIf { state.useEpisodeThumbnailsInCw } ?: p.backdrop, epLabel, cw = item, caption = epLabel)
                     }
                 }
-            // Reddit (vlad_skz, xpoiled7): Card and Wide are landscape cards with the episode image; only Poster is vertical.
+            // Reddit: Card and Wide are landscape cards with the episode image; only Poster is vertical.
             }, wide = landscapePosters || state.continueWatchingCardStyle != com.nuvio.tv.domain.model.ContinueWatchingCardStyle.POSTER))
     }
     if (airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
@@ -549,7 +549,7 @@ fun NotflixHomeContent(
     val latestConfigured by rememberUpdatedState(state.notflixCatalog.configured)
     var expanded by remember { mutableStateOf(memory.focus?.takeIf { it.expanded }?.let { "${it.rowKey}|${it.itemKey}" }) }
     var initialPlacement by remember { mutableStateOf(false) }
-    // Reddit (vlad_skz): personal rows (My list, Top 10, Because…) restart empty after >5 s away; give the
+    // Reddit: personal rows (My list, Top 10, Because…) restart empty after >5 s away; give the
     // saved row a moment to come back instead of landing on whichever row now holds its old index.
     var restoreGraceOver by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(NOTFLIX_RESTORE_GRACE_MS); restoreGraceOver = true }
@@ -1787,7 +1787,7 @@ private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, m
     val fallbackPoster = tile.meta?.rawPosterUrl
     val baseRequest = remember(context, image, reqW, reqH, fallbackPoster) {
         image?.takeIf { it.isNotBlank() }?.let {
-            ImageRequest.Builder(context).data(it).size(reqW, reqH).apply {
+            ImageRequest.Builder(context).data(it).size(com.nuvio.tv.ui.util.CardImageSize(reqW, reqH)).apply {
                 // A custom poster (BetterPoster…) that fails falls back to the catalog's own, as ContentCard does.
                 if (!fallbackPoster.isNullOrBlank() && fallbackPoster != it) memoryCacheKeyExtras(
                     mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackPoster))

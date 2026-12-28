@@ -514,12 +514,18 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    private fun movieProgressIds(meta: Meta?): List<String> =
+        listOfNotNull(_effectiveContentId.value, itemId, meta?.id, meta?.imdbId)
+            .filter { it.isNotBlank() }
+            .distinct()
+
     private fun observeMovieResumeProgress() {
         if (!itemType.equals("movie", ignoreCase = true)) return
 
         viewModelScope.launch {
-            _effectiveContentId
-                .flatMapLatest { contentId -> watchProgressRepository.getProgress(contentId) }
+            combine(_effectiveContentId, _uiState.map { it.meta }) { _, meta -> movieProgressIds(meta) }
+                .distinctUntilChanged()
+                .flatMapLatest { ids -> newestMovieProgress(ids, watchProgressRepository::getProgress) }
                 .distinctUntilChanged()
                 .collectLatest { calculateNextToWatch() }
         }
@@ -1026,6 +1032,13 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private suspend fun applyMetaWithEnrichment(meta: Meta) {
+        // Links, cast pages and the TV launcher get here without going through a filtered row.
+        if (!activeProfileAgeGate.mayOpen(itemType, itemId, meta.ageRating)) {
+            _uiState.update {
+                it.copy(isLoading = false, error = localizedContext.getString(R.string.companion_blocked_kids))
+            }
+            return
+        }
         if (!isServerItem) loadMoreLikeThisAsync(meta)
         val enriched = if (isServerItem) meta else enrichMeta(meta)
 
@@ -1937,7 +1950,7 @@ class MetaDetailsViewModel @Inject constructor(
         val isSeries = meta.apiType in listOf("series", "tv")
 
         if (!isSeries) {
-            val progress = watchProgressRepository.getProgress(_effectiveContentId.value).first()
+            val progress = newestMovieProgress(movieProgressIds(meta), watchProgressRepository::getProgress).first()
             return if (progress != null && shouldResumeProgress(progress)) {
                 NextToWatch(
                     watchProgress = progress,

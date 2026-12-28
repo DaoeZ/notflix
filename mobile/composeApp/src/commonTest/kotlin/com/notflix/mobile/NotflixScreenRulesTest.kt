@@ -195,6 +195,10 @@ class NotflixScreenRulesTest {
         assertNull(NotflixDetailRules.year(meta.copy(releaseInfo = "soon")))
         assertEquals("Ana, Luis", NotflixDetailRules.castLine(meta))
         assertNull(NotflixDetailRules.castLine(meta.copy(cast = emptyList())))
+        // The director is not an actor, unless they also act in it.
+        val directed = listOf(MetaPerson("Eva", role = "Director", isCrew = true), MetaPerson("Ana"))
+        assertEquals("Ana", NotflixDetailRules.castLine(meta.copy(cast = directed)))
+        assertEquals("Ana, Eva", NotflixDetailRules.castLine(meta.copy(cast = directed + MetaPerson("Eva", role = "Mother"))))
         assertEquals("3. Low tide", NotflixDetailRules.episodeTitle(MetaVideo(id = "v", title = " Low tide ", episode = 3)))
         assertEquals("3", NotflixDetailRules.episodeTitle(MetaVideo(id = "v", title = "", episode = 3)))
         assertEquals("Extra", NotflixDetailRules.episodeTitle(MetaVideo(id = "v", title = "Extra")))

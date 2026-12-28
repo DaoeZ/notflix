@@ -589,7 +589,7 @@ fun ContinueWatchingCard(
                     effectiveImageModel, requestWidthPx, requestHeightPx, shouldBlur
                 )
             )
-            .size(width = requestWidthPx, height = requestHeightPx)
+            .size(com.nuvio.tv.ui.util.CardImageSize(requestWidthPx, requestHeightPx))
             .apply {
                 if (shouldBlur) transformations(com.nuvio.tv.ui.util.BlurTransformation())
             }

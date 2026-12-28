@@ -53,6 +53,7 @@ internal object NotflixTop10Ranker {
     private val SAGA_SPLIT_REGEX = Regex("\\s*[:\\-–—]\\s+")
     private val TRAILING_SEQUEL_REGEX = Regex("\\s+(?:part\\s+)?(?:\\d+|[ivx]{2,4})$", RegexOption.IGNORE_CASE)
     private val SEASON_SUFFIX_REGEX = Regex(":\\s*(?:Season \\d+|Limited Series|Part \\d+|Volume \\d+)$", RegexOption.IGNORE_CASE)
+    private const val TUDUM_ENTITY_START = "PulseTop10ItemEntity:top10-"
     private val TUDUM_ENTITY_REGEX = Regex("\"PulseTop10ItemEntity:top10-[^\"]*\":\\{\"__typename\":\"PulseTop10ItemEntity\"")
     private val TUDUM_META_REGEX = Regex("\"weekEndDate\":\"([^\"]+)\",\"category\":\"(\\w+)\",\"weeklyRank\":(\\d+)")
     private val TUDUM_TITLE_REGEX = Regex("\"title\":\"([^\"]+)\"")
@@ -92,13 +93,26 @@ internal object NotflixTop10Ranker {
         return unescaped.replace(SEASON_SUFFIX_REGEX, "").trim()
     }
 
+    // Android finds a single letter natively; looking for the whole text walks the 2 MB one character at a time.
+    private fun nextTudumEntity(html: String, from: Int): Int {
+        var at = html.indexOf('P', from)
+        while (at >= 0 && !html.startsWith(TUDUM_ENTITY_START, at)) at = html.indexOf('P', at + 1)
+        return at
+    }
+
     internal fun parseNetflixTudumHtml(html: String): TudumWeeklyLists {
-        val normalized = html.replace("\\\"", "\"")
         data class Entry(val week: String, val category: String, val rank: Int, val title: String)
         val entries = mutableListOf<Entry>()
-        for (match in TUDUM_ENTITY_REGEX.findAll(normalized)) {
-            val start = match.range.first
-            val chunk = normalized.substring(start, (start + 6000).coerceAtMost(normalized.length))
+        // The page is about 2 MB with some 20 entries: only their text is unescaped, not the whole page.
+        // An escaped quote takes two characters, so 12000 raw ones always hold the 6000 needed.
+        var next = nextTudumEntity(html, 0)
+        while (next >= 0) {
+            val start = next - 1
+            next = nextTudumEntity(html, next + 1)
+            // Most mentions are references, not entries: only an entry's key is followed by an object.
+            if (start < 0 || !html.startsWith(":{", html.indexOf('"', start + 1) + 1)) continue
+            val chunk = html.substring(start, (start + 12_000).coerceAtMost(html.length)).replace("\\\"", "\"").take(6_000)
+            if (!TUDUM_ENTITY_REGEX.matchesAt(chunk, 0)) continue
             val meta = TUDUM_META_REGEX.find(chunk) ?: continue
             val top10Idx = chunk.indexOf("\"top10\"")
             if (top10Idx < 0) continue

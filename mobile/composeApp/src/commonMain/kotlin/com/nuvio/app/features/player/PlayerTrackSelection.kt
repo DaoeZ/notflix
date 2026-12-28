@@ -448,7 +448,7 @@ internal fun filterAddonSubtitlesForSettings(
     if (!shouldFilter) return subtitles
 
     val targets = preferredSubtitleTargetsForSettings(settings)
-    // Reddit (LazzyEviil): no preferred language chosen means nothing to filter by, so show everything.
+    // Reddit: no preferred language chosen means nothing to filter by, so show everything.
     if (targets.isEmpty()) return subtitles
 
     return subtitles.filter { subtitle ->

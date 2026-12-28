@@ -588,9 +588,21 @@ object TmdbMetadataService {
         id: Int,
         mediaType: TmdbEntityMediaType,
     ): AgeCertification? = withContext(Dispatchers.Default) {
+        // Asked with the TMDB switch off too: an unknown rating hides the title in an age-limited profile.
         val settings = TmdbSettingsRepository.snapshot()
-        if (!settings.enabled) return@withContext null
         loadAgeCertification(id, mediaType.value, normalizeTmdbLanguage(settings.language))
+    }
+
+    /**
+     * Notflix: related titles straight from TMDB, without any add-on's details. As the Top 10, only the key counts:
+     * the TMDB switch covers the add-ons' details, and a profile with it off lost «For you».
+     */
+    internal suspend fun fetchRelatedTitles(type: String, id: String): List<MetaPreview> = withContext(Dispatchers.Default) {
+        val settings = TmdbSettingsRepository.snapshot()
+        if (TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
+        val mediaType = normalizeMetaType(type)
+        val tmdbId = TmdbService.ensureTmdbId(id, mediaType)?.toIntOrNull() ?: return@withContext emptyList()
+        fetchMoreLikeThis(tmdbId, mediaType, normalizeTmdbLanguage(settings.language))
     }
 
     /**
@@ -2214,7 +2226,7 @@ private fun buildPeople(
         else -> writers
     }
 
-    return (primaryCrew + cast)
+    return (primaryCrew.map { it.copy(isCrew = true) } + cast)
         .dedupePeople()
 }
 

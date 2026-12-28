@@ -757,6 +757,11 @@ fun MetaDetailsScreen(
                         meta.resolveContentLanguage()
                     )
                 }
+                // Keeps writing to the entry being resumed, whichever id it was saved under.
+                val titleContentId = uiState.nextToWatch
+                    ?.takeIf { it.isResume && it.nextSeason == null }
+                    ?.watchProgress?.contentId
+                    ?: meta.id
                 val playTitle: (String) -> Unit = playTitle@{ videoId ->
                     val resolvedVideoId = if (playbackAvailability.canStream(meta.apiType, videoId, meta.id)) {
                         videoId
@@ -770,7 +775,7 @@ fun MetaDetailsScreen(
                     onPlayClick(
                         resolvedVideoId,
                         meta.apiType,
-                        meta.id,
+                        titleContentId,
                         meta.name,
                         meta.poster,
                         meta.backdropUrl,
@@ -797,7 +802,7 @@ fun MetaDetailsScreen(
                     onPlayManuallyClick(
                         resolvedVideoId,
                         meta.apiType,
-                        meta.id,
+                        titleContentId,
                         meta.name,
                         meta.poster,
                         meta.backdropUrl,
@@ -970,7 +975,7 @@ fun MetaDetailsScreen(
                         onPlayStartFromBeginningClick(
                             videoId,
                             meta.apiType,
-                            meta.id,
+                            titleContentId,
                             meta.name,
                             meta.poster,
                             meta.backdropUrl,

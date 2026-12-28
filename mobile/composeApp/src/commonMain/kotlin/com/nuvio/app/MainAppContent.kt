@@ -32,6 +32,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -866,8 +867,15 @@ internal fun MainAppContent(
             }
         }
 
-        fun openDownloadedItem(item: DownloadItem) {
-            val sourceUrl = DownloadsRepository.playableLocalFileUri(item) ?: return
+        // The age limit only applies with the Notflix appearance.
+        val ageLimited by rememberUpdatedState(com.notflix.mobile.appearance.isNotflixAppearance)
+        // Every profile sees the same downloads.
+        fun openDownloadedItem(item: DownloadItem) { coroutineScope.launch {
+            if (ageLimited && !com.notflix.mobile.age.NotflixAgeRatings.mayPlayDownload(item.parentMetaType, item.parentMetaId)) {
+                NuvioToastController.show(getString(Res.string.notflix_age_blocked))
+                return@launch
+            }
+            val sourceUrl = DownloadsRepository.playableLocalFileUri(item) ?: return@launch
             val resumeEntry = item.videoId
                 .takeIf { it.isNotBlank() }
                 ?.let(WatchProgressRepository::progressForVideo)
@@ -900,12 +908,12 @@ internal fun MainAppContent(
                 initialProgressFraction = resumeEntry?.progressFraction?.takeIf { it > 0f },
             )
             if (playerSettingsUiState.externalPlayerEnabled) {
-                coroutineScope.launch { openExternalPlayback(playerLaunch) }
-                return
+                openExternalPlayback(playerLaunch)
+                return@launch
             }
             val launchId = PlayerLaunchStore.put(playerLaunch)
             navController.navigate(PlayerRoute(launchId = launchId, title = playerLaunch.title))
-        }
+        } }
 
         fun openExternalStreamUrl(url: String): Boolean {
             val opened = runCatching {
@@ -1031,7 +1039,7 @@ internal fun MainAppContent(
                 }
             }
 
-            // xpoiled7 20-12: "No sources yet" showed when resuming a film from Continue Watching right after
+            // Reddit 20-12: "No sources yet" showed when resuming a film from Continue Watching right after
             // start, while the add-on manifests were still loading. The help now shows only when nothing at all
             // can give a stream once they have loaded; otherwise the source screen opens and says what it finds.
             val manifestsLoading = com.nuvio.app.features.addons.AddonRepository.uiState.value.addons
@@ -1071,7 +1079,12 @@ internal fun MainAppContent(
             )
         }
 
-        fun openPartyMedia(media: PartyMedia) {
+        // A party goes straight to the sources, without the title page that checks the profile's age limit.
+        fun openPartyMedia(media: PartyMedia) { coroutineScope.launch {
+            if (ageLimited && !com.notflix.mobile.age.NotflixAgeRatings.mayOpen(media.metaType, media.metaId)) {
+                NuvioToastController.show(getString(Res.string.notflix_age_blocked))
+                return@launch
+            }
             if (navController.currentRoute is PlayerRoute) navController.popBackStack()
             val resumePositionMs = PartyRepository.playback.value
                 ?.takeIf { it.mediaKey == null || it.mediaKey == media.key }
@@ -1095,7 +1108,7 @@ internal fun MainAppContent(
                 manualSelection = true,
                 startFromBeginning = resumePositionMs == null,
             )
-        }
+        } }
 
         val onPlay: ContentPlayAction =
             { type, videoId, parentMetaId, parentMetaType, title, logo, poster, background, seasonNumber, episodeNumber, episodeTitle, episodeThumbnail, pauseDescription, resumePositionMs ->

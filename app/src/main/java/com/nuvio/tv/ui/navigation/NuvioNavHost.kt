@@ -20,8 +20,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
@@ -75,6 +77,7 @@ import com.nuvio.tv.ui.screens.home.HeroBackdropState
 @Composable
 fun NuvioNavHost(
     navController: NavHostController,
+    mayOpen: suspend (type: String, id: String) -> Boolean,
     startDestination: String = Screen.Home.route,
     hideBuiltInHeaders: Boolean = false
 ) {
@@ -84,7 +87,7 @@ fun NuvioNavHost(
         val navViewModelStoreOwner = LocalNavViewModelStoreOwner.current
             ?: checkNotNull(LocalViewModelStoreOwner.current)
         CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
-            PlaybackNavHost(navController, startDestination, hideBuiltInHeaders)
+            PlaybackNavHost(navController, mayOpen, startDestination, hideBuiltInHeaders)
         }
     }
 }
@@ -92,6 +95,7 @@ fun NuvioNavHost(
 @Composable
 private fun PlaybackNavHost(
     navController: NavHostController,
+    mayOpen: suspend (type: String, id: String) -> Boolean,
     startDestination: String,
     hideBuiltInHeaders: Boolean
 ) {
@@ -121,7 +125,13 @@ private fun PlaybackNavHost(
         return from.startsWith("player/") && to.startsWith("stream/")
     }
 
-    fun openPartyMedia(media: PartyMedia) {
+    val partyScope = rememberCoroutineScope()
+    // A party goes straight to the sources, without the title page that checks the profile's age limit.
+    fun openPartyMedia(media: PartyMedia) { partyScope.launch {
+        if (!mayOpen(media.metaType, media.metaId)) {
+            Toast.makeText(context, context.getString(R.string.companion_blocked_kids), Toast.LENGTH_LONG).show()
+            return@launch
+        }
         if (navController.currentDestination?.route?.startsWith("player/") == true) navController.popBackStack()
         navController.navigate(
             Screen.Stream.createRoute(
@@ -139,7 +149,7 @@ private fun PlaybackNavHost(
                 manualSelection = true
             )
         )
-    }
+    } }
 
     NavHost(
         navController = navController,
@@ -1333,7 +1343,7 @@ private fun PlaybackNavHost(
             val homeViewModel: com.nuvio.tv.ui.screens.home.HomeViewModel? = homeEntry?.let {
                 androidx.hilt.navigation.compose.hiltViewModel(it)
             }
-            // xpoiled7 21-12: start from Home's current lists, not an empty state; the empty first value
+            // Reddit 21-12: start from Home's current lists, not an empty state; the empty first value
             // reloaded the calendar with no Nuvio shows when the menu restored this screen.
             val homeState by (homeViewModel?.uiState ?: kotlinx.coroutines.flow.flowOf(
                 com.nuvio.tv.ui.screens.home.HomeUiState()

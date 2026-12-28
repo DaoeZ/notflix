@@ -51,10 +51,12 @@ private fun mdbListUtcInstant(value: String): String {
 
 internal fun JsonObject.timestamp(vararg names: String): String? = text(*names)?.also(::mdbListTimestamp)
 
+internal val MDBLIST_IMDB_ID = Regex("tt[0-9]+")
+
 internal fun decodeMdbListIds(value: JsonObject): MdbListIds {
     val ids = value.objectValue("ids") ?: value
     return MdbListIds(
-        imdb = ids.text("imdb", "imdbid")?.takeIf { it.matches(Regex("tt[0-9]+")) },
+        imdb = ids.text("imdb", "imdbid")?.takeIf { it.matches(MDBLIST_IMDB_ID) },
         tmdb = ids.number("tmdb", "tmdbid")?.takeIf { it > 0L },
         tvdb = ids.number("tvdb", "tvdbid")?.takeIf { it > 0L },
         trakt = ids.number("trakt", "traktid")?.takeIf { it > 0L },

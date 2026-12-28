@@ -159,6 +159,7 @@ import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
+import com.nuvio.tv.core.streams.StreamBadgePlacement
 import com.nuvio.tv.domain.model.StreamBadge
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.domain.model.WatchProgress
@@ -2993,6 +2994,8 @@ internal fun PlayerControlsContent(
         )
 
         val skipIntroVisible = uiState.activeSkipInterval != null
+        // Our title sits at the top of the screen, so "bottom" badges go over the timeline instead, as on the phone.
+        val badgesOverTimeline = notflix && uiState.streamBadgePlacement == StreamBadgePlacement.BOTTOM
         val titleContent: @Composable () -> Unit = {
             AnimatedVisibility(
                 visible = !skipIntroVisible,
@@ -3040,7 +3043,7 @@ internal fun PlayerControlsContent(
                         )
                     }
 
-                    if (playerBadges.isNotEmpty()) {
+                    if (playerBadges.isNotEmpty() && !badgesOverTimeline) {
                         PlayerBadges(
                             badges = playerBadges,
                             modifier = Modifier
@@ -3050,7 +3053,7 @@ internal fun PlayerControlsContent(
                     }
 
                     val hasYear = !uiState.releaseYear.isNullOrBlank()
-                    val showVia = !uiState.isPlaying && !uiState.currentStreamName.isNullOrBlank()
+                    val showVia = uiState.pauseShowAddon && !uiState.isPlaying && !uiState.currentStreamName.isNullOrBlank()
                     val yearText = uiState.releaseYear.orEmpty()
 
                     if (hasYear || showVia) {
@@ -3362,6 +3365,9 @@ internal fun PlayerControlsContent(
         }
         if (notflix) {
             NotflixPlayerStage(title = titleContent, progress = {
+                if (playerBadges.isNotEmpty() && badgesOverTimeline) {
+                    PlayerBadges(badges = playerBadges, modifier = Modifier.padding(bottom = NuvioTheme.spacing.xs))
+                }
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp)) {

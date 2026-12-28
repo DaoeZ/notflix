@@ -78,6 +78,15 @@ class ActiveProfileAgeGate @Inject constructor(
     suspend fun ratingFor(apiType: String, id: String, ownRating: String?): AgeLevel? =
         ageLevelOf(ownRating) ?: resolver.resolve(apiType, id)
 
+    /**
+     * For titles that do not come from an already filtered row: links, watch parties, the TV launcher.
+     * Reads the stored limit, because [limit] is still empty right after the app starts.
+     */
+    suspend fun mayOpen(apiType: String, id: String, ownRating: String? = null): Boolean {
+        val limit = limitStore.observe(profileManager.activeProfileId.value).first() ?: return true
+        return isAllowed(limit, ratingFor(apiType, id, ownRating))
+    }
+
     suspend fun currentLimitFromStore(): AgeLevel? {
         val profile = profileManager.activeProfileId.value
         val limit = limitStore.observe(profile).first()

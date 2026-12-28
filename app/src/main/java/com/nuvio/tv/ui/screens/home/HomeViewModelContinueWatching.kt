@@ -2893,9 +2893,10 @@ private fun isSeriesTypeCW(type: String?): Boolean {
     return type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)
 }
 
+private val IMDB_ID_IN_CONTENT = Regex("tt\\d+")
+
 private fun extractImdbIdFromContentId(contentId: String): String? {
-    val regex = Regex("tt\\d+")
-    return regex.find(contentId)?.value
+    return IMDB_ID_IN_CONTENT.find(contentId)?.value
 }
 
 /** Applies enriched overlay from the previous enrichment cycle to avoid

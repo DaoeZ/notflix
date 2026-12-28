@@ -51,6 +51,18 @@ class NotflixPlayerPresentationTest {
         compose.runOnIdle { assertTrue(s.events.isEmpty()); assertTrue(s.timerResets > 0) }
     }
 
+    @Test fun badgesFollowThePositionSetting() {
+        val s = PlayerFixtureState().apply { badges = listOf(com.nuvio.tv.domain.model.StreamBadge("2160p", "file:///missing.png")) }
+        show(s)
+        fun badge() = compose.onNodeWithContentDescription("2160p", useUnmergedTree = true).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val title = compose.onNodeWithTag("notflix_player_title").getUnclippedBoundsInRoot()
+        val progress = compose.onNodeWithTag("player_controls_progress").getUnclippedBoundsInRoot()
+        assertTrue(badge().top > title.bottom && badge().bottom <= progress.top)
+        compose.runOnIdle { s.ui = s.ui.copy(streamBadgePlacement = com.nuvio.tv.core.streams.StreamBadgePlacement.TOP) }
+        compose.waitForIdle()
+        assertTrue(badge().bottom <= compose.onNodeWithTag("notflix_player_title").getUnclippedBoundsInRoot().bottom)
+    }
+
     @Test fun pauseAndBothTransportCallbacksFireExactlyOnce() {
         val s = PlayerFixtureState(); show(s)
         activate(control(text(R.string.cd_pause)))

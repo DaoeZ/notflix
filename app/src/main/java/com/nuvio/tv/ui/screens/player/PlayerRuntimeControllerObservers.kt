@@ -359,6 +359,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                         false
                     },
                     pauseOverlayEnabled = settings.pauseOverlayEnabled,
+                    pauseShowAddon = settings.pauseShowAddon,
                     osdClockEnabled = settings.osdClockEnabled,
                     seekPreviewsEnabled = settings.seekPreviewsEnabled,
                     internalPlayerEngine = resolvedInternalPlayerEngine,

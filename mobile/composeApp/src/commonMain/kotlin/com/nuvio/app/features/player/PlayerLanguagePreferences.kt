@@ -377,6 +377,8 @@ private val LanguageNameAliases = mapOf(
     "zulu" to "zu",
 )
 
+private val WHITESPACE = Regex("\\s+")
+
 fun normalizeLanguageCode(language: String?): String? {
     val raw = language
         ?.trim()
@@ -389,7 +391,7 @@ fun normalizeLanguageCode(language: String?): String? {
         .replace('-', ' ')
         .replace('.', ' ')
         .replace('/', ' ')
-        .replace(Regex("\\s+"), " ")
+        .replace(WHITESPACE, " ")
         .trim()
 
     fun containsAny(vararg values: String): Boolean =

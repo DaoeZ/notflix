@@ -6,6 +6,7 @@ import com.nuvio.app.features.catalog.CatalogTarget
 import com.nuvio.app.features.home.HomeCatalogSection
 import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.home.stableKey
+import com.nuvio.app.features.watchprogress.ContinueWatchingItem
 import com.nuvio.app.features.watchprogress.WatchProgressEntry
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -13,6 +14,17 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class NotflixReviewHomeTest {
+    @Test
+    fun bannerFindsWhatIsInProgressUnderTheTitlesOtherId() {
+        val film = ContinueWatchingItem(
+            parentMetaId = "tt1", parentMetaType = "movie", videoId = "tt1", title = "Film", subtitle = "", imageUrl = null,
+            resumePositionMs = 3_000_000, durationMs = 7_000_000, progressFraction = 0.4f,
+        )
+        assertEquals(null, NotflixHomeRules.startedItem(listOf(film), "tmdb:9"))
+        assertEquals(film, NotflixHomeRules.startedItem(listOf(film), "tmdb:9", "tt1"))
+        assertEquals(null, NotflixHomeRules.startedItem(listOf(film), null, "tt2"))
+    }
+
     @Test
     fun kidsPreviewSkipsEmptyPagesAndShowsOnlyVerifiedDistinctTitles() = runTest {
         fun series(id: String) = MetaPreview(id, "series", id)
@@ -144,5 +156,15 @@ class NotflixReviewHomeTest {
             dislikedGenres = mapOf("drama" to 2),
         )
         assertEquals(listOf(other, drama), twice)
+    }
+
+    @Test
+    fun an_empty_profile_starts_for_you_from_the_top_10() {
+        fun top(type: String, n: Int) = (1..n).map { MetaPreview(id = "$type$it", type = type, name = "$it") }
+        assertEquals(
+            listOf("movie1", "series1", "movie2", "series2", "movie3", "movie4"),
+            NotflixHomeRules.forYouStarterAnchors(listOf(top("movie", 10), top("series", 2))).map { it.second },
+        )
+        assertEquals(emptyList(), NotflixHomeRules.forYouStarterAnchors(listOf(emptyList(), emptyList())))
     }
 }

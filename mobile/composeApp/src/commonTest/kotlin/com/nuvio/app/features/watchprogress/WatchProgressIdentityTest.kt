@@ -12,6 +12,18 @@ import kotlin.test.assertTrue
 
 class WatchProgressIdentityTest {
     @Test
+    fun `film opened from Top 10 finds the progress saved under its other id`() {
+        fun film(id: String, updated: Long) = entry(parentMetaId = id, videoId = id, lastUpdatedEpochMs = updated)
+            .copy(contentType = "movie", parentMetaType = "movie", seasonNumber = null, episodeNumber = null)
+        val saved = film("tt38973703", updated = 20L)
+        val state = WatchProgressUiState(entries = listOf(film("tmdb:7", updated = 10L), saved, film("tt1", updated = 30L)))
+
+        assertEquals(saved, state.newestMovieProgress(listOf("tmdb:7", "tt38973703")))
+        assertEquals(saved, state.byVideoIdForContent("tmdb:7", "tt38973703")["tt38973703"])
+        assertEquals(null, state.newestMovieProgress(listOf("tmdb:8")))
+    }
+
+    @Test
     fun `provider hidden content changes progress ui state without changing entries`() {
         val entry = entry(
             parentMetaId = "show",

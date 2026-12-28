@@ -1202,6 +1202,10 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(navController) {
                         if (launchContentId != null && launchContentType != null && layoutChosen) {
                             if (launchMode == "stream" && launchVideoId != null && launchName != null) {
+                                if (!ageGate.mayOpen(launchContentType, launchContentId)) {
+                                    Toast.makeText(context, context.getString(R.string.companion_blocked_kids), Toast.LENGTH_LONG).show()
+                                    return@LaunchedEffect
+                                }
                                 navController.navigate(
                                     Screen.Stream.createRoute(
                                         videoId = launchVideoId,
@@ -1240,6 +1244,10 @@ open class MainActivity : ComponentActivity() {
                         val videoId = intent.getStringExtra("videoId")
                         val name = intent.getStringExtra("name")
                         if (videoId != null && name != null) {
+                            if (!ageGate.mayOpen(contentType, contentId)) {
+                                Toast.makeText(context, context.getString(R.string.companion_blocked_kids), Toast.LENGTH_LONG).show()
+                                return@LaunchedEffect
+                            }
                             navController.navigate(
                                 Screen.Stream.createRoute(
                                     videoId = videoId,
@@ -1619,6 +1627,7 @@ open class MainActivity : ComponentActivity() {
                                 PresentationShellHost(shell, contentFocusRequester) {
                                     NuvioNavHost(
                                         navController = navController,
+                                        mayOpen = { type, id -> ageGate.mayOpen(type, id) },
                                         startDestination = startDestination,
                                         hideBuiltInHeaders = notflixActive || hideBuiltInHeadersForFloatingPill
                                     )
@@ -1645,21 +1654,13 @@ open class MainActivity : ComponentActivity() {
                                     companionBus.commands.collect { command ->
                                         when (command) {
                                             is com.nuvio.tv.core.server.CompanionCommand.Cast -> {
-                                                val limit = ageGate.currentLimit()
-                                                if (limit != null) {
-                                                    val rating = ageGate.ratingFor(
-                                                        apiType = command.itemType,
-                                                        id = command.itemId,
-                                                        ownRating = null
-                                                    )
-                                                    if (!com.nuvio.tv.core.profile.isAllowed(limit = limit, rating = rating)) {
-                                                        android.widget.Toast.makeText(
-                                                            this@MainActivity,
-                                                            getString(R.string.companion_blocked_kids),
-                                                            android.widget.Toast.LENGTH_SHORT
-                                                        ).show()
-                                                        return@collect
-                                                    }
+                                                if (!ageGate.mayOpen(command.itemType, command.itemId)) {
+                                                    android.widget.Toast.makeText(
+                                                        this@MainActivity,
+                                                        getString(R.string.companion_blocked_kids),
+                                                        android.widget.Toast.LENGTH_SHORT
+                                                    ).show()
+                                                    return@collect
                                                 }
                                                 navController.navigate(
                                                     Screen.Detail.createRoute(

@@ -22,6 +22,9 @@ private const val BASE_URL = "https://api.trakt.tv"
 
 private val NON_ALPHANUMERIC = Regex("[^a-z0-9]+")
 private val COLLAPSED_SPACES = Regex("\\s+")
+private val EPISODE_N = Regex("episode \\d+")
+private val EP_N = Regex("ep \\d+")
+private val E_N = Regex("e \\d+")
 private val titleMutex = Mutex()
 private val normalizedTitleCache = mutableMapOf<String, String>()
 
@@ -623,9 +626,9 @@ object TraktEpisodeMappingService {
 
     private fun isUsefulEpisodeTitle(normalizedTitle: String): Boolean {
         if (normalizedTitle.isBlank()) return false
-        if (normalizedTitle.matches(Regex("episode \\d+"))) return false
-        if (normalizedTitle.matches(Regex("ep \\d+"))) return false
-        if (normalizedTitle.matches(Regex("e \\d+"))) return false
+        if (normalizedTitle.matches(EPISODE_N)) return false
+        if (normalizedTitle.matches(EP_N)) return false
+        if (normalizedTitle.matches(E_N)) return false
         return true
     }
 }

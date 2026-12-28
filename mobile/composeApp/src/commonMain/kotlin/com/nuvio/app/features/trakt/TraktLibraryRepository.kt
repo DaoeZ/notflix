@@ -850,9 +850,11 @@ object TraktLibraryRepository {
         }
     }
 
+    private val yearRegex = Regex("(19|20)\\d{2}")
+
     private fun extractYear(releaseInfo: String?): Int? {
         if (releaseInfo.isNullOrBlank()) return null
-        val yearText = Regex("(19|20)\\d{2}").find(releaseInfo)?.value ?: return null
+        val yearText = yearRegex.find(releaseInfo)?.value ?: return null
         return yearText.toIntOrNull()
     }
 

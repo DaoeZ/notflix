@@ -165,7 +165,7 @@ internal fun rememberNotflixPosterRequest(
             ImageRequest.Builder(context).data(url)
                 .apply {
                     if (widthPx != null && heightPx != null && widthPx > 0 && heightPx > 0) {
-                        size(widthPx, heightPx)
+                        size(com.nuvio.app.core.ui.CardImageSize(widthPx, heightPx))
                         precision(coil3.size.Precision.INEXACT)
                     }
                     poster.fallbackUrl?.let {

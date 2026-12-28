@@ -988,7 +988,7 @@ private fun NotflixSearchPoster(
         if (poster != null) {
             val ctx = androidx.compose.ui.platform.LocalContext.current
             val request = remember(ctx, poster) {
-                coil3.request.ImageRequest.Builder(ctx).data(poster).size(320, 480).build()
+                coil3.request.ImageRequest.Builder(ctx).data(poster).size(com.nuvio.tv.ui.util.CardImageSize(320, 480)).build()
             }
             AsyncImage(
                 model = request,

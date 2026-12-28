@@ -54,6 +54,7 @@ internal class SeekKeyframeDecoder {
     private var inputBytes = 0
     private var presentationUs = 0L
     private val failed = HashSet<String>()
+    private val proven = HashSet<String>()
 
     val usesHardware: Boolean get() = choice?.hardware == true
 
@@ -61,14 +62,20 @@ internal class SeekKeyframeDecoder {
     fun decode(keyframe: SeekKeyframeReader.Keyframe): Bitmap? {
         while (open(keyframe)) {
             try {
-                return decodeOnce(keyframe)
+                val picture = decodeOnce(keyframe)
+                if (picture != null) choice?.let { proven += it.name }
+                return picture
             } catch (e: IllegalStateException) { // MediaCodec.CodecException is one too.
-                choice?.let { failed += it.name }
+                val name = choice?.name
                 close()
+                // It has worked with this file: the keyframe is the odd one, not the decoder.
+                if (name in proven) return null
+                name?.let { failed += it }
             }
         }
         return null
     }
+
 
     fun close() {
         codec?.let { open ->

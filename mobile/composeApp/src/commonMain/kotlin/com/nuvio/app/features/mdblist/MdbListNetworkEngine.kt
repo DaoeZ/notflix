@@ -17,8 +17,10 @@ import io.ktor.http.formUrlEncode
 
 internal class MdbListNetworkEngine(
     private val configuration: MdbListConfiguration,
-    private val client: HttpClient = createApiHttpClient(),
 ) : MdbListHttpEngine {
+    // Created on the first request: building it takes about 150 ms, and the tracker is set up on the main thread.
+    private val client: HttpClient by lazy { createApiHttpClient() }
+
     override suspend fun execute(request: MdbListHttpRequest): MdbListHttpResponse =
         client.prepareRequest(mdbListRequestUrl(configuration, request)) {
             method = HttpMethod.parse(request.method.name)

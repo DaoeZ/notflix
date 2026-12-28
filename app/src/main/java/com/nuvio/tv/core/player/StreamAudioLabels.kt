@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.data.local.AUDIO_LANGUAGES
+import com.nuvio.tv.data.local.containsAny
 import java.util.Locale
 
 private val SUPPORTED_AUDIO_CODES = AUDIO_LANGUAGES.map { it.code }.toSet()
@@ -34,7 +35,14 @@ private val TECHNICAL_TAG = Regex("""(?i)(?<!\d)(?:2160[pᴘ]|1080[pᴘ]|720[p�
 
 internal fun withoutStreamSites(text: String): String = SITE_LABEL.replace(text, " ")
 
-internal fun withoutSubtitleLabels(text: String): String {
+/** Every subtitle pattern above needs one of these; lines without them skip the slow patterns. */
+private val SUBTITLE_HINTS =
+    listOf("sub", "sous", "titel", "napis", "legend", "vost", "ꜱ", "ᴜ", "ʙ", "💬", "📜", "🔤")
+
+internal fun withoutSubtitleLabels(text: String): String =
+    text.split('\n').joinToString("\n") { if (it.containsAny(SUBTITLE_HINTS)) withoutSubtitlesInLine(it) else it }
+
+private fun withoutSubtitlesInLine(text: String): String {
     val withoutSuffix = SUBTITLE_SUFFIX.replace(text, " ")
     val withoutPrefix = SUBTITLE_LANGUAGE_PREFIX.replace(withoutSuffix, " ")
     val withoutBracketedLabels = BRACKETED_SUBTITLE_CODES.replace(withoutPrefix, " ")

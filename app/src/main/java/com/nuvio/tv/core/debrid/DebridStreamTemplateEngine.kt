@@ -367,8 +367,10 @@ class DebridStreamTemplateEngine @Inject constructor() {
         }
     }
 
+    private val whitespaceRegex = Regex("\\s+")
+
     private fun String.titleCased(): String {
-        return split(Regex("\\s+"))
+        return split(whitespaceRegex)
             .joinToString(" ") { word ->
                 if (word.isBlank()) {
                     word

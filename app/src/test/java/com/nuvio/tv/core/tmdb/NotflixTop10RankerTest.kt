@@ -78,6 +78,17 @@ class NotflixTop10RankerTest {
         assertEquals(listOf("Black Doves", "Lupin"), parsed.series)
     }
 
+    /** The real page carries its data inside a script, with every quote escaped. */
+    @Test
+    fun readsTheTudumPageWithEscapedQuotesAndLongEntries() {
+        fun entry(id: String, rank: Int, title: String, filler: Int) =
+            """"PulseTop10ItemEntity:top10-$id":{"__typename":"PulseTop10ItemEntity","weekEndDate":"2026-11-15","category":"MOVIES","weeklyRank":$rank,"filler":"${"\"".repeat(filler)}","top10":{"title":"$title"}},"""
+        val page = "x".repeat(20_000) + entry("a", 2, "Second", 2_000) + "é".repeat(9_000) + entry("b", 1, "First", 0) + entry("c", 3, "Too far", 7_000)
+        val expected = listOf("First", "Second")
+        assertEquals(expected, NotflixTop10Ranker.parseNetflixTudumHtml(page).movies)
+        assertEquals(expected, NotflixTop10Ranker.parseNetflixTudumHtml(page.replace("\"", "\\\"")).movies)
+    }
+
     @Test
     fun penalizesOldCatalogMoviesComparedToRecentReleases() {
         val recent = NotflixTop10Ranker.recencyMultiplier(2026, isTv = false, currentYear = 2026)

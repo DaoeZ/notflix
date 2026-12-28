@@ -208,7 +208,7 @@ internal fun StreamImportedBadgeChip(badge: StreamBadge, crossfade: Boolean = fa
                 .diskCachePolicy(CachePolicy.ENABLED)
                 .crossfade(false)
                 .build()
-        }
+        }.newBuilder().size(com.nuvio.tv.ui.util.CardImageSize(decodeWidth, decodeHeight)).build()
     }
     val chipModifier = Modifier
         .height(20.dp)
