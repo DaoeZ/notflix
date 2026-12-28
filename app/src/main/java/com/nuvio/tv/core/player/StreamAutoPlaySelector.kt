@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.debrid.isCheckedOnPlay
 import com.nuvio.tv.data.local.AUDIO_LANGUAGES
 import com.nuvio.tv.data.local.AudioLanguageEntry
 import com.nuvio.tv.data.local.StreamAutoPlayMode
@@ -50,8 +51,8 @@ object StreamAutoPlaySelector {
         if (stream.getStreamUrl() != null) return true
         when (stream.debridCacheStatus?.state) {
             StreamDebridCacheState.CHECKING,
-            StreamDebridCacheState.NOT_CACHED,
-            StreamDebridCacheState.UNKNOWN -> return false
+            StreamDebridCacheState.NOT_CACHED -> return false
+            StreamDebridCacheState.UNKNOWN -> if (!stream.isCheckedOnPlay()) return false
             StreamDebridCacheState.CACHED,
             null -> Unit
         }
@@ -278,8 +279,8 @@ object StreamAutoPlaySelector {
         when (stream.debridCacheStatus?.state) {
             StreamDebridCacheState.CACHED -> return true
             StreamDebridCacheState.NOT_CACHED,
-            StreamDebridCacheState.CHECKING,
-            StreamDebridCacheState.UNKNOWN -> return false
+            StreamDebridCacheState.CHECKING -> return false
+            StreamDebridCacheState.UNKNOWN -> if (!stream.isCheckedOnPlay()) return false
             null -> Unit
         }
         // Debrid add-ons return http links for downloads too ([RD download], ⬇, ⏳); trust their own
@@ -287,7 +288,7 @@ object StreamAutoPlaySelector {
         val label = listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")
         if (POSITIVE_CACHED_LABEL.containsMatchIn(label)) return true
         if (NOT_CACHED_LABEL.containsMatchIn(label)) return false
-        return stream.isDirectDebrid() || (!stream.isTorrent() && stream.getStreamUrl() != null)
+        return stream.isCheckedOnPlay() || stream.isDirectDebrid() || (!stream.isTorrent() && stream.getStreamUrl() != null)
     }
 
     private val POSITIVE_CACHED_LABEL = Regex("""(?i)(\[(?:RD|AD|TB|PM|ED|DL|OC|TR|PK)\+\]|⚡)""")

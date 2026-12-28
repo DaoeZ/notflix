@@ -1219,7 +1219,7 @@
     <string name="settings_playback_subtitle_strip_sdh">Retirer les annotations SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Masquer les descriptions sonores et les indications de locuteur dans les sous-titres texte.</string>
     <string name="settings_playback_subtitles_on_rewind">Sous-titres au retour en arrière</string>
-    <string name="settings_playback_subtitles_on_rewind_description">Sous-titres désactivés, un retour en arrière d\'une minute au plus les affiche jusqu\'à revenir là où vous étiez</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Sous-titres désactivés, un retour en arrière d'une minute au plus les affiche jusqu'à revenir là où vous étiez</string>
     <string name="settings_playback_subtitle_text_color">Couleur du texte</string>
     <string name="settings_playback_subtitle_use_forced">Utiliser les sous-titres forcés</string>
     <string name="settings_playback_subtitle_use_forced_description">Privilégie les sous-titres forcés lorsque la langue audio correspond à celle des sous-titres&#160;; s’il n’y en a pas, ne sélectionne rien.</string>
@@ -1749,7 +1749,7 @@
     <string name="streams_size">TAILLE %1$s</string>
     <string name="streams_torrent_not_supported">Ce type de flux n’est pas pris en charge</string>
     <string name="debrid_missing_api_key">Connectez un compte dans les paramètres.</string>
-    <string name="debrid_not_cached">Non mis en cache sur Torbox.</string>
+    <string name="debrid_not_cached">Non mis en cache sur ce service.</string>
     <string name="debrid_stream_stale">Ce lien a expiré. Actualisation des résultats.</string>
     <string name="debrid_resolve_failed">Impossible d’ouvrir ce lien.</string>
     <string name="external_player_failed">Impossible d’ouvrir le lecteur externe</string>

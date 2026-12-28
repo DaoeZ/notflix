@@ -54,6 +54,22 @@ class NotflixAiringRowTest {
     }
 
     @Test
+    fun `the switch hides only the airing row`() {
+        val aired = item("aired", Instant.parse("2026-11-08T13:00:00Z"), hasAired = true)
+        val state = HomeUiState(
+            notflixCwPhase = NotflixRowPhase.READY,
+            continueWatchingItems = listOf(aired),
+            upcomingItems = listOf(item("tomorrow", Instant.parse("2026-11-10T13:00:00Z")))
+        )
+        fun keys(showAiring: Boolean) = notflixRows(state, keepPendingCw = false, cwTitle = "CW",
+            episodePattern = "T%d E%d", seeAll = "All", airingNow = now, airingZone = madrid, showAiring = showAiring)
+            .map { it.key }
+
+        assertEquals(listOf("cw", NOTFLIX_AIRING_ROW_KEY), keys(showAiring = true))
+        assertEquals(listOf("cw"), keys(showAiring = false))
+    }
+
+    @Test
     fun `entries are sorted by date ascending`() {
         val result = airingThisWeek(
             upcoming = listOf(

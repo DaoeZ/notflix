@@ -1294,7 +1294,7 @@
     <string name="streams_resume_from_time">Pokračovať od %1$s</string>
     <string name="streams_size">VEĽKOSŤ %1$s</string>
     <string name="streams_torrent_not_supported">Tento typ streamu nie je podporovaný</string>
-    <string name="debrid_missing_api_key">Pridajte Debrid API kľúč v Nastaveniach.</string>
+    <string name="debrid_missing_api_key">Pripojte účet v Nastaveniach.</string>
     <string name="debrid_not_cached">Nie je uložené v cache tejto služby.</string>
     <string name="debrid_stream_stale">Platnosť tohto odkazu vypršala. Obnovujú sa výsledky.</string>
     <string name="debrid_resolve_failed">Nepodarilo sa otvoriť tento odkaz.</string>
@@ -1739,7 +1739,7 @@
     <string name="cloud_library_playback_disabled">Cloudová knižnica je vypnutá.</string>
     <!-- IntroDB settings -->
     <string name="settings_playback_introdb_invalid_api_key">Neplatný API kľúč alebo zlyhalo pripojenie</string>
-    <string name="addons_manifest_missing_field">V manifeste chýba \"%1$s\"</string>
+    <string name="addons_manifest_missing_field">V manifeste chýba "%1$s"</string>
     <string name="collections_editor_tmdb_collection_title_format">TMDB Kolekcia %1$s</string>
     <string name="collections_editor_tmdb_director_title_format">TMDB Režisér %1$s</string>
     <string name="collections_editor_tmdb_discover_title">TMDB Objavovanie</string>

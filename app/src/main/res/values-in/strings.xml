@@ -1282,8 +1282,8 @@
     <string name="stream_finding_source">Mencari sumber stream</string>
     <string name="debrid_resolving_stream">Mengurai stream debrid</string>
     <string name="debrid_stale_stream">Hasil Debrid ini telah kedaluwarsa. Muat ulang stream.</string>
-    <string name="debrid_missing_api_key">Tambahkan kunci API Debrid di Pengaturan.</string>
-    <string name="debrid_not_cached">Belum cached di Layanan Debrid ini.</string>
+    <string name="debrid_missing_api_key">Hubungkan akun di Pengaturan.</string>
+    <string name="debrid_not_cached">Belum tersimpan di cache layanan ini.</string>
     <string name="debrid_resolution_failed">Tidak dapat mengurai stream Debrid ini.</string>
     <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>

@@ -11,6 +11,7 @@ internal object NotflixHomeRowsPreference {
     private const val SHOW_TOP10_KEY = "notflix_home_show_top10"
     private const val SHOW_ADDON_NAME_KEY = "notflix_home_show_addon_name"
     private const val SHOW_MY_LIST_KEY = "notflix_home_show_my_list"
+    private const val SHOW_AIRING_KEY = "notflix_home_show_airing"
     private const val SHOW_FOR_YOU_KEY = "notflix_home_show_for_you"
     private const val SHOW_TRAILER_FEED_KEY = "notflix_show_trailer_feed"
     private const val FLOATING_NAV_BAR_KEY = "notflix_floating_nav_bar"
@@ -26,6 +27,10 @@ internal object NotflixHomeRowsPreference {
     fun showMyList(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_MY_LIST_KEY) ?: true
 
     fun setShowMyList(profileId: Int, show: Boolean) = save(profileId, SHOW_MY_LIST_KEY, show)
+
+    fun showAiring(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_AIRING_KEY) ?: true
+
+    fun setShowAiring(profileId: Int, show: Boolean) = save(profileId, SHOW_AIRING_KEY, show)
 
     fun showForYou(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_FOR_YOU_KEY) ?: true
 

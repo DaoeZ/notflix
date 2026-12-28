@@ -63,6 +63,8 @@ import nuvio.composeapp.generated.resources.notflix_autoplay_priority_remove
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_section_addons
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_section_qualities
 import nuvio.composeapp.generated.resources.notflix_autoplay_priority_up
+import nuvio.composeapp.generated.resources.notflix_home_movies
+import nuvio.composeapp.generated.resources.notflix_home_series
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -170,7 +172,20 @@ internal fun NotflixPriorityDialog(addonNames: List<String>, onDismiss: () -> Un
                 }
                 Switch(checked = working.cachedOnly, onCheckedChange = { working = working.copy(cachedOnly = it) })
             }
-            MaxSizeChoice(working.maxSizeGb) { working = working.copy(maxSizeGb = it) }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(Res.string.notflix_priority_max_size_title), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(Res.string.notflix_priority_max_size_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                MaxSizeChoice(stringResource(Res.string.notflix_home_movies), working.maxSizeGb) {
+                    working = working.copy(maxSizeGb = it)
+                }
+                MaxSizeChoice(stringResource(Res.string.notflix_home_series), working.maxSizeGbEpisodes) {
+                    working = working.copy(maxSizeGbEpisodes = it)
+                }
+            }
         }
     }
 }
@@ -178,14 +193,9 @@ internal fun NotflixPriorityDialog(addonNames: List<String>, onDismiss: () -> Un
 /** Largest file the list may pick; null means no limit. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MaxSizeChoice(selected: Int?, onChange: (Int?) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.notflix_priority_max_size_title), style = MaterialTheme.typography.titleSmall)
-        Text(
-            stringResource(Res.string.notflix_priority_max_size_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun MaxSizeChoice(label: String, selected: Int?, onChange: (Int?) -> Unit) {
+    Column(Modifier.padding(top = 4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = selected == null,

@@ -3026,7 +3026,7 @@
     <string name="addons_badge_disabled">Deaktiviert</string>
     <string name="debrid_resolving_stream">Debrid-Stream wird aufgelöst</string>
     <string name="debrid_stale_stream">Dieses Debrid-Ergebnis ist abgelaufen. Streams werden aktualisiert.</string>
-    <string name="debrid_missing_api_key">Fügen Sie in den Optionen einen Debrid-API-Schlüssel hinzu.</string>
+    <string name="debrid_missing_api_key">Verbinden Sie in den Optionen ein Konto.</string>
     <string name="debrid_not_cached">Bei diesem Dienst nicht im Cache.</string>
     <string name="debrid_resolution_failed">Dieser Debrid-Stream konnte nicht aufgelöst werden.</string>
     <string name="youtube_resolving_stream">YouTube-Video wird geladen</string>

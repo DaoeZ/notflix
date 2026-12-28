@@ -1754,7 +1754,7 @@
     <string name="stream_finding_source">Recherche de la source du flux</string>
     <string name="debrid_resolving_stream">Résolution du flux Debrid</string>
     <string name="debrid_stale_stream">Ce résultat Debrid a expiré. Actualisation des flux.</string>
-    <string name="debrid_missing_api_key">Ajoutez une clé API Debrid dans les paramètres.</string>
+    <string name="debrid_missing_api_key">Connectez un compte dans les paramètres.</string>
     <string name="debrid_not_cached">Non mis en cache sur ce service.</string>
     <string name="debrid_resolution_failed">Impossible de résoudre ce flux Debrid.</string>
     <string name="youtube_resolving_stream">Chargement de la vidéo YouTube</string>

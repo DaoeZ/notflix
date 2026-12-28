@@ -4,6 +4,7 @@ import com.notflix.mobile.age.NotflixAgeLimit
 import com.notflix.mobile.hidden.HiddenTitleChange
 import com.notflix.mobile.hidden.HiddenTitlesCodec
 import com.notflix.mobile.hidden.HiddenTitlesData
+import com.notflix.mobile.streams.EPISODES_MAX_SIZE_KEY
 import com.nuvio.app.core.sync.encodeSyncString
 import com.nuvio.app.core.sync.encodeSyncStringSet
 import kotlinx.serialization.json.*
@@ -70,9 +71,9 @@ internal val playerNames = listOf(
     "stream_auto_play_prefer_binge_group" to "stream_auto_play_prefer_bingegroup_next_episode",
 )
 
-internal val ownPlayerStrings = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list", "notflix_player_buttons")
+internal val ownPlayerStrings = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list", EPISODES_MAX_SIZE_KEY, "notflix_player_buttons")
 /** Addon and quality priority: the keys a device with priority sync off neither sends nor takes. */
-internal val streamPriorityKeys = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list")
+internal val streamPriorityKeys = setOf("stream_auto_play_priority_config", "stream_auto_play_priority_list", EPISODES_MAX_SIZE_KEY)
 internal val ownPlayerBooleans = setOf("still_watching_enabled", "post_play_recommendations_enabled")
 internal const val STILL_WATCHING_THRESHOLD = "still_watching_episode_threshold"
 

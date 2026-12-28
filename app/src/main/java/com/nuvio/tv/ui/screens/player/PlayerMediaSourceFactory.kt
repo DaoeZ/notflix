@@ -955,7 +955,8 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
 
         suspend fun probeNetworkMimeType(
             url: String,
-            headers: Map<String, String> = emptyMap()
+            headers: Map<String, String> = emptyMap(),
+            onAnswer: (String) -> Unit = {}
         ): String? = withContext(Dispatchers.IO) {
             if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
                 return@withContext null
@@ -979,6 +980,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                     }
 
                     probeClient.newCall(requestBuilder.build()).execute().use { response ->
+                        onAnswer(describeServerAnswer(response))
                         if (!response.isSuccessful && response.code !in 200..308) {
                             return@use null
                         }
@@ -1006,6 +1008,14 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                 }.getOrNull()?.let { return@withContext it }
             }
             null
+        }
+
+        /** Status, type, whole size and first bytes: enough to tell a video from a web page, never its text. */
+        private fun describeServerAnswer(response: okhttp3.Response): String {
+            val size = response.header("Content-Range")?.substringAfterLast('/') ?: response.header("Content-Length")
+            val start = response.peekBody(4).bytes().joinToString("") { "%02x".format(it) }
+            return "HTTP ${response.code} type=${response.header("Content-Type")?.substringBefore(';') ?: "-"} " +
+                "bytes=${size ?: "-"} start=${start.ifEmpty { "-" }}"
         }
 
         private fun inferMimeTypeFromResponseHeaders(headers: Map<String, String>?): String? {

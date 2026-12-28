@@ -67,27 +67,27 @@ class CalendarViewModel @Inject constructor(
         posterJobs.values.forEach { it.cancel() }
         posterJobs.clear()
         loadJob = viewModelScope.launch {
-            _uiState.update { it.copy(loading = true, error = false) }
+            val profileId = profileManager.activeProfileId.value
+            _uiState.update {
+                it.copy(loading = true, error = false, remindedKeys = reminderStore.loadForProfile(profileId))
+            }
+            // La primera carga enseña las series según llegan; una recarga conserva la lista completa
+            // hasta tener la nueva.
+            val reload = _uiState.value.days.isNotEmpty()
             try {
-                val result = repository.upcoming(
-                    days = CALENDAR_WINDOW_DAYS,
-                    nuvioUpcoming = nuvioUpcoming
-                )
-                val allowed = filterEntries(result.entries)
-                val days = groupByLocalDay(allowed, ZoneId.systemDefault(), LocalDate.now())
-                val profileId = profileManager.activeProfileId.value
-                reminderStore.remember(profileId, days.flatMap { it.entries }.associate { reminderKeyFor(it) to releaseOf(it) })
-                val reminded = reminderStore.loadForProfile(profileId)
-                _uiState.update {
-                    it.copy(
-                        loading = false,
-                        error = false,
-                        source = result.source,
-                        traktFailed = result.traktFailed,
-                        days = days,
-                        remindedKeys = reminded
-                    )
+                var latest: UiState? = null
+                repository.upcoming(days = CALENDAR_WINDOW_DAYS, nuvioUpcoming = nuvioUpcoming).collect { result ->
+                    val days = groupByLocalDay(filterEntries(result.entries), ZoneId.systemDefault(), LocalDate.now())
+                    val shown = UiState(source = result.source, traktFailed = result.traktFailed, days = days)
+                    latest = shown
+                    if (!reload) _uiState.update { it.showing(shown) }
                 }
+                val complete = latest ?: UiState()
+                reminderStore.remember(
+                    profileId,
+                    complete.days.flatMap { it.entries }.associate { reminderKeyFor(it) to releaseOf(it) }
+                )
+                _uiState.update { it.showing(complete).copy(loading = false) }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -95,6 +95,9 @@ class CalendarViewModel @Inject constructor(
             }
         }
     }
+
+    private fun UiState.showing(other: UiState) =
+        copy(source = other.source, traktFailed = other.traktFailed, days = other.days)
 
     fun retry() = load(nuvioUpcoming, force = true)
 

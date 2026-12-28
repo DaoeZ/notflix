@@ -246,7 +246,12 @@ object MetaDetailsRepository {
         _uiState.value = MetaDetailsUiState()
     }
 
-    suspend fun fetch(type: String, id: String, cacheResult: Boolean = true): MetaDetails? {
+    suspend fun fetch(
+        type: String,
+        id: String,
+        cacheResult: Boolean = true,
+        addonTimeoutMs: Long = FETCH_TIMEOUT_MS,
+    ): MetaDetails? {
         val requestKey = "$type:$id"
         getCachedMetaEntry(requestKey)?.let { return it.baseMeta }
 
@@ -287,9 +292,7 @@ object MetaDetailsRepository {
                 val manifests = findReadyMetaManifests(type = type, id = metaLookupId)
                 var fetched: MetaDetails? = null
                 for (manifest in manifests) {
-                    val result = withTimeoutOrNull(FETCH_TIMEOUT_MS) {
-                        tryFetchMeta(manifest, type, metaLookupId, includeMdbList = false)
-                    }
+                    val result = tryFetchMeta(manifest, type, metaLookupId, includeMdbList = false, addonTimeoutMs = addonTimeoutMs)
                     if (result != null) {
                         fetched = result
                         break
@@ -359,6 +362,8 @@ object MetaDetailsRepository {
         type: String,
         id: String,
         includeMdbList: Boolean,
+        // Only the add-on's answer counts against it: TMDB has its own limit and never discards the title.
+        addonTimeoutMs: Long? = null,
     ): MetaDetails? {
         val url = buildAddonResourceUrl(
             manifestUrl = manifest.transportUrl,
@@ -370,7 +375,8 @@ object MetaDetailsRepository {
         return try {
             TmdbSettingsRepository.ensureLoaded()
             log.d { "Fetching meta from: $url" }
-            val payload = fetchAddonResponseText(url)
+            val payload = if (addonTimeoutMs == null) fetchAddonResponseText(url)
+                else withTimeoutOrNull(addonTimeoutMs) { fetchAddonResponseText(url) } ?: return null
             log.d { "Raw payload length=${payload.length}, first 500 chars: ${payload.take(500)}" }
             val result = MetaDetailsParser.parse(payload)
             val tmdbEnriched = withTimeoutOrNull(TMDB_ENRICH_TIMEOUT_MS) {

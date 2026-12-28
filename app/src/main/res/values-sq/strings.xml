@@ -1470,7 +1470,7 @@
     <string name="stream_finding_source">Duke kërkuar burimin e transmetimit</string>
     <string name="debrid_resolving_stream">Duke zgjidhur transmetimin debrid</string>
     <string name="debrid_stale_stream">Ky rezultat Debrid ka skaduar. Duke rifreskuar transmetimet.</string>
-    <string name="debrid_missing_api_key">Shto një çelës API Debrid te Cilësimet.</string>
+    <string name="debrid_missing_api_key">Lidhni një llogari te Cilësimet.</string>
     <string name="debrid_not_cached">Nuk është në cache në këtë shërbim.</string>
     <string name="debrid_resolution_failed">Nuk mund të zgjidhej ky transmetim Debrid.</string>
     <string name="stream_type_torrent">Torrent</string>

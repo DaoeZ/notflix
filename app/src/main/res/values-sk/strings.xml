@@ -1288,7 +1288,7 @@
     <string name="stream_finding_source">Hľadá sa zdroj streamu</string>
     <string name="debrid_resolving_stream">Rozlišuje sa debrid stream</string>
     <string name="debrid_stale_stream">Tento Debrid výsledok vypršal. Obnovujú sa streamy.</string>
-    <string name="debrid_missing_api_key">Pridajte Debrid API kľúč v Nastaveniach.</string>
+    <string name="debrid_missing_api_key">Pripojte účet v Nastaveniach.</string>
     <string name="debrid_not_cached">Nie je uložené v cache tejto služby.</string>
     <string name="debrid_resolution_failed">Nepodarilo sa rozlíšiť tento Debrid stream.</string>
     <string name="stream_type_torrent">Torrent</string>

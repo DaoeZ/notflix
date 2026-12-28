@@ -39,6 +39,7 @@ object NotflixConfigTransfer {
         val postPlayRecommendationsEnabled: Boolean? = null,
         val showTop10: Boolean? = null,
         val showMyList: Boolean? = null,
+        val showAiring: Boolean? = null,
         val showForYou: Boolean? = null,
         val showAddonName: Boolean? = null,
     )
@@ -72,6 +73,7 @@ object NotflixConfigTransfer {
                 snapshot.postPlayRecommendationsEnabled?.let { put("postPlayRecommendationsEnabled", it) }
                 snapshot.showTop10?.let { put("showTop10", it) }
                 snapshot.showMyList?.let { put("showMyList", it) }
+                snapshot.showAiring?.let { put("showAiring", it) }
                 snapshot.showForYou?.let { put("showForYou", it) }
                 snapshot.showAddonName?.let { put("showAddonName", it) }
             })
@@ -100,6 +102,7 @@ object NotflixConfigTransfer {
                 postPlayRecommendationsEnabled = (prefs["postPlayRecommendationsEnabled"] as? JsonPrimitive)?.booleanOrNull,
                 showTop10 = (prefs["showTop10"] as? JsonPrimitive)?.booleanOrNull,
                 showMyList = (prefs["showMyList"] as? JsonPrimitive)?.booleanOrNull,
+                showAiring = (prefs["showAiring"] as? JsonPrimitive)?.booleanOrNull,
                 showForYou = (prefs["showForYou"] as? JsonPrimitive)?.booleanOrNull,
                 showAddonName = (prefs["showAddonName"] as? JsonPrimitive)?.booleanOrNull,
             ),
@@ -116,6 +119,7 @@ object NotflixConfigTransfer {
             postPlayRecommendationsEnabled = NotflixPostPlayRules.enabled(profileId),
             showTop10 = NotflixHomeRowsPreference.showTop10(profileId),
             showMyList = NotflixHomeRowsPreference.showMyList(profileId),
+            showAiring = NotflixHomeRowsPreference.showAiring(profileId),
             showForYou = NotflixHomeRowsPreference.showForYou(profileId),
             showAddonName = NotflixHomeRowsPreference.showAddonName(profileId),
         )
@@ -144,6 +148,7 @@ object NotflixConfigTransfer {
         snap.postPlayRecommendationsEnabled?.let { NotflixPostPlayRules.setEnabled(it, profileId); applied++ }
         snap.showTop10?.let { NotflixHomeRowsPreference.setShowTop10(profileId, it); applied++ }
         snap.showMyList?.let { NotflixHomeRowsPreference.setShowMyList(profileId, it); applied++ }
+        snap.showAiring?.let { NotflixHomeRowsPreference.setShowAiring(profileId, it); applied++ }
         snap.showForYou?.let { NotflixHomeRowsPreference.setShowForYou(profileId, it); applied++ }
         snap.showAddonName?.let { NotflixHomeRowsPreference.setShowAddonName(profileId, it); applied++ }
         return ImportResult(appliedPreferences = applied)

@@ -1453,7 +1453,7 @@
   <string name="streams_open_internal_player">Apri nel lettore interno</string>
   <string name="streams_torrent_not_supported">Questo tipo di flusso non è supportato</string>
   <string name="debrid_missing_api_key">Connetti un account nelle Impostazioni.</string>
-  <string name="debrid_not_cached">Non presente nella cache di Torbox.</string>
+  <string name="debrid_not_cached">Non presente nella cache di questo servizio.</string>
   <string name="debrid_stream_stale">Questo link è scaduto. Aggiornamento dei risultati in corso.</string>
   <string name="debrid_resolve_failed">Impossibile aprire questo link.</string>
   <string name="external_player_failed">Impossibile aprire il lettore esterno</string>
@@ -2636,7 +2636,7 @@
   <string name="rewatch_prompt_title">Hai già finito questo titolo.</string>
   <string name="rewatch_prompt_confirm">Sì</string>
   <string name="rewatch_prompt_dismiss">No</string>
-  <string name="settings_poster_show_library_badge">Mostra il badge \"Nella libreria\"</string>
+  <string name="settings_poster_show_library_badge">Mostra il badge "Nella libreria"</string>
   <string name="settings_continue_watching_show_premieres_title">Mostra le prime visioni in Continua a guardare</string>
   <string name="settings_continue_watching_show_premieres_description">Mostra il primo episodio delle nuove serie della tua libreria in Continua a guardare.</string>
   <string name="settings_content_discovery_catalogs_description">Scegli, rinomina e riordina i cataloghi e le collezioni mostrati nella Home.</string>

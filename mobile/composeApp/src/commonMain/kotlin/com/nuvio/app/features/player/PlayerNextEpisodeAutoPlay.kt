@@ -6,6 +6,9 @@ import com.nuvio.app.features.addons.enabledAddons
 import com.nuvio.app.features.debrid.DebridSettingsRepository
 import com.nuvio.app.features.debrid.DirectDebridPlayableResult
 import com.nuvio.app.features.debrid.DirectDebridPlaybackResolver
+import com.nuvio.app.features.debrid.MAX_CHECKED_ON_PLAY_ATTEMPTS
+import com.nuvio.app.features.debrid.isCheckedOnPlay
+import com.nuvio.app.features.debrid.localAvailabilityHash
 import com.nuvio.app.features.debrid.toastMessage
 import com.nuvio.app.features.details.MetaVideo
 import com.nuvio.app.features.downloads.DownloadItem
@@ -77,6 +80,34 @@ internal fun PlayerScreenRuntime.cancelNextEpisodeAutoPlay() {
 }
 
 /**
+ * Resolves the stream [pick] gives. If the service can only tell on playing whether it has it (Real-Debrid) and
+ * it doesn't, tries the next ones, leaving out those torrents. The link stays in memory, so playing the stream
+ * afterwards doesn't ask for it again.
+ */
+private suspend fun resolveFirstReadyStream(
+    season: Int?,
+    episode: Int?,
+    pick: (notReady: Set<String?>) -> StreamItem?,
+): DirectDebridPlayableResult? {
+    val notReady = mutableSetOf<String?>()
+    var last: DirectDebridPlayableResult? = null
+    while (notReady.size < MAX_CHECKED_ON_PLAY_ATTEMPTS) {
+        val stream = pick(notReady) ?: return last
+        val result = DirectDebridPlaybackResolver.resolveToPlayableStream(stream, season, episode)
+        if (result is DirectDebridPlayableResult.Success ||
+            result == DirectDebridPlayableResult.MissingApiKey ||
+            !stream.isCheckedOnPlay
+        ) return result
+        last = result
+        notReady += stream.localAvailabilityHash()
+    }
+    return last
+}
+
+private fun List<StreamItem>.withoutTorrents(hashes: Set<String?>): List<StreamItem> =
+    if (hashes.isEmpty()) this else filterNot { it.localAvailabilityHash()?.let(hashes::contains) == true }
+
+/**
  * Notflix: an episode picked from the in-player episode list plays with the user's auto-play settings
  * (Priority list included) once every source has answered, like the detail page. With Manual, an empty
  * Priority list or no stream that fits, the source list simply stays open as before.
@@ -108,6 +139,7 @@ internal suspend fun autoPlayPickedEpisode(
             selectedPlugins = settings.streamAutoPlaySelectedPlugins,
             debridEnabled = debridSettings.canResolvePlayableLinks,
             activeResolverProviderId = debridSettings.activeResolverProviderId,
+            priorityRules = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor("series"),
         )
     }
 
@@ -128,7 +160,17 @@ internal suspend fun autoPlayPickedEpisode(
     } ?: PlayerStreamsRepository.episodeStreamsState.value
 
     if (!isStillPicked()) return false
-    val picked = pickFrom(settled.groups.flatMap { it.streams }) ?: return false
+    val streams = settled.groups.flatMap { it.streams }
+    var picked = pickFrom(streams) ?: return false
+    if (picked.isCheckedOnPlay) {
+        val result = resolveFirstReadyStream(episode.season, episode.episode) { notReady ->
+            pickFrom(streams.withoutTorrents(notReady))?.also { picked = it }
+        }
+        if (result !is DirectDebridPlayableResult.Success) {
+            result?.toastMessage()?.let { NuvioToastController.show(it) }
+            return false
+        }
+    }
     if (!isStillPicked()) return false
     play(picked, episode)
     return true
@@ -288,6 +330,7 @@ internal fun CoroutineScope.launchPlayerNextEpisodeAutoPlay(
                     bingeGroupOnly = bingeGroupOnlyManualMode,
                     debridEnabled = debridSettings.canResolvePlayableLinks,
                     activeResolverProviderId = debridSettings.activeResolverProviderId,
+                    priorityRules = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor("series"),
                 )
 
             fun tryBingeGroupOnly(streams: List<StreamItem>): StreamItem? {
@@ -389,8 +432,16 @@ internal fun CoroutineScope.launchPlayerNextEpisodeAutoPlay(
                 }
             }
 
-            selectedStream?.let { stream ->
-                when (val result = DirectDebridPlaybackResolver.resolveToPlayableStream(stream, nextVideo.season, nextVideo.episode)) {
+            val firstPick = selectedStream
+            resolveFirstReadyStream(nextVideo.season, nextVideo.episode) { notReady ->
+                if (notReady.isEmpty()) {
+                    firstPick
+                } else {
+                    val streams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
+                    trySelectStream(streams.withoutTorrents(notReady))
+                }
+            }?.let { result ->
+                when (result) {
                     is DirectDebridPlayableResult.Success -> result.stream
                     else -> {
                         result.toastMessage()?.let { NuvioToastController.show(it) }

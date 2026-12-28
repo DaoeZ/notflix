@@ -1810,7 +1810,7 @@
     <string name="compose_settings_root_advanced_section">ΓΙΑ ΠΡΟΧΩΡΗΜΕΝΟΥΣ</string>
     <string name="compose_settings_root_streams_description">Εμφάνιση αποτελεσμάτων ροής και κανόνων URL σημάτων.</string>
     <string name="debrid_missing_api_key">Συνδέστε έναν λογαριασμό στις Ρυθμίσεις.</string>
-    <string name="debrid_not_cached">Δεν είναι αποθηκευμένο στην προσωρινή μνήμη του Torbox.</string>
+    <string name="debrid_not_cached">Δεν είναι αποθηκευμένο στην προσωρινή μνήμη σε αυτή την υπηρεσία.</string>
     <string name="debrid_resolve_failed">Δεν ήταν δυνατό το άνοιγμα αυτού του συνδέσμου.</string>
     <string name="debrid_stream_stale">Αυτός ο σύνδεσμος έληξε. Ανανέωση αποτελεσμάτων.</string>
     <string name="detail_more_like_this_powered_by_tmdb">Με υποστήριξη από TMDB</string>

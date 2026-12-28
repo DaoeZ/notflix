@@ -68,4 +68,13 @@ internal fun String.hasLikelyExpiringPlaybackCredentials(): Boolean {
         }
 }
 
+private val rejectedLinkRegex = Regex("\\bHTTP (?:error )?(?:401|403|404|410)\\b", RegexOption.IGNORE_CASE)
+
+/** True when a playback error says the server refused the link itself, which may only be old. */
+internal fun String.reportsRejectedLink(): Boolean = rejectedLinkRegex.containsMatchIn(this)
+
+/** True when the server answered with something that is not video, such as an expired link's error page. */
+internal fun String.reportsUnplayableContent(): Boolean =
+    contains("ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED") || contains("unrecognized file format", ignoreCase = true)
+
 internal fun String.redactedForLogs(): String = substringBefore('?').substringBefore('#')

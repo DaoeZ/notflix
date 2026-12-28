@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Zmień nazwę dodatku</string>
     <string name="notflix_show_my_list_title">Pokaż rząd „Moja lista”</string>
     <string name="notflix_show_my_list_desc">Twoje zapisane tytuły na ekranie głównym</string>
+    <string name="notflix_show_airing_title">Pokaż rząd „W tym tygodniu”</string>
+    <string name="notflix_show_airing_desc">Nowe odcinki seriali, które śledzisz, w tym tygodniu</string>
     <string name="notflix_show_for_you_title">Pokaż rząd „Dla Ciebie”</string>
     <string name="notflix_show_for_you_desc">Polecenia na podstawie tego, co oglądasz, na ekranie głównym</string>
     <string name="notflix_custom_poster_title">Własne źródło plakatów</string>

@@ -1591,7 +1591,7 @@
   <string name="stream_finding_source">Αναζήτηση πηγής ροής</string>
   <string name="debrid_resolving_stream">Επίλυση ροής debrid</string>
   <string name="debrid_stale_stream">Αυτό το αποτέλεσμα Debrid έληξε. Ανανέωση ροών.</string>
-  <string name="debrid_missing_api_key">Προσθέστε κλειδί API Debrid στις Ρυθμίσεις.</string>
+  <string name="debrid_missing_api_key">Συνδέστε έναν λογαριασμό στις Ρυθμίσεις.</string>
   <string name="debrid_not_cached">Δεν είναι αποθηκευμένο στην προσωρινή μνήμη σε αυτή την υπηρεσία.</string>
   <string name="debrid_resolution_failed">Δεν ήταν δυνατή η επίλυση αυτής της ροής Debrid.</string>
   <string name="youtube_resolving_stream">Φόρτωση βίντεο YouTube</string>

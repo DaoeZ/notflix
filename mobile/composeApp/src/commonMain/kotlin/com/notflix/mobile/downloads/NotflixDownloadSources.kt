@@ -106,7 +106,9 @@ internal fun NotflixDownloadSources(
                 stream.isNotflixDownloadFile() ||
                     (stream.isConfirmedCachedDownload(settings.activeResolverProviderId) &&
                         DirectDebridPlaybackResolver.shouldResolveToPlayableStream(stream))
-            }.distinct()
+            }.distinct().withinMaxSizeFirst(
+                com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor(launch.type, launch.seasonNumber),
+            )
         }
     }
     val preferredLanguage = remember {

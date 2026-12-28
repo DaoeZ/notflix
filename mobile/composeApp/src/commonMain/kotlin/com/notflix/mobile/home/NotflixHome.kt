@@ -184,6 +184,7 @@ fun NotflixHomeContent(
     onContinueWatchingClick: ((ContinueWatchingItem) -> Unit)?,
     onContinueWatchingLongPress: ((ContinueWatchingItem) -> Unit)?,
     upcoming: List<ContinueWatchingItem> = emptyList(),
+    watchedSeries: List<Pair<String, String>> = emptyList(),
     collections: List<Pair<Int, com.nuvio.app.features.collection.Collection>> = emptyList(),
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)? = null,
     listState: LazyListState? = null,
@@ -215,6 +216,7 @@ fun NotflixHomeContent(
         com.notflix.mobile.library.NotflixMyNotflixState.onContinueMore = onContinueWatchingLongPress
         com.notflix.mobile.library.NotflixMyNotflixState.onOpen = onPosterClick
         com.notflix.mobile.calendar.NotflixCalendarState.upcoming.value = upcoming
+        com.notflix.mobile.calendar.NotflixCalendarState.watched.value = watchedSeries
     }
     val warmPlatformContext = coil3.compose.LocalPlatformContext.current
     val warmOnPosterClick: ((MetaPreview) -> Unit)? = onPosterClick?.let { open ->
@@ -558,8 +560,10 @@ private fun NotflixHomeBody(
         }, filter, activeGenre)
     }
     // «En emisión esta semana» as the TV: next episodes of followed series airing in the next 7 days.
-    val airing = remember(upcoming, titleFilter) {
-        airingThisWeek(upcoming, com.nuvio.app.features.watchprogress.WatchProgressClock.nowEpochMs())
+    // Only the row hides: the calendar keeps using upcoming.
+    val showAiringRow = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showAiring(context.profileId) }
+    val airing = remember(showAiringRow, upcoming, titleFilter) {
+        if (!showAiringRow) emptyList() else airingThisWeek(upcoming, com.nuvio.app.features.watchprogress.WatchProgressClock.nowEpochMs())
             .filter { titleFilter.items(listOf(it.item.toPreview())).isNotEmpty() }
     }
     val showTop10 = remember(context.profileId, homeRowsRevision) { NotflixHomeRowsPreference.showTop10(context.profileId) }

@@ -1676,7 +1676,7 @@
     <string name="stream_finding_source">正在寻找流来源</string>
     <string name="debrid_resolving_stream">正在解析 Debrid 流</string>
     <string name="debrid_stale_stream">此 Debrid 结果已过期。正在刷新流。</string>
-    <string name="debrid_missing_api_key">请在设置中添加 Debrid API 密钥。</string>
+    <string name="debrid_missing_api_key">请在“设置”中连接账号。</string>
     <string name="debrid_not_cached">未在此服务上缓存。</string>
     <string name="debrid_resolution_failed">无法解析此 Debrid 流。</string>
     <string name="stream_type_torrent">Torrent</string>

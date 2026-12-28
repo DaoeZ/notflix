@@ -1348,7 +1348,7 @@
     <string name="stream_finding_source">Finder stream-kilde</string>
     <string name="debrid_resolving_stream">Løser debrid-stream op</string>
     <string name="debrid_stale_stream">Dette Debrid-resultat er udløbet. Opdaterer streams.</string>
-    <string name="debrid_missing_api_key">Tilføj en Debrid API-nøgle i Indstillinger.</string>
+    <string name="debrid_missing_api_key">Forbind en konto i Indstillinger.</string>
     <string name="debrid_not_cached">Ikke cachet på denne tjeneste.</string>
     <string name="debrid_resolution_failed">Kunne ikke løse denne Debrid-stream op.</string>
     <string name="stream_type_torrent">Torrent</string>

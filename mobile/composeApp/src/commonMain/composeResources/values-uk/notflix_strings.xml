@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Для вас</string>
     <string name="notflix_detail_download">Завантаження</string>
     <string name="notflix_detail_download_episode">Завантажити %1$s</string>
+    <string name="notflix_detail_downloaded">Завантажено</string>
     <string name="notflix_download_wifi_only">Лише через Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Очікування на Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Використати мобільні дані</string>

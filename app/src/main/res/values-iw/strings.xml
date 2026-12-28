@@ -1758,7 +1758,7 @@
     <string name="stream_finding_source">מחפש מקור</string>
     <string name="debrid_resolving_stream">מפענח מקור Debrid</string>
     <string name="debrid_stale_stream">פג תוקפה של תוצאת ה-Debrid הזו. מרענן מקורות.</string>
-    <string name="debrid_missing_api_key">יש להוסיף מפתח API של Debrid בהגדרות.</string>
+    <string name="debrid_missing_api_key">יש לחבר חשבון בהגדרות.</string>
     <string name="debrid_not_cached">לא שמור במטמון בשירות זה.</string>
     <string name="debrid_resolution_failed">לא ניתן היה לפענח את מקור ה-Debrid הזה.</string>
     <string name="youtube_resolving_stream">טוען סרטון YouTube…</string>

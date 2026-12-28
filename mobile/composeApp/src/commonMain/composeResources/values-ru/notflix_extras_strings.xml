@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Переименовать дополнение</string>
     <string name="notflix_show_my_list_title">Показывать ряд «Мой список»</string>
     <string name="notflix_show_my_list_desc">Сохранённые вами названия на главной</string>
+    <string name="notflix_show_airing_title">Показывать ряд «В эфире на этой неделе»</string>
+    <string name="notflix_show_airing_desc">Новые серии этой недели из сериалов, за которыми вы следите</string>
     <string name="notflix_show_for_you_title">Показывать ряд «Для вас»</string>
     <string name="notflix_show_for_you_desc">Рекомендации на основе того, что вы смотрите, на главной</string>
     <string name="notflix_custom_poster_title">Свой источник постеров</string>

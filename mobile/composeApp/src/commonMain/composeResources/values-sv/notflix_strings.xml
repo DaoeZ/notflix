@@ -40,6 +40,7 @@
     <string name="notflix_for_you">För dig</string>
     <string name="notflix_detail_download">Nedladdning</string>
     <string name="notflix_detail_download_episode">Ladda ned %1$s</string>
+    <string name="notflix_detail_downloaded">Nedladdat</string>
     <string name="notflix_download_wifi_only">Bara via wifi</string>
     <string name="notflix_download_waiting_wifi">Väntar på Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Använd mobildata</string>

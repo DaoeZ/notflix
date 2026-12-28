@@ -1793,7 +1793,7 @@
     <string name="streams_size">साइज़ %1$s</string>
     <string name="streams_torrent_not_supported">यह स्ट्रीम प्रकार समर्थित नहीं है</string>
     <string name="debrid_missing_api_key">सेटिंग्स में कोई खाता कनेक्ट करें।</string>
-    <string name="debrid_not_cached">Torbox पर कैश में नहीं।</string>
+    <string name="debrid_not_cached">इस सेवा पर कैश में नहीं है।</string>
     <string name="debrid_stream_stale">यह लिंक समाप्त हो गया। नतीजे रीफ़्रेश हो रहे हैं।</string>
     <string name="debrid_resolve_failed">यह लिंक खोल नहीं सका।</string>
     <string name="external_player_failed">एक्सटर्नल प्लेयर नहीं खुल सका</string>

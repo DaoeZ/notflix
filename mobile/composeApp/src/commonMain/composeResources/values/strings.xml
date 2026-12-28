@@ -1223,7 +1223,7 @@
     <string name="settings_playback_subtitle_strip_sdh">Strip SDH Subtitles</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Hide sound descriptions and speaker labels from text subtitles.</string>
     <string name="settings_playback_subtitles_on_rewind">Subtitles on rewind</string>
-    <string name="settings_playback_subtitles_on_rewind_description">With subtitles off, jumping back up to a minute shows them until you\'re back where you were</string>
+    <string name="settings_playback_subtitles_on_rewind_description">With subtitles off, jumping back up to a minute shows them until you're back where you were</string>
     <string name="settings_playback_subtitle_text_color">Text Color</string>
     <string name="settings_playback_subtitle_use_forced">Use Forced Subtitles</string>
     <string name="settings_playback_subtitle_use_forced_description">Prefer forced subtitles when audio matches the subtitle language; if unavailable, select nothing.</string>
@@ -1753,7 +1753,7 @@
     <string name="streams_size">SIZE %1$s</string>
     <string name="streams_torrent_not_supported">This stream type is not supported</string>
     <string name="debrid_missing_api_key">Connect an account in Settings.</string>
-    <string name="debrid_not_cached">Not cached on Torbox.</string>
+    <string name="debrid_not_cached">Not cached on this service.</string>
     <string name="debrid_stream_stale">This link expired. Refreshing results.</string>
     <string name="debrid_resolve_failed">Could not open this link.</string>
     <string name="external_player_failed">Couldn&apos;t open external player</string>
@@ -2238,7 +2238,7 @@
     <string name="cloud_library_playback_disabled">Cloud library is disabled.</string>
     <!-- IntroDB settings -->
     <string name="settings_playback_introdb_invalid_api_key">Invalid API Key or connection failed</string>
-    <string name="addons_manifest_missing_field">Manifest missing \"%1$s\"</string>
+    <string name="addons_manifest_missing_field">Manifest missing "%1$s"</string>
     <string name="collections_editor_tmdb_collection_title_format">TMDB Collection %1$s</string>
     <string name="collections_editor_tmdb_director_title_format">TMDB Director %1$s</string>
     <string name="collections_editor_tmdb_discover_title">TMDB Discover</string>

@@ -1663,7 +1663,7 @@
     <string name="debrid_resolving_stream">Debrid স্ট্রিম রিসলভ করা হচ্ছে…</string>
     <string name="debrid_stale_stream">এই Debrid রেজাল্টটির মেয়াদ শেষ। স্ট্রিমগুলো রিফ্রেশ করা হচ্ছে।</string>
     <string name="debrid_missing_api_key">সেটিংসে একটি অ্যাকাউন্ট সংযুক্ত করুন।</string>
-    <string name="debrid_not_cached">Torbox এ ক্যাশে করা হয়নি।</string>
+    <string name="debrid_not_cached">এই সার্ভিসে ক্যাশে করা নেই।</string>
     <string name="debrid_resolution_failed">এই Debrid স্ট্রিমটি রিজলভ করা যায়নি।</string>
     <string name="youtube_resolving_stream">YouTube ভিডিও লোড করা হচ্ছে</string>
     <string name="youtube_resolution_failed">এই YouTube ভিডিওটি লোড করা যায়নি।</string>

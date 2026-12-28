@@ -2539,7 +2539,7 @@
     <string name="debrid_formatter_qr_instruction">Zeskanuj ten kod QR telefonem, aby skonfigurować ustawienia źródeł Debrid.</string>
     <string name="debrid_resolving_stream">Rozwiązywanie strumienia debrid</string>
     <string name="debrid_stale_stream">Ten wynik Debrid wygasł. Odświeżanie strumieni.</string>
-    <string name="debrid_missing_api_key">Dodaj klucz API Debrid w Ustawieniach.</string>
+    <string name="debrid_missing_api_key">Połącz konto w Ustawieniach.</string>
     <string name="debrid_resolution_failed">Nie udało się rozwiązać tego strumienia Debrid.</string>
     <string name="addons_badge_disabled">Wyłączony</string>
     <string name="cloud_library_connect_action">Połącz konto</string>

@@ -1,6 +1,8 @@
 package com.notflix.mobile.player
 
+import com.nuvio.app.features.addons.RawHttpResponse
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -17,6 +19,17 @@ class NotflixPlaybackReportTest {
         listOf("Secret", "torbox", "KEY123", "192.168", "cdn.example", "tb-cdn", "9f8e7d", "https://").forEach {
             assertFalse(it in text, "leaks $it in $text")
         }
+    }
+
+    @Test
+    fun aWebPageInsteadOfAVideoIsRecognisableWithoutItsText() {
+        val page = RawHttpResponse(
+            status = 206, statusText = "", url = "https://cdn.example/x", body = "<!DOCTYPE secret",
+            headers = mapOf("content-type" to "text/html; charset=utf-8", "content-range" to "bytes 0-15/1532", "content-length" to "16"),
+        )
+        val line = describeServerAnswer(page)
+        assertEquals("HTTP 206 type=text/html bytes=1532 start=3c21444f", line)
+        assertEquals(line, cleanReportText(line, emptyList()))
     }
 
     @Test

@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Μετονομασία πρόσθετου</string>
     <string name="notflix_show_my_list_title">Εμφάνιση της σειράς «Η λίστα μου»</string>
     <string name="notflix_show_my_list_desc">Οι αποθηκευμένοι τίτλοι σας στην αρχική</string>
+    <string name="notflix_show_airing_title">Εμφάνιση της σειράς «Προβάλλεται αυτή την εβδομάδα»</string>
+    <string name="notflix_show_airing_desc">Νέα επεισόδια αυτής της εβδομάδας από σειρές που παρακολουθείτε</string>
     <string name="notflix_show_for_you_title">Εμφάνιση της σειράς «Για εσένα»</string>
     <string name="notflix_show_for_you_desc">Προτάσεις με βάση ό,τι βλέπετε, στην αρχική</string>
     <string name="parental_age_rating">Ηλικιακή κατάταξη</string>

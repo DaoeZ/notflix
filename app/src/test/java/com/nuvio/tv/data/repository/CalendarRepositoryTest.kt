@@ -14,6 +14,7 @@ import io.mockk.mockk
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.test.runTest
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -31,14 +32,29 @@ class CalendarRepositoryTest {
 
     private val moshi = Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
 
-    private fun repository() = CalendarRepository(
+    private fun repository(
+        library: List<com.nuvio.tv.domain.model.LibraryEntry> = emptyList(),
+        metaRepository: com.nuvio.tv.domain.repository.MetaRepository = mockk(relaxed = true),
+        watched: List<com.nuvio.tv.domain.model.WatchProgress> = emptyList(),
+        removed: Set<String> = emptySet()
+    ) = CalendarRepository(
         traktApi = traktApi,
         traktAuthService = authService,
         tmdbService = tmdbService,
         libraryRepository = mockk<com.nuvio.tv.domain.repository.LibraryRepository> {
-            every { libraryItems } returns kotlinx.coroutines.flow.flowOf(emptyList())
+            every { libraryItems } returns kotlinx.coroutines.flow.flowOf(emptyList(), library)
         },
-        metaRepository = mockk(relaxed = true)
+        metaRepository = metaRepository,
+        watchProgressRepository = mockk {
+            every { observeNextUpSeeds() } returns kotlinx.coroutines.flow.flowOf(watched)
+            every { observeRemoteProgressLoaded() } returns kotlinx.coroutines.flow.flowOf(true)
+            every { activeProviderContinueWatchingCutoffEpochMs(any(), any()) } returns null
+            every { isDroppedShow(any()) } returns false
+        },
+        traktSettingsDataStore = mockk {
+            every { dismissedNextUpKeys } returns kotlinx.coroutines.flow.flowOf(removed)
+            every { continueWatchingDaysCap } returns kotlinx.coroutines.flow.flowOf(60)
+        }
     )
 
     @Test
@@ -51,7 +67,7 @@ class CalendarRepositoryTest {
             ),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = ZoneId.of("Europe/Madrid")
-        )
+        ).last()
 
         assertEquals(CalendarSource.TRAKT, result.source)
         assertFalse(result.traktFailed)
@@ -76,6 +92,89 @@ class CalendarRepositoryTest {
     }
 
     @Test
+    fun `an empty trakt account keeps the release of a series saved in the list`() = runTest {
+        stubAuthorizedTrakt(Response.success(emptyList()))
+        val saved = mockk<com.nuvio.tv.domain.model.LibraryEntry> {
+            every { id } returns "tt55"
+            every { type } returns "series"
+        }
+        val video = mockk<com.nuvio.tv.domain.model.Video>(relaxed = true) {
+            every { season } returns 1
+            every { episode } returns 4
+            every { released } returns "2026-11-18"
+            every { title } returns "Four"
+        }
+        val meta = mockk<com.nuvio.tv.domain.model.Meta>(relaxed = true) {
+            every { name } returns "Saved"
+            every { imdbId } returns null
+            every { videos } returns listOf(video)
+        }
+        val metaRepository = mockk<com.nuvio.tv.domain.repository.MetaRepository> {
+            every { getMetaFromAllAddons(any(), any(), any()) } returns
+                kotlinx.coroutines.flow.flowOf(com.nuvio.tv.core.network.NetworkResult.Success(meta))
+        }
+
+        val result = repository(listOf(saved), metaRepository).upcoming(
+            now = Instant.parse("2026-11-14T10:00:00Z"),
+            zone = ZoneId.of("Europe/Madrid")
+        ).last()
+
+        assertEquals(listOf("tt55"), result.entries.map { it.contentId })
+        assertEquals(CalendarSource.NUVIO, result.source)
+    }
+
+    @Test
+    fun `a series that is up to date gives the same releases with unaired next up on or off`() = runTest {
+        every { authService.hasRequiredCredentials() } returns false
+        fun seen(id: String) = mockk<com.nuvio.tv.domain.model.WatchProgress> {
+            every { contentId } returns id
+            every { contentType } returns "series"
+            every { lastWatched } returns 5L
+        }
+        val video = mockk<com.nuvio.tv.domain.model.Video>(relaxed = true) {
+            every { season } returns 1
+            every { episode } returns 4
+            every { released } returns "2026-11-18"
+            every { title } returns "Four"
+        }
+        val meta = mockk<com.nuvio.tv.domain.model.Meta>(relaxed = true) {
+            every { name } returns "Up to date"
+            every { imdbId } returns null
+            every { videos } returns listOf(video)
+        }
+        val metaRepository = mockk<com.nuvio.tv.domain.repository.MetaRepository> {
+            every { getMetaFromAllAddons(any(), any(), any()) } returns
+                kotlinx.coroutines.flow.flowOf(com.nuvio.tv.core.network.NetworkResult.Success(meta))
+        }
+        suspend fun releases(upcoming: List<CalendarNuvioShow>) =
+            repository(emptyList(), metaRepository, listOf(seen("tt7"), seen("tt8")), removed = setOf("tt8"))
+                .upcoming(nuvioUpcoming = upcoming, now = Instant.parse("2026-11-14T10:00:00Z"), zone = ZoneId.of("Europe/Madrid"))
+                .last().entries.map { Triple(it.contentId, it.season, it.episode) }
+
+        val off = releases(emptyList())
+        val on = releases(listOf(nuvioShow("tt7", released = "2026-11-18").copy(episode = 4)))
+
+        assertEquals(listOf(Triple("tt7", 1, 4)), off)
+        assertEquals(off, on)
+    }
+
+    @Test
+    fun `the same episode from trakt and from the saved series appears once`() {
+        fun entry(id: String, name: String, tmdb: Int? = null, hasTime: Boolean = false) = CalendarEntry(
+            contentId = id, seriesName = name, poster = null, season = 1, episode = 2, episodeTitle = null,
+            airInstant = Instant.parse("2026-11-15T21:00:00Z"), hasTime = hasTime, tmdbId = tmdb
+        )
+        val result = calendarResult(
+            trakt = listOf(entry("tt1", "House", tmdb = 9, hasTime = true), entry("tt2", "Other")),
+            own = listOf(entry("tmdb:9", "La casa"), entry("tt3", "other")),
+            traktFailed = false
+        )
+        assertEquals(listOf("tmdb:9", "tt2", "tt3"), result.entries.map { it.contentId })
+        assertTrue(result.entries.first().hasTime)
+        assertEquals(CalendarSource.BOTH, result.source)
+    }
+
+    @Test
     fun `trakt error falls back to NUVIO and marks the failure`() = runTest {
         stubAuthorizedTrakt(
             Response.error(500, "boom".toResponseBody("application/json".toMediaType()))
@@ -91,7 +190,7 @@ class CalendarRepositoryTest {
             ),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = ZoneId.of("Europe/Madrid")
-        )
+        ).last()
 
         assertEquals(CalendarSource.NUVIO, result.source)
         assertTrue(result.traktFailed)
@@ -107,7 +206,7 @@ class CalendarRepositoryTest {
             nuvioUpcoming = listOf(nuvioShow(contentId = "tt1234567", seriesName = "Sample Show")),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = ZoneId.of("Europe/Madrid")
-        )
+        ).last()
 
         assertEquals(CalendarSource.NUVIO, result.source)
         assertFalse(result.traktFailed)
@@ -128,7 +227,7 @@ class CalendarRepositoryTest {
             nuvioUpcoming = listOf(nuvioShow(contentId = "tt1234567")),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = ZoneId.of("Europe/Madrid")
-        )
+        ).last()
 
         assertEquals(CalendarSource.NUVIO, result.source)
         assertFalse(result.traktFailed)
@@ -155,7 +254,7 @@ class CalendarRepositoryTest {
             ),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = zone
-        )
+        ).last()
 
         assertEquals(setOf("tt2", "tt3"), result.entries.map { it.contentId }.toSet())
 
@@ -186,7 +285,7 @@ class CalendarRepositoryTest {
             ),
             now = Instant.parse("2026-11-14T10:00:00Z"),
             zone = zone
-        )
+        ).last()
 
         val dated = result.entries.single { it.contentId == "tt2" }
         assertFalse(dated.hasTime)

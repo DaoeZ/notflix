@@ -206,7 +206,8 @@ internal object NotflixAutoDownloadEngine {
     }
 
     /**
-     * Picks the best downloadable stream using a deterministic cascade:
+     * Picks the best downloadable stream using a deterministic cascade. The size limit of the list always
+     * applies, also to the steps that look outside the list:
      * 1. Exact bingeGroup match (preferring same addon), even outside the priority list
      * 2. Same addon + same quality + matching audio language, even outside the priority list
      * 3. Same addon + matching audio language or same quality
@@ -214,10 +215,11 @@ internal object NotflixAutoDownloadEngine {
      * 5. First downloadable candidate
      */
     fun selectBestDownloadableStream(
-        candidates: List<StreamItem>,
+        streams: List<StreamItem>,
         preference: DownloadSourcePreference? = null,
-        rules: List<StreamAutoPlayPriorityRule> = NotflixStreamPriorityRepository.rules(),
+        rules: List<StreamAutoPlayPriorityRule>,
     ): StreamItem? {
+        val candidates = streams.filter { NotflixStreamPriority.fitsMaxSize(it, rules) }
         if (candidates.isEmpty()) return null
 
         val orderedByRules = if (rules.isNotEmpty()) {
@@ -325,7 +327,7 @@ internal object NotflixAutoDownloadEngine {
                 episode = episodeNum,
                 onlySmartDownloadAddons = onlySmartDownloadAddons,
             )
-            selectBestDownloadableStream(candidates, preference)
+            selectBestDownloadableStream(candidates, preference, NotflixStreamPriorityRepository.rulesFor("series"))
         } ?: return null
 
         val directStream = if (chosen.isNotflixDownloadFile()) {
@@ -554,3 +556,8 @@ internal object NotflixAutoDownloadEngine {
         return !pref.addonName.isNullOrBlank() && stream.addonName.equals(pref.addonName, ignoreCase = true)
     }
 }
+
+/** Lists where the user picks the file: the ones over the size limit stay available, but at the end. */
+internal fun List<StreamItem>.withinMaxSizeFirst(
+    rules: List<StreamAutoPlayPriorityRule>,
+): List<StreamItem> = sortedBy { !NotflixStreamPriority.fitsMaxSize(it, rules) }

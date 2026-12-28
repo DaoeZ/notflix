@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Ubah nama add-on</string>
     <string name="notflix_show_my_list_title">Tampilkan baris “Daftar saya”</string>
     <string name="notflix_show_my_list_desc">Judul yang kamu simpan di Beranda</string>
+    <string name="notflix_show_airing_title">Tampilkan baris “Tayang minggu ini”</string>
+    <string name="notflix_show_airing_desc">Episode baru minggu ini dari serial yang kamu ikuti</string>
     <string name="notflix_show_for_you_title">Tampilkan baris “Untukmu”</string>
     <string name="notflix_show_for_you_desc">Rekomendasi berdasarkan tontonanmu, di Beranda</string>
     <string name="notflix_custom_poster_title">Sumber poster kustom</string>

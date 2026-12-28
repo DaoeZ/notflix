@@ -1705,7 +1705,7 @@
     <string name="streams_size">VELIČINA %1$s</string>
     <string name="streams_torrent_not_supported">Ova vrsta streama nije podržana</string>
     <string name="debrid_missing_api_key">Povežite račun u Postavkama.</string>
-    <string name="debrid_not_cached">Nije predmemorirano na TorBoxu.</string>
+    <string name="debrid_not_cached">Nije predmemorirano na ovoj usluzi.</string>
     <string name="debrid_stream_stale">Ova je poveznica istekla. Osvježavanje rezultata.</string>
     <string name="debrid_resolve_failed">Nije uspjelo otvaranje ove poveznice.</string>
     <string name="external_player_failed">Otvaranje vanjskog reproduktora nije uspjelo</string>

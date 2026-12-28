@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.Application
 
 object PluginRuntimeHooks {
+    fun onApplicationAttach() = Unit
+
     fun onApplicationCreate(application: Application) = Unit
 
     fun onActivityCreate(activity: Activity) = Unit

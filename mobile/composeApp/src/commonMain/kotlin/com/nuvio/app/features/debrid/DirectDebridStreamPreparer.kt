@@ -34,6 +34,7 @@ object DirectDebridStreamPreparer {
             limit = limit,
             playerSettings = playerSettings,
             installedAddonNames = installedAddonNames,
+            priorityRules = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor(type = null, season = season ?: episode),
         )
         for (stream in candidates) {
             DirectDebridPlaybackResolver.cachedPlayableStream(stream, season, episode)?.let { cached ->
@@ -68,6 +69,7 @@ object DirectDebridStreamPreparer {
         limit: Int,
         playerSettings: PlayerSettingsUiState,
         installedAddonNames: Set<String>,
+        priorityRules: List<com.notflix.mobile.streams.StreamAutoPlayPriorityRule> = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rules(),
     ): List<StreamItem> {
         if (limit <= 0) return emptyList()
         val candidates = streams
@@ -88,6 +90,7 @@ object DirectDebridStreamPreparer {
             installedAddonNames = installedAddonNames,
             selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
             selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
+            priorityRules = priorityRules,
         )
         if (autoPlaySelection?.let { it.isAddonDebridCandidate && (it.isDirectDebridStream || it.isCachedDebridTorrentStream) } == true) {
             candidates.firstOrNull { it.preparationKey() == autoPlaySelection.preparationKey() }

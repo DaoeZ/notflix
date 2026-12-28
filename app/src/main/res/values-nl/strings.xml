@@ -1596,7 +1596,7 @@
     <string name="stream_finding_source">Streambron zoeken</string>
     <string name="debrid_resolving_stream">Debrid-stream ophalen</string>
     <string name="debrid_stale_stream">Dit Debrid-resultaat is verlopen. Streams worden vernieuwd.</string>
-    <string name="debrid_missing_api_key">Voeg een Debrid-API-sleutel toe in de instellingen.</string>
+    <string name="debrid_missing_api_key">Verbind een account in de instellingen.</string>
     <string name="debrid_not_cached">Niet in de cache van deze service.</string>
     <string name="debrid_resolution_failed">Kon deze Debrid-stream niet ophalen.</string>
     <string name="stream_type_torrent">Torrent</string>

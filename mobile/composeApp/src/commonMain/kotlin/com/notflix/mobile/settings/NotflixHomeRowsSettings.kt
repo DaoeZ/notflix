@@ -20,6 +20,8 @@ import nuvio.composeapp.generated.resources.extras_show_addon_name_desc
 import nuvio.composeapp.generated.resources.extras_show_addon_name_title
 import nuvio.composeapp.generated.resources.extras_show_top10_desc
 import nuvio.composeapp.generated.resources.extras_show_top10_title
+import nuvio.composeapp.generated.resources.notflix_show_airing_desc
+import nuvio.composeapp.generated.resources.notflix_show_airing_title
 import nuvio.composeapp.generated.resources.notflix_show_for_you_desc
 import nuvio.composeapp.generated.resources.notflix_show_for_you_title
 import nuvio.composeapp.generated.resources.notflix_show_my_list_desc
@@ -85,6 +87,13 @@ internal fun NotflixHomeRowsSettings() {
         checked = remember(profileId, revision) { NotflixHomeRowsPreference.showMyList(profileId) },
         isTablet = false,
         onCheckedChange = { NotflixHomeRowsPreference.setShowMyList(profileId, it) },
+    )
+    SettingsSwitchRow(
+        title = stringResource(Res.string.notflix_show_airing_title),
+        description = stringResource(Res.string.notflix_show_airing_desc),
+        checked = remember(profileId, revision) { NotflixHomeRowsPreference.showAiring(profileId) },
+        isTablet = false,
+        onCheckedChange = { NotflixHomeRowsPreference.setShowAiring(profileId, it) },
     )
     SettingsSwitchRow(
         title = stringResource(Res.string.notflix_show_for_you_title),

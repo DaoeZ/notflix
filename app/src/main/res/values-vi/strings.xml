@@ -1770,7 +1770,7 @@
     <string name="stream_finding_source">Đang tìm nguồn phát</string>
     <string name="debrid_resolving_stream">Đang phân giải luồng debrid</string>
     <string name="debrid_stale_stream">Nguồn phát Debrid này đã hết hạn. Đang làm mới các luồng.</string>
-    <string name="debrid_missing_api_key">Thêm mã khóa API Debrid trong phần Cài đặt</string>
+    <string name="debrid_missing_api_key">Hãy kết nối tài khoản trong Cài đặt.</string>
     <string name="debrid_not_cached">Chưa được lưu sẵn trên dịch vụ này.</string>
     <string name="debrid_resolution_failed">Không thể phân giải luồng Debrid này.</string>
     <string name="youtube_resolving_stream">Đang tải video YouTube</string>

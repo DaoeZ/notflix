@@ -65,4 +65,26 @@ class NotflixSmartDownloadsTest {
         assertEquals(listed, NotflixAutoDownloadEngine.selectBestDownloadableStream(candidates, gone, rules))
         assertNull(NotflixAutoDownloadEngine.selectBestDownloadableStream(listOf(picked), gone, rules))
     }
+
+    @Test
+    fun theSizeLimitAlsoAppliesToTheSourceCopiedFromAnotherEpisode() {
+        val rules = listOf(StreamAutoPlayPriorityRule(quality = StreamAutoPlayQuality.FHD_1080, maxSizeGb = 4))
+        val huge = stream("Picked", "1080p 20 GB", "picked")
+        val small = stream("Listed", "1080p 2 GB", "other")
+        val unknown = stream("Picked", "1080p", "picked")
+        val sameGroup = DownloadSourcePreference(
+            bingeGroup = "picked", addonId = "Picked", quality = StreamAutoPlayQuality.FHD_1080, audioLanguages = setOf("en"),
+        )
+        fun pick(vararg streams: StreamItem) =
+            NotflixAutoDownloadEngine.selectBestDownloadableStream(streams.toList(), sameGroup, rules)
+
+        assertEquals(small, pick(huge, small))
+        assertNull(pick(huge))
+        assertEquals(unknown, pick(huge, unknown, small))
+        // Without a limit the picked source still wins.
+        assertEquals(huge, NotflixAutoDownloadEngine.selectBestDownloadableStream(
+            listOf(small, huge), sameGroup, rules.map { it.copy(maxSizeGb = null) },
+        ))
+        assertEquals(listOf(small, unknown, huge), listOf(huge, small, unknown).withinMaxSizeFirst(rules))
+    }
 }

@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Preimenuj dodatek</string>
     <string name="notflix_show_my_list_title">Prikaži vrsto »Moj seznam«</string>
     <string name="notflix_show_my_list_desc">Vaši shranjeni naslovi na začetnem zaslonu</string>
+    <string name="notflix_show_airing_title">Prikaži vrsto »Predvaja se ta teden«</string>
+    <string name="notflix_show_airing_desc">Nove epizode serij, ki jih spremljate, ta teden</string>
     <string name="notflix_show_for_you_title">Prikaži vrsto »Zate«</string>
     <string name="notflix_show_for_you_desc">Priporočila glede na to, kar gledate, na začetnem zaslonu</string>
     <string name="notflix_custom_poster_title">Lasten vir plakatov</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Prijavi napako</string>
     <string name="extras_bug_report_desc">Odpre objavo na r/NotflixTV z že vpisano napravo in različico</string>
     <string name="extras_bug_report_post_body">Kaj se je zgodilo:\n\n\nKako to ponoviti:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Ni v predpomnilniku te storitve.</string>
+    <string name="debrid_missing_api_key">Povežite račun v Nastavitvah.</string>
 </resources>

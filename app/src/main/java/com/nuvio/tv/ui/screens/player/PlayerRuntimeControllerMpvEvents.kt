@@ -217,6 +217,11 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
             mpvView?.currentPositionMs()?.coerceAtLeast(0L) ?: 0L
         }
         if (tryMpvFallbackUserAgentRetry(savedPosition = savedPosition)) return
+        val continueRecovery = {
+            mpvErrorRecoveryArmed = false
+            handleMpvPlaybackError(source, mpvErrorCode, detailedErrorOverride, allowEngineFailover)
+        }
+        if (tryRenewRejectedLink(httpCode, onNotRenewed = continueRecovery)) return
 
         val logLine = if (httpCode == null) {
             listOfNotNull(
@@ -278,6 +283,9 @@ internal fun PlayerRuntimeController.handleMpvPlaybackError(
         ) {
             return
         }
+
+        val notVideo = mpvLastFileError?.trim().equals("unrecognized file format", ignoreCase = true)
+        if (tryRenewRejectedLink(httpCode, notVideo, continueRecovery)) return
 
         if (attemptMpvAutoRetry(detailedError = detailedError, savedPosition = savedPosition)) return
 

@@ -210,16 +210,29 @@ private suspend fun executeTextRequest(
         builder.method(normalizedMethod, null)
     }.build()
 
-    AddonHttpClientProvider.get().newCall(request).execute().use { response ->
-        reportTraktUnauthorized(url, response.code, sanitizedHeaders)
-        val payload = readResponseBody(response.body)
-        if (!response.isSuccessful) {
-            error(runBlocking { getString(Res.string.network_request_failed_http, response.code) })
+    val call = AddonHttpClientProvider.get().newCall(request)
+    val read = {
+        call.execute().use { response ->
+            reportTraktUnauthorized(url, response.code, sanitizedHeaders)
+            val payload = readResponseBody(response.body)
+            if (!response.isSuccessful) {
+                error(runBlocking { getString(Res.string.network_request_failed_http, response.code) })
+            }
+            if (payload.isBlank()) {
+                throw IllegalStateException(runBlocking { getString(Res.string.network_empty_response_body) })
+            }
+            payload
         }
-        if (payload.isBlank()) {
-            throw IllegalStateException(runBlocking { getString(Res.string.network_empty_response_body) })
+    }
+    // A blocked read ignores coroutine timeouts: a silent TMDB held each title for the full 60 s, not the 5 s
+    // its caller allows. Requests with a body (saves, token renewals) still run to the end.
+    if (requestAllowsBody(normalizedMethod)) {
+        read()
+    } else {
+        kotlinx.coroutines.suspendCancellableCoroutine { continuation ->
+            continuation.invokeOnCancellation { call.cancel() }
+            continuation.resumeWith(runCatching(read))
         }
-        payload
     }
 }
 

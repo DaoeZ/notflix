@@ -42,6 +42,32 @@ class NotflixCalendarTest {
         assertNull(next("d", "2026-11-18", nextUp = false).toCalendarEntry(utcDay))
     }
 
+    private fun entry(id: String, name: String, episode: Int = 3, at: Long? = null, tmdb: Int? = null) = CalendarEntry(
+        contentId = id, seriesName = name, poster = null, season = 2, episode = episode, episodeTitle = null,
+        epochDay = today + 1, airEpochMs = at, tmdbId = tmdb,
+    )
+
+    @Test
+    fun an_empty_trakt_answer_keeps_the_saved_series() {
+        val own = listOf(entry("tt1", "Saved"))
+        val result = calendarResult(trakt = emptyList(), own = own, traktFailed = false)
+        assertEquals(own, result.entries)
+        assertEquals(CalendarSource.NUVIO, result.source)
+    }
+
+    @Test
+    fun trakt_and_saved_series_join_without_repeating_an_episode() {
+        val result = calendarResult(
+            trakt = listOf(entry("tt1", "House", at = 5L, tmdb = 9), entry("tt2", "Only Trakt"), entry("tt4", "Same Name")),
+            own = listOf(entry("tmdb:9", "La casa"), entry("tt3", "Only saved"), entry("kitsu:7", "Same name"), entry("tt5", "Same name")),
+            traktFailed = false,
+        )
+        assertEquals(listOf("tmdb:9", "tt2", "kitsu:7", "tt3", "tt5"), result.entries.map { it.contentId })
+        assertEquals(5L, result.entries.first().airEpochMs)
+        assertEquals("La casa", result.entries.first().seriesName)
+        assertEquals(CalendarSource.BOTH, result.source)
+    }
+
     @Test
     fun days_group_inside_the_thirty_day_window_by_time_then_name() {
         val entries = listOf(

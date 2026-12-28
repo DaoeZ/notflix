@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Eklentiyi yeniden adlandır</string>
     <string name="notflix_show_my_list_title">“Listem” satırını göster</string>
     <string name="notflix_show_my_list_desc">Kaydettiğin içerikler ana sayfada</string>
+    <string name="notflix_show_airing_title">“Bu hafta yayında” satırını göster</string>
+    <string name="notflix_show_airing_desc">Takip ettiğin dizilerin bu haftaki yeni bölümleri</string>
     <string name="notflix_show_for_you_title">“Sana özel” satırını göster</string>
     <string name="notflix_show_for_you_desc">İzlediklerine göre öneriler, ana sayfada</string>
     <string name="parental_age_rating">Yaş sınırı</string>

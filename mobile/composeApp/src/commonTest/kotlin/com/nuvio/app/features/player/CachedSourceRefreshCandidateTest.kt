@@ -66,11 +66,21 @@ class CachedSourceRefreshCandidateTest {
         assertNull(find(listOf(other), canResolveDebrid = { true }))
     }
 
+    @Test
+    fun aRefusedLinkIsOnlyRenewedForTheSameSource() {
+        val other = StreamItem(name = "1080p", url = "https://cdn.example.com/b", addonName = "Torrents", addonId = "addon:torrents")
+        val same = StreamItem(name = "4K", url = "https://cdn.example.com/new", addonName = "Torrents", addonId = "addon:torrents")
+
+        assertNull(find(listOf(other), canResolveDebrid = { false }, sameStreamOnly = true))
+        assertEquals(same, find(listOf(other, same), canResolveDebrid = { false }, sameStreamOnly = true))
+    }
+
     private fun find(
         streams: List<StreamItem>,
         canResolveDebrid: (StreamItem) -> Boolean,
         expectedInfoHash: String? = null,
         expectedFilename: String? = null,
+        sameStreamOnly: Boolean = false,
     ) = findCredentialRefreshCandidate(
         streams = streams,
         failedUrl = failedUrl,
@@ -80,6 +90,7 @@ class CachedSourceRefreshCandidateTest {
         expectedBingeGroup = null,
         expectedInfoHash = expectedInfoHash,
         expectedFilename = expectedFilename,
+        sameStreamOnly = sameStreamOnly,
         canResolveDebrid = canResolveDebrid,
     )
 }

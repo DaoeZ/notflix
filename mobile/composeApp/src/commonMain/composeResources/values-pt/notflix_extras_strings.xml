@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Mudar nome do suplemento</string>
     <string name="notflix_show_my_list_title">Mostrar a fila «A minha lista»</string>
     <string name="notflix_show_my_list_desc">Os teus títulos guardados no Início</string>
+    <string name="notflix_show_airing_title">Mostrar a fila «Em exibição esta semana»</string>
+    <string name="notflix_show_airing_desc">Os novos episódios desta semana das séries que segues</string>
     <string name="notflix_show_for_you_title">Mostrar a fila «Para ti»</string>
     <string name="notflix_show_for_you_desc">Recomendações com base no que vês, no Início</string>
     <string name="notflix_custom_poster_title">Fonte de pósteres personalizada</string>

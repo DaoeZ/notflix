@@ -1732,7 +1732,7 @@
     <string name="streams_size">%1$s</string>
     <string name="streams_torrent_not_supported">このストリームタイプはサポートされていません</string>
     <string name="debrid_missing_api_key">設定でアカウントを連携してください。</string>
-    <string name="debrid_not_cached">TorBoxにキャッシュされていません。</string>
+    <string name="debrid_not_cached">このサービスではキャッシュされていません。</string>
     <string name="debrid_stream_stale">このリンクは期限切れです。結果を更新しています。</string>
     <string name="debrid_resolve_failed">このリンクを開けませんでした。</string>
     <string name="external_player_failed">外部プレーヤーを開けませんでした</string>

@@ -519,10 +519,13 @@ internal fun PlayerRuntimeController.tryParsingErrorProbeFallback(
     errorRetryJob?.cancel()
     errorRetryJob = scope.launch {
         showRecoveryOverlay()
+        var serverAnswer: String? = null
         val probedMime = PlayerMediaSourceFactory.probeNetworkMimeType(
             url = currentStreamUrl,
-            headers = currentHeaders
+            headers = currentHeaders,
+            onAnswer = { serverAnswer = it }
         )
+        recordLoadingDiagnosticEvent(phase = "server_answer", detail = serverAnswer ?: "none")
 
         if (probedMime != null && probedMime != previousMimeType) {
             Log.i(

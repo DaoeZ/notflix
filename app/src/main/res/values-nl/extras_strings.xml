@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Add-on hernoemen</string>
     <string name="notflix_show_my_list_title">Rij ‘Mijn lijst’ tonen</string>
     <string name="notflix_show_my_list_desc">Je opgeslagen titels op Home</string>
+    <string name="notflix_show_airing_title">Rij ‘Deze week uitgezonden’ tonen</string>
+    <string name="notflix_show_airing_desc">Nieuwe afleveringen deze week van series die je volgt</string>
     <string name="notflix_show_for_you_title">Rij ‘Voor jou’ tonen</string>
     <string name="notflix_show_for_you_desc">Aanbevelingen op basis van wat je kijkt, op Home</string>
     <string name="parental_age_rating">Leeftijdsclassificatie</string>

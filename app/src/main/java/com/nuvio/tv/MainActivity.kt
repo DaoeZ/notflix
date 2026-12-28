@@ -608,6 +608,15 @@ open class MainActivity : ComponentActivity() {
             }
             var profilePinStates by remember { mutableStateOf<Map<Int, Boolean>>(emptyMap()) }
             var profilePinStatesResolved by remember(authState, profiles) { mutableStateOf(false) }
+            // First PIN check finished, even if it failed: then the picker has to show.
+            var profileLocksChecked by remember { mutableStateOf(false) }
+            var profileLocksTimedOut by remember { mutableStateOf(false) }
+            LaunchedEffect(authState is AuthState.Loading) {
+                if (authState !is AuthState.Loading) {
+                    delay(3_000)
+                    profileLocksTimedOut = true
+                }
+            }
 
             LaunchedEffect(authState, profiles) {
                 when (authState) {
@@ -620,10 +629,12 @@ open class MainActivity : ComponentActivity() {
                             profilePinStates = it
                             profilePinStatesResolved = true
                         }
+                        profileLocksChecked = true
                     }
                     else -> {
                         profilePinStates = emptyMap()
                         profilePinStatesResolved = true
+                        profileLocksChecked = true
                     }
                 }
             }
@@ -966,8 +977,17 @@ open class MainActivity : ComponentActivity() {
                     } else {
 
                     val shouldShowProfileSelection = !hasSelectedProfileThisSession
+                    val rememberedProfilePending = shouldShowProfileSelection && !splashTriggered &&
+                        !profileSwitchedManually && isRememberedProfilePending(
+                            remembered = rememberLastProfileEnabled && hasEverSelectedProfile,
+                            autoSelecting = shouldAutoSelectProfile,
+                            locksChecked = profileLocksChecked,
+                            timedOut = profileLocksTimedOut
+                        )
 
-                    if (shouldShowProfileSelection) {
+                    if (rememberedProfilePending) {
+                        // Still Loading: the splash if it is on, otherwise the plain background.
+                    } else if (shouldShowProfileSelection) {
                         if (BuildConfig.IS_DEBUG_BUILD && profiles.isNotEmpty() && !profileSwitchedManually) {
                             LaunchedEffect(Unit) {
                                 withFrameNanos {

@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Premenovať doplnok</string>
     <string name="notflix_show_my_list_title">Zobraziť rad „Môj zoznam“</string>
     <string name="notflix_show_my_list_desc">Vaše uložené tituly na úvodnej obrazovke</string>
+    <string name="notflix_show_airing_title">Zobraziť rad „Vysielané tento týždeň“</string>
+    <string name="notflix_show_airing_desc">Nové časti seriálov, ktoré sledujete, tento týždeň</string>
     <string name="notflix_show_for_you_title">Zobraziť rad „Pre vás“</string>
     <string name="notflix_show_for_you_desc">Odporúčania podľa toho, čo pozeráte, na úvodnej obrazovke</string>
     <string name="parental_age_rating">Veková klasifikácia</string>

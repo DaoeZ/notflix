@@ -7,6 +7,9 @@ import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
 import com.nuvio.tv.data.local.StreamAutoPlayPriorityConfig
 import com.nuvio.tv.data.local.StreamAutoPlayQuality
 import com.nuvio.tv.data.local.StreamAutoPlaySource
+import com.nuvio.tv.data.local.forContent
+import com.nuvio.tv.data.local.storedEpisodesMaxSize
+import com.nuvio.tv.data.local.withEpisodesMaxSize
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import com.nuvio.tv.domain.model.StreamClientResolve
@@ -652,8 +655,33 @@ class StreamAutoPlayPriorityTest {
         assertTrue(config.toRules().all { it.maxSizeGb == 15 })
         val saved = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(config)
         assertEquals(config, com.nuvio.tv.data.local.decodeStreamAutoPlayPriorityConfig(saved))
-        val noLimit = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(config.copy(maxSizeGb = null))
+        val noLimit = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(config.copy(maxSizeGb = null, maxSizeGbEpisodes = null))
         assertFalse("maxSizeGb" in noLimit)
+    }
+
+    @Test
+    fun `movies and episodes have their own size limit`() {
+        val config = StreamAutoPlayPriorityConfig(
+            qualities = listOf(StreamAutoPlayQuality.UHD_2160), maxSizeGb = 25, maxSizeGbEpisodes = 4
+        )
+        val rules = config.toRules()
+        with(rules) {
+            assertEquals(25, forContent("movie").single().maxSizeGb)
+            assertEquals(4, forContent("series").single().maxSizeGb)
+            assertEquals(4, forContent(null, 1).single().maxSizeGb)
+        }
+        fun saved(value: StreamAutoPlayPriorityConfig) = com.nuvio.tv.data.local.encodeStreamAutoPlayPriorityConfig(value) to value.storedEpisodesMaxSize()
+        fun read(raw: Pair<String, String?>) = com.nuvio.tv.data.local.decodeStreamAutoPlayPriorityConfig(raw.first)?.withEpisodesMaxSize(raw.second)
+        assertEquals(config, read(saved(config)))
+        val noLimitForEpisodes = config.copy(maxSizeGbEpisodes = null)
+        assertEquals(noLimitForEpisodes, read(saved(noLimitForEpisodes)))
+        // A list saved with a single limit keeps it for both, and the same limit is saved as before.
+        assertEquals(config.copy(maxSizeGb = 15, maxSizeGbEpisodes = 15), read("""{"qualities":["UHD_2160"],"priority":"CALIDAD","maxSizeGb":15}""" to null))
+        assertNull(config.copy(maxSizeGbEpisodes = 25).storedEpisodesMaxSize())
+        // Changing the list on a device with 1.1 rewrites it with its only limit: the one for episodes stays.
+        val editedOn11 = """{"qualities":["UHD_2160"],"priority":"CALIDAD","maxSizeGb":40}"""
+        assertEquals(config.copy(maxSizeGb = 40), read(editedOn11 to config.storedEpisodesMaxSize()))
+        assertFalse("pisodes" in saved(config).first)
     }
 
     private fun select(

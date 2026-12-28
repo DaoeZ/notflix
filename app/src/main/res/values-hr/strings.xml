@@ -1709,7 +1709,7 @@
     <string name="stream_finding_source">Traženje izvora streama</string>
     <string name="debrid_resolving_stream">Razrješavanje debrid streama</string>
     <string name="debrid_stale_stream">Ovaj Debrid rezultat je istekao. Osvježavanje streamova.</string>
-    <string name="debrid_missing_api_key">Dodaj Debrid API ključ u Postavkama.</string>
+    <string name="debrid_missing_api_key">Povežite račun u Postavkama.</string>
     <string name="debrid_not_cached">Nije predmemorirano na ovoj usluzi.</string>
     <string name="debrid_resolution_failed">Nije moguće razriješiti ovaj Debrid stream.</string>
     <string name="youtube_resolving_stream">Učitavanje YouTube videa</string>

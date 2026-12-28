@@ -2037,7 +2037,7 @@
     <string name="streams_resume_from_time">從 %1$s 繼續播放</string>
     <string name="streams_torrent_not_supported">不支援此串流類型</string>
     <string name="debrid_missing_api_key">請在設定中連結帳號。</string>
-    <string name="debrid_not_cached">尚未快取於 Torbox。</string>
+    <string name="debrid_not_cached">未在此服務上快取。</string>
     <string name="debrid_stream_stale">此連結已過期。正在重新整理結果。</string>
     <string name="debrid_resolve_failed">無法開啟此連結。</string>
     <string name="external_player_failed">無法開啟外部播放器</string>

@@ -614,6 +614,31 @@ class NotflixStreamPriorityTest {
         )?.maxSizeGb)
     }
 
+    @Test
+    fun `movies and episodes have their own size limit`() {
+        val config = StreamAutoPlayPriorityConfig(
+            qualities = listOf(StreamAutoPlayQuality.UHD_2160), maxSizeGb = 25, maxSizeGbEpisodes = 4
+        )
+        val rules = config.toRules()
+        with(rules) {
+            assertEquals(25, forContent("movie").single().maxSizeGb)
+            assertEquals(4, forContent("series").single().maxSizeGb)
+            assertEquals(4, forContent(null, 1).single().maxSizeGb)
+        }
+        fun saved(value: StreamAutoPlayPriorityConfig) = encodeStreamAutoPlayPriorityConfig(value) to value.storedEpisodesMaxSize()
+        fun read(raw: Pair<String, String?>) = decodeStreamAutoPlayPriorityConfig(raw.first)?.withEpisodesMaxSize(raw.second)
+        assertEquals(config, read(saved(config)))
+        val noLimitForEpisodes = config.copy(maxSizeGbEpisodes = null)
+        assertEquals(noLimitForEpisodes, read(saved(noLimitForEpisodes)))
+        // A list saved with a single limit keeps it for both, and the same limit is saved as before.
+        assertEquals(config.copy(maxSizeGb = 15, maxSizeGbEpisodes = 15), read("""{"qualities":["UHD_2160"],"priority":"CALIDAD","maxSizeGb":15}""" to null))
+        assertNull(config.copy(maxSizeGbEpisodes = 25).storedEpisodesMaxSize())
+        // Changing the list on a device with 1.1 rewrites it with its only limit: the one for episodes stays.
+        val editedOn11 = """{"qualities":["UHD_2160"],"priority":"CALIDAD","maxSizeGb":40}"""
+        assertEquals(config.copy(maxSizeGb = 40), read(editedOn11 to config.storedEpisodesMaxSize()))
+        assertFalse("pisodes" in saved(config).first)
+    }
+
     private fun stream(
         addonName: String,
         name: String? = null,

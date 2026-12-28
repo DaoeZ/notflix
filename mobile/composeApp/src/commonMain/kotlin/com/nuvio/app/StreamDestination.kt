@@ -469,7 +469,10 @@ internal fun StreamDestination(
             ) {
                 is DirectDebridPlayableResult.Success -> resolved.stream
                 else -> {
-                    val hasNextCandidate = StreamsRepository.skipAutoPlayStream(selectedStream)
+                    // Without the service, the rest would play as plain torrents: stop and say so instead.
+                    val disconnected = resolved == DirectDebridPlayableResult.MissingApiKey
+                    if (disconnected) StreamsRepository.consumeAutoPlay()
+                    val hasNextCandidate = !disconnected && StreamsRepository.skipAutoPlayStream(selectedStream)
                     if (!hasNextCandidate) {
                         resolved.toastMessage()?.let { NuvioToastController.show(it) }
                     }

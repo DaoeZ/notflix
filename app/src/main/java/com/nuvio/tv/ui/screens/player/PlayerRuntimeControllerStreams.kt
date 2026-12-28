@@ -5,14 +5,19 @@ import kotlinx.coroutines.cancelAndJoin
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import android.widget.Toast
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
+import com.nuvio.tv.core.debrid.MAX_CHECKED_ON_PLAY_ATTEMPTS
+import com.nuvio.tv.core.debrid.isCheckedOnPlay
+import com.nuvio.tv.core.debrid.localAvailabilityHash
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.core.streams.badgeBatches
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
+import com.nuvio.tv.data.local.forContent
 import com.nuvio.tv.data.local.toTrackPreference
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
@@ -1385,19 +1390,25 @@ private suspend fun PlayerRuntimeController.autoPlayPickedEpisode(
     ) return
     val cachedStreams = streams.filter(StreamAutoPlaySelector::isCachedForPriority)
     if (cachedStreams.isEmpty()) return
-    val picked = withContext(Dispatchers.Default) {
+    suspend fun pickFrom(candidates: List<Stream>): Stream? = withContext(Dispatchers.Default) {
         StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = cachedStreams,
+            streams = candidates,
             mode = mode,
             regexPattern = settings.streamAutoPlayRegex,
             source = settings.streamAutoPlaySource,
             installedAddonNames = installedAddonOrder.toSet(),
             selectedAddons = settings.streamAutoPlaySelectedAddons,
             selectedPlugins = settings.streamAutoPlaySelectedPlugins,
-            priorityList = settings.streamAutoPlayPriorityList,
+            priorityList = settings.streamAutoPlayPriorityList.forContent("series"),
             carryPriorityAudioLanguage = true
         )
-    } ?: return
+    }
+    var picked = pickFrom(cachedStreams) ?: return
+    if (picked.isCheckedOnPlay()) {
+        picked = resolveFirstReadyStream(video.season, video.episode) { notReady ->
+            pickFrom(cachedStreams.withoutTorrents(notReady))
+        } ?: return
+    }
     // The user may have picked another episode or a stream by hand meanwhile.
     val state = _uiState.value
     if (!state.showEpisodeStreams || state.episodeStreamsForVideoId != video.id) return
@@ -1461,7 +1472,7 @@ internal fun PlayerRuntimeController.checkShortPlaceholderSource(durationMs: Lon
                     installedAddonNames = installedAddonOrder.toSet(),
                     selectedAddons = settings.streamAutoPlaySelectedAddons,
                     selectedPlugins = settings.streamAutoPlaySelectedPlugins,
-                    priorityList = settings.streamAutoPlayPriorityList,
+                    priorityList = settings.streamAutoPlayPriorityList.forContent(request.type, request.season),
                     carryPriorityAudioLanguage = true
                 )
             }
@@ -1484,6 +1495,89 @@ internal fun PlayerRuntimeController.checkShortPlaceholderSource(durationMs: Lon
 }
 
 private const val MAX_PLACEHOLDER_FALLBACK_ATTEMPTS = 10
+
+private val REJECTED_LINK_STATUSES = setOf(401, 403, 404, 410)
+private const val LINK_RENEWAL_TIMEOUT_MS = 15_000L
+
+/**
+ * Notflix: a link the server refuses may only be old, so its add-on is asked once for a new one of the
+ * same source, like the phone. A source is renewed once until it plays, so a server that refuses every
+ * link still ends in an error. [notVideo] is for a server that answers with something that is not video,
+ * such as an error page. [onNotRenewed] continues with the recovery that would have come next.
+ */
+internal fun PlayerRuntimeController.tryRenewRejectedLink(
+    httpStatus: Int?,
+    notVideo: Boolean = false,
+    onNotRenewed: () -> Unit
+): Boolean {
+    if ((httpStatus !in REJECTED_LINK_STATUSES && !notVideo) || isInBackground) return false
+    val failedUrl = currentStreamUrl
+    if (failedUrl.isBlank() || failedUrl == renewalAttemptedUrl) return false
+    if (_uiState.value.isTorrentStream || serverPlayback.canFallback(failedUrl)) return false
+    val request = currentSourceStreamsRequest() ?: return false
+    val addonName = currentAddonName ?: return false
+    val infoHash = _uiState.value.currentStreamInfoHash
+    val filename = currentFilename
+    val name = _uiState.value.currentStreamName
+    val description = currentStreamDescription
+    val renewalKey = "${request.videoId}|${request.season}|${request.episode}|$addonName|$infoHash|$name|$description"
+    if (!hasRenderedFirstFrame && !renewedLinkKeys.add(renewalKey)) return false
+    renewalAttemptedUrl = failedUrl
+
+    Log.i(PlayerRuntimeController.TAG, "Link refused (HTTP $httpStatus, notVideo=$notVideo), asking $addonName for a new one")
+    errorRetryJob?.cancel()
+    errorRetryJob = scope.launch {
+        showRecoveryOverlay()
+        recordLoadingDiagnosticEvent(phase = "link_renewal", detail = "asked status=$httpStatus notVideo=$notVideo")
+        var renewed: Stream? = null
+        withTimeoutOrNull(LINK_RENEWAL_TIMEOUT_MS) {
+            streamRepository.getStreamsFromAllAddons(
+                type = request.type,
+                videoId = request.videoId,
+                season = request.season,
+                episode = request.episode,
+                forceRefresh = true
+            ).mapNotNull { result -> (result as? NetworkResult.Success)?.data }
+                .firstOrNull { groups ->
+                    val streams = groups.flatMap { it.streams }.filter { it.addonName == addonName }
+                    // The add-on still gives the refused link: there is nothing newer to play.
+                    if (streams.any { it.getStreamUrl() == failedUrl }) return@firstOrNull true
+                    renewed = findRenewedStream(streams, infoHash, filename, name, description)
+                    renewed != null
+                }
+        }
+        // The user may have changed source or episode meanwhile.
+        if (currentStreamUrl != failedUrl) return@launch
+        val newStream = renewed
+        if (newStream != null) {
+            switchToSourceStream(newStream)
+            // After the switch, which starts a new list of steps.
+            recordLoadingDiagnosticEvent(phase = "link_renewal", detail = "new link")
+        } else {
+            recordLoadingDiagnosticEvent(phase = "link_renewal", detail = "no new link")
+            onNotRenewed()
+        }
+    }
+    return true
+}
+
+/** The stream among [streams] that is the same source as the one described, when it has its own link. */
+internal fun findRenewedStream(
+    streams: List<Stream>,
+    infoHash: String?,
+    filename: String?,
+    name: String?,
+    description: String?
+): Stream? = streams.firstOrNull { stream ->
+    if (stream.getStreamUrl().isNullOrBlank()) return@firstOrNull false
+    val streamHash = stream.infoHash ?: stream.clientResolve?.infoHash
+    val streamFilename = stream.behaviorHints?.filename
+    when {
+        !infoHash.isNullOrBlank() && !streamHash.isNullOrBlank() -> streamHash.equals(infoHash, ignoreCase = true)
+        !filename.isNullOrBlank() && !streamFilename.isNullOrBlank() -> streamFilename == filename
+        else -> (stream.name ?: stream.addonName) == name && stream.description == description
+    }
+}
 
 private fun placeholderKeysFor(
     addonName: String?,
@@ -2006,6 +2100,34 @@ internal suspend fun PlayerRuntimeController.resolveDirectDebridStreamIfNeeded(
 }
 
 /**
+ * Resolves the stream [pick] gives. If the service can only tell on playing whether it has it (Real-Debrid) and
+ * it doesn't, tries the next ones, leaving out those torrents.
+ */
+private suspend fun PlayerRuntimeController.resolveFirstReadyStream(
+    season: Int?,
+    episode: Int?,
+    pick: suspend (notReady: Set<String>) -> Stream?
+): Stream? {
+    val notReady = mutableSetOf<String>()
+    while (notReady.size < MAX_CHECKED_ON_PLAY_ATTEMPTS) {
+        val stream = pick(notReady) ?: return null
+        resolveDirectDebridStreamIfNeeded(stream, season, episode)
+            ?.let { return it.copy(autoPlayAudioLanguage = stream.autoPlayAudioLanguage) }
+        if (!stream.isCheckedOnPlay()) return null
+        if (!directDebridResolver.shouldResolveToPlayableStream(stream)) {
+            // The connection was lost: without it the rest would play as plain torrents.
+            Toast.makeText(context, context.getString(com.nuvio.tv.R.string.debrid_missing_api_key), Toast.LENGTH_SHORT).show()
+            return null
+        }
+        notReady += stream.localAvailabilityHash() ?: return null
+    }
+    return null
+}
+
+private fun List<Stream>.withoutTorrents(hashes: Set<String>): List<Stream> =
+    if (hashes.isEmpty()) this else filterNot { it.localAvailabilityHash()?.let(hashes::contains) == true }
+
+/**
  * Starts fetching addon streams for the next episode in the background.
  * Results are stored in [StreamSearchSessionCache] so that the subsequent
  * [playNextEpisode] call hits the cache and plays instantly.
@@ -2170,7 +2292,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             // finishes, so the waiting code below resumes without polling.
             val searchSettled = CompletableDeferred<Unit>()
 
-            val priorityRules = playerSettings.streamAutoPlayPriorityList
+            val priorityRules = playerSettings.streamAutoPlayPriorityList.forContent("series")
             var checkedPriorityRules = 0
 
             suspend fun trySelectStream(
@@ -2361,9 +2483,15 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                 innerJob.cancel()
             }
 
-            val streamToPlay = selectedStream?.let {
-                resolveDirectDebridStreamIfNeeded(it, nextVideo.season, nextVideo.episode)
-                    ?.copy(autoPlayAudioLanguage = it.autoPlayAudioLanguage)
+            val firstPick = selectedStream
+            val streamToPlay = resolveFirstReadyStream(nextVideo.season, nextVideo.episode) { notReady ->
+                if (notReady.isEmpty()) {
+                    firstPick
+                } else {
+                    lastSuccessData?.let { data ->
+                        trySelectStream(data.map { it.copy(streams = it.streams.withoutTorrents(notReady)) })
+                    }
+                }
             }
             if (streamToPlay != null) {
                 val sourceName = (streamToPlay.name?.takeIf { it.isNotBlank() } ?: streamToPlay.addonName).trim()

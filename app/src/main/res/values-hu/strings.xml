@@ -1762,7 +1762,7 @@
     <string name="stream_finding_source">Forrás keresése</string>
     <string name="debrid_resolving_stream">Debrid stream feloldása</string>
     <string name="debrid_stale_stream">Ez a Debrid eredmény lejárt. Streamek frissítése.</string>
-    <string name="debrid_missing_api_key">Adj hozzá egy Debrid API-kulcsot a Beállításokban.</string>
+    <string name="debrid_missing_api_key">Csatlakoztass egy fiókot a Beállításokban.</string>
     <string name="debrid_not_cached">Nincs gyorsítótárazva ezen a szolgáltatáson.</string>
     <string name="debrid_resolution_failed">Nem sikerült feloldani ezt a Debrid streamet.</string>
     <string name="youtube_resolving_stream">YouTube-videó betöltése</string>

@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Riemërto shtojcën</string>
     <string name="notflix_show_my_list_title">Shfaq rreshtin «Lista ime»</string>
     <string name="notflix_show_my_list_desc">Titujt e tu të ruajtur në kreu</string>
+    <string name="notflix_show_airing_title">Shfaq rreshtin «Transmetohet këtë javë»</string>
+    <string name="notflix_show_airing_desc">Episode të reja këtë javë nga serialet që ndjek</string>
     <string name="notflix_show_for_you_title">Shfaq rreshtin «Për ty»</string>
     <string name="notflix_show_for_you_desc">Rekomandime sipas asaj që shikon, në kreu</string>
     <string name="notflix_custom_poster_title">Burim vetjak posterash</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Raporto një gabim</string>
     <string name="extras_bug_report_desc">Hap një postim në r/NotflixTV me pajisjen dhe versionin të plotësuara</string>
     <string name="extras_bug_report_post_body">Çfarë ndodhi:\n\n\nSi përsëritet:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Nuk është në cache në këtë shërbim.</string>
+    <string name="debrid_missing_api_key">Lidhni një llogari te Cilësimet.</string>
 </resources>

@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Pervadinti priedą</string>
     <string name="notflix_show_my_list_title">Rodyti eilutę „Mano sąrašas“</string>
     <string name="notflix_show_my_list_desc">Jūsų išsaugoti pavadinimai pradžios ekrane</string>
+    <string name="notflix_show_airing_title">Rodyti eilutę „Rodoma šią savaitę“</string>
+    <string name="notflix_show_airing_desc">Nauji šios savaitės jūsų stebimų serialų epizodai</string>
     <string name="notflix_show_for_you_title">Rodyti eilutę „Tau“</string>
     <string name="notflix_show_for_you_desc">Rekomendacijos pagal tai, ką žiūrite, pradžios ekrane</string>
     <string name="notflix_custom_poster_title">Savas plakatų šaltinis</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Pranešti apie klaidą</string>
     <string name="extras_bug_report_desc">Atidaro įrašą r/NotflixTV su jau įrašytu įrenginiu ir versija</string>
     <string name="extras_bug_report_post_body">Kas nutiko:\n\n\nKaip pakartoti:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Šioje paslaugoje nėra podėlyje.</string>
+    <string name="debrid_missing_api_key">Prijunkite paskyrą Nustatymuose.</string>
 </resources>

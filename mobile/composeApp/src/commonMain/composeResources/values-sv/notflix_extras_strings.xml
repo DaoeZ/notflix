@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Byt namn på tillägg</string>
     <string name="notflix_show_my_list_title">Visa raden ”Min lista”</string>
     <string name="notflix_show_my_list_desc">Dina sparade titlar på startsidan</string>
+    <string name="notflix_show_airing_title">Visa raden ”Sänds den här veckan”</string>
+    <string name="notflix_show_airing_desc">Nya avsnitt den här veckan från serier du följer</string>
     <string name="notflix_show_for_you_title">Visa raden ”För dig”</string>
     <string name="notflix_show_for_you_desc">Rekommendationer utifrån det du tittar på, på startsidan</string>
     <string name="notflix_custom_poster_title">Egen affischkälla</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Rapportera ett fel</string>
     <string name="extras_bug_report_desc">Öppnar ett inlägg i r/NotflixTV med din enhet och version ifyllda</string>
     <string name="extras_bug_report_post_body">Vad hände:\n\n\nSå upprepas det:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Finns inte i tjänstens cache.</string>
+    <string name="debrid_missing_api_key">Anslut ett konto i inställningarna.</string>
 </resources>

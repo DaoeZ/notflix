@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.debrid
 
+import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.DebridSettings
@@ -13,6 +14,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 class LocalDebridAvailabilityServiceTest {
@@ -66,16 +69,25 @@ class LocalDebridAvailabilityServiceTest {
         assertEquals(DebridProviders.TORBOX_ID, status?.providerId)
     }
 
+    @Test
+    fun `Real-Debrid torrents are left to be checked on playing`() = runTest {
+        assumeTrue("Real-Debrid is hidden", DebridProviders.RealDebrid.visibleInUi)
+        val service = service(settings = DebridSettings(enabled = true, realDebridApiKey = "rd"))
+
+        val marked = service.markChecking(listOf(group(listOf(stream(infoHash = "ABC123")))))
+        val torrent = service.annotateCachedAvailability(marked).single().streams.single()
+
+        assertEquals(StreamDebridCacheState.UNKNOWN, torrent.debridCacheStatus?.state)
+        assertTrue(torrent.isCheckedOnPlay())
+        assertTrue(StreamAutoPlaySelector.isCachedForPriority(torrent))
+    }
+
     private fun service(
-        localDebridService: LocalDebridService = mockk(relaxed = true)
+        localDebridService: LocalDebridService = mockk(relaxed = true),
+        settings: DebridSettings = DebridSettings(enabled = true, torboxApiKey = "tb_token")
     ): LocalDebridAvailabilityService {
         val dataStore = mockk<DebridSettingsDataStore>()
-        every { dataStore.settings } returns flowOf(
-            DebridSettings(
-                enabled = true,
-                torboxApiKey = "tb_token"
-            )
-        )
+        every { dataStore.settings } returns flowOf(settings)
         return LocalDebridAvailabilityService(dataStore, localDebridService)
     }
 

@@ -4,6 +4,9 @@ import com.notflix.mobile.streams.NotflixStreamPriority
 import com.notflix.mobile.streams.NotflixStreamPriorityRepository
 import com.notflix.mobile.streams.StreamAutoPlayPriorityRule
 import com.nuvio.app.core.build.AppFeaturePolicy
+import com.nuvio.app.features.debrid.MAX_CHECKED_ON_PLAY_ATTEMPTS
+import com.nuvio.app.features.debrid.isCheckedOnPlay
+import com.nuvio.app.features.debrid.localAvailabilityHash
 
 object StreamAutoPlaySelector {
 
@@ -191,9 +194,14 @@ object StreamAutoPlaySelector {
 
         val readyStreams = buildList {
             preferredStream?.let(::add)
+            val checkedOnPlay = mutableSetOf<String?>()
             matchingStreams
                 .filter { it.isAutoPlayable(debridEnabled, activeResolverProviderId) }
                 .filterNot { it == preferredStream }
+                .filter {
+                    !it.isCheckedOnPlay ||
+                        (checkedOnPlay.size < MAX_CHECKED_ON_PLAY_ATTEMPTS && checkedOnPlay.add(it.localAvailabilityHash()))
+                }
                 .forEach(::add)
         }
         val selected = readyStreams.firstOrNull()
@@ -231,7 +239,7 @@ object StreamAutoPlaySelector {
     private fun StreamItem.isReadyDebridAutoPlay(activeResolverProviderId: String?): Boolean =
         when {
             isDirectDebridStream -> clientResolve?.service.matchesResolver(activeResolverProviderId)
-            isCachedDebridTorrentStream -> debridCacheStatus?.providerId.matchesResolver(activeResolverProviderId)
+            isCachedDebridTorrentStream || isCheckedOnPlay -> debridCacheStatus?.providerId.matchesResolver(activeResolverProviderId)
             else -> false
         }
 

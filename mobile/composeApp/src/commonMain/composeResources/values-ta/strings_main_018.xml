@@ -20,7 +20,7 @@
     <string name="streams_size">அளவு %1$s</string>
     <string name="streams_torrent_not_supported">இந்த ஸ்ட்ரீம் வகை ஆதரிக்கப்படவில்லை</string>
     <string name="debrid_missing_api_key">அமைப்புகளில் ஒரு கணக்கை இணைக்கவும்.</string>
-    <string name="debrid_not_cached">Torbox-இல் cache செய்யப்படவில்லை.</string>
+    <string name="debrid_not_cached">இந்தச் சேவையில் கேச் செய்யப்படவில்லை.</string>
     <string name="debrid_stream_stale">இந்த இணைப்பு காலாவதியாகிவிட்டது. முடிவுகளைப் புதுப்பிக்கிறது.</string>
     <string name="debrid_resolve_failed">இந்த இணைப்பைத் திறக்க முடியவில்லை.</string>
     <string name="external_player_failed">வெளிப்புற பிளேயரைத் திறக்க முடியவில்லை</string>

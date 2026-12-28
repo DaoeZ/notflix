@@ -1747,7 +1747,7 @@
     <string name="stream_finding_source">Buscando fontes…</string>
     <string name="debrid_resolving_stream">Processando fonte Debrid…</string>
     <string name="debrid_stale_stream">Este resultado Debrid expirou. Atualizando fontes.</string>
-    <string name="debrid_missing_api_key">Adicione uma chave de API Debrid em Ajustes.</string>
+    <string name="debrid_missing_api_key">Conecte uma conta em Ajustes.</string>
     <string name="debrid_not_cached">Sem cache neste serviço.</string>
     <string name="debrid_resolution_failed">Não foi possível processar esta fonte Debrid.</string>
     <string name="youtube_resolving_stream">Carregando vídeo do YouTube</string>

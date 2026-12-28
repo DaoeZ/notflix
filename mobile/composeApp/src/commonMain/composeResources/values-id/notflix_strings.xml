@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Untukmu</string>
     <string name="notflix_detail_download">Unduhan</string>
     <string name="notflix_detail_download_episode">Unduh %1$s</string>
+    <string name="notflix_detail_downloaded">Diunduh</string>
     <string name="notflix_download_wifi_only">Hanya Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Menunggu Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Gunakan data seluler</string>
@@ -209,7 +210,7 @@
     <string name="notflix_no_stream_addons_title">Tidak ada add-on kamu yang menyediakan video</string>
     <string name="notflix_sync_stream_priority">Sinkronkan prioritas dengan perangkat lain</string>
     <string name="notflix_sync_stream_priority_sub">Mati: perangkat ini menyimpan prioritas add-on dan kualitasnya sendiri</string>
-    <string name="notflix_tmdb_token_warning">Itu adalah \"Read Access Token\" TMDB (yang panjang). Notflix memakai kuncinya sendiri: tempel \"API Key\" (yang pendek) sebagai gantinya.</string>
+    <string name="notflix_tmdb_token_warning">Itu adalah "Read Access Token" TMDB (yang panjang). Notflix memakai kuncinya sendiri: tempel "API Key" (yang pendek) sebagai gantinya.</string>
     <string name="notflix_priority_max_size_title">Ukuran file maksimum</string>
     <string name="notflix_priority_max_size_desc">Melewati file yang lebih besar. Sumber yang tidak menampilkan ukurannya tetap dihitung.</string>
     <string name="notflix_priority_max_size_none">Tanpa batas</string>

@@ -1651,7 +1651,7 @@
     <string name="streams_size">সাইজ %1$s</string>
     <string name="streams_torrent_not_supported">এই স্ট্রিম টাইপ সমর্থিত নয়</string>
     <string name="debrid_missing_api_key">সেটিংসে একটি অ্যাকাউন্ট সংযুক্ত করুন।</string>
-    <string name="debrid_not_cached">TorBox-এ ক্যাশে করা হয়নি।</string>
+    <string name="debrid_not_cached">এই সার্ভিসে ক্যাশে করা নেই।</string>
     <string name="debrid_stream_stale">এই লিঙ্কের মেয়াদ শেষ। ফলাফল রিফ্রেশ করা হচ্ছে।</string>
     <string name="debrid_resolve_failed">এই লিঙ্কটি খোলা যায়নি।</string>
     <string name="external_player_failed">এক্সটার্নাল প্লেয়ার খোলা যায়নি</string>

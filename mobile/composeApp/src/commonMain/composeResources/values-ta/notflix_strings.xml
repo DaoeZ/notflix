@@ -40,6 +40,7 @@
     <string name="notflix_for_you">உங்களுக்காக</string>
     <string name="notflix_detail_download">பதிவிறக்கம்</string>
     <string name="notflix_detail_download_episode">%1$s பதிவிறக்கு</string>
+    <string name="notflix_detail_downloaded">பதிவிறக்கப்பட்டது</string>
     <string name="notflix_download_wifi_only">Wi-Fi மட்டும்</string>
     <string name="notflix_download_waiting_wifi">Wi-Fi இணைப்புக்காகக் காத்திருக்கிறது</string>
     <string name="notflix_download_use_mobile_data">மொபைல் டேட்டாவைப் பயன்படுத்து</string>

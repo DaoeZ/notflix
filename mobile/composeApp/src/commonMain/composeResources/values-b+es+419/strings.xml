@@ -2047,7 +2047,7 @@
     <string name="streams_resume_from_time">Reanudar desde %1$s</string>
     <string name="streams_torrent_not_supported">Este tipo de transmisión no es compatible</string>
     <string name="debrid_missing_api_key">Conecte una cuenta en Configuración.</string>
-    <string name="debrid_not_cached">No almacenado en caché en Torbox.</string>
+    <string name="debrid_not_cached">No está en caché en este servicio.</string>
     <string name="debrid_stream_stale">Este enlace expiró. Resultados refrescantes.</string>
     <string name="debrid_resolve_failed">No se pudo abrir este enlace.</string>
     <string name="external_player_failed">No se pudo abrir el reproductor externo</string>
@@ -2315,7 +2315,7 @@
     <string name="collections_editor_tmdb_country_au">Australia</string>
     <string name="collections_editor_tmdb_country_de">Alemania</string>
     <string name="settings_playback_introdb_invalid_api_key">Clave API no válida o error de conexión</string>
-    <string name="addons_manifest_missing_field">Falta el manifiesto \\"%1$s\\"</string>
+    <string name="addons_manifest_missing_field">Falta el manifiesto "%1$s"</string>
     <string name="collections_editor_tmdb_collection_title_format">Colección TMDB %1$s</string>
     <string name="collections_editor_tmdb_director_title_format">Director de TMDB %1$s</string>
     <string name="collections_editor_tmdb_invalid_id_or_url">Introduce un ID o URL de TMDB válido.</string>

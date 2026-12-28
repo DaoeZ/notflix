@@ -188,7 +188,10 @@ object ProviderCredentialSync {
     ): ProviderCredentialSnapshot = ProviderCredentialSnapshot(
         profileId = profileId,
         values = buildList {
-            DebridProviders.all().forEach { provider ->
+            // Notflix: the Real-Debrid connection stays on each device. What is saved renews the access and
+            // only this app understands it, so in the account it would break the other apps that read this key.
+            // While it is hidden nobody can connect it, so the key travels as it always did.
+            DebridProviders.all().filterNot { it.id == DebridProviders.REAL_DEBRID_ID && it.visibleInUi }.forEach { provider ->
                 add(
                     ProviderCredentialValue(
                         provider = ProviderCredentialIds.debrid(provider.id),

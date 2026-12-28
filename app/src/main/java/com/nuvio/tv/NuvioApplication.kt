@@ -86,6 +86,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        PluginRuntimeHooks.onApplicationAttach()
+    }
+
     override fun onCreate() {
         super.onCreate()
         NotflixAppLog.start(this)

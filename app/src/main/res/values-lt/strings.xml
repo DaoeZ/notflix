@@ -2201,7 +2201,7 @@ Klaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis gr
     <string name="catalog_order_follow_addons_desc">Katalogai išdėstomi pagal priedų manifestų tvarką. Kolekcijas vis tiek galima perkelti tarp priedų.</string>
     <string name="debrid_resolving_stream">Paruošiamas Debrid srautas</string>
     <string name="debrid_stale_stream">Šio Debrid rezultato galiojimas baigėsi. Srautai atnaujinami.</string>
-    <string name="debrid_missing_api_key">Nustatymuose pridėkite Debrid API raktą.</string>
+    <string name="debrid_missing_api_key">Prijunkite paskyrą Nustatymuose.</string>
     <string name="debrid_not_cached">Šioje paslaugoje nėra podėlyje.</string>
     <string name="debrid_resolution_failed">Nepavyko paruošti šio Debrid srauto.</string>
     <string name="youtube_resolving_stream">Įkeliamas YouTube vaizdo įrašas</string>

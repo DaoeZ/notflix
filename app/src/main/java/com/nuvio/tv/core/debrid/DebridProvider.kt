@@ -68,8 +68,14 @@ object DebridProviders {
         id = REAL_DEBRID_ID,
         displayName = "Real-Debrid",
         shortName = "RD",
+        // Hidden until it has been tried with a real account.
         visibleInUi = false,
-        capabilities = setOf(DebridProviderCapability.ClientResolve)
+        authMethod = DebridProviderAuthMethod.DeviceCode,
+        // It can't say beforehand which torrents it has: they are checked when one is played.
+        capabilities = setOf(
+            DebridProviderCapability.ClientResolve,
+            DebridProviderCapability.LocalTorrentResolve
+        )
     )
 
     private val registered = listOf(Torbox, Premiumize, RealDebrid)

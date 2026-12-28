@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -56,6 +57,7 @@ import com.nuvio.tv.data.repository.CalendarNuvioShow
 import com.nuvio.tv.data.repository.CalendarSource
 import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 import com.nuvio.tv.core.ui.rememberNotflixConfirmSound
+import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.SkeletonBar
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import java.time.LocalDate
@@ -68,8 +70,8 @@ private val CARD_HEIGHT = 266.dp
 private val POSTER_HEIGHT = 200.dp
 
 /**
- * Calendario Notflix: próximos estrenos de las series que sigue el perfil. Trakt si hay cuenta;
- * si no, los próximos episodios que ya calcula Nuvio.
+ * Calendario Notflix: próximos estrenos de las series que sigue el perfil, en Notflix y en su cuenta
+ * de Trakt si la hay.
  */
 @Composable
 fun NotflixCalendarScreen(
@@ -90,24 +92,29 @@ fun NotflixCalendarScreen(
     val firstCardFocus = remember { FocusRequester() }
     var focusRequested by remember { mutableStateOf(false) }
     LaunchedEffect(state.loading, state.error, state.days) {
-        if (!state.loading && !state.error && state.days.isNotEmpty() && !focusRequested) {
+        // Mientras llegan series puede entrar un día anterior: el foco va al primero hasta que se use el mando.
+        if (!state.error && state.days.isNotEmpty() && !focusRequested) {
             androidx.compose.runtime.withFrameNanos { }
             androidx.compose.runtime.withFrameNanos { }
-            if (runCatching { firstCardFocus.requestFocus() }.isSuccess) {
+            if (runCatching { firstCardFocus.requestFocus() }.isSuccess && !state.loading) {
                 focusRequested = true
             }
         }
     }
 
-    val sourceLabel = stringResource(
-        when (state.source) {
-            CalendarSource.TRAKT -> R.string.notflix_calendar_source_trakt
-            CalendarSource.NUVIO -> R.string.notflix_calendar_source_nuvio
-        }
-    )
+    val traktLabel = stringResource(R.string.notflix_calendar_source_trakt)
+    val ownLabel = stringResource(R.string.notflix_calendar_source_nuvio)
+    val sourceLabel = when (state.source) {
+        CalendarSource.TRAKT -> traktLabel
+        CalendarSource.NUVIO -> ownLabel
+        CalendarSource.BOTH -> "$traktLabel · $ownLabel"
+    }
     val today = LocalDate.now()
 
-    Column(Modifier.fillMaxSize().background(Spec.Background)) {
+    Column(
+        Modifier.fillMaxSize().background(Spec.Background)
+            .onPreviewKeyEvent { if (state.days.isNotEmpty()) focusRequested = true; false }
+    ) {
         Column(Modifier.padding(start = Spec.GUTTER.dp, end = Spec.GUTTER.dp, top = 18.dp)) {
             Text(
                 text = stringResource(R.string.notflix_calendar_title),
@@ -116,18 +123,21 @@ fun NotflixCalendarScreen(
                 fontSize = 40.sp,
                 lineHeight = 46.sp
             )
-            Text(
-                text = sourceLabel,
-                color = Spec.Secondary,
-                fontFamily = Spec.BodyFont,
-                fontSize = 13.sp,
-                lineHeight = 18.sp
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = sourceLabel,
+                    color = Spec.Secondary,
+                    fontFamily = Spec.BodyFont,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
+                if (state.loading && state.days.isNotEmpty()) LoadingIndicator(Modifier.size(18.dp))
+            }
         }
         Spacer(Modifier.height(10.dp))
         when {
             state.error -> CalendarError(onRetry = viewModel::retry)
-            state.loading -> CalendarSkeleton()
+            state.loading && state.days.isEmpty() -> CalendarSkeleton()
             state.days.isEmpty() -> CalendarEmpty()
             else -> {
                 val context = androidx.compose.ui.platform.LocalContext.current
@@ -170,6 +180,8 @@ private fun CalendarDays(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = Spec.GUTTER.dp, end = Spec.GUTTER.dp, bottom = 44.dp)
     ) {
+        // Fija la lista arriba: un día que llega tarde entra debajo y se ve.
+        item(key = "top") { Spacer(Modifier.height(1.dp)) }
         itemsIndexed(days, key = { _, day -> day.date.toEpochDay() }) { dayIndex, day ->
             Column(Modifier.padding(bottom = 18.dp)) {
                 Text(

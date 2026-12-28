@@ -123,7 +123,7 @@
     <string name="collections_editor_shape_square">Квадрат</string>
     <string name="collections_editor_shape_wide">Широкий</string>
     <string name="collections_editor_show_all_tab_desc">Объедините все каталоги в одну вкладку</string>
-    <string name="collections_editor_show_all_tab">Показать вкладку \"Все\"</string>
+    <string name="collections_editor_show_all_tab">Показать вкладку "Все"</string>
     <string name="collections_editor_show_gif_when_configured_desc">Воспроизводите настроенный GIF-файл вместо статической обложки, если она доступна.</string>
     <string name="collections_editor_show_gif_when_configured">Показывать GIF при настройке</string>
     <string name="collections_editor_source_count">%1$d источников · %2$s</string>
@@ -1570,7 +1570,7 @@
     <string name="streams_size">РАЗМЕР %1$s</string>
     <string name="streams_torrent_not_supported">Этот тип потока не поддерживается</string>
     <string name="debrid_missing_api_key">Подключите аккаунт в Настройках.</string>
-    <string name="debrid_not_cached">Не кэшируется в Torbox.</string>
+    <string name="debrid_not_cached">Не кэшировано в этом сервисе.</string>
     <string name="debrid_stream_stale">Срок действия этой ссылки истек. Обновление результатов.</string>
     <string name="debrid_resolve_failed">Не удалось открыть эту ссылку.</string>
     <string name="external_player_failed">Не удалось открыть внешний проигрыватель</string>
@@ -2046,7 +2046,7 @@
     <string name="cloud_library_playback_disabled">Облачная библиотека отключена.</string>
     <!-- IntroDB settings -->
     <string name="settings_playback_introdb_invalid_api_key">Неверный ключ API или соединение не установлено.</string>
-    <string name="addons_manifest_missing_field">Манифест отсутствует \"%1$s\"</string>
+    <string name="addons_manifest_missing_field">Манифест отсутствует "%1$s"</string>
     <string name="collections_editor_tmdb_collection_title_format">Коллекция TMDB %1$s</string>
     <string name="collections_editor_tmdb_director_title_format">Режиссер TMDB %1$s</string>
     <string name="collections_editor_tmdb_discover_title">TMDB Discover</string>

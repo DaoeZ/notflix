@@ -40,6 +40,7 @@
     <string name="notflix_for_you">لك</string>
     <string name="notflix_detail_download">التنزيل</string>
     <string name="notflix_detail_download_episode">تنزيل %1$s</string>
+    <string name="notflix_detail_downloaded">تم التنزيل</string>
     <string name="notflix_download_wifi_only">عبر Wi-Fi فقط</string>
     <string name="notflix_download_waiting_wifi">في انتظار Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">استخدام بيانات الهاتف</string>

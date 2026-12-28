@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">إعادة تسمية الإضافة</string>
     <string name="notflix_show_my_list_title">إظهار صف «قائمتي»</string>
     <string name="notflix_show_my_list_desc">العناوين التي حفظتها في الصفحة الرئيسية</string>
+    <string name="notflix_show_airing_title">إظهار صف «يُبث هذا الأسبوع»</string>
+    <string name="notflix_show_airing_desc">حلقات جديدة هذا الأسبوع من المسلسلات التي تتابعها</string>
     <string name="notflix_show_for_you_title">إظهار صف «لك»</string>
     <string name="notflix_show_for_you_desc">توصيات حسب ما تشاهده، في الصفحة الرئيسية</string>
     <string name="notflix_custom_poster_title">مصدر ملصقات مخصص</string>

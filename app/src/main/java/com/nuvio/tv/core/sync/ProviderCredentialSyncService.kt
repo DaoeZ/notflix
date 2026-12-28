@@ -42,6 +42,13 @@ private const val PROVIDER_CREDENTIAL_FOREGROUND_MIN_INTERVAL_MS = 60_000L
 private const val API_KEY_FIELD = "api_key"
 private const val CLIENT_ID_FIELD = "client_id"
 
+/**
+ * Notflix: the Real-Debrid connection stays on each device. What is saved renews the access and only this app
+ * understands it, so in the account it would break the other apps that read this key. While it is hidden nobody
+ * can connect it, so the key travels as it always did.
+ */
+private fun syncedDebridProviders() = DebridProviders.all().filterNot { it.id == DebridProviders.REAL_DEBRID_ID && it.visibleInUi }
+
 private data class ProviderCredentialScope(
     val userId: String,
     val profileId: Int
@@ -197,7 +204,7 @@ class ProviderCredentialSyncService @Inject constructor(
         return ProviderCredentialSnapshot(
             profileId = profileId,
             values = buildList {
-                DebridProviders.all().forEach { provider ->
+                syncedDebridProviders().forEach { provider ->
                     add(
                         ProviderCredentialValue(
                             provider = ProviderCredentialIds.debrid(provider.id),
@@ -267,7 +274,7 @@ class ProviderCredentialSyncService @Inject constructor(
                         ProviderCredentialSnapshot(
                             profileId = profileId,
                             values = buildList {
-                                DebridProviders.all().forEach { provider ->
+                                syncedDebridProviders().forEach { provider ->
                                     add(
                                         ProviderCredentialValue(
                                             provider = ProviderCredentialIds.debrid(provider.id),

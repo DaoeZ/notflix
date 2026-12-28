@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">ऐड-ऑन का नाम बदलें</string>
     <string name="notflix_show_my_list_title">“मेरी सूची” पंक्ति दिखाएँ</string>
     <string name="notflix_show_my_list_desc">होम पर आपके सहेजे गए टाइटल</string>
+    <string name="notflix_show_airing_title">“इस हफ़्ते प्रसारित” पंक्ति दिखाएँ</string>
+    <string name="notflix_show_airing_desc">आपकी फ़ॉलो की गई सीरीज़ के इस हफ़्ते के नए एपिसोड</string>
     <string name="notflix_show_for_you_title">“आपके लिए” पंक्ति दिखाएँ</string>
     <string name="notflix_show_for_you_desc">आप जो देखते हैं उसके आधार पर सुझाव, होम पर</string>
     <string name="parental_age_rating">आयु रेटिंग</string>

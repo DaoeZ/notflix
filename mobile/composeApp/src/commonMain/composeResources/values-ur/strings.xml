@@ -1650,7 +1650,7 @@
     <string name="streams_size">سائز %1$s</string>
     <string name="streams_torrent_not_supported">اس قسم کی اسٹریم سپورٹ نہیں ہے</string>
     <string name="debrid_missing_api_key">Settings میں اکاؤنٹ منسلک کریں۔</string>
-    <string name="debrid_not_cached">Torbox پر کیش نہیں ہے۔</string>
+    <string name="debrid_not_cached">اس سروس پر کیش نہیں ہے۔</string>
     <string name="debrid_stream_stale">یہ لنک ختم ہو چکا ہے۔ نتائج ریفریش کیے جا رہے ہیں۔</string>
     <string name="debrid_resolve_failed">یہ لنک نہیں کھولا جا سکا۔</string>
     <string name="external_player_failed">بیرونی پلیئر نہیں کھولا جا سکا</string>

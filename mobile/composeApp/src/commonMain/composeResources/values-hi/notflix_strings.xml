@@ -40,6 +40,7 @@
     <string name="notflix_for_you">आपके लिए</string>
     <string name="notflix_detail_download">डाउनलोड</string>
     <string name="notflix_detail_download_episode">%1$s डाउनलोड करें</string>
+    <string name="notflix_detail_downloaded">डाउनलोड किया गया</string>
     <string name="notflix_download_wifi_only">केवल Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Wi-Fi की प्रतीक्षा है</string>
     <string name="notflix_download_use_mobile_data">मोबाइल डेटा इस्तेमाल करें</string>

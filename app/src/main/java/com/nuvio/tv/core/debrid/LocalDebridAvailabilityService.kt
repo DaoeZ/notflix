@@ -15,7 +15,8 @@ class LocalDebridAvailabilityService @Inject constructor(
     private val localDebridService: LocalDebridService
 ) {
     suspend fun markChecking(groups: List<AddonStreams>): List<AddonStreams> {
-        val account = cacheCheckAccount() ?: return groups
+        val account = torrentAccount() ?: return groups
+        val state = if (account.provider.checksOnPlay) StreamDebridCacheState.UNKNOWN else StreamDebridCacheState.CHECKING
         return groups.updateAvailabilityStatus { stream ->
             if (stream.localAvailabilityHash() == null || stream.debridCacheStatus?.state == StreamDebridCacheState.CACHED) {
                 stream
@@ -24,7 +25,7 @@ class LocalDebridAvailabilityService @Inject constructor(
                     debridCacheStatus = StreamDebridCacheStatus(
                         providerId = account.provider.id,
                         providerName = account.provider.displayName,
-                        state = StreamDebridCacheState.CHECKING
+                        state = state
                     )
                 )
             }
@@ -78,13 +79,31 @@ class LocalDebridAvailabilityService @Inject constructor(
         return localDebridService.isCached(account, hash)
     }
 
-    private suspend fun cacheCheckAccount(): DebridServiceCredential? {
+    private suspend fun cacheCheckAccount(): DebridServiceCredential? =
+        torrentAccount()?.takeIf { it.provider.supports(DebridProviderCapability.LocalTorrentCacheCheck) }
+
+    private suspend fun torrentAccount(): DebridServiceCredential? {
         val settings = dataStore.settings.first()
         if (!settings.canResolvePlayableLinks) return null
         return settings.activeResolverCredential
-            ?.takeIf { credential -> credential.provider.supports(DebridProviderCapability.LocalTorrentCacheCheck) }
+            ?.takeIf { credential -> credential.provider.supports(DebridProviderCapability.LocalTorrentResolve) }
     }
 }
+
+private val DebridProvider.checksOnPlay: Boolean
+    get() = supports(DebridProviderCapability.LocalTorrentResolve) &&
+        !supports(DebridProviderCapability.LocalTorrentCacheCheck)
+
+/**
+ * A torrent for a service that can't say beforehand whether it has it (Real-Debrid). It is not discarded for
+ * that: playing it is what tells, and if the service doesn't have it the next source is tried.
+ */
+fun Stream.isCheckedOnPlay(): Boolean =
+    debridCacheStatus?.state == StreamDebridCacheState.UNKNOWN &&
+        DebridProviders.byId(debridCacheStatus.providerId)?.checksOnPlay == true
+
+/** How many of those are tried in a row, since each one takes several requests to a service that limits them. */
+const val MAX_CHECKED_ON_PLAY_ATTEMPTS = 10
 
 private val FINAL_CACHE_STATES = setOf(
     StreamDebridCacheState.CACHED,

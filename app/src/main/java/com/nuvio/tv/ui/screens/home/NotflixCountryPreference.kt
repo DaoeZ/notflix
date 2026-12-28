@@ -23,7 +23,7 @@ object NotflixCountryPreference {
         "TR", "RO", "CZ", "HU", "UA", "RU",
         "JP", "KR", "IN", "PH", "AU", "NZ", "ZA", "SA", "AE", "EG",
         // Reddit (Loud_Extent7148, Singapore): more of Asia; JustWatch covers all of them.
-        "SG", "MY", "TH", "ID", "TW", "HK", "IL"
+        "SG", "MY", "TH", "ID", "TW", "HK", "IL", "PK"
     )
 
     private var prefs: SharedPreferences? = null
@@ -38,6 +38,10 @@ object NotflixCountryPreference {
     private const val SHOW_MY_LIST_KEY = "my_list_row_visible"
     private val _showMyList = MutableStateFlow(true)
     val showMyList: StateFlow<Boolean> = _showMyList.asStateFlow()
+
+    private const val SHOW_AIRING_KEY = "airing_row_visible"
+    private val _showAiring = MutableStateFlow(true)
+    val showAiring: StateFlow<Boolean> = _showAiring.asStateFlow()
 
     private const val SHOW_FOR_YOU_KEY = "for_you_row_visible"
     private val _showForYou = MutableStateFlow(true)
@@ -58,6 +62,7 @@ object NotflixCountryPreference {
         _selectedCountry.value = if (stored.length == 2) stored else AUTO
         _showTop10.value = sp.getBoolean(SHOW_TOP10_KEY, true)
         _showMyList.value = sp.getBoolean(SHOW_MY_LIST_KEY, true)
+        _showAiring.value = sp.getBoolean(SHOW_AIRING_KEY, true)
         _showForYou.value = sp.getBoolean(SHOW_FOR_YOU_KEY, true)
         _showWatchToday.value = sp.getBoolean(SHOW_WATCH_TODAY_KEY, true)
         _landscapePosters.value = sp.getBoolean(LANDSCAPE_POSTERS_KEY, false)
@@ -71,6 +76,11 @@ object NotflixCountryPreference {
     fun setShowMyList(show: Boolean) {
         _showMyList.value = show
         prefs?.edit()?.putBoolean(SHOW_MY_LIST_KEY, show)?.apply()
+    }
+
+    fun setShowAiring(show: Boolean) {
+        _showAiring.value = show
+        prefs?.edit()?.putBoolean(SHOW_AIRING_KEY, show)?.apply()
     }
 
     fun setShowForYou(show: Boolean) {

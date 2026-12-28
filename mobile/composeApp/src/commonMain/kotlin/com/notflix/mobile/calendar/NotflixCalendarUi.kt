@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,8 +54,6 @@ import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.watchprogress.CurrentDateProvider
 import com.nuvio.app.features.watchprogress.WatchProgressClock
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.core.auth.AuthRepository
 import nuvio.composeapp.generated.resources.Res
@@ -71,7 +71,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The TV's `NotflixCalendarScreen` on its own screen: releases of the next 30 days by day, from
- * Trakt or from the shows Nuvio follows. Hidden titles and titles above the age limit are left out.
+ * Trakt and from the shows followed in Notflix. Hidden titles and titles above the age limit are left out.
  */
 @Composable
 internal fun NotflixCalendarScreen(onOpen: ((MetaPreview) -> Unit)?, onBack: () -> Unit) {
@@ -81,23 +81,33 @@ internal fun NotflixCalendarScreen(onOpen: ((MetaPreview) -> Unit)?, onBack: () 
     val upcoming = remember(published, profile, account, NotflixCalendarState.owner) {
         published.takeIf { NotflixCalendarState.owner?.isSameViewer() == true }.orEmpty()
     }
+    val publishedWatched by NotflixCalendarState.watched.collectAsStateWithLifecycle()
+    val watched = remember(publishedWatched, profile, account, NotflixCalendarState.owner) {
+        publishedWatched.takeIf { NotflixCalendarState.owner?.isSameViewer() == true }.orEmpty()
+    }
     val titleFilter = rememberTitleFilter()
     var attempt by remember { mutableIntStateOf(0) }
     var result by remember(profile, account) { mutableStateOf<CalendarResult?>(null) }
     var failed by remember(profile, account) { mutableStateOf(false) }
-    LaunchedEffect(upcoming, attempt, profile, account) {
+    var loading by remember(profile, account) { mutableStateOf(true) }
+    LaunchedEffect(upcoming, watched, attempt, profile, account) {
         failed = false
-        result = null
-        val loaded = try {
-            NotflixCalendar.upcoming(upcoming, CurrentDateProvider.todayIsoDate())
+        loading = true
+        // The first load shows the series as they arrive; a reload keeps the full list until the new one is ready.
+        val reload = result?.entries?.isNotEmpty() == true
+        try {
+            var latest: CalendarResult? = null
+            NotflixCalendar.upcoming(upcoming, CurrentDateProvider.todayIsoDate(), watched).collect {
+                latest = it
+                if (!reload) result = it
+            }
+            result = latest
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             failed = true
-            null
         }
-        currentCoroutineContext().ensureActive()
-        result = loaded
+        loading = false
     }
     val reminders by NotflixRemindersRepository.reminders.collectAsStateWithLifecycle()
     LaunchedEffect(profile) { NotflixRemindersRepository.ensureLoaded() }
@@ -117,17 +127,27 @@ internal fun NotflixCalendarScreen(onOpen: ((MetaPreview) -> Unit)?, onBack: () 
                     modifier = Modifier.clickable(role = Role.Button) { attempt++ }.padding(16.dp),
                 )
             }
-            shown == null -> Unit
+            shown == null || (loading && days.isEmpty()) -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = NotflixColors.Accent)
+            }
             else -> LazyColumn(Modifier.fillMaxSize().testTag("notflix-calendar"), contentPadding = PaddingValues(bottom = 24.dp)) {
                 item(key = "source") {
-                    Text(
-                        stringResource(
-                            if (shown.source == CalendarSource.TRAKT) Res.string.notflix_tv_calendar_source_trakt
-                            else Res.string.notflix_tv_calendar_source_nuvio,
-                        ),
-                        color = NotflixColors.Secondary, fontSize = 13.sp,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                    )
+                    Row(
+                        Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val trakt = stringResource(Res.string.notflix_tv_calendar_source_trakt)
+                        val own = stringResource(Res.string.notflix_tv_calendar_source_nuvio)
+                        Text(
+                            when (shown.source) {
+                                CalendarSource.TRAKT -> trakt
+                                CalendarSource.NUVIO -> own
+                                CalendarSource.BOTH -> "$trakt · $own"
+                            },
+                            color = NotflixColors.Secondary, fontSize = 13.sp, modifier = Modifier.weight(1f, fill = false),
+                        )
+                        if (loading) CircularProgressIndicator(Modifier.size(14.dp), color = NotflixColors.Accent, strokeWidth = 2.dp)
+                    }
                 }
                 if (days.isEmpty()) {
                     item(key = "empty") {

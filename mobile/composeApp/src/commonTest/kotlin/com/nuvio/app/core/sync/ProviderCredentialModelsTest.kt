@@ -1,5 +1,6 @@
 package com.nuvio.app.core.sync
 
+import com.nuvio.app.features.debrid.DebridProviders
 import com.nuvio.app.features.debrid.DebridSettings
 import com.nuvio.app.features.mdblist.MdbListSettings
 import com.nuvio.app.features.player.PlayerSettingsUiState
@@ -37,6 +38,14 @@ class ProviderCredentialModelsTest {
 
         assertEquals("remote-key", merged.values.single { it.provider == ProviderCredentialIds.TMDB }.value)
         assertEquals("", merged.mergeRemote(emptyList()).values.single { it.provider == ProviderCredentialIds.TMDB }.value)
+    }
+
+    @Test
+    fun `real debrid connection never leaves the device`() {
+        if (!DebridProviders.RealDebrid.visibleInUi) return // Hidden: nobody can connect it.
+        val providers = credentialSnapshot(TmdbSettings()).values.map { it.provider }
+
+        assertEquals(listOf("debrid:torbox", "debrid:premiumize"), providers.filter { it.startsWith("debrid:") })
     }
 
     @Test

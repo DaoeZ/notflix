@@ -209,6 +209,15 @@ fun AppearanceSelectionContent(
                     modifier = Modifier.testTag("my-list-show-toggle"),
                     expandSubtitleOnFocus = true
                 )
+                val showAiring by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showAiring.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.notflix_show_airing_title),
+                    subtitle = stringResource(R.string.notflix_show_airing_desc),
+                    checked = showAiring,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setShowAiring(!showAiring) },
+                    modifier = Modifier.testTag("airing-show-toggle"),
+                    expandSubtitleOnFocus = true
+                )
                 val showForYou by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showForYou.collectAsState()
                 SettingsToggleRow(
                     title = stringResource(R.string.notflix_show_for_you_title),

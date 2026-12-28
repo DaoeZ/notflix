@@ -105,6 +105,34 @@ internal data class TorboxCachedItemDto(
 )
 
 @Serializable
+internal data class RealDebridDeviceCodeDto(
+    @SerialName("device_code") val deviceCode: String? = null,
+    @SerialName("user_code") val userCode: String? = null,
+    @SerialName("verification_url") val verificationUrl: String? = null,
+    val interval: Int? = null,
+    @SerialName("expires_in") val expiresIn: Long? = null,
+)
+
+@Serializable
+internal data class RealDebridDeviceCredentialsDto(
+    @SerialName("client_id") val clientId: String? = null,
+    @SerialName("client_secret") val clientSecret: String? = null,
+)
+
+@Serializable
+internal data class RealDebridTokenDto(
+    @SerialName("access_token") val accessToken: String? = null,
+    @SerialName("refresh_token") val refreshToken: String? = null,
+    @SerialName("expires_in") val expiresIn: Long? = null,
+)
+
+@Serializable
+internal data class RealDebridErrorDto(
+    val error: String? = null,
+    @SerialName("error_code") val errorCode: Int? = null,
+)
+
+@Serializable
 internal data class RealDebridAddTorrentDto(
     val id: String? = null,
     val uri: String? = null,

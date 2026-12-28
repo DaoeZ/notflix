@@ -1623,6 +1623,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                             return
                         }
 
+                        if (tryRenewRejectedLink(error.findInvalidResponseCodeException()?.responseCode) { onPlayerError(error) }) {
+                            return
+                        }
+
                         if (tryParsingErrorProbeFallback(
                             error = error,
                             detailedError = detailedError,
@@ -1635,6 +1639,10 @@ internal fun PlayerRuntimeController.initializePlayer(
 
                         // ── Main Engine Failover ──
                         if (!audioDrmFailure && maybeAutoSwitchInternalPlayerOnStartupError(detailedError = detailedError, allowEngineFailover = allowEngineFailover)) {
+                            return
+                        }
+                        val notVideo = error.findCause<androidx.media3.exoplayer.source.UnrecognizedInputFormatException>() != null
+                        if (tryRenewRejectedLink(httpStatus = null, notVideo = notVideo) { onPlayerError(error) }) {
                             return
                         }
                         if (attemptAutoRetry(error, detailedError)) {

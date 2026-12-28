@@ -1,6 +1,9 @@
 package com.nuvio.tv.data.remote.api
 
 import com.nuvio.tv.data.remote.dto.RealDebridAddTorrentDto
+import com.nuvio.tv.data.remote.dto.RealDebridDeviceCodeDto
+import com.nuvio.tv.data.remote.dto.RealDebridDeviceCredentialsDto
+import com.nuvio.tv.data.remote.dto.RealDebridTokenDto
 import com.nuvio.tv.data.remote.dto.RealDebridTorrentInfoDto
 import com.nuvio.tv.data.remote.dto.RealDebridUnrestrictLinkDto
 import okhttp3.ResponseBody
@@ -12,8 +15,31 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface RealDebridApi {
+    @GET("https://api.real-debrid.com/oauth/v2/device/code")
+    suspend fun startDeviceAuthorization(
+        @Query("client_id") clientId: String,
+        @Query("new_credentials") newCredentials: String = "yes"
+    ): Response<RealDebridDeviceCodeDto>
+
+    @GET("https://api.real-debrid.com/oauth/v2/device/credentials")
+    suspend fun getDeviceCredentials(
+        @Query("client_id") clientId: String,
+        @Query("code") deviceCode: String
+    ): Response<RealDebridDeviceCredentialsDto>
+
+    /** [code] is the device code the first time and the refresh token from then on. */
+    @FormUrlEncoded
+    @POST("https://api.real-debrid.com/oauth/v2/token")
+    suspend fun getToken(
+        @Field("client_id") clientId: String,
+        @Field("client_secret") clientSecret: String,
+        @Field("code") code: String,
+        @Field("grant_type") grantType: String = "http://oauth.net/grant_type/device/1.0"
+    ): Response<RealDebridTokenDto>
+
     @GET("user")
     suspend fun getUser(
         @Header("Authorization") authorization: String

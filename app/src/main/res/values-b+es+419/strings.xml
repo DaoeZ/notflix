@@ -1754,7 +1754,7 @@
     <string name="stream_finding_source">Buscando fuentes de transmisión</string>
     <string name="debrid_resolving_stream">Resolviendo stream de Debrid</string>
     <string name="debrid_stale_stream">Este resultado de Debrid expiró. Actualizando streams.</string>
-    <string name="debrid_missing_api_key">Agrega una clave API de Debrid en Configuración.</string>
+    <string name="debrid_missing_api_key">Conecta una cuenta en Configuración.</string>
     <string name="debrid_not_cached">No está en caché en este servicio.</string>
     <string name="debrid_resolution_failed">No se pudo resolver este stream de Debrid.</string>
     <string name="youtube_resolving_stream">Cargando video de YouTube</string>

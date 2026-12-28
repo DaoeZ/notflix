@@ -1590,7 +1590,7 @@
 <string name="stream_finding_source">Recupero Sorgente Video</string>
 <string name="debrid_resolving_stream">Risoluzione del flusso debrid</string>
 <string name="debrid_stale_stream">Questo risultato Debrid è scaduto. Aggiornamento dei flussi in corso.</string>
-<string name="debrid_missing_api_key">Aggiungi una chiave API Debrid nelle Impostazioni.</string>
+<string name="debrid_missing_api_key">Connetti un account nelle Impostazioni.</string>
 <string name="debrid_not_cached">Non presente nella cache di questo servizio.</string>
 <string name="debrid_resolution_failed">Impossibile risolvere questo flusso Debrid.</string>
 <string name="stream_type_torrent">Torrent</string>

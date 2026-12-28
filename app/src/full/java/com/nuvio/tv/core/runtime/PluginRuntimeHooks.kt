@@ -8,6 +8,7 @@ import com.lagradost.cloudstream3.AcraApplication
 import com.lagradost.cloudstream3.app
 import com.lagradost.nicehttp.ignoreAllSSLErrors
 import com.nuvio.tv.NuvioApplication
+import com.nuvio.tv.core.network.AndroidSevenTls
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import org.conscrypt.Conscrypt
@@ -16,6 +17,9 @@ import java.security.Security
 
 object PluginRuntimeHooks {
     @Volatile private var application: Application? = null
+
+    /** Runs before Hilt builds the first network client. */
+    fun onApplicationAttach() = AndroidSevenTls.install()
 
     fun onApplicationCreate(application: Application) {
         // Defer heavy Conscrypt + baseClient init until a cloudstream extension is

@@ -3,6 +3,7 @@ package com.notflix.mobile.streams
 import com.nuvio.app.features.addons.AddonRepository
 import com.nuvio.app.features.addons.ManagedAddon
 import com.nuvio.app.features.addons.enabledAddons
+import com.nuvio.app.features.debrid.isCheckedOnPlay
 import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.features.streams.StreamDebridCacheState
 import com.nuvio.app.features.streams.StreamItem
@@ -51,6 +52,12 @@ object NotflixStreamPriority {
         val audio: PriorityAudioClassification,
     )
 
+    /** True when [stream] respects the size limit of the list, or its size is unknown. */
+    internal fun fitsMaxSize(stream: StreamItem, rules: List<StreamAutoPlayPriorityRule>): Boolean {
+        val maxSizeGb = rules.firstNotNullOfOrNull { it.maxSizeGb } ?: return true
+        return fitsPriorityMaxSize(streamSizeForPriority(stream), maxSizeGb)
+    }
+
     /** Same order as the TV's StreamTextSizeParser: structured fields, then the size written in the texts. */
     internal fun streamSizeForPriority(stream: StreamItem): Long? =
         stream.clientResolve?.stream?.raw?.size
@@ -81,8 +88,8 @@ object NotflixStreamPriority {
         when (stream.debridCacheStatus?.state) {
             StreamDebridCacheState.CACHED -> return true
             StreamDebridCacheState.NOT_CACHED,
-            StreamDebridCacheState.CHECKING,
-            StreamDebridCacheState.UNKNOWN -> return false
+            StreamDebridCacheState.CHECKING -> return false
+            StreamDebridCacheState.UNKNOWN -> if (!stream.isCheckedOnPlay) return false
             null -> Unit
         }
         // Debrid add-ons return http links for downloads too ([RD download], ⬇, ⏳); trust their own
@@ -90,7 +97,7 @@ object NotflixStreamPriority {
         val label = listOfNotNull(stream.name, stream.title, stream.description).joinToString(" ")
         if (POSITIVE_CACHED_LABEL.containsMatchIn(label)) return true
         if (NOT_CACHED_LABEL.containsMatchIn(label)) return false
-        return stream.isDirectDebridStream || (!stream.isTorrentStream && stream.playableDirectUrl != null)
+        return stream.isCheckedOnPlay || stream.isDirectDebridStream || (!stream.isTorrentStream && stream.playableDirectUrl != null)
     }
 
     private val POSITIVE_CACHED_LABEL = Regex("""(?i)(\[(?:RD|AD|TB|PM|ED|DL|OC|TR|PK)\+\]|⚡)""")
@@ -243,9 +250,10 @@ object NotflixStreamPriorityRepository {
     fun config(profileId: Int = ProfileRepository.activeProfileId): StreamAutoPlayPriorityConfig {
         val rawConfig = runCatching { NotflixProfileStorage.load(profileId, CONFIG_KEY) }.getOrNull()
         val rawList = runCatching { NotflixProfileStorage.load(profileId, LIST_KEY) }.getOrNull()
-        val raw = "$rawConfig|$rawList"
+        val rawEpisodes = runCatching { NotflixProfileStorage.load(profileId, EPISODES_MAX_SIZE_KEY) }.getOrNull()
+        val raw = "$rawConfig|$rawList|$rawEpisodes"
         if (cachedProfile != profileId || cachedRaw != raw) {
-            cachedConfig = decodeStreamAutoPlayPriorityConfig(rawConfig)
+            cachedConfig = decodeStreamAutoPlayPriorityConfig(rawConfig)?.withEpisodesMaxSize(rawEpisodes)
                 ?: StreamAutoPlayPriorityConfig.fromRules(decodeStreamAutoPlayPriorityList(rawList))
             cachedProfile = profileId
             cachedRaw = raw
@@ -256,8 +264,16 @@ object NotflixStreamPriorityRepository {
     fun rules(profileId: Int = ProfileRepository.activeProfileId): List<StreamAutoPlayPriorityRule> =
         config(profileId).toRules().resolveAddonNames(AddonRepository.uiState.value.addons.enabledAddons())
 
+    /** The rules with the size limit of the title being searched: movies and episodes have their own. */
+    fun rulesFor(type: String?, season: Int? = null): List<StreamAutoPlayPriorityRule> = rules().forContent(type, season)
+
     fun save(config: StreamAutoPlayPriorityConfig, profileId: Int = ProfileRepository.activeProfileId) {
         runCatching { NotflixProfileStorage.save(profileId, CONFIG_KEY, encodeStreamAutoPlayPriorityConfig(config)) }
+        runCatching {
+            val episodes = config.storedEpisodesMaxSize()
+            if (episodes == null) NotflixProfileStorage.remove(profileId, EPISODES_MAX_SIZE_KEY)
+            else NotflixProfileStorage.save(profileId, EPISODES_MAX_SIZE_KEY, episodes)
+        }
         notifyChanged()
         com.notflix.mobile.sync.NotflixSettingsSync.localChanged(profileId)
     }

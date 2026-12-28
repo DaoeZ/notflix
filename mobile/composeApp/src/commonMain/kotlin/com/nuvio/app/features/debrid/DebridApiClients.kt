@@ -275,14 +275,45 @@ internal object TorboxApiClient {
 
 internal object RealDebridApiClient {
     private const val BASE_URL = "https://api.real-debrid.com/rest/1.0"
+    private const val OAUTH_URL = "https://api.real-debrid.com/oauth/v2"
+
+    /** The public id Real-Debrid gives in its documentation for open-source apps. */
+    private const val OPEN_SOURCE_CLIENT_ID = "X245A4XAIBGVM"
+
+    suspend fun startDeviceAuthorization(): DebridApiResponse<RealDebridDeviceCodeDto> =
+        requestWithoutAuth(
+            method = "GET",
+            url = "$OAUTH_URL/device/code?${
+                queryString("client_id" to OPEN_SOURCE_CLIENT_ID, "new_credentials" to "yes")
+            }",
+        )
+
+    suspend fun getDeviceCredentials(deviceCode: String): DebridApiResponse<RealDebridDeviceCredentialsDto> =
+        requestWithoutAuth(
+            method = "GET",
+            url = "$OAUTH_URL/device/credentials?${
+                queryString("client_id" to OPEN_SOURCE_CLIENT_ID, "code" to deviceCode)
+            }",
+        )
+
+    /** [code] is the device code the first time and the refresh token from then on. */
+    suspend fun getToken(clientId: String, clientSecret: String, code: String): DebridApiResponse<RealDebridTokenDto> =
+        requestWithoutAuth(
+            method = "POST",
+            url = "$OAUTH_URL/token",
+            body = formBody(
+                listOf(
+                    "client_id" to clientId,
+                    "client_secret" to clientSecret,
+                    "code" to code,
+                    "grant_type" to "http://oauth.net/grant_type/device/1.0",
+                ),
+            ),
+            contentType = "application/x-www-form-urlencoded",
+        )
 
     suspend fun validateApiKey(apiKey: String): Boolean =
-        httpRequestRaw(
-            method = "GET",
-            url = "$BASE_URL/user",
-            headers = authHeaders(apiKey.trim()),
-            body = "",
-        ).status in 200..299
+        request<Unit>(method = "GET", url = "$BASE_URL/user", apiKey = apiKey.trim()).isSuccessful
 
     suspend fun addMagnet(apiKey: String, magnet: String): DebridApiResponse<RealDebridAddTorrentDto> =
         formRequest(
@@ -327,18 +358,19 @@ internal object RealDebridApiClient {
         url: String,
         apiKey: String,
         fields: List<Pair<String, String>>,
-    ): DebridApiResponse<T> {
-        val body = fields.joinToString("&") { (key, value) ->
-            "${encodeFormValue(key)}=${encodeFormValue(value)}"
-        }
-        return request(
+    ): DebridApiResponse<T> =
+        request(
             method = method,
             url = url,
             apiKey = apiKey,
-            body = body,
+            body = formBody(fields),
             contentType = "application/x-www-form-urlencoded",
         )
-    }
+
+    private fun formBody(fields: List<Pair<String, String>>): String =
+        fields.joinToString("&") { (key, value) ->
+            "${encodeFormValue(key)}=${encodeFormValue(value)}"
+        }
 
     private suspend inline fun <reified T> request(
         method: String,
@@ -346,8 +378,27 @@ internal object RealDebridApiClient {
         apiKey: String,
         body: String = "",
         contentType: String? = null,
+    ): DebridApiResponse<T> =
+        RealDebridAccess.withToken(apiKey) { token ->
+            requestWithHeaders(method, url, authHeaders(token), body, contentType)
+        }
+
+    private suspend inline fun <reified T> requestWithoutAuth(
+        method: String,
+        url: String,
+        body: String = "",
+        contentType: String? = null,
+    ): DebridApiResponse<T> =
+        requestWithHeaders(method, url, emptyMap(), body, contentType)
+
+    private suspend inline fun <reified T> requestWithHeaders(
+        method: String,
+        url: String,
+        authHeaders: Map<String, String>,
+        body: String,
+        contentType: String?,
     ): DebridApiResponse<T> {
-        val headers = authHeaders(apiKey) + listOfNotNull(
+        val headers = authHeaders + listOfNotNull(
             contentType?.let { "Content-Type" to it },
             "Accept" to "application/json",
         )

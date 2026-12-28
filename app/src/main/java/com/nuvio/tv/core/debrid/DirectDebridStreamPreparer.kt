@@ -5,6 +5,7 @@ import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.local.forContent
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamDebridCacheState
@@ -44,7 +45,9 @@ class DirectDebridStreamPreparer @Inject constructor(
             prioritizeCandidates(
                 streams = streams,
                 limit = limit,
-                playerSettings = playerSettings,
+                playerSettings = playerSettings.copy(
+                    streamAutoPlayPriorityList = playerSettings.streamAutoPlayPriorityList.forContent(null, season ?: episode)
+                ),
                 installedAddonNames = installedAddonNames
             )
         }

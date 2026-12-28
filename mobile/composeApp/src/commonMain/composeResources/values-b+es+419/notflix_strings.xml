@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Para ti</string>
     <string name="notflix_detail_download">Descarga</string>
     <string name="notflix_detail_download_episode">Descargar %1$s</string>
+    <string name="notflix_detail_downloaded">Descargado</string>
     <string name="notflix_download_wifi_only">Solo Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">En espera de Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Usar datos móviles</string>

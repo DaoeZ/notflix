@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Renombrar complemento</string>
     <string name="notflix_show_my_list_title">Mostrar la fila «Mi lista»</string>
     <string name="notflix_show_my_list_desc">Tus títulos guardados en Inicio</string>
+    <string name="notflix_show_airing_title">Mostrar la fila «En emisión esta semana»</string>
+    <string name="notflix_show_airing_desc">Episodios nuevos de esta semana de las series que sigues</string>
     <string name="notflix_show_for_you_title">Mostrar la fila «Para ti»</string>
     <string name="notflix_show_for_you_desc">Recomendaciones según lo que ves, en Inicio</string>
     <string name="notflix_custom_poster_title">Fuente de pósters propia</string>

@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">アドオン名を変更</string>
     <string name="notflix_show_my_list_title">「マイリスト」の列を表示</string>
     <string name="notflix_show_my_list_desc">保存したタイトルをホームに表示</string>
+    <string name="notflix_show_airing_title">「今週の放送」の列を表示</string>
+    <string name="notflix_show_airing_desc">フォロー中のドラマの今週の新エピソード</string>
     <string name="notflix_show_for_you_title">「あなたにおすすめ」の列を表示</string>
     <string name="notflix_show_for_you_desc">視聴内容にもとづくおすすめをホームに表示</string>
     <string name="parental_age_rating">年齢区分</string>

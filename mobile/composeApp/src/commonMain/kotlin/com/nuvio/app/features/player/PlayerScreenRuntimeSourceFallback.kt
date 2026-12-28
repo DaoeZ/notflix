@@ -135,6 +135,7 @@ internal fun PlayerScreenRuntime.tryFallbackToNextSourceAfterError(
                     triedKeys = sourceFallbackTriedKeys,
                     failedAddonId = failedAddonId,
                     failedInfoHash = failedInfoHash,
+                    priorityRules = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor(contentType ?: parentMetaType, season),
                 )
                 if (next == null) {
                     val searchDone = state.emptyStateReason != null || (!state.isAnyLoading && state.groups.isNotEmpty())
@@ -194,6 +195,7 @@ internal fun nextSourceFallbackCandidate(
     installedAddonNames: Set<String> = AddonRepository.uiState.value.addons.enabledAddons().map { it.displayTitle }.toSet(),
     debridEnabled: Boolean = DebridSettingsRepository.snapshot().canResolvePlayableLinks,
     activeResolverProviderId: String? = DebridSettingsRepository.snapshot().activeResolverProviderId,
+    priorityRules: List<com.notflix.mobile.streams.StreamAutoPlayPriorityRule> = com.notflix.mobile.streams.NotflixStreamPriorityRepository.rules(),
 ): StreamItem? {
     val untried = streams.filterNot { stream ->
         val key = stream.playerSourceIdentityKey()
@@ -212,5 +214,6 @@ internal fun nextSourceFallbackCandidate(
         selectedPlugins = settings.streamAutoPlaySelectedPlugins,
         debridEnabled = debridEnabled,
         activeResolverProviderId = activeResolverProviderId,
+        priorityRules = priorityRules,
     ).readyStreams.firstOrNull()
 }

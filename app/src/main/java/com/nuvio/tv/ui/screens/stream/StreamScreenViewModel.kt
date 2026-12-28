@@ -10,6 +10,9 @@ import com.nuvio.tv.core.debrid.DebridStreamPresentation
 import com.nuvio.tv.core.debrid.DirectDebridResolveResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
+import com.nuvio.tv.core.debrid.MAX_CHECKED_ON_PLAY_ATTEMPTS
+import com.nuvio.tv.core.debrid.isCheckedOnPlay
+import com.nuvio.tv.core.debrid.localAvailabilityHash
 import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.torrent.TorrentSettings
@@ -36,6 +39,7 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.data.local.BingeGroupCacheDataStore
+import com.nuvio.tv.data.local.forContent
 import com.nuvio.tv.data.mediaserver.ServerPlayback
 import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
 import com.nuvio.tv.data.mediaserver.ServerStreams
@@ -85,6 +89,9 @@ private const val TAG = "StreamScreenViewModel"
 private const val DIRECT_AUTOPLAY_HARD_TIMEOUT_MS = 60_000L
 private const val STREAM_FILTER_PAGE_SIZE = 100
 
+/** Half a second each: how long to wait for the add-ons still searching once a source has failed. */
+private const val NEXT_AUTO_PLAY_STREAM_POLLS = 30
+
 @HiltViewModel
 class StreamScreenViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -121,6 +128,9 @@ class StreamScreenViewModel @Inject constructor(
     private var streamLoadJob: Job? = null
     private var streamLoadScope: kotlinx.coroutines.CoroutineScope? = null
     private var streamLoadCompleted = false
+    /** Picks what auto-play would choose among some streams, with the settings of the current search. */
+    private var pickAutoPlayStream: (suspend (List<Stream>) -> Stream?)? = null
+    private val torrentsNotReady = mutableSetOf<String>()
     private var sourceChipErrorDismissJob: Job? = null
     private var pendingCacheSaveJob: Job? = null
     private var streamBadgePresentationJob: Job? = null
@@ -453,6 +463,7 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadScope = newScope
         streamLoadJob = newScope.launch {
             streamLoadCompleted = false
+            torrentsNotReady.clear()
             val playerSettings = playerSettingsDataStore.playerSettings.first()
             val strictPriority = playerSettings.streamAutoPlayMode == StreamAutoPlayMode.PRIORITY_LIST
             if (manualSelection) {
@@ -601,6 +612,27 @@ class StreamScreenViewModel @Inject constructor(
                 contentId?.let { bingeGroupCacheDataStore.getInfoHash(it) }
             } else null
 
+            suspend fun selectAutoPlayStream(
+                streams: List<Stream>,
+                rules: List<com.nuvio.tv.data.local.StreamAutoPlayPriorityRule>
+            ): Stream? = withContext(Dispatchers.Default) {
+                StreamAutoPlaySelector.selectAutoPlayStream(
+                    streams = streams,
+                    mode = playerSettings.streamAutoPlayMode,
+                    regexPattern = playerSettings.streamAutoPlayRegex,
+                    source = playerSettings.streamAutoPlaySource,
+                    installedAddonNames = installedAddonOrder.toSet(),
+                    selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
+                    selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
+                    preferredBingeGroup = persistedBingeGroup,
+                    preferBingeGroupInSelection = persistedBingeGroup != null,
+                    priorityList = rules,
+                    carryPriorityAudioLanguage = true
+                )
+            }
+            val rules = playerSettings.streamAutoPlayPriorityList.forContent(contentType, season)
+            pickAutoPlayStream = { streams -> selectAutoPlayStream(streams, rules) }
+
             val selectionMutex = Mutex()
             var checkedPriorityRules = 0
             suspend fun applySuccess(
@@ -704,7 +736,6 @@ class StreamScreenViewModel @Inject constructor(
                     )
                 } else null
 
-                val rules = playerSettings.streamAutoPlayPriorityList
                 val eligibleRules = if (strictPriority && !isAllLoaded) {
                     StreamAutoPlaySelector.settledPriorityRules(rules, completedSources, installedAddonOrder)
                 } else rules
@@ -717,21 +748,8 @@ class StreamScreenViewModel @Inject constructor(
                 } else if (!shouldAutoSelect) {
                     null
                 } else {
-                    withContext(Dispatchers.Default) {
-                        StreamAutoPlaySelector.selectAutoPlayStream(
-                            streams = allStreams,
-                            mode = playerSettings.streamAutoPlayMode,
-                            regexPattern = playerSettings.streamAutoPlayRegex,
-                            source = playerSettings.streamAutoPlaySource,
-                            installedAddonNames = installedAddonOrder.toSet(),
-                            selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                            selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
-                            preferredBingeGroup = persistedBingeGroup,
-                            preferBingeGroupInSelection = persistedBingeGroup != null,
-                            priorityList = eligibleRules,
-                            carryPriorityAudioLanguage = true
-                        )
-                    }.takeUnless { autoPlayHandledForSession || resolvedAutoPlayTarget }
+                    selectAutoPlayStream(allStreams, eligibleRules)
+                        .takeUnless { autoPlayHandledForSession || resolvedAutoPlayTarget }
                 }
                 if (selectedAutoPlayStream != null) {
                     resolvedAutoPlayTarget = true
@@ -1410,13 +1428,22 @@ class StreamScreenViewModel @Inject constructor(
             )
         }
 
-        val basePlaybackInfo = getStreamForPlayback(stream)
+        // One that is only checked on playing it may need another after it, so the search goes on meanwhile.
+        val checkedOnPlay = stream.isCheckedOnPlay()
+        val earlyPlaybackInfo = if (checkedOnPlay) null else getStreamForPlayback(stream)
         val result = directDebridResolver.resolve(stream, season, episode)
         val resolveMs = System.currentTimeMillis() - resolveStartMs
         Log.d(TAG, "resolveStreamForPlayback: debrid resolve completed in ${resolveMs}ms result=${result::class.simpleName}")
 
+        if (checkedOnPlay && result !is DirectDebridResolveResult.Success &&
+            result != DirectDebridResolveResult.MissingApiKey
+        ) {
+            nextAutoPlayStream(failed = stream)?.let { return resolveStreamForPlayback(it, saveLastLink) }
+        }
+
         return when (result) {
             is DirectDebridResolveResult.Success -> {
+                val basePlaybackInfo = earlyPlaybackInfo ?: getStreamForPlayback(stream)
                 if (!_uiState.value.isDirectAutoPlayFlow) {
                     updateUiStateIfChanged {
                         it.copy(
@@ -1618,6 +1645,23 @@ class StreamScreenViewModel @Inject constructor(
             kotlinx.coroutines.delay(700L)
             updateUiStateIfChanged { it.copy(externalPlayerOverlayVisible = false) }
         }
+    }
+
+    /** During auto-play, the next stream to try after one the service turned out not to have; null if none is left. */
+    private suspend fun nextAutoPlayStream(failed: Stream): Stream? {
+        if (_uiState.value.autoPlayStream == null) return null
+        failed.localAvailabilityHash()?.let(torrentsNotReady::add)
+        if (torrentsNotReady.size >= MAX_CHECKED_ON_PLAY_ATTEMPTS) return null
+        repeat(NEXT_AUTO_PLAY_STREAM_POLLS) {
+            val searching = !streamLoadCompleted && streamLoadJob?.isActive == true
+            val streams = _uiState.value.allStreams.filterNot { stream ->
+                stream.localAvailabilityHash()?.let(torrentsNotReady::contains) == true
+            }
+            pickAutoPlayStream?.invoke(streams)?.let { return it }
+            if (!searching) return null
+            kotlinx.coroutines.delay(500L)
+        }
+        return null
     }
 
     private fun showDirectDebridPlaybackError(message: String, refreshStreams: Boolean) {

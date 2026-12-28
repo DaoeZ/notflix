@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 object StreamsRepository {
+    private const val PREWARM_TTL_MS = 15 * 60 * 1_000L
     private val log = Logger.withTag("StreamsRepo")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val _uiState = MutableStateFlow(StreamsUiState())
@@ -33,6 +34,11 @@ object StreamsRepository {
 
     private var activeJob: Job? = null
     private var activeRequestKey: String? = null
+    /** When the details page loaded the current list ahead of Play; null once the user has opened it. */
+    private var prewarmedAtMs: Long? = null
+    /** When the current list was asked for; the playback report tells how old its links are. */
+    var listLoadedAtMs: Long? = null
+        private set
 
     fun requestToken(
         type: String,
@@ -72,6 +78,7 @@ object StreamsRepository {
             episode = episode,
             manualSelection = false,
             forceRefresh = false,
+            prewarm = true,
         )
     }
 
@@ -88,7 +95,7 @@ object StreamsRepository {
         )
     }
 
-    private fun load(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?, manualSelection: Boolean, forceRefresh: Boolean) {
+    private fun load(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?, manualSelection: Boolean, forceRefresh: Boolean, prewarm: Boolean = false) {
         val pluginUiState = if (AppFeaturePolicy.pluginsEnabled) {
             PluginRepository.initialize()
             PluginRepository.uiState.value
@@ -104,15 +111,21 @@ object StreamsRepository {
         )
         val requestKey = "$requestToken::pluginsGrouped=${pluginUiState.groupStreamsByRepository}"
         val currentState = _uiState.value
+        // The page may have stayed open long enough for the links loaded ahead of Play to expire.
+        val prewarmExpired = prewarmedAtMs?.let { epochMs() - it >= PREWARM_TTL_MS } == true
         if (
             !forceRefresh &&
+            !prewarmExpired &&
             activeRequestKey == requestKey &&
             (currentState.groups.isNotEmpty() || currentState.emptyStateReason != null || currentState.isAnyLoading)
         ) {
             log.d { "Skipping stream reload for unchanged request type=$type id=$videoId" }
+            if (!prewarm) prewarmedAtMs = null
             return
         }
 
+        prewarmedAtMs = if (prewarm) epochMs() else null
+        listLoadedAtMs = epochMs()
         activeRequestKey = requestKey
         activeJob?.cancel()
         _uiState.value = StreamsUiState(requestToken = requestToken)
@@ -123,7 +136,7 @@ object StreamsRepository {
         val streamBadgeRules = StreamBadgeSettingsRepository.snapshot()
         val autoPlayMode = playerSettings.streamAutoPlayMode
         val priorityRules = if (autoPlayMode == StreamAutoPlayMode.PRIORITY_LIST) {
-            NotflixStreamPriorityRepository.rules()
+            NotflixStreamPriorityRepository.rulesFor(type, season)
         } else emptyList()
         val isAutoPlayEnabled = !manualSelection && autoPlayMode != StreamAutoPlayMode.MANUAL &&
             !(autoPlayMode == StreamAutoPlayMode.REGEX_MATCH &&
@@ -457,7 +470,7 @@ object StreamsRepository {
             StreamSearchSessions.search(
                 profileId = ProfileRepository.activeProfileId,
                 targets = searchTargets,
-                forceRefresh = forceRefresh,
+                forceRefresh = forceRefresh || prewarmExpired,
             ).collect { completion ->
                 when (completion) {
                     is StreamLoadCompletion.Addon -> {

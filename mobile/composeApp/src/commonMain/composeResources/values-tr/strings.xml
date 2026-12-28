@@ -1494,7 +1494,7 @@
     <string name="streams_size">BOYUT %1$s</string>
     <string name="streams_torrent_not_supported">Bu yayın türü desteklenmiyor</string>
     <string name="debrid_missing_api_key">Ayarlar'dan bir hesap bağla.</string>
-    <string name="debrid_not_cached">TorBox'ta önbelleğe alınmamış.</string>
+    <string name="debrid_not_cached">Bu serviste önbelleğe alınmamış.</string>
     <string name="debrid_stream_stale">Bu bağlantının süresi dolmuş. Sonuçlar yenileniyor.</string>
     <string name="debrid_resolve_failed">Bu bağlantı açılamadı.</string>
     <string name="external_player_failed">Harici oynatıcı açılamadı</string>
@@ -2481,7 +2481,7 @@ Bu özelliği tamamen kendi sorumluluğunuzda kullanırsınız. P2P istediğiniz
     <string name="random_episode_unwatched">İzlenmemiş Bölümler</string>
     <string name="random_episode_include_watched">Tüm Bölümler</string>
     <string name="random_episode_empty_subtitle">Karıştırılacak bölüm bulunamadı.</string>
-    <string name="random_episode_caught_up">Tüm bölümleri izlediniz. Tekrar izlemek için \"Tüm Bölümler\" seçeneğini kullanın.</string>
+    <string name="random_episode_caught_up">Tüm bölümleri izlediniz. Tekrar izlemek için "Tüm Bölümler" seçeneğini kullanın.</string>
     <string name="random_episode_loading">Bölümler yükleniyor…</string>
     <string name="shuffle_starting">Karıştırma başlatılıyor…</string>
     <string name="shuffle_choose_episodes">Hangi bölümlerin karıştırılacağını seçin.</string>

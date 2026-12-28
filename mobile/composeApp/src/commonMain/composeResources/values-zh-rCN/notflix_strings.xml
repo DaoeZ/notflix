@@ -40,6 +40,7 @@
     <string name="notflix_for_you">为你推荐</string>
     <string name="notflix_detail_download">下载</string>
     <string name="notflix_detail_download_episode">下载 %1$s</string>
+    <string name="notflix_detail_downloaded">已下载</string>
     <string name="notflix_download_wifi_only">仅限 Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">正在等待 Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">使用移动数据</string>

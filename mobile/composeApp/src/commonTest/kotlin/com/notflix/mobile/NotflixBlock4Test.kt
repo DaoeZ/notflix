@@ -30,6 +30,7 @@ class NotflixBlock4Test {
             postPlayRecommendationsEnabled = true,
             showTop10 = true,
             showMyList = true,
+            showAiring = false,
             showForYou = false,
             showAddonName = false,
         )

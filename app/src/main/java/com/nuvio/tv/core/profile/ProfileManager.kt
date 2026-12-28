@@ -60,8 +60,9 @@ class ProfileManager @Inject constructor(
     val confirmExitEnabled: StateFlow<Boolean> = profileDataStore.confirmExitEnabled
         .stateIn(scope, SharingStarted.Eagerly, false)
 
+    // Starts off so a splash the user turned off never flashes before the stored value is read.
     val startupSplashEnabled: StateFlow<Boolean> = profileDataStore.startupSplashEnabled
-        .stateIn(scope, SharingStarted.Eagerly, true)
+        .stateIn(scope, SharingStarted.Eagerly, false)
 
     val profiles: StateFlow<List<UserProfile>> = profileDataStore.profilesList
         .stateIn(scope, SharingStarted.Eagerly, listOf(

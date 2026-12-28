@@ -2231,7 +2231,7 @@
     <string name="debrid_resolving_stream">Debrid स्ट्रीम हल की जा रही है</string>
     <string name="debrid_stale_stream">यह Debrid नतीजा समाप्त हो गया। स्ट्रीम रीफ़्रेश हो रही हैं।</string>
     <string name="debrid_missing_api_key">सेटिंग्स में कोई खाता कनेक्ट करें।</string>
-    <string name="debrid_not_cached">Torbox पर कैश में नहीं।</string>
+    <string name="debrid_not_cached">इस सेवा पर कैश में नहीं है।</string>
     <string name="debrid_resolution_failed">यह Debrid स्ट्रीम हल नहीं हो सकी।</string>
     <string name="youtube_resolving_stream">YouTube वीडियो लोड हो रहा है</string>
     <string name="youtube_resolution_failed">यह YouTube वीडियो लोड नहीं हो सका।</string>

@@ -1346,7 +1346,7 @@
     <string name="stream_finding_source">جاري البحث عن مصدر</string>
     <string name="debrid_resolving_stream">جاري معالجة روابط ديبريد</string>
     <string name="debrid_stale_stream">نتيجة ديبريد انتهت صلاحيتها. جاري تحديث الروابط</string>
-    <string name="debrid_missing_api_key">أدخل مفتاح API لمزود خدمة ديبريد في الاعدادات.</string>
+    <string name="debrid_missing_api_key">اربط حسابًا من الإعدادات.</string>
     <string name="debrid_not_cached">ليس جاهزًا عند مزود الخدمة.</string>
     <string name="debrid_resolution_failed">تعذر جلب رابط ديبريد.</string>
     <string name="stream_type_torrent">تورنت</string>

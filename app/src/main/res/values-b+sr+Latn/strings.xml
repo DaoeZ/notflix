@@ -1621,8 +1621,8 @@
     <string name="stream_finding_source">Pronalaženje izvora strima</string>
     <string name="debrid_resolving_stream">Rešavanje Debrid strima</string>
     <string name="debrid_stale_stream">Ovaj Debrid rezultat je istekao. Osvežavanje strimova.</string>
-    <string name="debrid_missing_api_key">Dodajte Debrid API ključ u Podešavanjima.</string>
-    <string name="debrid_not_cached">Nije kesirano na ovom servisu.</string>
+    <string name="debrid_missing_api_key">Povežite nalog u Podešavanjima.</string>
+    <string name="debrid_not_cached">Nije keširano na ovom servisu.</string>
     <string name="debrid_resolution_failed">Nije moguće razrešiti ovaj Debrid strim.</string>
     <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>

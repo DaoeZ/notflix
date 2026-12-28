@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">重新命名外掛程式</string>
     <string name="notflix_show_my_list_title">顯示「我的片單」列</string>
     <string name="notflix_show_my_list_desc">在首頁顯示你儲存的內容</string>
+    <string name="notflix_show_airing_title">顯示「本週播出」列</string>
+    <string name="notflix_show_airing_desc">你追蹤的影集本週更新的內容</string>
     <string name="notflix_show_for_you_title">顯示「為你推薦」列</string>
     <string name="notflix_show_for_you_desc">在首頁顯示依你的觀看推薦的內容</string>
     <string name="parental_age_rating">年齡分級</string>

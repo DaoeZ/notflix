@@ -1267,7 +1267,7 @@ private fun DebridDeviceAuthDialog(
         while (true) {
             delay(activeSession.intervalSeconds.coerceAtLeast(1) * 1_000L)
             isPolling = true
-            val result = runCatching {
+            val answer = runCatching {
                 viewModel.redeemDeviceAuthorization(provider.id, activeSession.deviceCode)
             }.getOrElse { error ->
                 if (error is CancellationException) throw error
@@ -1278,7 +1278,10 @@ private fun DebridDeviceAuthDialog(
                 }
             }
             isPolling = false
-            when (result) {
+            // Real-Debrid keeps answering "not yet" to an old code, so its end is known by the clock (epoch ms).
+            val expired = answer == DebridDeviceAuthorizationTokenResult.Pending &&
+                activeSession.expiresAt?.toLongOrNull()?.let { System.currentTimeMillis() >= it } == true
+            when (val result = if (expired) DebridDeviceAuthorizationTokenResult.Expired else answer) {
                 is DebridDeviceAuthorizationTokenResult.Authorized -> {
                     onConnected(result.accessToken)
                     onDismiss()

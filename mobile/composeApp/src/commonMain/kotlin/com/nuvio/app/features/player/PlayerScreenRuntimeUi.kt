@@ -47,6 +47,7 @@ import com.nuvio.app.features.p2p.formatP2pSpeed
 import com.nuvio.app.features.player.skip.internalSkipAction
 import com.nuvio.app.features.servers.ServerStreams
 import com.nuvio.app.features.streams.streamAddonInstanceId
+import com.nuvio.app.features.streams.reportsUnplayableContent
 import com.nuvio.app.isIos
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
@@ -274,7 +275,13 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                     },
                     onError = { message ->
                         if (!active.value || playbackKey != activePlaybackKey) return@PlatformPlayerSurface
-                        if (message != null && tryRefreshExpiredLinkAfterError(message)) {
+                        val failedUrl = activeSourceUrl
+                        if (message?.reportsUnplayableContent() == true && serverAnswerLoggedUrl != failedUrl) {
+                            serverAnswerLoggedUrl = failedUrl
+                            val headers = activeSourceHeaders
+                            scope.launch { com.notflix.mobile.player.logServerAnswer(failedUrl, headers) }
+                        }
+                        if (message != null && tryRefreshExpiredLinkAfterError(message) { maybeFailoverPlaybackEngine(resolvedAutoEngine) }) {
                             return@PlatformPlayerSurface
                         }
                         if (message != null && tryFallbackToNextSourceAfterError(message)) {
@@ -283,6 +290,9 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                         // Engine failover is decided here, driven by its own player setting;
                         // the engine's own decoder/MIME retries have already been tried.
                         if (message != null && maybeFailoverPlaybackEngine(resolvedAutoEngine)) {
+                            return@PlatformPlayerSurface
+                        }
+                        if (message != null && tryRefreshExpiredLinkAfterError(message, enginesTried = true) { false }) {
                             return@PlatformPlayerSurface
                         }
                         errorMessage = message

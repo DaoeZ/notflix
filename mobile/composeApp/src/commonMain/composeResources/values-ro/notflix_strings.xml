@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Pentru tine</string>
     <string name="notflix_detail_download">Descarcă</string>
     <string name="notflix_detail_download_episode">Descarcă %1$s</string>
+    <string name="notflix_detail_downloaded">Descărcat</string>
     <string name="notflix_download_wifi_only">Doar prin Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">În așteptarea conexiunii Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Folosește datele mobile</string>

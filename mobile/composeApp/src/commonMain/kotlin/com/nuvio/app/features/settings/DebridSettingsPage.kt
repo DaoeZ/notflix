@@ -72,6 +72,7 @@ import com.nuvio.app.features.debrid.DebridStreamSortCriterion
 import com.nuvio.app.features.debrid.DebridStreamSortDirection
 import com.nuvio.app.features.debrid.DebridStreamSortKey
 import com.nuvio.app.features.debrid.DebridStreamVisualTag
+import com.nuvio.app.features.debrid.hasExpired
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
@@ -1373,7 +1374,7 @@ private fun DebridDeviceAuthDialog(
         while (true) {
             delay(activeSession.intervalSeconds.coerceAtLeast(1) * 1_000L)
             isPolling = true
-            val result = runCatching {
+            val answer = runCatching {
                 DebridProviderApis.apiFor(provider.id)
                     ?.redeemDeviceAuthorization(activeSession.deviceCode)
                     ?: DebridDeviceAuthorizationTokenResult.Unsupported
@@ -1394,7 +1395,8 @@ private fun DebridDeviceAuthDialog(
                 }
             }
             isPolling = false
-            when (result) {
+            val expired = answer == DebridDeviceAuthorizationTokenResult.Pending && activeSession.hasExpired()
+            when (val result = if (expired) DebridDeviceAuthorizationTokenResult.Expired else answer) {
                 is DebridDeviceAuthorizationTokenResult.Authorized -> {
                     clearPendingDeviceAuthorization(provider.id)
                     onConnected(result.accessToken)
@@ -1562,7 +1564,7 @@ private fun loadPendingDeviceAuthorization(providerId: String): DebridDeviceAuth
                 debridDeviceAuthorizationJson.decodeFromString<DebridDeviceAuthorization>(payload)
             }.getOrNull()
         }
-        ?.takeIf { it.providerId == providerId }
+        ?.takeIf { it.providerId == providerId && !it.hasExpired() }
 
 private fun savePendingDeviceAuthorization(session: DebridDeviceAuthorization) {
     DebridSettingsStorage.savePendingDeviceAuthorization(

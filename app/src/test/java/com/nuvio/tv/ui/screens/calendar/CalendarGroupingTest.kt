@@ -85,6 +85,19 @@ class CalendarGroupingTest {
         assertTrue(isHiddenCalendarEntry(entry, setOf("tv:777")))
     }
 
+    @Test
+    fun `a half watched series counts as followed and a movie does not`() {
+        fun watching(id: String, type: String) = com.nuvio.tv.ui.screens.home.ContinueWatchingItem.InProgress(
+            progress = com.nuvio.tv.domain.model.WatchProgress(
+                contentId = id, contentType = type, name = id, poster = null, backdrop = null, logo = null,
+                videoId = id, season = null, episode = null, episodeTitle = null,
+                position = 1L, duration = 2L, lastWatched = 1L
+            )
+        )
+        assertEquals("tt1", watching("tt1", "series").toCalendarNuvioShow()?.contentId)
+        assertEquals(null, watching("tt2", "movie").toCalendarNuvioShow())
+    }
+
     private fun entry(contentId: String, instant: String) = CalendarEntry(
         contentId = contentId,
         seriesName = "Show $contentId",

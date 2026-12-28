@@ -25,12 +25,12 @@ class DebridProviderTest {
     }
 
     @Test
-    fun `real debrid stays hidden from local addon capability paths`() {
-        assertTrue(DebridProviders.RealDebrid.authMethod == DebridProviderAuthMethod.ApiKey)
+    fun `real debrid connects with a code and resolves torrents without a cache check`() {
+        assertTrue(DebridProviders.RealDebrid.authMethod == DebridProviderAuthMethod.DeviceCode)
         assertFalse(DebridProviders.RealDebrid.visibleInUi)
         assertTrue(DebridProviders.RealDebrid.supports(DebridProviderCapability.ClientResolve))
         assertFalse(DebridProviders.RealDebrid.supports(DebridProviderCapability.LocalTorrentCacheCheck))
-        assertFalse(DebridProviders.RealDebrid.supports(DebridProviderCapability.LocalTorrentResolve))
+        assertTrue(DebridProviders.RealDebrid.supports(DebridProviderCapability.LocalTorrentResolve))
         assertFalse(DebridProviders.RealDebrid.supports(DebridProviderCapability.CloudLibrary))
     }
 }

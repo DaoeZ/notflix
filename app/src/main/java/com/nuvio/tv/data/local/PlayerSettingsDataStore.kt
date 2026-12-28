@@ -549,7 +549,7 @@ enum class Dv7HandlingMode {
 /** Device-only switch (never synced): whether this device shares its stream priority with the others. */
 internal const val SYNC_STREAM_PRIORITY_KEY = "notflix_sync_stream_priority"
 /** Addon and quality priority, the keys the switch above keeps on this device when it is off. */
-internal val STREAM_PRIORITY_KEYS = setOf("stream_auto_play_priority_list", "stream_auto_play_priority_config")
+internal val STREAM_PRIORITY_KEYS = setOf("stream_auto_play_priority_list", "stream_auto_play_priority_config", EPISODES_MAX_SIZE_KEY)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
@@ -636,6 +636,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
     private val streamAutoPlayPriorityListKey = stringPreferencesKey("stream_auto_play_priority_list")
     private val streamAutoPlayPriorityConfigKey = stringPreferencesKey("stream_auto_play_priority_config")
+    private val episodesMaxSizeKey = stringPreferencesKey(EPISODES_MAX_SIZE_KEY)
     private val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
     private val postPlayMovieThresholdPercentKey = intPreferencesKey("post_play_movie_threshold_percent")
     private val streamAutoPlayNextEpisodeEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_enabled")
@@ -1470,16 +1471,18 @@ class PlayerSettingsDataStore @Inject constructor(
     suspend fun setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
         store().edit { prefs ->
             prefs[streamAutoPlayPriorityConfigKey] = encodeStreamAutoPlayPriorityConfig(config)
+            val episodes = config.storedEpisodesMaxSize()
+            if (episodes == null) prefs.remove(episodesMaxSizeKey) else prefs[episodesMaxSizeKey] = episodes
         }
     }
 
     /** The saved config wins; older installs only have the pair list, which is read exactly as before. */
     private fun priorityRulesFrom(prefs: androidx.datastore.preferences.core.Preferences): List<StreamAutoPlayPriorityRule> =
-        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.toRules()
+        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.withEpisodesMaxSize(prefs[episodesMaxSizeKey])?.toRules()
             ?: decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey])
 
     private fun priorityConfigFrom(prefs: androidx.datastore.preferences.core.Preferences): StreamAutoPlayPriorityConfig =
-        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])
+        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.withEpisodesMaxSize(prefs[episodesMaxSizeKey])
             ?: StreamAutoPlayPriorityConfig.fromRules(decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey]))
 
     suspend fun setPostPlayRecommendationsEnabled(enabled: Boolean) {

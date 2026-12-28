@@ -4,6 +4,11 @@ import com.nuvio.app.features.player.SubtitleRequestExtras
 import com.nuvio.app.features.player.addonSubtitleRequests
 import com.nuvio.app.features.streams.StreamItem
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -227,6 +232,19 @@ object DownloadsRepository {
         ensureLoaded()
         val key = buildLogicalKey(parentMetaId, seasonNumber, episodeNumber)
         return _uiState.value.items.any { it.logicalContentKey == key && it.isAvailableDownload() }
+    }
+
+    /** Notflix: season and episode (both null for a movie) of what [parentMetaId] already has on this device. */
+    internal fun downloadedOf(parentMetaId: String): Flow<Set<Pair<Int?, Int?>>> {
+        ensureLoaded()
+        val id = parentMetaId.trim()
+        return _uiState
+            .map { state -> state.items.filter { it.parentMetaId == id && it.status == DownloadStatus.Completed } }
+            .distinctUntilChanged()
+            .map { items ->
+                items.filter { it.hasPlayableLocalFile() }.map { it.seasonNumber to it.episodeNumber }.toSet()
+            }
+            .flowOn(Dispatchers.Default)
     }
 
     private fun DownloadItem.isAvailableDownload(): Boolean = when (status) {

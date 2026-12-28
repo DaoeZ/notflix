@@ -1313,7 +1313,7 @@
     <string name="stream_finding_source">A procurar fonte do stream</string>
     <string name="debrid_resolving_stream">A resolver stream debrid</string>
     <string name="debrid_stale_stream">Este resultado Debrid expirou. A atualizar os streams.</string>
-    <string name="debrid_missing_api_key">Adiciona uma chave API Debrid nas Definições.</string>
+    <string name="debrid_missing_api_key">Liga uma conta nas Definições.</string>
     <string name="debrid_not_cached">Não está em cache neste serviço.</string>
     <string name="debrid_resolution_failed">Não foi possível resolver este stream Debrid.</string>
     <string name="stream_type_torrent">Torrent</string>

@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">ایڈ آن کا نام تبدیل کریں</string>
     <string name="notflix_show_my_list_title">“میری فہرست” قطار دکھائیں</string>
     <string name="notflix_show_my_list_desc">ہوم پر آپ کے محفوظ کردہ عنوانات</string>
+    <string name="notflix_show_airing_title">“اس ہفتے نشر ہو رہا ہے” قطار دکھائیں</string>
+    <string name="notflix_show_airing_desc">آپ کی فالو کردہ سیریز کی اس ہفتے کی نئی اقساط</string>
     <string name="notflix_show_for_you_title">“آپ کے لیے” قطار دکھائیں</string>
     <string name="notflix_show_for_you_desc">آپ جو دیکھتے ہیں اس کی بنیاد پر سفارشات، ہوم پر</string>
     <string name="notflix_custom_poster_title">اپنی مرضی کا پوسٹر ماخذ</string>

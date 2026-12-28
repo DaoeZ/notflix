@@ -1351,7 +1351,7 @@
     <string name="stream_finding_source">ストリームソースを検索中</string>
     <string name="debrid_resolving_stream">Debridストリームを解決中</string>
     <string name="debrid_stale_stream">このDebrid結果の有効期限が切れました。ストリームを更新中です。</string>
-    <string name="debrid_missing_api_key">設定でDebrid APIキーを追加してください。</string>
+    <string name="debrid_missing_api_key">設定でアカウントを連携してください。</string>
     <string name="debrid_not_cached">このサービスではキャッシュされていません。</string>
     <string name="debrid_resolution_failed">このDebridストリームを解決できませんでした。</string>
     <string name="stream_type_torrent">トレント</string>

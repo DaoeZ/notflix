@@ -2436,7 +2436,7 @@
     <string name="catalog_order_follow_addons_desc">Katalogerna följer ordningen i tilläggens manifest. Samlingar kan fortfarande flyttas mellan tillägg.</string>
     <string name="debrid_resolving_stream">Hämtar uppspelningslänk via Debrid</string>
     <string name="debrid_stale_stream">Debrid-resultatet har gått ut. Uppdaterar strömlistan.</string>
-    <string name="debrid_missing_api_key">Lägg till en API-nyckel för Debrid i inställningarna.</string>
+    <string name="debrid_missing_api_key">Anslut ett konto i inställningarna.</string>
     <string name="debrid_not_cached">Finns inte i tjänstens cache.</string>
     <string name="debrid_resolution_failed">Det gick inte att hämta uppspelningslänken för den här Debrid-strömmen.</string>
     <string name="youtube_resolving_stream">Läser in YouTube-videon</string>

@@ -78,7 +78,11 @@
     <string name="extras_addon_rename_title">சேர்க்கைக்கு மறுபெயரிடு</string>
     <string name="notflix_show_my_list_title">“என் பட்டியல்” வரிசையைக் காட்டு</string>
     <string name="notflix_show_my_list_desc">முகப்பில் நீங்கள் சேமித்த தலைப்புகள்</string>
+    <string name="notflix_show_airing_title">“இந்த வாரம் ஒளிபரப்பு” வரிசையைக் காட்டு</string>
+    <string name="notflix_show_airing_desc">நீங்கள் பின்தொடரும் தொடர்களின் இந்த வாரப் புதிய அத்தியாயங்கள்</string>
     <string name="notflix_show_for_you_title">“உங்களுக்காக” வரிசையைக் காட்டு</string>
     <string name="notflix_show_for_you_desc">நீங்கள் பார்ப்பதை வைத்துப் பரிந்துரைகள், முகப்பில்</string>
     <string name="parental_age_rating">வயது மதிப்பீடு</string>
+    <string name="debrid_not_cached">இந்தச் சேவையில் கேச் செய்யப்படவில்லை.</string>
+    <string name="debrid_missing_api_key">அமைப்புகளில் ஒரு கணக்கை இணைக்கவும்.</string>
 </resources>

@@ -1340,7 +1340,7 @@
     <string name="stream_finding_source">Търсене на източник на поток</string>
     <string name="debrid_resolving_stream">Разрешаване на debrid поток</string>
     <string name="debrid_stale_stream">Този Debrid резултат е изтекъл. Обновяване на потоците.</string>
-    <string name="debrid_missing_api_key">Добави Debrid API ключ в Настройки.</string>
+    <string name="debrid_missing_api_key">Свържете акаунт в Настройки.</string>
     <string name="debrid_not_cached">Не е кеширано в тази услуга.</string>
     <string name="debrid_resolution_failed">Не можахме да разрешим този Debrid поток.</string>
     <string name="stream_type_torrent">Torrent</string>

@@ -33,7 +33,9 @@ data class StreamAutoPlayPriorityRule(
     val quality: StreamAutoPlayQuality = StreamAutoPlayQuality.UHD_2160,
     val cachedOnly: Boolean = false,
     val audioLanguage: String? = null,
-    val maxSizeGb: Int? = null
+    /** The limit for movies; [forContent] puts the one for episodes here. */
+    val maxSizeGb: Int? = null,
+    val maxSizeGbEpisodes: Int? = maxSizeGb
 )
 
 @Serializable
@@ -55,7 +57,8 @@ data class StreamAutoPlayPriorityConfig(
     val cachedOnly: Boolean = false,
     val audioLanguages: List<String> = emptyList(),
     val priority: StreamAutoPlayPriority = StreamAutoPlayPriority.CALIDAD,
-    val maxSizeGb: Int? = null
+    val maxSizeGb: Int? = null,
+    val maxSizeGbEpisodes: Int? = maxSizeGb
 ) {
     fun toRules(): List<StreamAutoPlayPriorityRule> {
         val addonRows: List<String?> = addons
@@ -69,12 +72,12 @@ data class StreamAutoPlayPriorityConfig(
         return when (priority) {
             StreamAutoPlayPriority.CALIDAD -> qualityRows.flatMap { quality ->
                 languageRows.flatMap { language ->
-                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb) }
+                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb, maxSizeGbEpisodes) }
                 }
             }
             StreamAutoPlayPriority.IDIOMA -> languageRows.flatMap { language ->
                 qualityRows.flatMap { quality ->
-                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb) }
+                    addonRows.map { addon -> StreamAutoPlayPriorityRule(addon, quality, cachedOnly, language, maxSizeGb, maxSizeGbEpisodes) }
                 }
             }
         }
@@ -96,7 +99,8 @@ data class StreamAutoPlayPriorityConfig(
                 cachedOnly = rules.any { it.cachedOnly },
                 audioLanguages = normalizeAudioLanguageList(rules.mapNotNull { it.audioLanguage }),
                 priority = StreamAutoPlayPriority.CALIDAD,
-                maxSizeGb = rules.firstNotNullOfOrNull { it.maxSizeGb }
+                maxSizeGb = rules.firstNotNullOfOrNull { it.maxSizeGb },
+                maxSizeGbEpisodes = rules.firstNotNullOfOrNull { it.maxSizeGbEpisodes }
             )
 
         /** Choices of the size limit, in GB. */
@@ -117,6 +121,26 @@ internal fun normalizeAudioLanguageList(codes: List<String>): List<String> {
 
 /** A stored limit that is not a positive number means no limit. */
 private fun validMaxSizeGb(value: Int?): Int? = value?.takeIf { it > 0 }
+
+/**
+ * The limit for episodes has a setting of its own instead of a field in the list: 1.1 rewrites the whole list
+ * when it is edited there and would drop the field, but it keeps and passes on settings it does not know.
+ */
+internal const val EPISODES_MAX_SIZE_KEY = "stream_auto_play_priority_max_size_episodes"
+
+/** Null when it is the same as for movies, 0 for "no limit". */
+internal fun StreamAutoPlayPriorityConfig.storedEpisodesMaxSize(): String? =
+    if (validMaxSizeGb(maxSizeGbEpisodes) == validMaxSizeGb(maxSizeGb)) null else (validMaxSizeGb(maxSizeGbEpisodes) ?: 0).toString()
+
+/** Without a stored value (never set apart, or saved by 1.1) the limit of the list applies to episodes too. */
+internal fun StreamAutoPlayPriorityConfig.withEpisodesMaxSize(stored: String?): StreamAutoPlayPriorityConfig =
+    stored?.toIntOrNull()?.let { copy(maxSizeGbEpisodes = validMaxSizeGb(it)) } ?: this
+
+/** The rules for one title: with a season, or any type other than a movie, the limit for episodes applies. */
+internal fun List<StreamAutoPlayPriorityRule>.forContent(type: String?, season: Int? = null): List<StreamAutoPlayPriorityRule> {
+    val isEpisode = season != null || !(type.isNullOrBlank() || type.trim().endsWith("movie", ignoreCase = true))
+    return if (isEpisode) map { it.copy(maxSizeGb = it.maxSizeGbEpisodes) } else this
+}
 
 /** True when the size is unknown or within [maxSizeGb] (null = no limit). */
 internal fun fitsPriorityMaxSize(sizeBytes: Long?, maxSizeGb: Int?): Boolean =
@@ -255,7 +279,10 @@ internal fun decodeStreamAutoPlayPriorityList(raw: String?): List<StreamAutoPlay
                     // M59 rules accepted any selected language. Expand all of them at the same
                     // rule position so the list-only DataStore fallback keeps those alternatives.
                     languages.map { language ->
-                        StreamAutoPlayPriorityRule(row.addonName, row.quality, row.cachedOnly, language, validMaxSizeGb(row.maxSizeGb))
+                        StreamAutoPlayPriorityRule(
+                            row.addonName, row.quality, row.cachedOnly, language,
+                            validMaxSizeGb(row.maxSizeGb)
+                        )
                     }
                 }
             }.getOrNull()

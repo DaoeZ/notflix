@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Preimenuj dodatak</string>
     <string name="notflix_show_my_list_title">Prikaži red „Moj spisak“</string>
     <string name="notflix_show_my_list_desc">Vaši sačuvani naslovi na početnoj</string>
+    <string name="notflix_show_airing_title">Prikaži red „Emituje se ove nedelje“</string>
+    <string name="notflix_show_airing_desc">Nove epizode serija koje pratite, ove nedelje</string>
     <string name="notflix_show_for_you_title">Prikaži red „Za tebe“</string>
     <string name="notflix_show_for_you_desc">Preporuke prema onome što gledate, na početnoj</string>
     <string name="parental_age_rating">Uzrasna kategorija</string>

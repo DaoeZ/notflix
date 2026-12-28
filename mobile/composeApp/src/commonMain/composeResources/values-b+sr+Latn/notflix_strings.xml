@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Za tebe</string>
     <string name="notflix_detail_download">Preuzimanje</string>
     <string name="notflix_detail_download_episode">Preuzmi %1$s</string>
+    <string name="notflix_detail_downloaded">Preuzeto</string>
     <string name="notflix_download_wifi_only">Samo Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Čeka se Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Koristi mobilne podatke</string>

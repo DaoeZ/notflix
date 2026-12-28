@@ -41,6 +41,7 @@ internal fun notflixSettingsInventory(): List<NotflixSettingLocation> = listOf(
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_post_play_movie_threshold", NotflixSettingsPage.UP_NEXT),
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_priority_cached_only_title", NotflixSettingsPage.PLAYBACK, nested = true),
     NotflixSettingLocation("PlaybackAutoPlaySettings.notflix_priority_max_size_title", NotflixSettingsPage.PLAYBACK, nested = true),
+    NotflixSettingLocation("PlaybackAutoPlaySettings.notflix_priority_max_size_episodes", NotflixSettingsPage.PLAYBACK, nested = true),
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_priority_audio_languages_title", NotflixSettingsPage.PLAYBACK, nested = true),
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_priority_spanish_only_title", NotflixSettingsPage.PLAYBACK, hiddenReason = "Solo Nuvio: el editor Notflix usa la lista de idiomas del audio de M65 en lugar del interruptor de solo español.", nested = true),
     NotflixSettingLocation("PlaybackAutoPlaySettings.autoplay_priority_priority_title", NotflixSettingsPage.PLAYBACK, nested = true),

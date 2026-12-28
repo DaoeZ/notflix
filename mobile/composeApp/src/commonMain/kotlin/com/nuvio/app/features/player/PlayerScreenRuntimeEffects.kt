@@ -41,6 +41,9 @@ import com.nuvio.app.features.debrid.DirectDebridPlayableResult
 import com.nuvio.app.features.debrid.DirectDebridPlaybackResolver
 import com.nuvio.app.features.streams.StreamItem
 import com.nuvio.app.features.streams.hasLikelyExpiringPlaybackCredentials
+import com.nuvio.app.features.streams.reportsRejectedLink
+import com.notflix.mobile.player.logOpenedLink
+import com.nuvio.app.features.streams.reportsUnplayableContent
 import com.nuvio.app.features.tracking.TrackingScrobbleAction
 import com.nuvio.app.features.watchprogress.WatchProgressRepository
 import com.nuvio.app.features.watchprogress.buildPlaybackVideoId
@@ -467,6 +470,7 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
 
     DisposableEffect(Unit) {
         com.notflix.mobile.player.NotflixPlaybackLog.clear()
+        logOpenedLink()
         PlayerStreamsRepository.pauseSearchForPlayback()
         onDispose {
             com.notflix.mobile.player.NotflixPlaybackReport.save(this@BindPlayerRuntimeEffects)
@@ -998,18 +1002,36 @@ internal fun PlayerScreenRuntime.removeFailedStreamFromCache() {
  * - a link reopened from the reuse-last-link cache, which may have expired since it was saved;
  * - a link with expiring credentials in its URL, which may already be stale when picked from
  *   warmed-up results or may expire during playback.
- * Each failed URL is refreshed at most once.
+ * Any other link the server refuses (401, 403, 404, 410) is renewed too, but only for the same source.
+ * So is one that brings no video, but only with [enginesTried]: the other engine may know the format.
+ * Each failed URL is refreshed at most once, and each source once until it plays. Without a new link,
+ * the next source and then [switchEngine] are tried before the error is shown.
  */
-internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String?): Boolean {
+internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(
+    message: String?,
+    enginesTried: Boolean = false,
+    switchEngine: () -> Boolean,
+): Boolean {
     if (ServerStreams.isServerSourceId(activeProviderAddonId)) return retryServerSourceAfterError(message)
     if (credentialRefreshJob?.isActive == true) return true
     val failedUrl = activeSourceUrl
     if (failedUrl.isBlank()) return false
     val fromLinkCache = failedUrl == linkCacheSourceUrl
-    if (!fromLinkCache && !failedUrl.hasLikelyExpiringPlaybackCredentials()) return false
+    val onlyRejected = !fromLinkCache && !failedUrl.hasLikelyExpiringPlaybackCredentials()
+    val renewable = message?.reportsRejectedLink() == true ||
+        (enginesTried && message?.reportsUnplayableContent() == true)
+    if (onlyRejected && !renewable) return false
     if (credentialRefreshAttemptedSourceUrl == failedUrl) return false
 
     val currentVideoId = activeVideoId ?: return false
+    val renewalKey = listOf(
+        currentVideoId,
+        activeProviderAddonId ?: activeProviderName,
+        activeStream?.p2pInfoHash ?: currentStreamInfoHash,
+        activeStream?.behaviorHints?.filename ?: currentStreamFilename,
+        activeStreamTitle,
+    ).joinToString("|")
+    if (playbackSnapshot.durationMs <= 0L && !renewedLinkKeys.add(renewalKey)) return false
     credentialRefreshAttemptedSourceUrl = failedUrl
     linkCacheSourceUrl = null
     removeFailedStreamFromCache()
@@ -1026,6 +1048,14 @@ internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String
 
     errorMessage = null
     controlsVisible = !playerControlsLocked
+
+    com.notflix.mobile.player.NotflixPlaybackLog.add("asking the add-on for a new link")
+    fun continueWithoutNewLink() {
+        com.notflix.mobile.player.NotflixPlaybackLog.add("no new link")
+        if (tryFallbackToNextSourceAfterError(message) || switchEngine()) return
+        errorMessage = message
+        controlsVisible = !playerControlsLocked
+    }
 
     credentialRefreshJob = scope.launch {
         try {
@@ -1050,6 +1080,7 @@ internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String
                     expectedBingeGroup = expectedBingeGroup,
                     expectedInfoHash = expectedInfoHash,
                     expectedFilename = expectedFilename,
+                    sameStreamOnly = onlyRejected,
                 )
                 if (
                     refreshedStream != null ||
@@ -1064,7 +1095,7 @@ internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String
 
             val candidate = refreshedStream
             if (candidate == null) {
-                showErrorUnlessSourceFallback(message)
+                continueWithoutNewLink()
                 return@launch
             }
             // Debrid links are always requested anew; a prepared or in-memory one may be the expired link.
@@ -1079,17 +1110,18 @@ internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String
             ) {
                 is DirectDebridPlayableResult.Success -> resolved.stream
                 else -> {
-                    showErrorUnlessSourceFallback(message)
+                    continueWithoutNewLink()
                     return@launch
                 }
             }
 
             val refreshedUrl = stream.playableDirectUrl
             if (refreshedUrl.isNullOrBlank() || refreshedUrl == failedUrl) {
-                showErrorUnlessSourceFallback(message)
+                continueWithoutNewLink()
                 return@launch
             }
 
+            com.notflix.mobile.player.NotflixPlaybackLog.add("new link found")
             playReplacementSource(stream, refreshedUrl, currentVideoId)
         } finally {
             PlayerStreamsRepository.stopSourcesLoading()
@@ -1130,9 +1162,13 @@ internal fun findCredentialRefreshCandidate(
     expectedBingeGroup: String?,
     expectedInfoHash: String? = null,
     expectedFilename: String? = null,
+    sameStreamOnly: Boolean = false,
     canResolveDebrid: (StreamItem) -> Boolean = DirectDebridPlaybackResolver::shouldResolveToPlayableStream,
 ): StreamItem? =
     streams
+        // The add-on still gives the refused link: there is nothing newer of that source to play.
+        .takeUnless { sameStreamOnly && it.any { stream -> !stream.debridResolved && stream.playableDirectUrl == failedUrl } }
+        .orEmpty()
         .asSequence()
         .mapNotNull { stream ->
             val hasFreshUrl = stream.playableDirectUrl?.let { it.isNotBlank() && it != failedUrl } == true
@@ -1143,6 +1179,14 @@ internal fun findCredentialRefreshCandidate(
                 stream.addonName == expectedProviderName
             }
             if (!providerMatches) return@mapNotNull null
+            if (sameStreamOnly) {
+                val sameStream = when {
+                    !expectedInfoHash.isNullOrBlank() -> stream.p2pInfoHash.equals(expectedInfoHash, ignoreCase = true)
+                    !expectedFilename.isNullOrBlank() -> stream.behaviorHints.filename == expectedFilename
+                    else -> stream.streamLabel == expectedStreamTitle
+                }
+                if (!sameStream) return@mapNotNull null
+            }
 
             var score = 100
             if (!expectedInfoHash.isNullOrBlank() && stream.p2pInfoHash.equals(expectedInfoHash, ignoreCase = true)) {

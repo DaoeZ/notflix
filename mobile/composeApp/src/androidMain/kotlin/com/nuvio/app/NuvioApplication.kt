@@ -19,6 +19,7 @@ import coil3.request.allowRgb565
 import coil3.request.crossfade
 import coil3.size.Precision
 import coil3.svg.SvgDecoder
+import com.nuvio.app.core.network.AndroidSevenTls
 import com.nuvio.app.core.poster.CustomPosterFallbackInterceptor
 import com.nuvio.app.features.addons.AddonHttpClientProvider
 import com.nuvio.app.features.servers.plex.PlexArtworkInterceptor
@@ -33,6 +34,11 @@ import okio.Path.Companion.toOkioPath
  * before MainActivity.onCreate, and interceptors registered later are ignored.
  */
 class NuvioApplication : Application(), SingletonImageLoader.Factory {
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        AndroidSevenTls.install()
+    }
 
     override fun newImageLoader(context: android.content.Context): ImageLoader {
         val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager

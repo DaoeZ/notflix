@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Omdøb tilføjelse</string>
     <string name="notflix_show_my_list_title">Vis rækken »Min liste«</string>
     <string name="notflix_show_my_list_desc">Dine gemte titler på forsiden</string>
+    <string name="notflix_show_airing_title">Vis rækken »Sendes i denne uge«</string>
+    <string name="notflix_show_airing_desc">Nye afsnit i denne uge fra serier, du følger</string>
     <string name="notflix_show_for_you_title">Vis rækken »Til dig«</string>
     <string name="notflix_show_for_you_desc">Anbefalinger ud fra det, du ser, på forsiden</string>
     <string name="notflix_custom_poster_title">Egen plakatkilde</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Rapportér en fejl</string>
     <string name="extras_bug_report_desc">Åbner et opslag i r/NotflixTV med din enhed og version udfyldt</string>
     <string name="extras_bug_report_post_body">Hvad skete der:\n\n\nSådan gentages det:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Ikke cachet på denne tjeneste.</string>
+    <string name="debrid_missing_api_key">Forbind en konto i Indstillinger.</string>
 </resources>

@@ -247,6 +247,7 @@ private class LocalDebridAddonStreamResolver(
                 fallbackSize = stream.behaviorHints.videoSize,
                 fileSelector = premiumizeFileSelector,
             )
+            DebridProviders.REAL_DEBRID_ID -> resolveRealDebridTorrent(apiKey, magnet, resolve, season, episode)
             else -> DirectDebridResolveResult.Error
         }
     }

@@ -2329,7 +2329,7 @@
     <!-- Batch 7: debrid resolving, p2p, stream filter, subtitle timing, player items -->
     <string name="debrid_resolving_stream">Получение debrid-потока</string>
     <string name="debrid_stale_stream">Этот результат Debrid устарел. Обновление потоков.</string>
-    <string name="debrid_missing_api_key">Добавьте API-ключ Debrid в Настройках.</string>
+    <string name="debrid_missing_api_key">Подключите аккаунт в Настройках.</string>
     <string name="debrid_not_cached">Не кэшировано в этом сервисе.</string>
     <string name="debrid_resolution_failed">Не удалось получить этот поток Debrid.</string>
     <string name="p2p_consent_title">P2P Стриминг</string>

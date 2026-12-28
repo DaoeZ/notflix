@@ -18,13 +18,20 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.notflix.mobile.settings.NotflixBugReport
 import com.notflix.mobile.streams.NotflixProfileStorage
+import com.nuvio.app.features.addons.RawHttpResponse
+import com.nuvio.app.features.addons.httpRequestRaw
 import com.nuvio.app.features.player.PlayerMediaInfo
 import com.nuvio.app.features.player.PlayerScreenRuntime
 import com.nuvio.app.features.profiles.ProfileRepository
+import com.nuvio.app.features.streams.StreamsRepository
+import com.nuvio.app.features.streams.epochMs
+import com.nuvio.app.features.streams.hasLikelyExpiringPlaybackCredentials
 import com.nuvio.app.isIos
 import kotlin.time.TimeSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withTimeoutOrNull
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.action_close
 import nuvio.composeapp.generated.resources.notflix_report_none
@@ -51,6 +58,50 @@ internal object NotflixPlaybackLog {
         val stamped = "+${start.elapsedNow().inWholeMilliseconds} $line"
         entries.update { (it + stamped).takeLast(MAX_LINES) }
     }
+}
+
+/** How the link that is about to play was chosen and how old it may be. */
+internal fun PlayerScreenRuntime.logOpenedLink() {
+    val origin = when (activeSourceUrl) {
+        linkCacheSourceUrl -> "saved"
+        autoSelectedSourceUrl -> "auto"
+        else -> "picked"
+    }
+    val age = StreamsRepository.listLoadedAtMs.takeIf { origin != "saved" }?.let { "${(epochMs() - it) / 1000}s ago" } ?: "unknown"
+    NotflixPlaybackLog.add(
+        "opened link=$origin sourcesLoaded=$age expires=${activeSourceUrl.hasLikelyExpiringPlaybackCredentials()} " +
+            "ownHeaders=${activeSourceHeaders.size}",
+    )
+}
+
+/** Asks for the start of [url] again and logs what kind of answer it is, for a link that brought no video. */
+internal suspend fun logServerAnswer(url: String, headers: Map<String, String>) {
+    val userAgent = if (headers.keys.any { it.equals("User-Agent", ignoreCase = true) }) emptyMap() else mapOf("User-Agent" to "Mozilla/5.0")
+    val answer = try {
+        withTimeoutOrNull(5_000) {
+            httpRequestRaw(
+                // The iPhone client keeps the whole body in memory, so there only the headers are asked for.
+                method = if (isIos) "HEAD" else "GET",
+                url = url,
+                headers = headers + userAgent + ("Range" to "bytes=0-15"),
+                body = "",
+                maxResponseBodyBytes = 16,
+            )
+        }?.let(::describeServerAnswer) ?: "none in 5 s"
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Exception) {
+        "failed ${error::class.simpleName}"
+    }
+    NotflixPlaybackLog.add("server answer: $answer")
+}
+
+/** Status, type, whole size and first bytes: enough to tell a video from a web page, never its text. */
+internal fun describeServerAnswer(response: RawHttpResponse): String {
+    val size = response.headers["content-range"]?.substringAfterLast('/') ?: response.headers["content-length"]
+    val start = response.bodyBytes.take(4).joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+    return "HTTP ${response.status} type=${response.headers["content-type"]?.substringBefore(';') ?: "-"} " +
+        "bytes=${size ?: "-"} start=${start.ifEmpty { "-" }}"
 }
 
 /** The Reddit message box takes 10,000 characters. */

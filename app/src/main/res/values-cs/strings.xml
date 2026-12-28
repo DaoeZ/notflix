@@ -1426,7 +1426,7 @@
     <string name="stream_finding_source">Hledání zdroje streamu</string>
     <string name="debrid_resolving_stream">Získávání debrid streamu</string>
     <string name="debrid_stale_stream">Platnost tohoto výsledku Debrid vypršela. Obnovuji streamy.</string>
-    <string name="debrid_missing_api_key">Přidejte API klíč Debrid v Nastavení.</string>
+    <string name="debrid_missing_api_key">Připojte účet v Nastavení.</string>
     <string name="debrid_not_cached">V této službě není uloženo v cache.</string>
     <string name="debrid_resolution_failed">Tento stream Debrid se nepodařilo získat.</string>
     <string name="stream_type_torrent">Torrent</string>

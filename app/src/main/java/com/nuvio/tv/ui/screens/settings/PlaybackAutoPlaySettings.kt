@@ -926,7 +926,8 @@ internal fun StreamAutoPlayPriorityDialog(
     var addonPickerOpen by remember { mutableStateOf(false) }
     var qualityPickerOpen by remember { mutableStateOf(false) }
     var priorityPickerOpen by rememberSaveable { mutableStateOf(false) }
-    var sizePickerOpen by rememberSaveable { mutableStateOf(false) }
+    // null = closed, false = the limit for movies, true = the one for episodes.
+    var sizePickerForEpisodes by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var audioLanguagesOpen by rememberSaveable { mutableStateOf(false) }
     var restoreAudioFocus by remember { mutableStateOf(false) }
     var restorePriorityFocus by remember { mutableStateOf(false) }
@@ -978,19 +979,20 @@ internal fun StreamAutoPlayPriorityDialog(
         return
     }
 
-    if (sizePickerOpen) {
+    sizePickerForEpisodes?.let { forEpisodes ->
         SettingsSingleChoiceDialog(
-            title = stringResource(R.string.notflix_priority_max_size_title),
+            title = maxSizeTitle(forEpisodes),
             options = listOf(SettingsPickerOption(0, stringResource(R.string.notflix_priority_max_size_none))) +
                 StreamAutoPlayPriorityConfig.MAX_SIZE_GB_OPTIONS.map {
                     SettingsPickerOption(it, stringResource(R.string.notflix_priority_max_size_gb, it))
                 },
-            selectedValue = working.maxSizeGb ?: 0,
+            selectedValue = (if (forEpisodes) working.maxSizeGbEpisodes else working.maxSizeGb) ?: 0,
             onOptionSelected = { selected ->
-                working = working.copy(maxSizeGb = selected.takeIf { it > 0 })
-                sizePickerOpen = false
+                val limit = selected.takeIf { it > 0 }
+                working = if (forEpisodes) working.copy(maxSizeGbEpisodes = limit) else working.copy(maxSizeGb = limit)
+                sizePickerForEpisodes = null
             },
-            onDismiss = { sizePickerOpen = false },
+            onDismiss = { sizePickerForEpisodes = null },
             width = 460.dp,
             maxHeight = 360.dp
         )
@@ -1135,12 +1137,21 @@ internal fun StreamAutoPlayPriorityDialog(
             item(key = "max_size") {
                 SettingsActionRow(
                     settingId = "PlaybackAutoPlaySettings.notflix_priority_max_size_title",
-                    title = stringResource(R.string.notflix_priority_max_size_title),
+                    title = maxSizeTitle(forEpisodes = false),
                     subtitle = stringResource(R.string.notflix_priority_max_size_desc),
-                    value = working.maxSizeGb?.let { stringResource(R.string.notflix_priority_max_size_gb, it) }
-                        ?: stringResource(R.string.notflix_priority_max_size_none),
-                    onClick = { sizePickerOpen = true },
+                    value = maxSizeLabel(working.maxSizeGb),
+                    onClick = { sizePickerForEpisodes = false },
                     modifier = Modifier.testTag("autoplay-priority-max-size")
+                )
+            }
+            item(key = "max_size_episodes") {
+                SettingsActionRow(
+                    settingId = "PlaybackAutoPlaySettings.notflix_priority_max_size_episodes",
+                    title = maxSizeTitle(forEpisodes = true),
+                    subtitle = stringResource(R.string.notflix_priority_max_size_desc),
+                    value = maxSizeLabel(working.maxSizeGbEpisodes),
+                    onClick = { sizePickerForEpisodes = true },
+                    modifier = Modifier.testTag("autoplay-priority-max-size-episodes")
                 )
             }
             item(key = if (notflix) "audio_languages" else "spanish_only") {
@@ -1182,6 +1193,16 @@ internal fun StreamAutoPlayPriorityDialog(
         }
     }
 }
+
+@Composable
+private fun maxSizeTitle(forEpisodes: Boolean): String =
+    stringResource(R.string.notflix_priority_max_size_title) + " · " +
+        stringResource(if (forEpisodes) R.string.notflix_entity_type_series else R.string.notflix_entity_type_movies)
+
+@Composable
+private fun maxSizeLabel(maxSizeGb: Int?): String =
+    maxSizeGb?.let { stringResource(R.string.notflix_priority_max_size_gb, it) }
+        ?: stringResource(R.string.notflix_priority_max_size_none)
 
 private val StreamAutoPlayPriorityConfigSaver = Saver<StreamAutoPlayPriorityConfig, String>(
     save = { encodeStreamAutoPlayPriorityConfig(it) },

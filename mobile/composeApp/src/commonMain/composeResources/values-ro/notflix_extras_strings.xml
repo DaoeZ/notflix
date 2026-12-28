@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Redenumește extensia</string>
     <string name="notflix_show_my_list_title">Afișează rândul „Lista mea”</string>
     <string name="notflix_show_my_list_desc">Titlurile salvate pe pagina principală</string>
+    <string name="notflix_show_airing_title">Afișează rândul „Difuzat săptămâna aceasta”</string>
+    <string name="notflix_show_airing_desc">Episoade noi din această săptămână ale serialelor pe care le urmărești</string>
     <string name="notflix_show_for_you_title">Afișează rândul „Pentru tine”</string>
     <string name="notflix_show_for_you_desc">Recomandări după ce urmărești, pe pagina principală</string>
     <string name="notflix_custom_poster_title">Sursă de postere personalizată</string>

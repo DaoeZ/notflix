@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">שינוי שם תוסף</string>
     <string name="notflix_show_my_list_title">הצגת השורה „הרשימה שלי”</string>
     <string name="notflix_show_my_list_desc">הכותרים ששמרת במסך הבית</string>
+    <string name="notflix_show_airing_title">הצגת השורה „משודר השבוע”</string>
+    <string name="notflix_show_airing_desc">פרקים חדשים השבוע מסדרות שבמעקב שלך</string>
     <string name="notflix_show_for_you_title">הצגת השורה „בשבילך”</string>
     <string name="notflix_show_for_you_desc">המלצות לפי מה שאתה צופה, במסך הבית</string>
     <string name="parental_age_rating">סיווג גיל</string>

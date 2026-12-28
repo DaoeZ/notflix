@@ -162,6 +162,16 @@ class NotflixScreenRulesTest {
     }
 
     @Test
+    fun the_photo_row_leaves_out_the_crew_and_needs_a_photo() {
+        val director = MetaPerson("Director", photo = "https://example.invalid/d.jpg", isCrew = true)
+        val withPhoto = MetaPerson("Actor", photo = "https://example.invalid/a.jpg")
+        val without = MetaPerson("Extra")
+        val meta = MetaDetails(id = "tt1", type = "movie", name = "Film")
+        assertEquals(listOf(withPhoto, without), NotflixDetailRules.castWithPhotos(meta.copy(cast = listOf(director, withPhoto, without))))
+        assertTrue(NotflixDetailRules.castWithPhotos(meta.copy(cast = listOf(director, without))).isEmpty())
+    }
+
+    @Test
     fun a_missing_saved_tab_falls_back_to_the_first() {
         val tabs = listOf(NotflixDetailTab.SIMILAR, NotflixDetailTab.TRAILERS)
         assertEquals(NotflixDetailTab.TRAILERS, NotflixDetailRules.selectedTab("TRAILERS", tabs))

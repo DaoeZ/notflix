@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Gi tillegg nytt navn</string>
     <string name="notflix_show_my_list_title">Vis raden «Min liste»</string>
     <string name="notflix_show_my_list_desc">De lagrede titlene dine på startsiden</string>
+    <string name="notflix_show_airing_title">Vis raden «Sendes denne uken»</string>
+    <string name="notflix_show_airing_desc">Nye episoder denne uken fra serier du følger</string>
     <string name="notflix_show_for_you_title">Vis raden «For deg»</string>
     <string name="notflix_show_for_you_desc">Anbefalinger basert på det du ser, på startsiden</string>
     <string name="notflix_custom_poster_title">Egen plakatkilde</string>

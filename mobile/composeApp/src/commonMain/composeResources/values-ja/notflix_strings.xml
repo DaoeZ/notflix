@@ -40,6 +40,7 @@
     <string name="notflix_for_you">あなたにおすすめ</string>
     <string name="notflix_detail_download">ダウンロード</string>
     <string name="notflix_detail_download_episode">%1$sをダウンロード</string>
+    <string name="notflix_detail_downloaded">ダウンロード済み</string>
     <string name="notflix_download_wifi_only">Wi-Fi のみ</string>
     <string name="notflix_download_waiting_wifi">Wi-Fi 接続を待機中</string>
     <string name="notflix_download_use_mobile_data">モバイルデータを使用</string>

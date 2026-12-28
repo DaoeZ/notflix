@@ -78,6 +78,8 @@
     <string name="extras_addon_rename_title">Byt namn på tillägg</string>
     <string name="notflix_show_my_list_title">Visa raden ”Min lista”</string>
     <string name="notflix_show_my_list_desc">Dina sparade titlar på startsidan</string>
+    <string name="notflix_show_airing_title">Visa raden ”Sänds den här veckan”</string>
+    <string name="notflix_show_airing_desc">Nya avsnitt den här veckan från serier du följer</string>
     <string name="notflix_show_for_you_title">Visa raden ”För dig”</string>
     <string name="notflix_show_for_you_desc">Rekommendationer utifrån det du tittar på, på startsidan</string>
     <string name="parental_age_rating">Åldersgräns</string>

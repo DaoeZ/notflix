@@ -1723,7 +1723,7 @@
     <string name="streams_size">حجم %1$s</string>
     <string name="streams_torrent_not_supported">هذا النوع من البث غير مدعوم</string>
     <string name="debrid_missing_api_key">اربط حسابًا من الإعدادات.</string>
-    <string name="debrid_not_cached">غير مخزّن مؤقتًا على TorBox.</string>
+    <string name="debrid_not_cached">ليس جاهزًا عند مزود الخدمة.</string>
     <string name="debrid_stream_stale">انتهت صلاحية هذا الرابط. جارٍ تحديث النتائج.</string>
     <string name="debrid_resolve_failed">تعذر فتح هذا الرابط.</string>
     <string name="external_player_failed">تعذر فتح المشغّل الخارجي</string>

@@ -10,6 +10,7 @@ import com.nuvio.tv.core.debrid.DebridDeviceAuthorization
 import com.nuvio.tv.core.debrid.DebridDeviceAuthorizationTokenResult
 import com.nuvio.tv.core.debrid.DebridProviderCapability
 import com.nuvio.tv.core.debrid.DebridProviders
+import com.nuvio.tv.core.debrid.RealDebridAccess
 import com.nuvio.tv.core.debrid.supports
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DebridFormatterConfigServer
@@ -47,7 +48,8 @@ class DebridSettingsViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val dataStore: DebridSettingsDataStore,
     private val torboxApi: TorboxApi,
-    private val premiumizeApi: PremiumizeApi
+    private val premiumizeApi: PremiumizeApi,
+    private val realDebridAccess: RealDebridAccess
 ) : ViewModel() {
     private var formatterServer: DebridFormatterConfigServer? = null
     private var logoBytes: ByteArray? = null
@@ -284,6 +286,7 @@ class DebridSettingsViewModel @Inject constructor(
                     expiresAt = data.expiresIn?.takeIf { it > 0 }?.let { "${it}s" }
                 )
             }
+            DebridProviders.REAL_DEBRID_ID -> realDebridAccess.startDeviceAuthorization()
             else -> null
         }
     }
@@ -304,6 +307,7 @@ class DebridSettingsViewModel @Inject constructor(
                 )
                 premiumizeDeviceAuthorizationTokenResult(response)
             }
+            DebridProviders.REAL_DEBRID_ID -> realDebridAccess.redeemDeviceAuthorization(normalized)
             else -> DebridDeviceAuthorizationTokenResult.Unsupported
         }
     }

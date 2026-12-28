@@ -125,7 +125,7 @@
     <string name="collections_editor_shape_square">Quadrado</string>
     <string name="collections_editor_shape_wide">Largo</string>
     <string name="collections_editor_show_all_tab_desc">Combinar todos os catálogos em uma única aba</string>
-    <string name="collections_editor_show_all_tab">Mostrar Aba \"Todos\"</string>
+    <string name="collections_editor_show_all_tab">Mostrar Aba "Todos"</string>
     <string name="collections_editor_show_gif_when_configured_desc">Reproduzir o GIF configurado em vez da capa estática quando disponível.</string>
     <string name="collections_editor_show_gif_when_configured">Mostrar GIF Quando Configurado</string>
     <string name="collections_editor_source_count">%1$d fonte(s) · %2$s</string>
@@ -1730,7 +1730,7 @@
     <string name="streams_size">TAMANHO %1$s</string>
     <string name="streams_torrent_not_supported">Streams de torrent não são suportados</string>
     <string name="debrid_missing_api_key">Conecte uma conta nas Configurações.</string>
-    <string name="debrid_not_cached">Não está em cache no Torbox.</string>
+    <string name="debrid_not_cached">Sem cache neste serviço.</string>
     <string name="debrid_stream_stale">Este link expirou. Atualizando os resultados.</string>
     <string name="debrid_resolve_failed">Não foi possível abrir este link.</string>
     <string name="external_player_failed">Não foi possível abrir o player externo</string>
@@ -2214,7 +2214,7 @@
     <string name="cloud_library_playback_disabled">A biblioteca na nuvem está desativada.</string>
     <!-- IntroDB settings -->
     <string name="settings_playback_introdb_invalid_api_key">Chave de API inválida ou falha na conexão</string>
-    <string name="addons_manifest_missing_field">Campo ausente no manifesto: \"%1$s\"</string>
+    <string name="addons_manifest_missing_field">Campo ausente no manifesto: "%1$s"</string>
     <string name="collections_editor_tmdb_collection_title_format">Coleção TMDB %1$s</string>
     <string name="collections_editor_tmdb_director_title_format">Diretor do TMDB %1$s</string>
     <string name="collections_editor_tmdb_discover_title">Explorar TMDB</string>
@@ -2600,7 +2600,7 @@
     <string name="settings_appearance_app_icon_gold">Dourado</string>
     <string name="settings_homescreen_follow_addons_order">Seguir ordem dos addons</string>
     <string name="settings_homescreen_follow_addons_order_description">Os catálogos seguem a ordem dos addons e o manifesto de cada addon. As coleções ainda podem ser movidas entre addons.</string>
-    <string name="settings_poster_show_library_badge">Mostrar selo \"Na biblioteca\"</string>
+    <string name="settings_poster_show_library_badge">Mostrar selo "Na biblioteca"</string>
     <string name="settings_continue_watching_blur_calendar_title">Desfocar não assistidos no calendário</string>
     <string name="settings_continue_watching_calendar_only_description">Os cartões de pôster não exibem miniaturas de episódios, então isso se aplica apenas ao calendário de episódios.</string>
     <string name="settings_continue_watching_show_premieres_title">Mostrar estreias em Continuar assistindo</string>

@@ -1676,7 +1676,7 @@
     <string name="stream_finding_source">正在尋找串流來源</string>
     <string name="debrid_resolving_stream">正在解析 Debrid 串流</string>
     <string name="debrid_stale_stream">此 Debrid 結果已過期。正在重新整理串流。</string>
-    <string name="debrid_missing_api_key">請在設定中新增 Debrid API 金鑰。</string>
+    <string name="debrid_missing_api_key">請在設定中連結帳號。</string>
     <string name="debrid_not_cached">未在此服務上快取。</string>
     <string name="debrid_resolution_failed">無法解析此 Debrid 串流。</string>
     <string name="stream_type_torrent">Torrent</string>

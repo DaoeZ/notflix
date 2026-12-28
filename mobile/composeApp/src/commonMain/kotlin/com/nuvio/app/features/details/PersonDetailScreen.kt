@@ -201,9 +201,10 @@ private fun PersonDetailContent(
     }
     val accentColor = MaterialTheme.colorScheme.primary
 
-    val allCredits = remember(person.movieCredits, person.tvCredits) {
-        (person.movieCredits + person.tvCredits)
-            .distinctBy { it.id }
+    // Titles above the profile's age limit are left out, like in any other list.
+    val titleFilter = com.notflix.mobile.age.rememberTitleFilter()
+    val allCredits = remember(person.movieCredits, person.tvCredits, titleFilter) {
+        titleFilter.items((person.movieCredits + person.tvCredits).distinctBy { it.id })
     }
 
     val todayDate = remember { CurrentDateProvider.todayIsoDate() }

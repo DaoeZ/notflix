@@ -1,6 +1,7 @@
 package com.notflix.mobile.detail
 
 import nuvio.composeapp.generated.resources.random_episode_title
+import nuvio.composeapp.generated.resources.settings_meta_cast
 import nuvio.composeapp.generated.resources.shuffle_stop
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -46,6 +47,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.DownloadForOffline
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ThumbDown
@@ -91,8 +93,10 @@ import com.notflix.mobile.home.NotflixButton
 import com.notflix.mobile.shell.NotflixNavigationActions
 import com.notflix.mobile.shell.notflixShareText
 import com.nuvio.app.features.details.MetaDetails
+import com.nuvio.app.features.details.MetaPerson
 import com.nuvio.app.features.details.MetaTrailer
 import com.nuvio.app.features.details.MetaVideo
+import com.nuvio.app.features.details.components.DetailCastSection
 import com.nuvio.app.features.details.components.DetailTrailersSection
 import com.nuvio.app.features.details.components.RatingSheet
 import com.nuvio.app.features.details.components.ratingReference
@@ -101,6 +105,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.features.tracking.TrackingProviderRegistry
 import com.nuvio.app.features.details.groupedEpisodesForDisplay
 import com.nuvio.app.features.details.seasonSortKey
+import com.nuvio.app.features.downloads.DownloadsRepository
 import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.home.stableKey
 import com.nuvio.app.features.watchprogress.WatchProgressEntry
@@ -114,6 +119,7 @@ import nuvio.composeapp.generated.resources.notflix_detail_created
 import nuvio.composeapp.generated.resources.notflix_detail_directed
 import nuvio.composeapp.generated.resources.notflix_detail_download
 import nuvio.composeapp.generated.resources.notflix_detail_download_episode
+import nuvio.composeapp.generated.resources.notflix_detail_downloaded
 import nuvio.composeapp.generated.resources.notflix_detail_episodes
 import nuvio.composeapp.generated.resources.notflix_detail_more
 import nuvio.composeapp.generated.resources.notflix_detail_rate
@@ -173,6 +179,7 @@ fun NotflixDetailContent(
     onSeasonLongPress: ((Int) -> Unit)? = null,
     episodeRatings: Map<Pair<Int, Int>, Double> = emptyMap(),
     episodeWatched: (MetaVideo) -> Boolean = { false },
+    onCastClick: ((MetaPerson, String?) -> Unit)? = null,
 ) {
     // A title above the profile's age limit is not shown; related titles are filtered like any list.
     val titleFilter = rememberTitleFilter()
@@ -272,7 +279,17 @@ fun NotflixDetailContent(
                 stringResource(Res.string.settings_tracking_ratings_picker_subtitle)
         }
     } else null
-    val downloadLabel = if (downloadSeason != null && downloadEpisode != null) {
+    val downloaded by remember(meta.id) { DownloadsRepository.downloadedOf(meta.id) }
+        .collectAsStateWithLifecycle(emptySet())
+    val mainDownloaded = (downloadSeason to downloadEpisode) in downloaded
+    val downloadLabel = if (mainDownloaded) {
+        listOfNotNull(
+            stringResource(Res.string.notflix_detail_downloaded),
+            if (downloadSeason != null && downloadEpisode != null) {
+                stringResource(Res.string.notflix_episode_code, downloadSeason, downloadEpisode)
+            } else null,
+        ).joinToString(" · ")
+    } else if (downloadSeason != null && downloadEpisode != null) {
         stringResource(
             Res.string.notflix_detail_download_episode,
             stringResource(Res.string.notflix_episode_code, downloadSeason, downloadEpisode),
@@ -294,6 +311,7 @@ fun NotflixDetailContent(
             isRated = ratingState.rating != null,
             rateHint = rateHint,
             downloadLabel = downloadLabel,
+            downloaded = mainDownloaded,
             onBack = onBack,
             onClose = { NotflixNavigationActions.closeDetails?.invoke() ?: onBack() },
             onPlay = onPlay,
@@ -440,6 +458,7 @@ fun NotflixDetailContent(
                             onClick = { onEpisodeClick(video) },
                             onLongClick = { onEpisodeLongPress(video) },
                             onDownload = onEpisodeDownload(video),
+                            downloaded = (video.season to video.episode) in downloaded,
                         )
                     }
                 }
@@ -521,6 +540,7 @@ fun NotflixDetailContent(
             Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))) {
                 Column(Modifier.fillMaxHeight().fillMaxWidth(0.44f).verticalScroll(rememberScrollState())) {
                     header(true)
+                    NotflixCastBlock(meta, onCastClick)
                     NotflixWikipediaBlock(meta, Side) // Notflix TV: «What critics said · Wikipedia»
                     Spacer(Modifier.height(16.dp))
                 }
@@ -533,7 +553,12 @@ fun NotflixDetailContent(
             }
         } else {
             LazyColumn(Modifier.fillMaxSize().testTag("notflix-detail-list"), state = listState) {
-                item(key = "notflix_header", contentType = "header") { header(false) }
+                item(key = "notflix_header", contentType = "header") {
+                    Column {
+                        header(false)
+                        NotflixCastBlock(meta, onCastClick)
+                    }
+                }
                 item(key = "notflix_wikipedia", contentType = "wikipedia") { NotflixWikipediaBlock(meta, Side) }
                 tabItems()
             }
@@ -559,6 +584,20 @@ fun NotflixDetailContent(
     }
 }
 
+/** The actors with their photos; tapping one opens their other titles. Without photos the header's names are enough. */
+@Composable
+private fun NotflixCastBlock(meta: MetaDetails, onCastClick: ((MetaPerson, String?) -> Unit)?) {
+    val actors = remember(meta.cast) { NotflixDetailRules.castWithPhotos(meta) }
+    if (actors.isEmpty()) return
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 12.dp).testTag("notflix-detail-cast"),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(stringResource(Res.string.settings_meta_cast), color = NotflixColors.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        DetailCastSection(cast = actors, showHeader = false, horizontalScrollPadding = Side, onCastClick = onCastClick)
+    }
+}
+
 private val DetailHeaderScrim = Brush.verticalGradient(
     0f to Color.Black.copy(alpha = 0.45f),
     0.3f to Color.Transparent,
@@ -580,6 +619,7 @@ private fun DetailHeader(
     isRated: Boolean,
     rateHint: String?,
     downloadLabel: String,
+    downloaded: Boolean,
     onBack: () -> Unit,
     onClose: () -> Unit,
     onPlay: () -> Unit,
@@ -717,7 +757,7 @@ private fun DetailHeader(
                     playButton(Modifier.weight(1f))
                     if (onDownload != null) {
                         SquareButton(
-                            Icons.Filled.Download, downloadLabel, true, onDownload,
+                            downloadIcon(downloaded), downloadLabel, true, onDownload,
                             Modifier.testTag("notflix-detail-download"),
                         )
                     }
@@ -737,7 +777,7 @@ private fun DetailHeader(
             if (!compact && onDownload != null) {
                 NotflixButton(
                     label = downloadLabel,
-                    icon = Icons.Filled.Download,
+                    icon = downloadIcon(downloaded),
                     primary = false,
                     onClick = onDownload,
                     modifier = Modifier
@@ -900,6 +940,10 @@ private fun SquareButton(icon: ImageVector, label: String, enabled: Boolean, onC
     ) { Icon(icon, null, tint = NotflixColors.Text, modifier = Modifier.size(22.dp)) }
 }
 
+/** A filled circle once it is on the device: the tick already means "watched". */
+private fun downloadIcon(downloaded: Boolean): ImageVector =
+    if (downloaded) Icons.Filled.DownloadForOffline else Icons.Filled.Download
+
 @Composable
 private fun MetaText(text: String) {
     Text(text, color = NotflixColors.Secondary, fontSize = 12.sp, maxLines = 1)
@@ -1027,6 +1071,7 @@ private fun EpisodeRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onDownload: (() -> Unit)?,
+    downloaded: Boolean,
 ) {
     Column(
         Modifier
@@ -1081,7 +1126,9 @@ private fun EpisodeRow(
                 Icon(Icons.Filled.Check, stringResource(Res.string.notflix_detail_watched), tint = NotflixColors.Accent, modifier = Modifier.size(20.dp))
             }
             if (onDownload != null) {
-                val download = stringResource(Res.string.notflix_detail_download)
+                val download = stringResource(
+                    if (downloaded) Res.string.notflix_detail_downloaded else Res.string.notflix_detail_download,
+                )
                 Box(
                     Modifier
                         .size(40.dp)
@@ -1089,7 +1136,13 @@ private fun EpisodeRow(
                         .clickable(role = Role.Button, onClick = onDownload)
                         .semantics { contentDescription = download },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Filled.Download, null, tint = NotflixColors.Secondary, modifier = Modifier.size(22.dp)) }
+                ) {
+                    Icon(
+                        downloadIcon(downloaded), null,
+                        tint = if (downloaded) NotflixColors.Accent else NotflixColors.Secondary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
         }
         video.overview?.trim()?.takeIf { it.isNotEmpty() }?.let {

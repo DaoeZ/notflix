@@ -1028,6 +1028,9 @@ fun HomeScreen(
                 // upcomingItems is only filled in SPLIT_UPCOMING mode (not the default), so both lists go
                 // (as on the TV); the calendar and «Airing this week» keep only future next-up episodes.
                 upcoming = continueWatchingItems + upcomingItems,
+                // Notflix: the calendar follows these too, because «Show unaired next up» off drops from the
+                // lists above every show that is up to date.
+                watchedSeries = remember(shuffleCandidates) { shuffleCandidates.map { it.content.type to it.content.id } },
                 // Notflix: collections keep their place among the rows (number of catalogue rows before each).
                 collections = notflixCollections,
                 onFolderClick = onFolderClick,

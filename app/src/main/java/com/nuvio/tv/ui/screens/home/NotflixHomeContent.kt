@@ -179,7 +179,8 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
     top10MoviesRow: NotflixCatalogRow? = null,
     top10SeriesRow: NotflixCatalogRow? = null,
     top10KidsRow: NotflixCatalogRow? = null,
-    landscapePosters: Boolean = false): List<NotflixDisplayRow> = buildList {
+    landscapePosters: Boolean = false,
+    showAiring: Boolean = true): List<NotflixDisplayRow> = buildList {
     if (notflixKidsNeedsTmdbKey(state)) return@buildList
     val hiddenKeys = state.hiddenTitleKeys
     val alertByContentId = state.continueWatchingItems.asSequence()
@@ -213,7 +214,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
             // Reddit: Card and Wide are landscape cards with the episode image; only Poster is vertical.
             }, wide = landscapePosters || state.continueWatchingCardStyle != com.nuvio.tv.domain.model.ContinueWatchingCardStyle.POSTER))
     }
-    if (airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
+    if (showAiring && airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
         add(NotflixDisplayRow(
             key = NOTFLIX_AIRING_ROW_KEY,
             loadKey = NOTFLIX_AIRING_ROW_KEY,
@@ -371,6 +372,7 @@ fun NotflixHomeContent(
     val locale = LocalConfiguration.current.locales[0]
     val showTop10 by NotflixCountryPreference.showTop10.collectAsState()
     val showMyList by NotflixCountryPreference.showMyList.collectAsState()
+    val showAiring by NotflixCountryPreference.showAiring.collectAsState()
     val showForYou by NotflixCountryPreference.showForYou.collectAsState()
     val landscapePosters by NotflixCountryPreference.landscapePosters.collectAsState()
     val airingCaption = remember(todayLabel, tomorrowLabel, episodePattern, locale) {
@@ -401,7 +403,7 @@ fun NotflixHomeContent(
     val styledTop10Kids = remember(top10KidsRow, homePosterPattern) { top10KidsRow?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
         state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
-        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters, state.continueWatchingCardStyle, state.useEpisodeThumbnailsInCw,
+        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showAiring, showForYou, landscapePosters, state.continueWatchingCardStyle, state.useEpisodeThumbnailsInCw,
         state.ageLimit, state.ageTmdbKeyAvailable, state.ageRatings, state.watchedMovieIds, state.fullyWatchedSeriesIds,
         state.hiddenTitleKeys, state.disabledHomeCatalogKeys, airingTitle, airingCaption) {
         // Only the rows hide: the "My list" quick pick keeps using myListRow.
@@ -411,7 +413,8 @@ fun NotflixHomeContent(
             top10MoviesRow = styledTop10Movies.takeIf { showTop10 },
             top10SeriesRow = styledTop10Series.takeIf { showTop10 },
             top10KidsRow = styledTop10Kids.takeIf { showTop10 },
-            landscapePosters = landscapePosters)
+            landscapePosters = landscapePosters,
+            showAiring = showAiring)
     }
     val heroes = remember(
         state.heroSectionEnabled,

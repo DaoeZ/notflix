@@ -15,9 +15,16 @@ import com.nuvio.app.features.details.MetaDetailsRepository
 import com.nuvio.app.features.library.LibraryRepository
 import com.nuvio.app.features.notifications.isSeriesLibraryType
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.runningFold
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
@@ -29,7 +36,7 @@ import kotlinx.serialization.json.Json
 /** The TV's calendar window: today included, today + 30 left out. */
 const val CALENDAR_WINDOW_DAYS = 30
 
-enum class CalendarSource { TRAKT, NUVIO }
+enum class CalendarSource { TRAKT, NUVIO, BOTH }
 
 /** One release, already normalised from Trakt or from Nuvio's upcoming episodes (the TV's `CalendarEntry`). */
 data class CalendarEntry(
@@ -44,6 +51,8 @@ data class CalendarEntry(
     /** The instant, only when the release has a time. */
     val airEpochMs: Long?,
     val contentType: String = "series",
+    val tmdbId: Int? = null,
+    val imdbId: String? = null,
 )
 
 data class CalendarDay(val epochDay: Long, val entries: List<CalendarEntry>)
@@ -54,101 +63,175 @@ data class CalendarResult(val source: CalendarSource, val entries: List<Calendar
 internal object NotflixCalendarState {
     var owner by mutableStateOf<NotflixProfileContext?>(null)
     val upcoming = MutableStateFlow<List<ContinueWatchingItem>>(emptyList())
+    /** Type and id of the series with a watched episode, the latest first. */
+    val watched = MutableStateFlow<List<Pair<String, String>>>(emptyList())
 
     fun clear() {
         owner = null
         upcoming.value = emptyList()
+        watched.value = emptyList()
     }
 }
 
 /**
- * The TV's `CalendarRepository`: Trakt when an account is connected; without one, or if Trakt fails,
- * Nuvio's upcoming episodes. Without a token Trakt is not called.
+ * The TV's `CalendarRepository`: the releases of the connected Trakt account together with those of the
+ * shows followed in Notflix. Without a token Trakt is not called.
  */
 object NotflixCalendar {
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun upcoming(
+    /** What is known so far, again each time Trakt or one more series answers; it ends with the last one. */
+    fun upcoming(
         nuvioUpcoming: List<ContinueWatchingItem>,
         todayIsoDate: String,
+        watched: List<Pair<String, String>> = emptyList(),
         localDay: (Long) -> Long = ::notflixLocalEpochDay,
-    ): CalendarResult {
-        val nuvio = mergeEntries(nuvioUpcoming.mapNotNull { it.toCalendarEntry(localDay) }, followedEpisodes(nuvioUpcoming, todayIsoDate))
-        if (!TraktAuthRepository.isAuthenticated.value) return CalendarResult(CalendarSource.NUVIO, nuvio)
+    ): Flow<CalendarResult> {
+        val next = nuvioUpcoming.mapNotNull { it.toCalendarEntry(localDay) }
+        return combine(
+            flow { emit(TraktReleases()); emit(traktReleases(nuvioUpcoming, todayIsoDate, localDay)) },
+            followedEpisodes(nuvioUpcoming, watched, todayIsoDate),
+        ) { trakt, followed -> calendarResult(trakt.entries, mergeEntries(next, followed), trakt.failed) }
+            .flowOn(Dispatchers.Default)
+            .conflate()
+    }
+
+    private class TraktReleases(val entries: List<CalendarEntry> = emptyList(), val failed: Boolean = false)
+
+    private suspend fun traktReleases(
+        nuvioUpcoming: List<ContinueWatchingItem>,
+        todayIsoDate: String,
+        localDay: (Long) -> Long,
+    ): TraktReleases {
+        if (!TraktAuthRepository.isAuthenticated.value) return TraktReleases()
         return try {
-            val headers = TraktAuthRepository.authorizedHeaders() ?: return CalendarResult(CalendarSource.NUVIO, nuvio, traktFailed = true)
+            val headers = TraktAuthRepository.authorizedHeaders() ?: return TraktReleases(failed = true)
             val body = httpGetTextWithHeaders(
                 "https://api.trakt.tv/calendars/my/shows/$todayIsoDate/$CALENDAR_WINDOW_DAYS?extended=full",
                 headers,
             )
             val byId = nuvioUpcoming.associateBy { it.parentMetaId }
-            CalendarResult(CalendarSource.TRAKT, json.decodeFromString<List<TraktCalendarShow>>(body).mapNotNull { it.toCalendarEntry(byId, localDay) })
+            TraktReleases(json.decodeFromString<List<TraktCalendarShow>>(body).mapNotNull { it.toCalendarEntry(byId, localDay) })
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            CalendarResult(CalendarSource.NUVIO, nuvio, traktFailed = true)
+            TraktReleases(failed = true)
         }
     }
 
     /**
-     * Tester 20-12, «calendar still not working»: without Trakt only the next unaired episode of a show in
-     * Continue Watching appeared, so the series saved in My List never did. Now each followed series (My
-     * List and Continue Watching) gives its episodes of the window from its add-on metadata, as the
-     * release notifications already read them.
+     * Tester 20-12, «calendar still not working»: each followed series (My List, Continue Watching and the
+     * ones already watched) gives its episodes of the window from its add-on metadata, as the release
+     * notifications read them.
      *
-     * shortcut: at most [MAX_FOLLOWED_SERIES] series, one metadata read each (cached by the details
-     * repository); move to a background index if libraries of hundreds of series are slow.
+     * shortcut: at most [MAX_FOLLOWED_SERIES] watched series and as many of My List, one metadata read each
+     * (cached by the details repository); move to a background index if libraries of hundreds of series are slow.
      */
-    private suspend fun followedEpisodes(nuvioUpcoming: List<ContinueWatchingItem>, todayIsoDate: String): List<CalendarEntry> {
-        val today = epochDayOf(todayIsoDate) ?: return emptyList()
+    private fun followedEpisodes(
+        nuvioUpcoming: List<ContinueWatchingItem>,
+        watched: List<Pair<String, String>>,
+        todayIsoDate: String,
+    ): Flow<List<CalendarEntry>> = channelFlow {
+        val today = epochDayOf(todayIsoDate) ?: return@channelFlow
         LibraryRepository.ensureLoaded()
+        // A list kept in Trakt or another service arrives later than the screen.
+        withTimeoutOrNull(5_000L) {
+            LibraryRepository.uiState.first { it.items.isNotEmpty() || (it.isLoaded && !it.isLoading) }
+        }
         val fromLibrary = LibraryRepository.uiState.value.items
-            .filter { isSeriesLibraryType(it.type) }
             .map { it.type to it.id }
-        val fromWatching = nuvioUpcoming
-            .map { it.parentMetaType.ifBlank { "series" } to it.parentMetaId }
-            .filter { isSeriesLibraryType(it.first) }
-        val shows = (fromWatching + fromLibrary).filter { it.second.isNotBlank() }
-            .distinctBy { it.second }.take(MAX_FOLLOWED_SERIES)
-        if (shows.isEmpty()) return emptyList()
+        // Next-up items change with «Show unaired next up»: they go last, so the limit keeps the same series either way.
+        val (nextUp, started) = nuvioUpcoming.partition { it.isNextUp }
+        val fromWatching = started.map { it.parentMetaType.ifBlank { "series" } to it.parentMetaId } + watched +
+            nextUp.map { it.parentMetaType.ifBlank { "series" } to it.parentMetaId }
+        val shows = (fromWatching.followedSeries() + fromLibrary.followedSeries()).distinctBy { it.second }
+        if (shows.isEmpty()) return@channelFlow
         AddonRepository.initialize()
         withTimeoutOrNull(10_000L) { AddonRepository.awaitManifestsLoaded() }
         val semaphore = Semaphore(4)
-        return coroutineScope {
-            shows.map { (type, id) ->
-                async {
-                    semaphore.withPermit {
-                        val meta = runCatching { MetaDetailsRepository.fetch(type = type, id = id) }.getOrNull()
-                            ?: return@withPermit emptyList<CalendarEntry>()
-                        meta.videos.mapNotNull { video ->
-                            if (video.season == null && video.episode == null) return@mapNotNull null
-                            if (video.season == 0) return@mapNotNull null
-                            val day = parseEpisodeReleaseLocalDate(video.released)?.let(::epochDayOf) ?: return@mapNotNull null
-                            if (day < today || day >= today + CALENDAR_WINDOW_DAYS) return@mapNotNull null
-                            CalendarEntry(
-                                contentId = id,
-                                seriesName = meta.name.ifBlank { id },
-                                poster = meta.poster,
-                                season = video.season,
-                                episode = video.episode,
-                                episodeTitle = video.title.trim().takeIf { it.isNotEmpty() },
-                                epochDay = day,
-                                airEpochMs = null,
-                                contentType = type,
-                            )
-                        }
-                    }
-                }
-            }.awaitAll().flatten()
+        shows.forEach { (type, id) ->
+            launch { semaphore.withPermit { send(episodesOf(type, id, today)) } }
+        }
+    }.runningFold(emptyList<CalendarEntry>()) { all, episodes -> all + episodes }
+
+    private fun List<Pair<String, String>>.followedSeries() =
+        filter { (type, id) -> id.isNotBlank() && isSeriesLibraryType(type) }
+            .distinctBy { it.second }.take(MAX_FOLLOWED_SERIES)
+
+    private suspend fun episodesOf(type: String, id: String, today: Long): List<CalendarEntry> {
+        // The other series are already on screen, so a slow add-on gets more time here than on Home.
+        val meta = runCatching { MetaDetailsRepository.fetch(type = type, id = id, addonTimeoutMs = 10_000L) }
+            .getOrNull() ?: return emptyList()
+        return meta.videos.mapNotNull { video ->
+            if (video.season == null && video.episode == null) return@mapNotNull null
+            if (video.season == 0) return@mapNotNull null
+            val day = parseEpisodeReleaseLocalDate(video.released)?.let(::epochDayOf) ?: return@mapNotNull null
+            if (day < today || day >= today + CALENDAR_WINDOW_DAYS) return@mapNotNull null
+            CalendarEntry(
+                contentId = id,
+                seriesName = meta.name.ifBlank { id },
+                poster = meta.poster,
+                season = video.season,
+                episode = video.episode,
+                episodeTitle = video.title.trim().takeIf { it.isNotEmpty() },
+                epochDay = day,
+                airEpochMs = null,
+                contentType = type,
+                imdbId = meta.imdbId,
+            )
         }
     }
 
     private const val MAX_FOLLOWED_SERIES = 60
 }
 
-/** The first list wins on the same episode: it may carry the release time. */
-internal fun mergeEntries(first: List<CalendarEntry>, second: List<CalendarEntry>): List<CalendarEntry> =
-    (first + second).distinctBy { "${it.contentId}|${it.season ?: 0}|${it.episode ?: 0}" }
+internal fun calendarResult(trakt: List<CalendarEntry>, own: List<CalendarEntry>, traktFailed: Boolean) = CalendarResult(
+    source = when {
+        trakt.isEmpty() -> CalendarSource.NUVIO
+        own.isEmpty() -> CalendarSource.TRAKT
+        else -> CalendarSource.BOTH
+    },
+    entries = mergeEntries(trakt, own),
+    traktFailed = traktFailed,
+)
+
+/**
+ * Trakt and Notflix can name the same episode with different ids (IMDb, TMDB…): it stays once. The second
+ * list gives the title as the user has it saved, the first one its release time.
+ */
+internal fun mergeEntries(first: List<CalendarEntry>, second: List<CalendarEntry>): List<CalendarEntry> {
+    val merged = ArrayList<CalendarEntry>()
+    val byId = HashMap<String, Int>()
+    val byName = HashMap<String, Int>()
+    (first + second).forEach { entry ->
+        val episode = "|${entry.season ?: 0}|${entry.episode ?: 0}"
+        val ids = listOfNotNull(entry.contentId, entry.imdb(), entry.tmdbId?.let { "tmdb:$it" }).map { it + episode }
+        val name = entry.seriesName.trim().lowercase() + episode
+        // Same name with the same kind of id but another value: two different shows.
+        val known = ids.firstNotNullOfOrNull { byId[it] }
+            ?: byName[name]?.takeIf {
+                idKind(merged[it].contentId) != idKind(entry.contentId) && (merged[it].imdb() == null || entry.imdb() == null)
+            }
+        val index = known ?: merged.size
+        if (known == null) merged += entry else merged[known] = merged[known].joinedWith(entry)
+        ids.forEach { byId.getOrPut(it) { index } }
+        byName.getOrPut(name) { index }
+    }
+    return merged
+}
+
+private fun idKind(contentId: String) = contentId.takeWhile { it.isLetter() }
+
+private fun CalendarEntry.imdb() = imdbId ?: contentId.takeIf { it.startsWith("tt") }
+
+private fun CalendarEntry.joinedWith(other: CalendarEntry) = other.copy(
+    poster = other.poster?.takeIf { it.isNotBlank() } ?: poster,
+    episodeTitle = other.episodeTitle ?: episodeTitle,
+    epochDay = if (airEpochMs != null) epochDay else other.epochDay,
+    airEpochMs = airEpochMs ?: other.airEpochMs,
+    tmdbId = other.tmdbId ?: tmdbId,
+    imdbId = other.imdb() ?: imdb(),
+)
 
 /** By local day, inside [today, today + days); by time and then by series. */
 fun groupByLocalDay(entries: List<CalendarEntry>, today: Long, days: Int = CALENDAR_WINDOW_DAYS): List<CalendarDay> =
@@ -252,6 +335,8 @@ internal data class TraktCalendarShow(
             episodeTitle = episode?.title?.trim()?.takeIf { it.isNotEmpty() },
             epochDay = localDay(ms),
             airEpochMs = ms.takeIf { aired.contains('T') },
+            tmdbId = ids?.tmdb,
+            imdbId = imdb,
         )
     }
 }

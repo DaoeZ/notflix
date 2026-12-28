@@ -1754,7 +1754,7 @@
     <string name="stream_finding_source">Kaynak aranıyor</string>
     <string name="debrid_resolving_stream">Debrid yayını çözümleniyor</string>
     <string name="debrid_stale_stream">Bu Debrid sonucunun süresi doldu. Yayınlar yenileniyor.</string>
-    <string name="debrid_missing_api_key">Ayarlar\'dan bir Debrid API anahtarı ekleyin.</string>
+    <string name="debrid_missing_api_key">Ayarlar bölümünden bir hesap bağlayın.</string>
     <string name="debrid_not_cached">Bu serviste önbelleğe alınmamış.</string>
     <string name="debrid_resolution_failed">Bu Debrid yayını çözümlenemedi.</string>
     <string name="youtube_resolving_stream">YouTube videosu yükleniyor…</string>

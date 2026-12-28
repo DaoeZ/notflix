@@ -138,7 +138,7 @@ internal fun NotflixSeasonDownloadSheet(
                 season = ep.season,
                 episode = ep.episode,
             )
-        }.getOrDefault(emptyList())
+        }.getOrDefault(emptyList()).withinMaxSizeFirst(com.notflix.mobile.streams.NotflixStreamPriorityRepository.rulesFor("series"))
         loadingSamples = false
     }
 

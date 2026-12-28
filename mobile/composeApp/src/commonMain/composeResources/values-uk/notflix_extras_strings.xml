@@ -84,6 +84,8 @@
     <string name="extras_addon_rename_title">Перейменувати доповнення</string>
     <string name="notflix_show_my_list_title">Показувати ряд «Мій список»</string>
     <string name="notflix_show_my_list_desc">Збережені вами назви на головній</string>
+    <string name="notflix_show_airing_title">Показувати ряд «У ефірі цього тижня»</string>
+    <string name="notflix_show_airing_desc">Нові серії цього тижня із серіалів, за якими ви стежите</string>
     <string name="notflix_show_for_you_title">Показувати ряд «Для вас»</string>
     <string name="notflix_show_for_you_desc">Рекомендації на основі того, що ви дивитеся, на головній</string>
     <string name="notflix_custom_poster_title">Власне джерело постерів</string>
@@ -109,4 +111,6 @@
     <string name="extras_bug_report_title">Повідомити про помилку</string>
     <string name="extras_bug_report_desc">Відкриває допис у r/NotflixTV з уже вказаними пристроєм і версією</string>
     <string name="extras_bug_report_post_body">Що сталося:\n\n\nЯк повторити:\n\n\n---\n%1$s</string>
+    <string name="debrid_not_cached">Не кешовано в цьому сервісі.</string>
+    <string name="debrid_missing_api_key">Підключіть обліковий запис у Налаштуваннях.</string>
 </resources>

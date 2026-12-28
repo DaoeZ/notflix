@@ -2,7 +2,11 @@ package com.nuvio.app.features.debrid
 
 import com.nuvio.app.features.streams.StreamClientResolve
 import com.nuvio.app.features.streams.StreamItem
+import com.nuvio.app.features.streams.epochMs
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 internal interface DebridProviderApi {
@@ -46,6 +50,10 @@ internal data class DebridDeviceAuthorization(
     val intervalSeconds: Int,
     val expiresAt: String?,
 )
+
+/** Real-Debrid keeps answering "not yet" to an old code, so its end is known by the clock (epoch ms). */
+internal fun DebridDeviceAuthorization.hasExpired(nowMs: Long = epochMs()): Boolean =
+    expiresAt?.toLongOrNull()?.let { nowMs >= it } == true
 
 internal sealed interface DebridDeviceAuthorizationTokenResult {
     data class Authorized(val accessToken: String) : DebridDeviceAuthorizationTokenResult
@@ -199,6 +207,12 @@ private class RealDebridProviderApi(
     override suspend fun validateApiKey(apiKey: String): Boolean =
         RealDebridApiClient.validateApiKey(apiKey)
 
+    override suspend fun startDeviceAuthorization(appName: String): DebridDeviceAuthorization? =
+        realDebridDeviceAuthorizationFromResponse(RealDebridApiClient.startDeviceAuthorization(), nowMs = epochMs())
+
+    override suspend fun redeemDeviceAuthorization(deviceCode: String): DebridDeviceAuthorizationTokenResult =
+        RealDebridAccess.connect(deviceCode)
+
     override suspend fun resolveClientStream(
         stream: StreamItem,
         apiKey: String,
@@ -209,60 +223,86 @@ private class RealDebridProviderApi(
         val magnet = resolve.magnetUri?.takeIf { it.isNotBlank() }
             ?: buildMagnetUri(resolve)
             ?: return DirectDebridResolveResult.Stale
+        return resolveRealDebridTorrent(apiKey, magnet, resolve, season, episode, fileSelector)
+    }
+}
 
-        return try {
-            val add = RealDebridApiClient.addMagnet(apiKey, magnet)
-            val torrentId = add.body?.id?.takeIf { add.isSuccessful && it.isNotBlank() }
-                ?: return add.toFailureForAdd()
-            var resolved = false
-            try {
-                val infoBefore = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
-                if (!infoBefore.isSuccessful) {
-                    return DirectDebridResolveResult.Stale
-                }
-                val filesBefore = infoBefore.body?.files.orEmpty()
-                val file = fileSelector.selectFile(
-                    files = filesBefore,
-                    resolve = resolve,
-                    season = season,
-                    episode = episode,
-                ) ?: return DirectDebridResolveResult.Stale
-                val fileId = file.id ?: return DirectDebridResolveResult.Stale
-                val select = RealDebridApiClient.selectFiles(apiKey, torrentId, fileId.toString())
-                if (!select.isSuccessful && select.status != 202) {
-                    return DirectDebridResolveResult.Stale
-                }
+/**
+ * Real-Debrid has no way to ask beforehand whether it has a torrent, so it is added, the file is chosen
+ * and, if it is not ready at that moment, the torrent is removed from the account again.
+ */
+internal suspend fun resolveRealDebridTorrent(
+    apiKey: String,
+    magnet: String,
+    resolve: StreamClientResolve,
+    season: Int?,
+    episode: Int?,
+    fileSelector: RealDebridFileSelector = RealDebridFileSelector(),
+): DirectDebridResolveResult =
+    try {
+        val add = RealDebridApiClient.addMagnet(apiKey, magnet)
+        val torrentId = add.body?.id?.takeIf { add.isSuccessful && it.isNotBlank() }
+            ?: return add.toFailureForAdd()
+        // One that comes back already past the file choice was in the account before: it is not ours to remove.
+        var keep = false
+        try {
+            var info = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
+            if (info.isSuccessful && info.body?.files.isNullOrEmpty()) {
+                delay(REAL_DEBRID_RECHECK_MS)
+                info = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
+            }
+            val torrent = info.body?.takeIf { info.isSuccessful } ?: return DirectDebridResolveResult.Stale
+            val needsFileChoice = torrent.status == null || torrent.status in REAL_DEBRID_NEW_TORRENT_STATUSES
+            keep = !needsFileChoice
+            if (torrent.files.isNullOrEmpty()) return DirectDebridResolveResult.NotCached
+            val file = fileSelector.selectFile(
+                files = torrent.files,
+                resolve = resolve,
+                season = season,
+                episode = episode,
+            ) ?: return DirectDebridResolveResult.Stale
+            val fileId = file.id ?: return DirectDebridResolveResult.Stale
 
-                val infoAfter = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
-                if (!infoAfter.isSuccessful) {
+            if (needsFileChoice) {
+                if (!RealDebridApiClient.selectFiles(apiKey, torrentId, fileId.toString()).isSuccessful) {
                     return DirectDebridResolveResult.Stale
                 }
-                val link = infoAfter.body?.firstDownloadLink()
-                    ?: return DirectDebridResolveResult.Stale
-                val unrestrict = RealDebridApiClient.unrestrictLink(apiKey, link)
-                if (!unrestrict.isSuccessful) {
-                    return DirectDebridResolveResult.Stale
+                info = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
+                if (info.isSuccessful && info.body?.isDownloaded == false) {
+                    delay(REAL_DEBRID_RECHECK_MS)
+                    info = RealDebridApiClient.getTorrentInfo(apiKey, torrentId)
                 }
-                val url = unrestrict.body?.download?.takeIf { it.isNotBlank() }
-                    ?: return DirectDebridResolveResult.Stale
-                resolved = true
-                DirectDebridResolveResult.Success(
-                    url = url,
-                    filename = unrestrict.body.filename?.takeIf { it.isNotBlank() }
-                        ?: file.displayName().takeIf { it.isNotBlank() },
-                    videoSize = unrestrict.body.filesize ?: file.bytes,
-                )
-            } finally {
-                if (!resolved) {
+            }
+            val ready = info.body?.takeIf { info.isSuccessful } ?: return DirectDebridResolveResult.Stale
+            if (!ready.isDownloaded) return DirectDebridResolveResult.NotCached
+            val link = ready.linkForFile(fileId) ?: return DirectDebridResolveResult.Stale
+            val unrestrict = RealDebridApiClient.unrestrictLink(apiKey, link)
+            val url = unrestrict.body?.download?.takeIf { unrestrict.isSuccessful && it.isNotBlank() }
+                ?: return DirectDebridResolveResult.Stale
+            keep = true
+            DirectDebridResolveResult.Success(
+                url = url,
+                filename = unrestrict.body.filename?.takeIf { it.isNotBlank() }
+                    ?: file.displayName().takeIf { it.isNotBlank() },
+                videoSize = unrestrict.body.filesize ?: file.bytes,
+            )
+        } finally {
+            if (!keep) {
+                withContext(NonCancellable) {
                     runCatching { RealDebridApiClient.deleteTorrent(apiKey, torrentId) }
                 }
             }
-        } catch (error: Exception) {
-            if (error is CancellationException) throw error
-            DirectDebridResolveResult.Error
+        }
+    } catch (error: Exception) {
+        when (error) {
+            is CancellationException -> throw error
+            is RealDebridDisconnectedException -> DirectDebridResolveResult.MissingApiKey
+            else -> DirectDebridResolveResult.Error
         }
     }
-}
+
+private const val REAL_DEBRID_RECHECK_MS = 1_000L
+private val REAL_DEBRID_NEW_TORRENT_STATUSES = setOf("magnet_conversion", "waiting_files_selection")
 
 private fun buildMagnetUri(resolve: StreamClientResolve): String? {
     val hash = resolve.infoHash?.takeIf { it.isNotBlank() } ?: return null
@@ -277,6 +317,23 @@ private fun buildMagnetUri(resolve: StreamClientResolve): String? {
                 append(encodePathSegment(source))
             }
     }
+}
+
+internal fun realDebridDeviceAuthorizationFromResponse(
+    response: DebridApiResponse<RealDebridDeviceCodeDto>,
+    nowMs: Long,
+): DebridDeviceAuthorization? {
+    val data = response.body?.takeIf { response.isSuccessful } ?: return null
+    val verificationUrl = data.verificationUrl?.takeIf { it.isNotBlank() } ?: return null
+    return DebridDeviceAuthorization(
+        providerId = DebridProviders.REAL_DEBRID_ID,
+        deviceCode = data.deviceCode?.takeIf { it.isNotBlank() } ?: return null,
+        userCode = data.userCode?.takeIf { it.isNotBlank() } ?: return null,
+        verificationUrl = verificationUrl,
+        friendlyVerificationUrl = verificationUrl,
+        intervalSeconds = data.interval?.coerceAtLeast(1) ?: 5,
+        expiresAt = data.expiresIn?.takeIf { it > 0 }?.let { (nowMs + it * 1_000L).toString() },
+    )
 }
 
 internal fun premiumizeDeviceAuthorizationFromResponse(
@@ -418,7 +475,17 @@ private fun DebridApiResponse<RealDebridAddTorrentDto>.toFailureForAdd(): Direct
         else -> DirectDebridResolveResult.Stale
     }
 
-private fun RealDebridTorrentInfoDto.firstDownloadLink(): String? {
-    if (!status.equals("downloaded", ignoreCase = true)) return null
-    return links.orEmpty().firstOrNull { it.isNotBlank() }
+private val RealDebridTorrentInfoDto.isDownloaded: Boolean
+    get() = status.equals("downloaded", ignoreCase = true)
+
+/** Links come in the order of the chosen files, which matters in a pack with several episodes chosen. */
+internal fun RealDebridTorrentInfoDto.linkForFile(fileId: Int): String? {
+    val selected = files.orEmpty().filter { it.selected == 1 }
+    val links = links.orEmpty()
+    val link = if (links.size == selected.size) {
+        links.getOrNull(selected.indexOfFirst { it.id == fileId })
+    } else {
+        links.firstOrNull().takeIf { selected.size <= 1 }
+    }
+    return link?.takeIf { it.isNotBlank() }
 }

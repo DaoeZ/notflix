@@ -2037,7 +2037,7 @@
     <string name="streams_resume_from_time">从 %1$s 处继续</string>
     <string name="streams_torrent_not_supported">不支持此流类型</string>
     <string name="debrid_missing_api_key">请在“设置”中连接账号。</string>
-    <string name="debrid_not_cached">未缓存于 TorBox。</string>
+    <string name="debrid_not_cached">未在此服务上缓存。</string>
     <string name="debrid_stream_stale">此链接已过期。正在刷新结果。</string>
     <string name="debrid_resolve_failed">无法打开此链接。</string>
     <string name="external_player_failed">无法打开外部播放器</string>

@@ -1326,6 +1326,7 @@ fun MetaDetailsScreen(
                                     episodeWatched = { video ->
                                         isEpisodeWatchedForActions(meta, video, watchedUiState.watchedKeys, progressByVideoId)
                                     },
+                                    onCastClick = onCastClick,
                                 )
                             } else
                             CompositionLocalProvider(LocalOnBackdrop provides backgroundMode.usesBackdropBackground) {

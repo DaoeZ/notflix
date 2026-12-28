@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Neked</string>
     <string name="notflix_detail_download">Letöltés</string>
     <string name="notflix_detail_download_episode">%1$s letöltése</string>
+    <string name="notflix_detail_downloaded">Letöltve</string>
     <string name="notflix_download_wifi_only">Csak Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Várakozás Wi-Fi-re</string>
     <string name="notflix_download_use_mobile_data">Mobiladat használata</string>

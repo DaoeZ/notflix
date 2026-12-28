@@ -40,6 +40,7 @@
     <string name="notflix_for_you">Για εσένα</string>
     <string name="notflix_detail_download">Λήψη</string>
     <string name="notflix_detail_download_episode">Λήψη %1$s</string>
+    <string name="notflix_detail_downloaded">Ληφθέν</string>
     <string name="notflix_download_wifi_only">Μόνο μέσω Wi-Fi</string>
     <string name="notflix_download_waiting_wifi">Αναμονή για Wi-Fi</string>
     <string name="notflix_download_use_mobile_data">Χρήση δεδομένων κινητής</string>

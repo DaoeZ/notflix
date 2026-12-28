@@ -611,6 +611,9 @@ class PlayerRuntimeController(
     internal val placeholderStreamKeys = mutableSetOf<String>()
     internal var placeholderFallbackAttempts: Int = 0
     internal var placeholderFallbackJob: kotlinx.coroutines.Job? = null
+    /** Notflix: last refused link a new one was asked for, and the sources already renewed before they played. */
+    internal var renewalAttemptedUrl: String? = null
+    internal val renewedLinkKeys = mutableSetOf<String>()
     // Per-device delay + current stream's behaviorHints.audioDelayMs + the user's tweak on that stream.
     internal var audioDelayParts: AudioDelayParts = AudioDelayParts().withStream(navigationArgs.audioDelayMs ?: 0)
     internal var hasAppliedRememberedAudioSelection: Boolean = false

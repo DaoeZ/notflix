@@ -1,6 +1,7 @@
 package com.notflix.mobile.detail
 
 import com.nuvio.app.features.details.MetaDetails
+import com.nuvio.app.features.details.MetaPerson
 import com.nuvio.app.features.details.MetaVideo
 
 /** Tabs inside the Notflix detail screen, in the order they are shown. */
@@ -44,6 +45,10 @@ object NotflixDetailRules {
     fun castLine(meta: MetaDetails, limit: Int = 4): String? =
         meta.cast.filterNot { it.isCrew }.map { it.name.trim() }.filter { it.isNotEmpty() }.distinct().take(limit)
             .takeIf { it.isNotEmpty() }?.joinToString(", ")
+
+    /** Actors for the photo row, without the crew; none when no actor has a photo. */
+    fun castWithPhotos(meta: MetaDetails): List<MetaPerson> =
+        meta.cast.filterNot { it.isCrew }.takeIf { cast -> cast.any { !it.photo.isNullOrBlank() } }.orEmpty()
 
     private fun names(values: List<String>, limit: Int): String? =
         values.map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(limit)
