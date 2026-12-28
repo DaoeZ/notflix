@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/NuvioMedia/NuvioTV">NuvioTV</a> と <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a> をベースにした、Android TV と Android スマートフォン向けの Netflix 風インターフェイスです。</b>
+  <b><a href="https://github.com/NuvioMedia/NuvioTV">NuvioTV</a> と <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a> をベースにした、Android TV、Android スマートフォン、iPhone 向けの Netflix 風インターフェイスです。</b>
 </p>
 
 <p align="center">
@@ -11,6 +11,7 @@
   <a href="LICENSE"><img alt="ライセンス: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
   <img alt="Android TV 7.0+" src="https://img.shields.io/badge/Android%20TV-7.0%2B-3DDC84">
   <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3DDC84">
+  <img alt="iOS 16.1+" src="https://img.shields.io/badge/iPhone%20%26%20iPad-iOS%2016.1%2B-lightgrey">
 </p>
 
 <p align="center">
@@ -26,16 +27,20 @@ Notflix は、Nuvio のためにファンが作った表示レイヤーです。
 > [!IMPORTANT]
 > Notflix は**コンテンツを一切**ホスト、インデックス、配布していません。表示するのは、あなたが設定したアドオンやサービスが返すものだけです。独立したファンプロジェクトであり、**いかなるストリーミングサービスとも提携していません**。また、Nuvio の公式リリースでもありません。
 
-## 1.0.10 の新機能
+## 1.1 の新機能
 
-- **より賢い検索（TV・スマートフォン）:** タイプミスや、アクセント・記号の抜けがあっても探している作品が見つかります。
-- **字幕:** 中かっこ内の翻訳者メモや残ったタグが表示されなくなりました。オプションの *巻き戻し時の字幕* をオンにすると、巻き戻した部分だけ字幕が表示されます。
-- **「次のエピソード」を 80 % から設定可能に**、ラテンアメリカのスペイン語の予告編を優先、ClearKey で保護されたストリームの再生に対応しました。
-- **トラッキング系アドオンに対応:** 視聴内容から学習するアドオンに、同意のうえで再生開始・一時停止・停止のイベントを送ります。
-- **TV:** 32 ビットの TV で TrueHD 音声によりアプリが終了する問題を修正し、MKV・DTS・M2TS への対応を改善、プロフィール画面を修正、mpv プレーヤーを更新しました。
-- **スマートフォン:** Smart Downloads が次のエピソードを自動でダウンロードし、シーズン一括ダウンロード、SD カードへの保存、フローティング式の下部バー（任意）、ピンチズームに対応しました。
+- **iPhone / iPad:** Notflix が正式に利用できるようになりました。[インストール方法](#iphone--ipad)
+- **お使いの音声言語のソースを優先表示**し、最後に使ったソースには印が付きます。
+- **自動再生が TV に合わせて選択:** 画面が対応していない Dolby Vision・HDR・4K のソースは最後に回ります。
+- **新しいイントロ、ログイン画面、プロフィール選択画面。**
+- **シークバーのプレビュー**（任意）: 早送り・巻き戻し中に場面の小さな画像を表示します。
+- **TV:** OK ボタンの長押しで 1.25〜3 倍速再生。
+- **スマートフォン:** 各エピソードの IMDb 評価を表示。
+- **プロフィール:** 14+ の年齢区分を追加し、年齢制限は Watch Party の招待にも適用されます。
+- **Notflix Web（テスト版）:** 同じアカウントで、[パソコンのブラウザから Notflix を利用](https://daoez-stream.vercel.app/)できます。
+- **Apple TV（初のベータ版）:** tvOS 18 以降向け。実機での動作はまだ確認していません。[ダウンロードと手順](https://github.com/DaoeZ/notflix/releases/tag/tvos-beta-0.2.1-4)
 
-1.0 では Android スマートフォン版アプリが登場し、TV 版がベータを卒業しました。すべての変更点は [リリースノート](https://github.com/DaoeZ/notflix/releases/latest) をご覧ください。
+すべての変更点は [リリースノート](https://github.com/DaoeZ/notflix/releases/latest) をご覧ください。
 
 ## スクリーンショット
 
@@ -109,12 +114,16 @@ adb install Notflix-armeabi-v7a.apk
 
 スマートフォンで [最新のリリース](https://github.com/DaoeZ/notflix/releases/latest) を開き、スマートフォン用の APK をダウンロードします。ほとんどのスマートフォンでは `Notflix-Mobile-arm64.apk` が必要です。スマートフォンに確認されたら、ブラウザにアプリのインストールを許可してください。
 
+### iPhone / iPad
+
+iOS / iPadOS 16.1 以降が必要です。App Store では配信していません。パソコンに無料の [iloader](https://iloader.app/)（2.4.8 以降、Windows では iTunes も必要）を入れ、[Notflix.ipa](https://github.com/DaoeZ/notflix/releases/latest/download/Notflix.ipa) をダウンロードします。iPhone をケーブルで接続し、iloader で Apple アカウントにサインインして **Import IPA** から選択してください。その後、iPhone の設定で Apple アカウントを信頼し、デベロッパモードをオンにします。無料の Apple アカウントでは 7 日ごとに同じ手順で更新が必要です。
+
 > TV アプリはスマートフォン向けではなく、スマートフォン版アプリは TV 向けではありません。それぞれのデバイスに合ったものをインストールしてください。
 
 ## はじめに
 
 1. QR コードをスキャンして Nuvio アカウントでサインインするか、*アカウントなしで続ける* を選びます。アカウントを使うと、アドオン、プロフィール、ライブラリ、視聴の進捗がすべてのデバイスに表示されます。Stremio のユーザーは、r/NuvioAddons と r/StremioAddons のガイドに従ってアカウントを Nuvio に移行できます。
-2. **ソース用のアドオンを追加します。** Notflix にはコンテンツが含まれていないため、追加するまでは再生しても予告編しか見つかりません。手順は [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) の固定投稿のガイドをご覧ください。
+2. **ソース用のアドオンを追加します。** Notflix にはコンテンツが含まれていないため、追加するまでは再生しても予告編しか見つかりません。手順は[アドオンガイド](https://daoez.github.io/addons/)（英語・スペイン語）をご覧ください。
 3. 家族一人ひとりのプロフィールと、小さなお子さん向けのキッズプロフィールを作成します。
 4. 任意: *設定 → 接続済みアカウント* で、コードを使って Trakt または Simkl に接続します。ここでは独自の TMDB キーを追加することもでき、組み込みのキーより優先されます。
 
@@ -136,7 +145,7 @@ Notflix には広告、分析、トラッキングは一切ありません。ア
 
 ## フィードバック
 
-バグを見つけた、またはアイデアがある場合は、[Issue](https://github.com/DaoeZ/notflix/issues/new/choose) を作成するか、[r/NotflixTV](https://www.reddit.com/r/NotflixTV/) に投稿してください。プルリクエストを送る前に、[CONTRIBUTING](CONTRIBUTING.md) をお読みください。
+バグを見つけた、またはアイデアがある場合は、[Issue](https://github.com/DaoeZ/notflix/issues/new/choose) を作成するか、[r/NotflixTV](https://www.reddit.com/r/NotflixTV/) に投稿するか、[Discord](https://discord.gg/dewjycRdGS) にご参加ください。プルリクエストを送る前に、[CONTRIBUTING](CONTRIBUTING.md) をお読みください。
 
 ## クレジット
 

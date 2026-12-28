@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A Netflix-style interface for Android TV and Android phones, built on <a href="https://github.com/NuvioMedia/NuvioTV">NuvioTV</a> and <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a>.</b>
+  <b>A Netflix-style interface for Android TV, Android phones and iPhone, built on <a href="https://github.com/NuvioMedia/NuvioTV">NuvioTV</a> and <a href="https://github.com/NuvioMedia/NuvioMobile">NuvioMobile</a>.</b>
 </p>
 
 <p align="center">
@@ -11,10 +11,15 @@
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
   <img alt="Android TV 7.0+" src="https://img.shields.io/badge/Android%20TV-7.0%2B-3DDC84">
   <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3DDC84">
+  <img alt="iOS 16.1+" src="https://img.shields.io/badge/iPhone%20%26%20iPad-iOS%2016.1%2B-lightgrey">
 </p>
 
 <p align="center">
   <b>English</b> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
+</p>
+
+<p align="center">
+  <a href="https://daoez.github.io/"><b>Website</b></a> · <a href="https://daoez.github.io/download/">Download</a> · <a href="https://daoez.github.io/addons/">Add-ons guide</a> · <a href="https://discord.gg/dewjycRdGS">Discord</a> · <a href="https://www.reddit.com/r/NotflixTV/">Reddit</a>
 </p>
 
 <p align="center">
@@ -26,16 +31,20 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 > [!IMPORTANT]
 > Notflix hosts, indexes and distributes **no content**. It only shows what the addons and services you set up return. It is an independent fan project, **not affiliated with any streaming service**, and not an official Nuvio release.
 
-## What's new in 1.0.10
+## What's new in 1.1
 
-- **Smarter search (TV & Phone):** finds what you mean even with typos, missing accents or punctuation.
-- **Subtitles:** translator notes in curly braces and leftover tags no longer show up, and the optional *subtitles on rewind* turns them on just for the bit you jump back over.
-- **"Up next" from 80 %**, Latin American Spanish trailers first, and ClearKey-protected streams now play.
-- **Tracking add-ons work:** add-ons that learn from what you watch get start, pause and stop events, once you give your consent.
-- **TV:** TrueHD audio no longer closes the app on 32-bit TVs, better MKV, DTS and M2TS handling, fixed profile screens and an updated mpv player.
-- **Phone:** Smart Downloads fetch the next episode on their own, whole seasons download in one go, downloads can go to the SD card, plus an optional floating bottom bar and pinch to zoom.
+- **iPhone and iPad:** Notflix is now officially available there too. [How to install it](#iphone-and-ipad).
+- **Sources in your audio language come first**, and the last one you used carries a tag.
+- **Auto-play suits your TV:** Dolby Vision, HDR or 4K sources your screen can't show go to the end of the line.
+- **New intro, sign-in and "Who's watching?" screens.**
+- **Seek bar previews** (optional): a small picture of the scene while you fast-forward or rewind.
+- **TV:** hold OK to watch faster, from 1.25× to 3×, and long source lists open more smoothly.
+- **Phone:** IMDb ratings for every episode, and Smart Downloads never delete what you downloaded yourself.
+- **Profiles:** a new 14+ age level, and the age limit now also applies to Watch Party invites.
+- **Notflix Web (test version):** [open Notflix in your computer's browser](https://daoez-stream.vercel.app/), with your same account.
+- **Apple TV (first beta):** for tvOS 18 or later, not tried on a real Apple TV yet. [Download and steps](https://github.com/DaoeZ/notflix/releases/tag/tvos-beta-0.2.1-4).
 
-1.0 brought the Android phone app and took the TV app out of beta. Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
+Full list in the [release notes](https://github.com/DaoeZ/notflix/releases/latest).
 
 ## Screenshots
 
@@ -84,7 +93,7 @@ Notflix is a fan-made presentation layer for Nuvio. It keeps everything Nuvio do
 
 ## Install
 
-Notflix needs **Android 7.0 or later**. Both apps install next to the official Nuvio apps, not over them.
+Notflix needs **Android 7.0 or later**, or **iOS / iPadOS 16.1 or later**. The apps install next to the official Nuvio apps, not over them.
 
 ### Android TV
 
@@ -96,7 +105,14 @@ For Android TV, Google TV, Fire TV and most Android boxes. If you already have N
 | Recent 64-bit boxes (Nvidia Shield, newer Google TV devices…) | [ARM64](https://github.com/DaoeZ/notflix/releases/latest/download/Notflix-arm64-v8a.apk) | `8264266` |
 | Not sure | [Universal](https://github.com/DaoeZ/notflix/releases/latest/download/Notflix-universal.apk) (bigger download) | `3774482` |
 
-**With the Downloader app:** open Downloader, type the code and install the APK. Allow Downloader to install unknown apps when the TV asks.
+**With the Downloader app:**
+
+1. Install **Downloader** (by AFTVnews) from your TV's app store and open it.
+2. Type the code for your device and press *Go*.
+3. When the download ends, press *Install*. The first time, the TV asks you to allow Downloader to install apps: turn it on and go back.
+4. Open Notflix. Downloader can then delete the file to save space.
+
+If the TV says the app isn't compatible, use the Universal code.
 
 **With ADB** from a computer on the same network:
 
@@ -109,12 +125,24 @@ adb install Notflix-armeabi-v7a.apk
 
 Open the [latest release](https://github.com/DaoeZ/notflix/releases/latest) on your phone and download the phone APK. Most phones need `Notflix-Mobile-arm64.apk`. Allow your browser to install apps when the phone asks.
 
+### iPhone and iPad
+
+Notflix is not on the App Store. You install it from a computer with [iloader](https://iloader.app/), which is free and needs no jailbreak or VPN.
+
+1. Install iloader, version 2.4.8 or later. On Windows, install iTunes from Apple too.
+2. Download [Notflix.ipa](https://github.com/DaoeZ/notflix/releases/latest/download/Notflix.ipa) to the computer.
+3. Plug in the iPhone, unlock it and tap *Trust*.
+4. Open iloader, sign in with your Apple Account, select your iPhone, press *Import IPA* and choose the file.
+5. **On the iPhone**, go to *Settings → General → VPN & Device Management* and trust your Apple Account. Then turn on *Settings → Privacy & Security → Developer Mode*. The iPhone restarts.
+
+With a free Apple Account, Apple makes you renew the app every 7 days: repeat step 4 without deleting Notflix and you keep your data. Already on SideStore or AltStore? Add `https://daoez.github.io/apps.json` in *Sources*.
+
 > The TV app is not made for phones, and the phone app is not made for TVs. Install the right one on each device.
 
 ## First steps
 
 1. Sign in with a Nuvio account by scanning the QR code, or choose *Continue without account*. With an account, your addons, profiles, library and progress appear on every device. Stremio users can move their account to Nuvio with the guides on r/NuvioAddons and r/StremioAddons.
-2. **Add a source add-on.** Notflix comes with no content: until you add one, Play only finds trailers. The pinned guide on [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) walks you through it.
+2. **Add a source add-on.** Notflix comes with no content: until you add one, Play only finds trailers. The [add-ons guide](https://daoez.github.io/addons/) walks you through it.
 3. Create a profile for each person, and a KIDS profile for the little ones.
 4. Optional: connect Trakt or Simkl with a code in *Settings → Connected accounts*. You can also add your own TMDB key there, and it takes priority over the built-in one.
 
@@ -136,7 +164,7 @@ Notflix has no ads, no analytics and no tracking. Read the [privacy policy](PRIV
 
 ## Feedback
 
-Found a bug or have an idea? Open an [issue](https://github.com/DaoeZ/notflix/issues/new/choose) or post on [r/NotflixTV](https://www.reddit.com/r/NotflixTV/). Please read [CONTRIBUTING](CONTRIBUTING.md) before sending a pull request.
+Found a bug or have an idea? Open an [issue](https://github.com/DaoeZ/notflix/issues/new/choose), post on [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) or join the [Discord](https://discord.gg/dewjycRdGS). Please read [CONTRIBUTING](CONTRIBUTING.md) before sending a pull request.
 
 ## Credits
 
