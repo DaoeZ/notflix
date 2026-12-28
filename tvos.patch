@@ -56,16 +56,19 @@ index 1978bf77e801b3f9e325c1b1e57d4e6fc3b1e475..85df0a82a5e0c7b70ef6ed479d5b18a3
  
      private static func deviceName() -> String {
 diff --git a/scripts/build-ipa.sh b/scripts/build-ipa.sh
-index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..4876ca30d621ddd73d3245b2375118f4b684dde9 100755
+index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..1f751fafd7e6316c860e49585893d371acaa993d 100755
 --- a/scripts/build-ipa.sh
 +++ b/scripts/build-ipa.sh
-@@ -2,15 +2,19 @@
+@@ -2,15 +2,22 @@
  
  set -euo pipefail
  
 +# Keep client configuration out of the environment of package and build scripts.
 +client_tmdb="${TMDB_API_KEY:-}"
-+unset TMDB_API_KEY
++client_trakt="${TRAKT_CLIENT_ID:-}"
++client_simkl="${SIMKL_CLIENT_ID:-}"
++client_mdblist="${MDBLIST_CLIENT_ID:-}"
++unset TMDB_API_KEY TRAKT_CLIENT_ID SIMKL_CLIENT_ID MDBLIST_CLIENT_ID
  ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
  export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.tuist_state}"
  TVOS_WORKSPACE="$ROOT_DIR/tvosApp/NuvioTV.xcworkspace"
@@ -81,7 +84,7 @@ index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..4876ca30d621ddd73d3245b2375118f4
  }
  trap cleanup EXIT
  
-@@ -49,12 +53,30 @@ if [[ ! -d "$APP_PATH" ]]; then
+@@ -49,12 +56,33 @@ if [[ ! -d "$APP_PATH" ]]; then
    exit 1
  fi
  
@@ -102,23 +105,26 @@ index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..4876ca30d621ddd73d3245b2375118f4
 +fi
 +mkdir "$STAGE/Payload"
 +cp -R "$APP_PATH" "$STAGE/Payload/"
-+if [[ -n "$client_tmdb" ]]; then
-+  TMDB_API_KEY="$client_tmdb" python3 - "$STAGE/Payload/NuvioTV.app/Info.plist" <<'PY'
++if [[ -n "$client_tmdb$client_trakt$client_simkl$client_mdblist" ]]; then
++  TMDB_API_KEY="$client_tmdb" TRAKT_CLIENT_ID="$client_trakt" SIMKL_CLIENT_ID="$client_simkl" MDBLIST_CLIENT_ID="$client_mdblist" python3 - "$STAGE/Payload/NuvioTV.app/Info.plist" <<'PY'
 +import os, plistlib, re, sys
 +from pathlib import Path
 +path = Path(sys.argv[1])
-+key = os.environ["TMDB_API_KEY"]
-+if not re.fullmatch(r"[a-zA-Z0-9._-]{20,}", key):
-+    sys.exit("Invalid TMDB client configuration")
 +info = plistlib.loads(path.read_bytes())
-+info["TMDB_API_KEY"] = key
++for name in ("TMDB_API_KEY", "TRAKT_CLIENT_ID", "SIMKL_CLIENT_ID", "MDBLIST_CLIENT_ID"):
++    key = os.environ[name]
++    if not key:
++        continue
++    if not re.fullmatch(r"[a-zA-Z0-9._~-]{20,}", key):
++        sys.exit("Invalid client configuration: " + name)
++    info[name] = key
 +path.write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
 +PY
 +fi
  
  # The archive is built without entitlements, so a sideloader re-signing the IPA
  # finds no App Group to register, and the Top Shelf extension never sees the
-@@ -93,7 +115,7 @@ else
+@@ -93,7 +121,7 @@ else
  </dict>
  </plist>
  PLIST
@@ -127,7 +133,7 @@ index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..4876ca30d621ddd73d3245b2375118f4
      # Extensions first: signing the app seals what it contains.
      for BUNDLE in "$PAYLOAD_APP"/PlugIns/*.appex "$PAYLOAD_APP"; do
        [[ -d "$BUNDLE" ]] || continue
-@@ -107,11 +129,15 @@ PLIST
+@@ -107,11 +135,15 @@ PLIST
    fi
  fi
  
@@ -135,7 +141,7 @@ index 8b1bf10c7a2dbcfdabb5c443f77d96b2c3472f85..4876ca30d621ddd73d3245b2375118f4
 +  cd "$STAGE"
 +  zip -qry "$NAME" Payload
 +)
-+TMDB_API_KEY="$client_tmdb" python3 -B "$ROOT_DIR/tvosApp/NotflixTools/check-ipa.py" "$STAGE/$NAME"
++TMDB_API_KEY="$client_tmdb" TRAKT_CLIENT_ID="$client_trakt" SIMKL_CLIENT_ID="$client_simkl" MDBLIST_CLIENT_ID="$client_mdblist" python3 -B "$ROOT_DIR/tvosApp/NotflixTools/check-ipa.py" "$STAGE/$NAME"
 +cp -n "$STAGE/$NAME" "$OUTPUT_DIR/$NAME"
  (
    cd "$OUTPUT_DIR"
@@ -206,7 +212,7 @@ index 978237a8466faf5d4f556027e6beef9abf75ba2a..305e6074412b9f65ce27bac298ad40a6
 +PY
 diff --git a/tvosApp/NotflixTools/check-ipa.py b/tvosApp/NotflixTools/check-ipa.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..76a88737dd58d6a1b3c238a32aef3aaae245aaf8
+index 0000000000000000000000000000000000000000..d6eda5719925d4b575497026507721b24ffd24ec
 --- /dev/null
 +++ b/tvosApp/NotflixTools/check-ipa.py
 @@ -0,0 +1,105 @@
@@ -308,10 +314,10 @@ index 0000000000000000000000000000000000000000..76a88737dd58d6a1b3c238a32aef3aaa
 +        print("OK: five synthetic IPA structure checks and three client configuration checks")
 +    else:
 +        path = Path(sys.argv[1])
-+        expected = {key: os.environ[key] for key in ("TMDB_API_KEY", "WETRAKR_CLIENT_ID")
++        expected = {key: os.environ[key] for key in ("TMDB_API_KEY", "TRAKT_CLIENT_ID", "SIMKL_CLIENT_ID", "MDBLIST_CLIENT_ID", "WETRAKR_CLIENT_ID")
 +                    if os.environ.get(key)}
 +        version, build = verify(path, expected)
-+        for key in ("TMDB_API_KEY", "WETRAKR_CLIENT_ID"):
++        for key in ("TMDB_API_KEY", "TRAKT_CLIENT_ID", "SIMKL_CLIENT_ID", "MDBLIST_CLIENT_ID", "WETRAKR_CLIENT_ID"):
 +            print(key, "verified" if key in expected else "no expected value supplied")
 +        require(path.name == f"Notflix-tvOS-{version}-build-{build}-unsigned.ipa", "Wrong IPA filename")
 +        print(f"OK: tvOS archive structure {version} ({build}). Device signing still required.")
@@ -15543,7 +15549,7 @@ index 0000000000000000000000000000000000000000..e3e7723247084d21f39edfa67aca4c30
 +</svg>
 \ No newline at end of file
 diff --git a/tvosApp/NuvioTV/Info.plist b/tvosApp/NuvioTV/Info.plist
-index 63e05ee2ef697160fa294a084f63afbb4edfec14..c8a9102cd3b41caafdd094d5a41a3c60e298f7e6 100644
+index 63e05ee2ef697160fa294a084f63afbb4edfec14..a7846962d0a9b8b20111c69c3267a36d527d8318 100644
 --- a/tvosApp/NuvioTV/Info.plist
 +++ b/tvosApp/NuvioTV/Info.plist
 @@ -54,7 +54,7 @@
@@ -15577,7 +15583,16 @@ index 63e05ee2ef697160fa294a084f63afbb4edfec14..c8a9102cd3b41caafdd094d5a41a3c60
  	</array>
  	<key>NSLocalNetworkUsageDescription</key>
  	<string>Allow $(PRODUCT_NAME) to access your local network</string>
-@@ -141,6 +141,7 @@
+@@ -138,9 +138,16 @@
+ 	<string>$(WETRAKR_CLIENT_ID)</string>
+ 	<key>TMDB_API_KEY</key>
+ 	<string>$(TMDB_API_KEY)</string>
++	<key>TRAKT_CLIENT_ID</key>
++	<string>$(TRAKT_CLIENT_ID)</string>
++	<key>SIMKL_CLIENT_ID</key>
++	<string>$(SIMKL_CLIENT_ID)</string>
++	<key>MDBLIST_CLIENT_ID</key>
++	<string>$(MDBLIST_CLIENT_ID)</string>
  	<key>UIAppFonts</key>
  	<array>
  		<string>inter_variable.ttf</string>
@@ -34913,6 +34928,23 @@ index 45e3036ca6b02ed0d6e53d116851701ef4de8b3c..721ea2ab7c91fa0206582700663ad1fb
              let exact = similarity >= 0.95
              let type = item.type?.lowercased()
              if let type, !exact {
+diff --git a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
+index 424e78a05b0b3a7d5743cb38104f0cf9834ea629..3509cea6f17691847dbe69f5a2dc22ee7afb2bd3 100644
+--- a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
++++ b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
+@@ -8,7 +8,11 @@ import SwiftUI
+ /// login flow; the user's access/refresh tokens remain profile-scoped secrets.
+ enum MdbListConfig {
+     static let apiBaseURL = "https://api.mdblist.com"
+-    static let clientID = "kMMZyv8qithmUSF5102U6HTAPEDqfHtNbn1W4gkz"
++    /// Notflix's own MDBList app when bundled, as on Android and iPhone.
++    static let clientID: String = {
++        let builtIn = Bundle.main.clientKey("MDBLIST_CLIENT_ID")
++        return builtIn.isEmpty ? "kMMZyv8qithmUSF5102U6HTAPEDqfHtNbn1W4gkz" : builtIn
++    }()
+     static let deviceAuthorizationPath = "/oauth/device-authorization/"
+     static let tokenPath = "/oauth/token/"
+     static let revokePath = "/oauth/revoke_token/"
 diff --git a/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift b/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift
 index 712368bcc63e0eb5e6a6aeef97aab2ec9511cf2f..8223396819b6ecf3a3dad786f62baaf1f5d39e76 100644
 --- a/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift
@@ -35823,6 +35855,25 @@ index 50d8386cc1479b739a6a9f76f92dea92d1af5e19..08bc65f68a0a69c89a473369ee780a3c
              if image == nil, !isShutDown, decodeDisabledReason == nil, transport.trippedReason == nil,
                 !backgroundQueue.contains(cell) {
                  // Retired by a foreground request: try again after the queue moves on.
+diff --git a/tvosApp/NuvioTV/Sources/Core/Simkl/SimklAPIClient.swift b/tvosApp/NuvioTV/Sources/Core/Simkl/SimklAPIClient.swift
+index 44102fe866811a65cd75a392107e6ee93ee2ecd9..aa14ded3cf8a1cdbd67866aa8668e92a1fd78ec4 100644
+--- a/tvosApp/NuvioTV/Sources/Core/Simkl/SimklAPIClient.swift
++++ b/tvosApp/NuvioTV/Sources/Core/Simkl/SimklAPIClient.swift
+@@ -15,9 +15,13 @@ enum SimklConfig {
+         isConfigured(in: ProfileSettings.current)
+     }
+ 
++    /// Notflix's own Simkl app, bundled at build time as on Android and iPhone.
++    static var builtInClientID: String { Bundle.main.clientKey("SIMKL_CLIENT_ID") }
++
+     static func clientID(in store: UserDefaults) -> String {
+-        store.string(forKey: SettingsKey.simklClientID)?
++        let custom = store.string(forKey: SettingsKey.simklClientID)?
+             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
++        return custom.isEmpty ? builtInClientID : custom
+     }
+ 
+     static func isConfigured(in store: UserDefaults) -> Bool {
 diff --git a/tvosApp/NuvioTV/Sources/Core/Streams/NotflixStreamPriority.swift b/tvosApp/NuvioTV/Sources/Core/Streams/NotflixStreamPriority.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..8ea3e916ba09008760fe4d7e17d5e94366d9194b
@@ -37217,6 +37268,83 @@ index 98409a4816eb74cae4d47826989fc582126a8ea2..4e7578b241d35bb68f018fd8885eefc0
          components.host = host
          components.queryItems = [
              URLQueryItem(name: "id", value: contentId),
+diff --git a/tvosApp/NuvioTV/Sources/Core/Trakt/TraktAuthService.swift b/tvosApp/NuvioTV/Sources/Core/Trakt/TraktAuthService.swift
+index 808d04886525b931d32812e391a38a2b81935b95..1a1ad9d9be123902f50df0f31214acb38bd84173 100644
+--- a/tvosApp/NuvioTV/Sources/Core/Trakt/TraktAuthService.swift
++++ b/tvosApp/NuvioTV/Sources/Core/Trakt/TraktAuthService.swift
+@@ -246,7 +246,7 @@ enum TraktConfig {
+     }
+ 
+     private static func inferredRedirectURI(in store: UserDefaults) -> String {
+-        clientID(in: store).isEmpty ? defaultRedirectURI : legacyRedirectURI
++        customClientID(in: store).isEmpty ? defaultRedirectURI : legacyRedirectURI
+     }
+ 
+     static var clientID: String {
+@@ -261,7 +261,21 @@ enum TraktConfig {
+         isConfigured(in: ProfileSettings.current)
+     }
+ 
++    /// Notflix's own Trakt app, bundled at build time as on Android and iPhone.
++    static var builtInClientID: String { Bundle.main.clientKey("TRAKT_CLIENT_ID") }
++
++    /// Redirect URI for token refresh: the built-in app always uses its registered one.
++    static func refreshRedirectURI(in store: UserDefaults) -> String {
++        customClientID(in: store).isEmpty && !builtInClientID.isEmpty ? "http://localhost" : redirectURI(in: store)
++    }
++
+     static func clientID(in store: UserDefaults) -> String {
++        let custom = customClientID(in: store)
++        return custom.isEmpty ? builtInClientID : custom
++    }
++
++    /// Only the Client ID typed by the user, without the built-in one.
++    static func customClientID(in store: UserDefaults) -> String {
+         let stored = store.string(forKey: SettingsKey.traktClientID)?
+             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+         if !stored.isEmpty { return stored }
+@@ -1204,6 +1218,14 @@ enum RemoteTrackingState {
+     }
+ }
+ 
++extension Bundle {
++    /// Public client key injected into Info.plist by scripts/build-ipa.sh; empty in keyless builds.
++    func clientKey(_ name: String) -> String {
++        let raw = (object(forInfoDictionaryKey: name) as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
++        return raw.hasPrefix("$(") ? "" : raw
++    }
++}
++
+ private struct TraktDeviceCodeRequest: Encodable {
+     let clientID: String
+     enum CodingKeys: String, CodingKey {
+@@ -1511,7 +1533,7 @@ final class TraktAuthService {
+         let capturedProfileID = ProfileSettings.activeProfileID
+         let capturedClientID = clientID
+         let capturedBindingID = TraktAuthStore.accountBindingID(in: store)
+-        let capturedRedirectURI = TraktConfig.redirectURI(in: store)
++        let capturedRedirectURI = TraktConfig.refreshRedirectURI(in: store)
+ 
+         do {
+             let response: HTTPResult<TraktTokenResponse> = try await postResult(
+@@ -1532,7 +1554,7 @@ final class TraktAuthService {
+                 && capturedBindingID == TraktAuthStore.accountBindingID(in: store)
+             guard let token = response.value, (200..<300).contains(response.statusCode) else {
+                 if isCapturedSession
+-                    && TraktConfig.redirectURI(in: store) == capturedRedirectURI
++                    && TraktConfig.refreshRedirectURI(in: store) == capturedRedirectURI
+                     && (response.statusCode == 401 || response.statusCode == 403) {
+                     TraktAuthStore.clearAuth(store: store)
+                 }
+@@ -1786,6 +1808,8 @@ final class TraktAuthService {
+     /// The legacy secret, or nil for a PKCE-only app so it is omitted from the
+     /// request body entirely (Trakt reads its absence as a public client).
+     private var clientSecretOrNil: String? {
++        // A secret only belongs to the user's own app, never to the built-in one.
++        guard !TraktConfig.customClientID(in: store).isEmpty else { return nil }
+         let secret = clientSecret
+         return secret.isEmpty ? nil : secret
+     }
 diff --git a/tvosApp/NuvioTV/Sources/Core/Updates/ReleaseUpdateService.swift b/tvosApp/NuvioTV/Sources/Core/Updates/ReleaseUpdateService.swift
 index 57dcb5afd899bd7528d4cad77405a134635212fc..c29d7edf67bc5a8f760c680043fa5fabbb2d49ae 100644
 --- a/tvosApp/NuvioTV/Sources/Core/Updates/ReleaseUpdateService.swift
@@ -46816,7 +46944,7 @@ index 0c308ccbe136630a0fc8140691eced53b7e2f37f..f37610248da605610ab563c0a351e396
          return image
      }
 diff --git a/tvosApp/NuvioTV/Sources/UI/Settings/SettingsView.swift b/tvosApp/NuvioTV/Sources/UI/Settings/SettingsView.swift
-index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe41e726b7 100644
+index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..ea2c9c4874ad5c8d0440c6f964fdaba3d5d44423 100644
 --- a/tvosApp/NuvioTV/Sources/UI/Settings/SettingsView.swift
 +++ b/tvosApp/NuvioTV/Sources/UI/Settings/SettingsView.swift
 @@ -467,7 +467,8 @@ enum SettingsKey {
@@ -47274,7 +47402,51 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
      @AppStorage(SettingsKey.landscapePosters) private var landscapePosters = false
      @AppStorage(SettingsKey.discoverLocation) private var discoverLocation = "Search"
      @AppStorage(SettingsKey.searchStyle) private var searchStyle = "Netflix"
-@@ -16157,10 +16289,131 @@ struct ProviderLoginGlassButton: View {
+@@ -9272,7 +9404,7 @@ private struct IntegrationSettingsView: View {
+         let storedTraktRedirectURI = TraktConfig.redirectURI(in: profileStore)
+         let trimmedProfileID = profileID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+         let profileScope = trimmedProfileID.isEmpty ? "default" : trimmedProfileID
+-        let storedTraktClientID = TraktConfig.clientID(in: profileStore)
++        let storedTraktClientID = TraktConfig.customClientID(in: profileStore)
+         let storedTraktClientSecret = TraktConfig.clientSecret(in: profileStore)
+         let storedSimklClientID = profileStore.string(forKey: SettingsKey.simklClientID) ?? ""
+         let storedWeTrakrClientID = profileStore.string(forKey: SettingsKey.wetrakrClientID) ?? ""
+@@ -9487,7 +9619,9 @@ private struct IntegrationSettingsView: View {
+                 SettingsTextFieldRow(
+                     title: L10n.string("tvos_settings_simkl_client_id_title", fallback: "Simkl Client ID"),
+                     subtitle: L10n.string("tvos_settings_simkl_client_id_subtitle", fallback: "Create an API app at simkl.com/settings/developer — stored only on this Apple TV"),
+-                    placeholder: L10n.string("debrid_not_set", fallback: "Not set"),
++                    placeholder: SimklConfig.builtInClientID.isEmpty
++                        ? L10n.string("debrid_not_set", fallback: "Not set")
++                        : L10n.string("tvos_settings_using_builtin_key", fallback: "Using built-in key"),
+                     text: $simklClientIDDraft,
+                     onCommit: {
+                         simklClientID = simklClientIDDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+@@ -9563,7 +9697,9 @@ private struct IntegrationSettingsView: View {
+                 SettingsTextFieldRow(
+                     title: L10n.string("tvos_settings_trakt_client_id", fallback: "Trakt Client ID"),
+                     subtitle: L10n.string("tvos_settings_trakt_client_id_subtitle", fallback: "Create an API app at trakt.tv/oauth/applications"),
+-                    placeholder: L10n.string("debrid_not_set", fallback: "Not set"),
++                    placeholder: TraktConfig.builtInClientID.isEmpty
++                        ? L10n.string("debrid_not_set", fallback: "Not set")
++                        : L10n.string("tvos_settings_using_builtin_key", fallback: "Using built-in key"),
+                     text: $traktClientIDDraft,
+                     onCommit: {
+                         commitTraktRedirectURI()
+@@ -10219,10 +10355,12 @@ private struct IntegrationSettingsView: View {
+     private var traktCredentialsReady: Bool {
+         // Trakt deprecated the client secret (PKCE-only apps): a Client ID is enough.
+         !traktClientIDDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++            || TraktConfig.isConfigured(in: profileStore)
+     }
+ 
+     private var simklCredentialsReady: Bool {
+         !simklClientIDDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++            || SimklConfig.isConfigured(in: profileStore)
+     }
+ 
+     private var globalWatchProgressSelection: Binding<String> {
+@@ -16157,10 +16295,131 @@ struct ProviderLoginGlassButton: View {
      }
  }
  
@@ -47406,7 +47578,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
      let onSecondaryAudioLanguage: () -> Void
      let onSubtitleLanguages: () -> Void
  
-@@ -16181,6 +16434,7 @@ private struct PlaybackSettingsView: View {
+@@ -16181,6 +16440,7 @@ private struct PlaybackSettingsView: View {
      @AppStorage(SettingsKey.streamSortOption) private var streamSortOption = StreamSortOption.quality.rawValue
      @AppStorage(SettingsKey.recommendedStreamSort) private var recommendedStreamSort = false
      @AppStorage(SettingsKey.autoPlayNext) private var autoPlayNext = true
@@ -47414,7 +47586,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
      @AppStorage(SettingsKey.autoSkipIntro) private var autoSkipIntro = false
      @AppStorage(SettingsKey.autoSkipRecap) private var autoSkipRecap = false
      @AppStorage(SettingsKey.autoSkipOutro) private var autoSkipOutro = false
-@@ -16201,13 +16455,14 @@ private struct PlaybackSettingsView: View {
+@@ -16201,13 +16461,14 @@ private struct PlaybackSettingsView: View {
      @AppStorage(SettingsKey.showLoadingStatus) private var showLoadingStatus = true
      @AppStorage(SettingsKey.postPlayRecommendationsEnabled) private var postPlayRecommendationsEnabled = true
      @AppStorage(SettingsKey.trailersEnabled) private var trailersEnabled = true
@@ -47431,7 +47603,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
      @AppStorage(SettingsKey.secondaryAudioLanguage) private var secondaryAudioLanguage = SubtitleLanguagePreferences.secondaryAudioDefaultOption
      @AppStorage(SettingsKey.prioritizeSecondaryAudioLanguage) private var prioritizeSecondaryAudioLanguage = true
      @AppStorage(SettingsKey.subtitleLanguages) private var subtitleLanguages = ""
-@@ -16586,12 +16841,23 @@ private struct PlaybackSettingsView: View {
+@@ -16586,12 +16847,23 @@ private struct PlaybackSettingsView: View {
                  SettingsToggleRow(
                      title: L10n.string("tvos_settings_auto_play_next_episode", fallback: "Auto-Play Next Episode"),
                      subtitle: L10n.string(
@@ -47457,7 +47629,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
  
                  SettingsToggleRow(
                      title: L10n.string("tvos_settings_post_play_recommendations", fallback: "Post-Play Recommendations"),
-@@ -16949,6 +17215,8 @@ private struct PlaybackSettingsView: View {
+@@ -16949,6 +17221,8 @@ private struct PlaybackSettingsView: View {
                      accentColor: accentColor
                  )
  
@@ -47466,7 +47638,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
                  SettingsToggleRow(
                      title: L10n.string("tvos_settings_prefer_hardware_codecs", fallback: "Prefer Hardware Decoded Streams"),
                      subtitle: L10n.string("tvos_settings_prefer_hardware_codecs_subtitle", fallback: "Prioritize HEVC and H.264 streams over AV1 for 4K content to prevent high CPU load (300%+), reduce heat, and ensure native Dolby Vision and HDR support on Apple TV"),
-@@ -17008,6 +17276,14 @@ private struct PlaybackSettingsView: View {
+@@ -17008,6 +17282,14 @@ private struct PlaybackSettingsView: View {
                  }
                  .focused(languageFocus, equals: .audio)
  
@@ -47481,7 +47653,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
                  SettingsActionRow(
                      title: L10n.string("tvos_playback_preferred_secondary_audio", fallback: "Preferred Secondary Audio"),
                      subtitle: L10n.string(
-@@ -17050,6 +17326,8 @@ private struct PlaybackSettingsView: View {
+@@ -17050,6 +17332,8 @@ private struct PlaybackSettingsView: View {
                  }
                  .focused(languageFocus, equals: .subtitles)
  
@@ -47490,7 +47662,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
                  SettingsToggleRow(
                      title: L10n.string("tvos_playback_forced_subtitles", fallback: "Forced Subtitles"),
                      subtitle: L10n.string(
-@@ -19483,6 +19761,48 @@ private struct AdvancedSettingsView: View {
+@@ -19483,6 +19767,48 @@ private struct AdvancedSettingsView: View {
      }
  }
  
@@ -47539,7 +47711,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
  private struct AboutSettingsView: View {
      let accentColor: Color
      @EnvironmentObject private var releaseUpdateService: ReleaseUpdateService
-@@ -19492,73 +19812,66 @@ private struct AboutSettingsView: View {
+@@ -19492,73 +19818,66 @@ private struct AboutSettingsView: View {
      @State private var showingReleaseQR = false
      @State private var selectedAnnouncement: Announcement?
      @State private var showingSideloadUpdates = false
@@ -47666,7 +47838,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
                      }
                  }
                  SettingsInfoRow(title: L10n.string("tvos_settings_engine_core", fallback: "Engine Core"), value: L10n.string("tvos_settings_pure_swift", fallback: "Pure Swift"))
-@@ -19566,43 +19879,45 @@ private struct AboutSettingsView: View {
+@@ -19566,43 +19885,45 @@ private struct AboutSettingsView: View {
                  SettingsInfoRow(title: L10n.string("tvos_settings_catalog_protocol", fallback: "Catalog Protocol"), value: L10n.string("tvos_settings_stremio_compatible", fallback: "Stremio compatible"))
              }
  
@@ -47744,7 +47916,7 @@ index 080bd2d6886d6e5a02ffb05b0f9047800cab96cc..e639e91b5c049ec484efa1876c514dbe
              SettingsGroup(
                  title: L10n.string("about_licenses_attributions", fallback: "Open Source"),
                  subtitle: L10n.string(
-@@ -19634,23 +19949,13 @@ private struct AboutSettingsView: View {
+@@ -19634,23 +19955,13 @@ private struct AboutSettingsView: View {
          }
      }
  
@@ -52712,7 +52884,7 @@ index 109fcada6b9c41b6de31c48f409a0d2841754015..c2a9fb820720cbff40bc1e7b69d4bf51
          withProfile { profileId in
              let sent = makeRecord()
 diff --git a/tvosApp/Project.swift b/tvosApp/Project.swift
-index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..0c12933bfe07b913213af5d352b56bb30ee22585 100644
+index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..56ba5503325ef7ccd159f1642474f3c16eae7e30 100644
 --- a/tvosApp/Project.swift
 +++ b/tvosApp/Project.swift
 @@ -48,9 +48,9 @@ let signingXCConfig: Path = .relativeToManifest("Configurations/Signing.xcconfig
@@ -52724,7 +52896,7 @@ index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..0c12933bfe07b913213af5d352b56bb3
 -let projectVersion = "90"
 +let bundleID = "es.notflix.appletv"
 +let marketingVersion = "0.2.1"
-+let projectVersion = "3"
++let projectVersion = "4"
  // LibTrueHD 3.0.0 requires tvOS 18; APAC rendering itself is gated to tvOS 26+.
  let tvOSDeployment = "18.0"
  

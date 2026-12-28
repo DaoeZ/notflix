@@ -1,7 +1,7 @@
 name: tvOS device archive
 on:
   push:
-    branches: [tvos-beta-build]
+    branches: [tvos-beta-build-4]
 permissions:
   contents: read
 jobs:
@@ -25,11 +25,31 @@ jobs:
           python3 -B tvosApp/NotflixTools/check-ipa.py --self-test
           xcodebuild -version
           command -v mise >/dev/null || brew install mise
-      - name: Archive Apple TV device build without client secrets
+      # Same public client keys as the published TV, Android and iPhone apps.
+      - name: Archive Apple TV device build with the app's client keys
         working-directory: source
         env:
           NUVIO_IPA_OUTPUT_DIR: ${{ runner.temp }}/NotflixIPA
-        run: mise exec tuist@4.207.0 -- bash scripts/build-ipa.sh
+          RUNTIME_PROPERTIES: ${{ secrets.NUVIO_LOCAL_PROPERTIES_BASE64 }}
+          MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
+          NOTFLIX_TRAKT_CLIENT_ID: 3Mlaij0SYIv2a7KpuLjMepaoyllTJk8ddQ56jaMOH-A
+        run: |
+          value() {
+            printf '%s' "$RUNTIME_PROPERTIES" | base64 --decode | tr -d '\r' |
+              awk -v key="$1" '{ line=$0; sub(/^[ \t]+/, "", line); if (match(line, /^[A-Z_]+[ \t]*=/)) { name=substr(line, 1, RLENGTH-1); gsub(/[ \t]/, "", name); if (name == key) { found=substr(line, RLENGTH+1); gsub(/^[ \t]+|[ \t]+$/, "", found) } } } END { print found }'
+          }
+          TMDB_API_KEY="$(value TMDB_API_KEY)"
+          SIMKL_CLIENT_ID="$(value SIMKL_CLIENT_ID)"
+          TRAKT_CLIENT_ID="$(value TRAKT_CLIENT_ID)"
+          TRAKT_CLIENT_ID="${TRAKT_CLIENT_ID:-$NOTFLIX_TRAKT_CLIENT_ID}"
+          unset RUNTIME_PROPERTIES NOTFLIX_TRAKT_CLIENT_ID
+          # Checked here, not after the archive. Names only, never values.
+          for key in TMDB_API_KEY TRAKT_CLIENT_ID SIMKL_CLIENT_ID MDBLIST_CLIENT_ID; do
+            [[ "${!key}" =~ ^[a-zA-Z0-9._~-]{20,}$ ]] || { echo "::error::Missing or invalid $key"; exit 1; }
+            echo "::add-mask::${!key}"
+            export "${key?}"
+          done
+          mise exec tuist@4.207.0 -- bash scripts/build-ipa.sh
       - name: Encrypt archive for the maintainer
         run: node seal.cjs "$RUNNER_TEMP"/NotflixIPA/*.ipa
       - uses: actions/upload-artifact@v4
