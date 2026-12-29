@@ -61876,6 +61876,25 @@ index 83e09611bc6c8475eba23f78762253fc9979fa23..9ff6b8d8ebbc13f7c404fd230c01c297
      }
  
      func testSavedSettingsAreRead() {
+diff --git a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
+index 7859db6c6a2d9ff86498767bb2f29300278f2642..dd091980ffeb1c8aa38401ca923a2764379c93aa 100644
+--- a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
++++ b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
+@@ -1214,9 +1214,11 @@ final class CatalogDecodingTests: XCTestCase {
+ 
+         let nuvioCatalog = NuvioCatalog(
+             id: catalog.id,
+-            name: catalog.name,
+-            type: catalog.type,
+-            addonIdentifier: "https://example.com/manifest.json",
++            name: try XCTUnwrap(catalog.name),
++            description: "",
++            itemIds: [],
++            contentType: catalog.type,
++            manifestURL: "https://example.com/manifest.json",
+             posterShape: catalog.posterShape
+         )
+         XCTAssertEqual(nuvioCatalog.tileShape, .landscape)
 diff --git a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift b/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
 index cc2ca893efe7a016ac2089ace7879938169cd818..fe1b12e4cc59a6079eb66c50a85ebd3ed5ebf609 100644
 --- a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
