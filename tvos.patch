@@ -61876,6 +61876,25 @@ index 83e09611bc6c8475eba23f78762253fc9979fa23..9ff6b8d8ebbc13f7c404fd230c01c297
      }
  
      func testSavedSettingsAreRead() {
+diff --git a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
+index 7859db6c6a2d9ff86498767bb2f29300278f2642..dd091980ffeb1c8aa38401ca923a2764379c93aa 100644
+--- a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
++++ b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
+@@ -1214,9 +1214,11 @@ final class CatalogDecodingTests: XCTestCase {
+ 
+         let nuvioCatalog = NuvioCatalog(
+             id: catalog.id,
+-            name: catalog.name,
+-            type: catalog.type,
+-            addonIdentifier: "https://example.com/manifest.json",
++            name: try XCTUnwrap(catalog.name),
++            description: "",
++            itemIds: [],
++            contentType: catalog.type,
++            manifestURL: "https://example.com/manifest.json",
+             posterShape: catalog.posterShape
+         )
+         XCTAssertEqual(nuvioCatalog.tileShape, .landscape)
 diff --git a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift b/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
 index cc2ca893efe7a016ac2089ace7879938169cd818..fe1b12e4cc59a6079eb66c50a85ebd3ed5ebf609 100644
 --- a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
@@ -63373,6 +63392,91 @@ index d7831cd70686cd7c8e61e3759df45a494e245e1a..0b4fce89d07ea64a7b40931355f1f514
          XCTAssertEqual(
              NuvioBranding.wantedIconName(appIcon: .liquidGlass, seasonalHat: false),
              "NuvioIconLiquidGlass"
+diff --git a/tvosApp/NuvioTVTests/PerformanceTests.swift b/tvosApp/NuvioTVTests/PerformanceTests.swift
+index 998eac248a6a25f6e75a27c5ab82be9d007e3c62..adafabf97fc83c9d03523de538c1417f2e42a0eb 100644
+--- a/tvosApp/NuvioTVTests/PerformanceTests.swift
++++ b/tvosApp/NuvioTVTests/PerformanceTests.swift
+@@ -42,8 +42,7 @@ final class PerformanceTests: XCTestCase {
+             let expectation = XCTestExpectation(description: "Load details")
+ 
+             Task { @MainActor in
+-                viewModel.loadDetails(id: "movie_1", type: "movie")
+-                try? await Task.sleep(nanoseconds: 2_000_000_000)
++                await viewModel.loadDetails(id: "movie_1", type: "movie").value
+                 expectation.fulfill()
+             }
+ 
+@@ -71,7 +70,7 @@ final class PerformanceTests: XCTestCase {
+             let expectation = XCTestExpectation(description: "Get metadata")
+ 
+             Task {
+-                _ = try? await repository.getMetadata(id: "movie_1")
++                _ = try? await repository.getMetadata(id: "movie_1", type: "movie")
+                 expectation.fulfill()
+             }
+ 
+@@ -134,11 +133,11 @@ final class PerformanceTests: XCTestCase {
+             let expectation = XCTestExpectation(description: "Concurrent fetches")
+ 
+             Task {
+-                async let meta1 = repository.getMetadata(id: "movie_1")
+-                async let meta2 = repository.getMetadata(id: "movie_2")
+-                async let meta3 = repository.getMetadata(id: "movie_3")
+-                async let meta4 = repository.getMetadata(id: "movie_4")
+-                async let meta5 = repository.getMetadata(id: "movie_5")
++                async let meta1 = repository.getMetadata(id: "movie_1", type: "movie")
++                async let meta2 = repository.getMetadata(id: "movie_2", type: "movie")
++                async let meta3 = repository.getMetadata(id: "movie_3", type: "movie")
++                async let meta4 = repository.getMetadata(id: "movie_4", type: "movie")
++                async let meta5 = repository.getMetadata(id: "movie_5", type: "movie")
+ 
+                 _ = try? await [meta1, meta2, meta3, meta4, meta5]
+                 expectation.fulfill()
+@@ -199,7 +198,7 @@ final class PerformanceTests: XCTestCase {
+ 
+             Task {
+                 // Fetch multiple pages of data
+-                var allItems: [Meta] = []
++                var allItems: [NuvioMeta] = []
+ 
+                 for page in 1...5 {
+                     let catalogPage = try? await repository.browseCatalog(
+@@ -240,7 +239,7 @@ final class PerformanceTests: XCTestCase {
+     // MARK: - Model Serialization Performance
+ 
+     func testMetaModelEncodingPerformance() throws {
+-        let meta = Meta(
++        let meta = NuvioMeta(
+             id: "test_1",
+             name: "Test Movie",
+             description: "Test description",
+@@ -294,7 +293,7 @@ final class PerformanceTests: XCTestCase {
+         let decoder = JSONDecoder()
+ 
+         measure {
+-            _ = try? decoder.decode(Meta.self, from: json)
++            _ = try? decoder.decode(NuvioMeta.self, from: json)
+         }
+     }
+ 
+@@ -364,7 +363,7 @@ final class PerformanceTests: XCTestCase {
+         XCTAssertEqual(tracker.metrics.totalBytes, 0)
+     }
+ 
+-    func testAnimatedGIFCacheGCDAndFrameExpansion() {
++    func testAnimatedGIFCacheGCDAndFrameExpansion() throws {
+         XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(10, 20), 10)
+         XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(15, 25), 5)
+         XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(7, 13), 1)
+@@ -381,7 +380,7 @@ final class PerformanceTests: XCTestCase {
+         let expanded = AnimatedGIFCache.expandFrames(frames: frames)
+         XCTAssertNotNil(expanded)
+         XCTAssertEqual(expanded?.images.count, 3) // 1 img1 + 2 img2
+-        XCTAssertEqual(expanded?.duration, 0.30, accuracy: 0.001)
++        XCTAssertEqual(try XCTUnwrap(expanded).duration, 0.30, accuracy: 0.001)
+ 
+         let metrics = AnimatedGIFCache.telemetryMetrics()
+         XCTAssertGreaterThanOrEqual(metrics.maxCost, 0)
 diff --git a/tvosApp/NuvioTVTests/PlaybackBackendPolicyTests.swift b/tvosApp/NuvioTVTests/PlaybackBackendPolicyTests.swift
 index a10319a37a8f3dbd05b036ed7de19617b0b8a783..892afcf60c4e20193763a262de4d807ae179f4b7 100644
 --- a/tvosApp/NuvioTVTests/PlaybackBackendPolicyTests.swift
@@ -65141,11 +65245,226 @@ index 109fcada6b9c41b6de31c48f409a0d2841754015..c2a9fb820720cbff40bc1e7b69d4bf51
      func testUnchangedSnapshotIsAcknowledgedAndRepeatedAckIsHarmless() {
          withProfile { profileId in
              let sent = makeRecord()
+diff --git a/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift b/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
+index 96a8c98bf20b06768dcb89305763282a235e3f61..dc067528ffca32763f8082ada9ec238b60a171ce 100644
+--- a/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
++++ b/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
+@@ -15,7 +15,7 @@ final class CatalogBrowseUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+diff --git a/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift b/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
+index 222fc23f46da8769747f81f9b52568215f45682f..e65608e51833bbbbe871c2a1736814c3caa1beb6 100644
+--- a/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
++++ b/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
+@@ -15,7 +15,7 @@ final class DetailsScreenUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -24,17 +24,12 @@ final class DetailsScreenUITests: XCTestCase {
+ 
+     // Helper function to navigate to details screen
+     func navigateToDetailsScreen() {
+-        sleep(2)
+-
+-        // Tap first content item
+-        let images = app.images
+-        if requireUICondition(images.count > 0) {
+-            let firstImage = images.element(boundBy: 0)
+-            if requireUICondition(firstImage.exists && firstImage.isHittable) {
+-                selectTVElement(firstImage, in: app)
+-                sleep(1)
+-            }
++        let poster = homePosterButtons(app).firstMatch
++        guard poster.waitForExistence(timeout: 15) else {
++            XCTFail("Home has no selectable poster for the Details flow")
++            return
+         }
++        selectTVElement(poster, in: app)
+         XCTAssertTrue(
+             app.buttons["Play"].waitForExistence(timeout: 5) ||
+                 app.buttons["Watchlist"].waitForExistence(timeout: 2),
+diff --git a/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift b/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
+index a68bd0df868dd65d08801eb8a0c74af815704a7e..10579cbfdf19f2ea64d66e743b04a81508d25ca4 100644
+--- a/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
++++ b/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
+@@ -15,7 +15,7 @@ final class EndToEndFlowTests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -40,7 +40,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 4. Tap a content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -104,7 +104,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 6. Tap an item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 5) {
+             let item = images.element(boundBy: 5)
+             if requireUICondition(item.exists && item.isHittable) {
+@@ -130,7 +130,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testWatchlistManagementFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -170,7 +170,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testContentRatingFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -201,7 +201,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testContentSharingFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -236,7 +236,7 @@ final class EndToEndFlowTests: XCTestCase {
+         sleep(2)
+ 
+         // 2. Navigate to first content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 2) {
+             // First item
+             let firstImage = images.element(boundBy: 0)
+@@ -351,7 +351,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 6. View a filtered item's details
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -388,7 +388,7 @@ final class EndToEndFlowTests: XCTestCase {
+         sleep(2)
+ 
+         for iteration in 1...5 {
+-            let images = app.images
++            let images = homePosterButtons(app)
+             if requireUICondition(images.count > iteration) {
+                 let image = images.element(boundBy: iteration % images.count)
+                 if requireUICondition(image.exists && image.isHittable) {
+@@ -438,7 +438,7 @@ final class EndToEndFlowTests: XCTestCase {
+             sleep(2)
+ 
+             // Complete flow: home -> details -> back
+-            let images = app.images
++            let images = homePosterButtons(app)
+             if requireUICondition(images.count > 0) {
+                 let firstImage = images.element(boundBy: 0)
+                 if requireUICondition(firstImage.exists && firstImage.isHittable) {
 diff --git a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c5617357f47 100644
+index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf021ff76d96 100644
 --- a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
 +++ b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-@@ -252,6 +252,42 @@ final class HomeScreenUITests: XCTestCase {
+@@ -15,7 +15,7 @@ final class HomeScreenUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -50,7 +50,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Should display content posters
+-        let images = app.images
++        let images = homePosterButtons(app)
+         XCTAssertGreaterThan(images.count, 5, "Home screen should display multiple content items")
+     }
+ 
+@@ -69,7 +69,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Hero should display featured content
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             XCTAssertTrue(images.firstMatch.exists, "Hero carousel should display featured content")
+         }
+@@ -79,7 +79,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Try swiping the hero carousel
+-        let firstImage = app.images.firstMatch
++        let firstImage = homePosterButtons(app).firstMatch
+         if requireUICondition(firstImage.exists) {
+             moveTVFocus(.right, in: app, within: firstImage)
+             sleep(1)
+@@ -106,7 +106,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Category rows should be horizontally scrollable
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.firstMatch
+             if requireUICondition(firstImage.exists) {
+@@ -122,7 +122,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Tap a content item in a category row
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 1) {
+             let item = images.element(boundBy: 1)
+             if requireUICondition(item.exists && item.isHittable) {
+@@ -155,7 +155,7 @@ final class HomeScreenUITests: XCTestCase {
+ 
+         if requireUICondition(app.staticTexts["Continue Watching"].exists) {
+             // Should have continue watching items
+-            let images = app.images
++            let images = homePosterButtons(app)
+             XCTAssertGreaterThan(images.count, 0, "Continue watching should display items")
+         }
+     }
+@@ -178,7 +178,7 @@ final class HomeScreenUITests: XCTestCase {
+ 
+         if requireUICondition(app.staticTexts["My Watchlist"].exists || app.staticTexts["Watchlist"].exists) {
+             // Should have watchlist items
+-            let images = app.images
++            let images = homePosterButtons(app)
+             XCTAssertGreaterThan(images.count, 0, "Watchlist should display items")
+         }
+     }
+@@ -252,13 +252,49 @@ final class HomeScreenUITests: XCTestCase {
  
      // MARK: - Navigation Tests
  
@@ -65155,7 +65474,7 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c56
 +        app.launchArguments = ["-nuvio.auth.skippedLogin", "YES",
 +                               "-notflix.tv.appearance.style", "Notflix",
 +                               "-nuvio.tv.settings.layout.showSurpriseMeTab", "YES"]
-+        app.launch()
++        launchGuestHome(app)
 +        let remote = XCUIRemote.shared
 +        let gear = app.buttons["notflix.header.Settings"]
 +        let profile = app.buttons["notflix.header.Profile"]
@@ -65188,6 +65507,101 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c56
      func testImmediateLeftAfterDetailsReturnsToPreviousCard() throws {
          app.terminate()
          app.launchArguments = [
+             "-nuvio.auth.skippedLogin", "YES",
+             "-nuvio.tv.settings.layout.homeLayout", "Modern"
+         ]
+-        app.launch()
++        launchGuestHome(app)
+ 
+         let catalogPrefix = "poster-card-movie_top\u{1}"
+         let focusedPoster = app.buttons.matching(NSPredicate(
+@@ -331,7 +367,7 @@ final class HomeScreenUITests: XCTestCase {
+             "-nuvio.auth.skippedLogin", "YES",
+             "-nuvio.tv.settings.layout.searchStyle", style
+         ]
+-        app.launch()
++        launchGuestHome(app)
+ 
+         let homeCard = app.buttons.matching(NSPredicate(
+             format: "identifier BEGINSWITH %@ AND hasFocus == true", "poster-card-movie_top\u{1}"
+@@ -380,7 +416,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Tap content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -442,7 +478,7 @@ final class HomeScreenUITests: XCTestCase {
+     func testHeroCarouselTransitionPerformance() throws {
+         sleep(2)
+ 
+-        let firstImage = app.images.firstMatch
++        let firstImage = homePosterButtons(app).firstMatch
+         if requireUICondition(firstImage.exists) {
+             measure {
+                 moveTVFocus(.right, in: app, within: firstImage)
+diff --git a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
+index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..e2e831847a98c683579a13e0a18c40f770227858 100644
+--- a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
++++ b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
+@@ -15,7 +15,7 @@ final class NuvioTVUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -43,7 +43,7 @@ final class NuvioTVUITests: XCTestCase {
+         sleep(2)
+ 
+         // Check for at least one content item (poster card)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         XCTAssertGreaterThan(images.count, 0, "Home screen should display content posters")
+     }
+ 
+diff --git a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
+index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..c24bc8846cca17edb2529d768641c098bfd7c485 100644
+--- a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
++++ b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
+@@ -4,6 +4,33 @@ import CoreGraphics
+ /// Test-only navigation. Never send Select until the requested control has focus.
+ @MainActor
+ extension XCTestCase {
++    /// These flows start on Home. A clean simulator has a single local guest,
++    /// but the app still presents Who's Watching before the first row.
++    func launchGuestHome(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
++        if !app.launchArguments.contains("-nuvio.auth.skippedLogin") {
++            app.launchArguments += ["-nuvio.auth.skippedLogin", "YES"]
++        }
++        app.launch()
++        let home = app.buttons["notflix.header.Home"]
++        let avatars = app.buttons.matching(identifier: "notflix.profiles.avatar")
++        let deadline = Date().addingTimeInterval(20)
++        while !home.exists && !avatars.firstMatch.exists && Date() < deadline {
++            _ = home.waitForExistence(timeout: 0.5)
++        }
++        if !home.exists && avatars.firstMatch.exists {
++            guard avatars.count == 1 else {
++                XCTFail("Guest fixture requires exactly one local profile", file: file, line: line)
++                return
++            }
++            selectTVElement(avatars.firstMatch, in: app, file: file, line: line)
++        }
++        XCTAssertTrue(home.waitForExistence(timeout: 15), "Guest profile did not reach Home", file: file, line: line)
++    }
++
++    func homePosterButtons(_ app: XCUIApplication) -> XCUIElementQuery {
++        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'poster-card-'"))
++    }
++
+     func selectTVElement(
+         _ element: XCUIElement, in app: XCUIApplication,
+         file: StaticString = #filePath, line: UInt = #line
 diff --git a/tvosApp/Project.swift b/tvosApp/Project.swift
 index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..27c5db4f94a97e67ab38e07f11f2928a044e56b6 100644
 --- a/tvosApp/Project.swift
