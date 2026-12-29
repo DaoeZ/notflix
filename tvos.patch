@@ -41104,6 +41104,18 @@ S0J4E05CmY193c<{V2m7Pj<w1F
 literal 0
 HcmV?d00001
 
+diff --git a/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md b/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md
+index c215bd78d7c2064d9cfbae6e0dc456283883cd71..13bbe3e5abbba027d72e2628a5542d41ba83a6a1 100644
+--- a/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md
++++ b/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md
+@@ -26,7 +26,6 @@ Where: Settings › Appearance. How Nuvio looks: cards, sidebar, colors, font, l
+ ![Settings › Appearance › Nuvio Android TV Styling › Nuvio Icon Sidebar](images/appearance-nuvio-android-tv-styling-nuvio-icon-sidebar.jpg)
+ 
+ - [Nuvio Icon Sidebar](setting:settings_nuvio_rail) (off): a slim icon rail like Nuvio on Android TV, desktop and mobile, instead of the Apple TV sidebar. Collection pages aren't listed in it.
+-- [Nuvio Branding](setting:tvos_settings_nuvio_branding) (off): the Nuvio launch banner, sign-in and profile loading screens as on Android TV. Kept on this Apple TV only.
+ - [Seasonal Effects](setting:tvos_settings_seasonal_effects) (on by default): adds a Christmas hat to the Nuvio logo and Home Screen app icon and light snow on Home from 1 December to 6 January. Respects Reduce Motion and reverts when turned off. Kept on this Apple TV only.
+ - [App Icon](setting:tvos_settings_app_icon): the icon of Nuvio on the Apple TV Home Screen, with Nuvio Branding on or off; select one of the eight icons in the row (Original, Arctic Blue, Emerald, Rose Gold, Copper, Graphite, Liquid Glass, or NuvioTVOS, the app's own icon).
+ 
 diff --git a/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json b/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json
 index caf6de271c30168c2590dccfa3943e14d760567c..acbd6ffece4e378a375c17506325057edb8cc640 100644
 --- a/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json
@@ -42490,7 +42502,7 @@ index a6c32e6de83f0e6aa4d3ab396117fa83375c8828..3b3cf72e7e4027495af2c6fb0eac8a7d
          guard 200..<300 ~= http.statusCode else { throw DebridHTTPError(status: http.statusCode) }
          return data
 diff --git a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
-index 1dd792ed41d01654fdca81ce50af81e167eec375..5106d28174119879e6d677e236530e91c50a0f27 100644
+index 1dd792ed41d01654fdca81ce50af81e167eec375..a9636c9fa7a0053deb2c8fcfc2563c84d9737791 100644
 --- a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
 +++ b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
 @@ -8,7 +8,8 @@ import SwiftUI
@@ -42637,7 +42649,15 @@ index 1dd792ed41d01654fdca81ce50af81e167eec375..5106d28174119879e6d677e236530e91
              return tokenStorage.save(parsed.value, for: profileScope)
          } catch {
              return false
-@@ -804,10 +831,12 @@ final class MdbListAuthService {
+@@ -798,16 +825,30 @@ final class MdbListAuthService {
+         return resolved
+     }
+ 
++    struct WatchlistWriteCompletedForPreviousOwner: Error {}
++
+     func authorizedRequest(
+         path: String,
+         method: MdbListHTTPMethod,
          queryItems: [URLQueryItem] = [],
          body: Data? = nil
      ) async throws -> MdbListHTTPResponse {
@@ -42650,18 +42670,28 @@ index 1dd792ed41d01654fdca81ce50af81e167eec375..5106d28174119879e6d677e236530e91
 +            _ = await refreshIfNeeded(binding: binding, force: false)
 +            guard let token = tokenStorage.tokens(for: profileScope),
 +                  MdbListAuthStore.existingBinding(in: store) == binding else { throw CancellationError() }
++            func validateResponse(_ reply: MdbListHTTPResponse) throws {
++                guard MdbListAuthStore.existingBinding(in: store) != binding else { return }
++                // A confirmed write belongs to the old owner. Do not expose its
++                // body, retry it, or notify the newly linked account.
++                if method == .post, (200..<300).contains(reply.statusCode),
++                   path == "/watchlist/items/add" || path == "/watchlist/items/remove" {
++                    throw WatchlistWriteCompletedForPreviousOwner()
++                }
++                throw CancellationError()
++            }
 +            var requestAccessToken = token.accessToken
              var response = try await client.request(
                  path: path,
                  method: method,
-@@ -815,9 +844,17 @@ final class MdbListAuthService {
+@@ -815,9 +856,17 @@ final class MdbListAuthService {
                  body: body,
                  accessToken: requestAccessToken
              )
 -            if response.statusCode == 401,
 -               await refreshTokenIfNeeded(force: true),
 -               let refreshed = tokenStorage.tokens(for: profileScope) {
-+            guard MdbListAuthStore.existingBinding(in: store) == binding else { throw CancellationError() }
++            try validateResponse(response)
 +            if response.statusCode == 401 {
 +                // A failed refresh (offline, 5xx, absent client configuration) is
 +                // not a second rejection. Never erase the account on the first 401.
@@ -42675,15 +42705,15 @@ index 1dd792ed41d01654fdca81ce50af81e167eec375..5106d28174119879e6d677e236530e91
                  requestAccessToken = refreshed.accessToken
                  response = try await client.request(
                      path: path,
-@@ -826,6 +863,7 @@ final class MdbListAuthService {
+@@ -826,6 +875,7 @@ final class MdbListAuthService {
                      body: body,
                      accessToken: requestAccessToken
                  )
-+                guard MdbListAuthStore.existingBinding(in: store) == binding else { throw CancellationError() }
++                try validateResponse(response)
              }
              if response.statusCode == 401 {
                  MdbListAuthStore.clearAuth(
-@@ -853,13 +891,13 @@ final class MdbListAuthService {
+@@ -853,13 +903,13 @@ final class MdbListAuthService {
      }
  
      func logout() {
@@ -42699,6 +42729,19 @@ index 1dd792ed41d01654fdca81ce50af81e167eec375..5106d28174119879e6d677e236530e91
                          "token": tokens.refreshToken,
                          "token_type_hint": "refresh_token"
                      ]
+diff --git a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListLibraryService.swift b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListLibraryService.swift
+index 695f76fd494b7d8541c8635c96dc80c92ce12365..15efb13092922d660e2068082918e2e85e192858 100644
+--- a/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListLibraryService.swift
++++ b/tvosApp/NuvioTV/Sources/Core/MDBList/MdbListLibraryService.swift
+@@ -128,6 +128,8 @@ enum MdbListLibraryService {
+                 )
+             }
+             return true
++        } catch is MdbListAuthService.WatchlistWriteCompletedForPreviousOwner {
++            return true
+         } catch {
+             return false
+         }
 diff --git a/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift b/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift
 index 712368bcc63e0eb5e6a6aeef97aab2ec9511cf2f..8223396819b6ecf3a3dad786f62baaf1f5d39e76 100644
 --- a/tvosApp/NuvioTV/Sources/Core/Party/WatchPartyAPI.swift
@@ -61813,12 +61856,20 @@ index 451f0f6057a4adea096b88cab28f69d11f63c2b4..edf48b75ecac55bd818b2178d39a8d4c
          }
          let configuration = URLSessionConfiguration.ephemeral
 diff --git a/tvosApp/NuvioTVTests/CardAppearanceTests.swift b/tvosApp/NuvioTVTests/CardAppearanceTests.swift
-index 83e09611bc6c8475eba23f78762253fc9979fa23..f0bcde7d2dcadbe1b6dca597e7593834df1dbcc4 100644
+index 83e09611bc6c8475eba23f78762253fc9979fa23..9ff6b8d8ebbc13f7c404fd230c01c29779fd75c0 100644
 --- a/tvosApp/NuvioTVTests/CardAppearanceTests.swift
 +++ b/tvosApp/NuvioTVTests/CardAppearanceTests.swift
-@@ -12,7 +12,7 @@ final class CardAppearanceTests: XCTestCase {
-         XCTAssertEqual(CardAppearance.stored(in: defaults), CardAppearance())
-         XCTAssertTrue(CardAppearance().liquidGlassCards)
+@@ -9,10 +9,13 @@ final class CardAppearanceTests: XCTestCase {
+         let defaults = UserDefaults(suiteName: suite)!
+         defer { defaults.removePersistentDomain(forName: suite) }
+ 
+-        XCTAssertEqual(CardAppearance.stored(in: defaults), CardAppearance())
+-        XCTAssertTrue(CardAppearance().liquidGlassCards)
++        var expected = CardAppearance()
++        expected.liquidGlassCards = false
++        XCTAssertEqual(CardAppearance.stored(in: defaults), expected)
++        defaults.set(NotflixPresentation.glass, forKey: NotflixPresentation.styleKey)
++        XCTAssertTrue(CardAppearance.stored(in: defaults).liquidGlassCards)
          XCTAssertTrue(CardAppearance().smoothFocus)
 -        XCTAssertEqual(CardAppearance().trailerDelay, 7)
 +        XCTAssertEqual(CardAppearance().trailerDelay, 3)
@@ -62249,6 +62300,104 @@ index ac28bb0d3ac4494939f402a0b34f946a3f6c2940..1b382d4abee5167e8c1eeac40bd6fef7
      func testUnairedNextEpisodeIsUpcomingAndNotPlayable() {
          let episodes = [
              episode("s1e1", season: 1, number: 1, released: "2020-01-01"),
+diff --git a/tvosApp/NuvioTVTests/DetailsViewModelTests.swift b/tvosApp/NuvioTVTests/DetailsViewModelTests.swift
+index a65683986f981e3cb3627081c9e62c58686c7f50..10955bf4709f1d3222378d82fadbf8bb01413082 100644
+--- a/tvosApp/NuvioTVTests/DetailsViewModelTests.swift
++++ b/tvosApp/NuvioTVTests/DetailsViewModelTests.swift
+@@ -566,8 +566,8 @@ final class DetailsViewModelTests: XCTestCase {
+             return
+         }
+ 
+-        LibraryStore.add(meta: meta)
+-        WatchedStore.add(meta: meta)
++        LibraryStore.add(meta)
++        XCTAssertTrue(WatchedStore.markWatched(meta))
+ 
+         viewModel.refreshWatchlistAndWatchedStatus()
+ 
+@@ -628,7 +628,7 @@ final class DetailsViewModelTests: XCTestCase {
+     func testDetailsRelatedItemsSnapshotCaptureSupportsCastAndCompanies() {
+         let person = TmdbPersonMetadata(name: "Christopher Nolan", role: "Director", profileURL: nil, tmdbId: 525)
+         let company = MetaCompany(name: "Syncopy", logoURL: nil, tmdbId: 999, kind: .production)
+-        let item = RelatedTitle(id: "tt1375666", name: "Inception", type: "movie", posterURL: nil, backdropURL: nil, year: 2010)
++        let item = RelatedTitle(id: "tt1375666", type: "movie", name: "Inception", posterURL: nil, year: "2010", rating: nil, overview: nil)
+ 
+         // Capture from related item
+         let itemSnapshot = DetailsRelatedItemsSnapshot.capture(
+@@ -685,7 +685,7 @@ final class DetailsViewModelTests: XCTestCase {
+     func testLoadDetailsSeedsCompaniesAndPeopleSnapshotsImmediately() {
+         let person = TmdbPersonMetadata(name: "Christopher Nolan", role: "Director", profileURL: nil, tmdbId: 525)
+         let company = MetaCompany(name: "Syncopy", logoURL: nil, tmdbId: 999, kind: .production)
+-        let item = RelatedTitle(id: "tt1375666", name: "Inception", type: "movie", posterURL: nil, backdropURL: nil, year: 2010)
++        let item = RelatedTitle(id: "tt1375666", type: "movie", name: "Inception", posterURL: nil, year: "2010", rating: nil, overview: nil)
+ 
+         let task = viewModel.loadDetails(
+             id: "tt0816692",
+@@ -705,8 +705,8 @@ final class DetailsViewModelTests: XCTestCase {
+     }
+ 
+     func testLoadDetailsSeedsCollectionSnapshotImmediately() {
+-        let item1 = RelatedTitle(id: "tmdb:101", name: "Iron Man", type: "movie", posterURL: nil, backdropURL: nil, year: 2008)
+-        let item2 = RelatedTitle(id: "tmdb:102", name: "Iron Man 2", type: "movie", posterURL: nil, backdropURL: nil, year: 2010)
++        let item1 = RelatedTitle(id: "tmdb:101", type: "movie", name: "Iron Man", posterURL: nil, year: "2008", rating: nil, overview: nil)
++        let item2 = RelatedTitle(id: "tmdb:102", type: "movie", name: "Iron Man 2", posterURL: nil, year: "2010", rating: nil, overview: nil)
+         let collection = TmdbMovieCollection(
+             id: 555,
+             name: "Iron Man Collection",
+@@ -731,7 +731,7 @@ final class DetailsViewModelTests: XCTestCase {
+     }
+ 
+     func testDetailsRelatedItemsSnapshotCapturesCollectionTarget() {
+-        let item = RelatedTitle(id: "tmdb:101", name: "Iron Man", type: "movie", posterURL: nil, backdropURL: nil, year: 2008)
++        let item = RelatedTitle(id: "tmdb:101", type: "movie", name: "Iron Man", posterURL: nil, year: "2008", rating: nil, overview: nil)
+         let collection = TmdbMovieCollection(
+             id: 555,
+             name: "Iron Man Collection",
+diff --git a/tvosApp/NuvioTVTests/DetailsWatchlistQueueOwnershipTests.swift b/tvosApp/NuvioTVTests/DetailsWatchlistQueueOwnershipTests.swift
+index 2fef58ebde142fe39028e334dc02d46c125aa0aa..598764bcf2268c8ed3bd0600b2654f847fe45662 100644
+--- a/tvosApp/NuvioTVTests/DetailsWatchlistQueueOwnershipTests.swift
++++ b/tvosApp/NuvioTVTests/DetailsWatchlistQueueOwnershipTests.swift
+@@ -59,6 +59,14 @@ private enum QueueOwnershipMode: CaseIterable {
+ private final class QueueOwnershipFixture {
+     let profile = "details-queue-\(UUID().uuidString)"
+     let tokens = QueueOwnershipTokens()
++    private let credentials = InMemoryProviderCredentialKeychain()
++
++    private func setAPIKey(_ value: String?) {
++        XCTAssertTrue(ProviderCredentialStore.set(
++            value, forKey: SettingsKey.mdbListApiKey, in: ProfileSettings.store(for: profile),
++            profileScope: profile, keychain: credentials, notifyChange: false
++        ))
++    }
+     private let previousSettings = ProfileSettings.activeProfileID
+     private let previousPrimary = ProfileSettings.isPrimaryProfileStore(ProfileSettings.current)
+     private let previousLibrary = LibraryStore.activeProfileId
+@@ -74,6 +82,7 @@ private final class QueueOwnershipFixture {
+     }
+ 
+     func restore() {
++        if !credentials.values.isEmpty { setAPIKey(nil) }
+         LibraryStore.setActiveProfile(previousLibrary)
+         if let previousSettings {
+             ProfileSettings.setActiveProfile(previousSettings, isPrimary: previousPrimary)
+@@ -120,7 +129,7 @@ private final class QueueOwnershipFixture {
+                                                 store: store, tokenStorage: tokens)
+             }
+         case .mdbAPIKey:
+-            store.set("api-key-\(suffix)", forKey: SettingsKey.mdbListApiKey)
++            setAPIKey("api-key-\(suffix)")
+         }
+         store.set(mode.source.rawValue, forKey: SettingsKey.traktLibrarySourceMode)
+     }
+@@ -135,7 +144,7 @@ private final class QueueOwnershipFixture {
+         case .mdbOAuth:
+             MdbListAuthStore.clearAuth(profileScope: profile, store: store, tokenStorage: tokens)
+         case .mdbAPIKey:
+-            store.removeObject(forKey: SettingsKey.mdbListApiKey)
++            setAPIKey(nil)
+         }
+     }
+ }
 diff --git a/tvosApp/NuvioTVTests/EpisodeShuffleTests.swift b/tvosApp/NuvioTVTests/EpisodeShuffleTests.swift
 index 75444c37b19561644d012e6b29499665b0aaf18e..a9e8774b2ce099fdf3a25d9ac2f1143de86b3537 100644
 --- a/tvosApp/NuvioTVTests/EpisodeShuffleTests.swift
@@ -64344,8 +64493,23 @@ index aa56442dbe654002c87a7bc6da92f63f826d10b4..3500369f5160b6efe20832258e3b90f1
          return String(decoding: data, as: UTF8.self)
      }
  
+diff --git a/tvosApp/NuvioTVTests/SceneLifecycleTests.swift b/tvosApp/NuvioTVTests/SceneLifecycleTests.swift
+index 568fcf56c8250e1499274fe4f3bbf8a79280aebc..7ed060ae400300191abf404f1d90dbf092d49f42 100644
+--- a/tvosApp/NuvioTVTests/SceneLifecycleTests.swift
++++ b/tvosApp/NuvioTVTests/SceneLifecycleTests.swift
+@@ -1060,7 +1060,9 @@ extension SceneLifecycleTests {
+         ])
+         let coordinator = SceneCoordinator(
+             frameProvider: provider,
+-            castProvider: EmptySceneCastProvider()
++            castProvider: StubSceneCastProvider(candidates: [
++                SceneCastCandidate(id: "1", name: "Test Actor", character: "Lead", tmdbId: 101)
++            ])
+         )
+         coordinator.updateContext(SceneContext(
+             canonicalId: "dv-4k-movie",
 diff --git a/tvosApp/NuvioTVTests/SearchHistoryTests.swift b/tvosApp/NuvioTVTests/SearchHistoryTests.swift
-index 273175abbe491222ad434b1e439efcb79a5a0c61..e15d8640a3585d3bbacdc7164ba9aecec92252c6 100644
+index 273175abbe491222ad434b1e439efcb79a5a0c61..0836611365b1044339a484a8fdbca91712016082 100644
 --- a/tvosApp/NuvioTVTests/SearchHistoryTests.swift
 +++ b/tvosApp/NuvioTVTests/SearchHistoryTests.swift
 @@ -275,6 +275,73 @@ private actor SearchRequestCounter {
@@ -64422,6 +64586,17 @@ index 273175abbe491222ad434b1e439efcb79a5a0c61..e15d8640a3585d3bbacdc7164ba9aece
      @MainActor
      func testSearchRapidQueryChangePreservesFinalDebouncedQuery() async throws {
          let repo = ControllableLifecycleRepository()
+@@ -1087,7 +1154,9 @@ final class SearchAndDiscoverLifecycleTests: XCTestCase {
+         viewModel.searchText = "Matrix"
+         await fulfillment(of: [firstStarted], timeout: 2)
+         XCTAssertTrue(viewModel.isLoading)
+-        viewModel.searchText = "Matrix Reloaded"
++        // A prefix extension deliberately keeps the original request in flight.
++        // An unrelated edit cancels it, so returning must start a replacement.
++        viewModel.searchText = "Alien"
+         viewModel.searchText = "Matrix"
+ 
+         await fulfillment(of: [secondStarted], timeout: 2)
 diff --git a/tvosApp/NuvioTVTests/SeekPreviewLaneTests.swift b/tvosApp/NuvioTVTests/SeekPreviewLaneTests.swift
 index 0caee09c78d0d7c64dea3707cd8cea991f45a354..29653df6585185b40f009c56658ef6bf4c2516db 100644
 --- a/tvosApp/NuvioTVTests/SeekPreviewLaneTests.swift
@@ -64596,6 +64771,86 @@ index c130acc98cb241c37adf1abb8b0bf3bae04d2d3c..acb8aec3f58a2336c2e3d2f222bfdd79
      func testLanguageAliasesAndLatinAmericanSpanish() {
          withDefaults { store in
              store.set("es-419", forKey: SettingsKey.language)
+diff --git a/tvosApp/NuvioTVTests/TmdbRequestContextTests.swift b/tvosApp/NuvioTVTests/TmdbRequestContextTests.swift
+index 4c48cb501c58d46dfdc7b323ec62e5bf94574d1d..30d193dd689a182d263ac04bb51ac9faa2e2531e 100644
+--- a/tvosApp/NuvioTVTests/TmdbRequestContextTests.swift
++++ b/tvosApp/NuvioTVTests/TmdbRequestContextTests.swift
+@@ -6,15 +6,23 @@ import XCTest
+ final class TmdbRequestContextTests: XCTestCase {
+     func testSettingsRemainCapturedAcrossSuspensionAndDirectResolution() async {
+         let suiteName = "tmdb-context-\(UUID().uuidString)"
+-        let defaults = UserDefaults(suiteName: suiteName)!
+-        defer { defaults.removePersistentDomain(forName: suiteName) }
+-        defaults.set(" dummy-key-A ", forKey: SettingsKey.tmdbApiKey)
++        let defaults = ProfileSettings.store(for: suiteName)
++        let credentials = InMemoryProviderCredentialKeychain()
++        func setKey(_ key: String?) {
++            XCTAssertTrue(ProviderCredentialStore.set(key, forKey: SettingsKey.tmdbApiKey,
++                in: defaults, profileScope: suiteName, keychain: credentials, notifyChange: false))
++        }
++        defer {
++            setKey(nil)
++            defaults.removePersistentDomain(forName: "nuvio.tv.profile.settings.\(suiteName)")
++        }
++        setKey(" dummy-key-A ")
+         defaults.set(true, forKey: SettingsKey.tmdbEnabled)
+         defaults.set("es_419", forKey: SettingsKey.tmdbLanguage)
+         defaults.set(true, forKey: SettingsKey.tmdbUseArtwork)
+ 
+         await TmdbDetailsService.withRequestContext(defaults: defaults) {
+-            defaults.set("dummy-key-B", forKey: SettingsKey.tmdbApiKey)
++            setKey("dummy-key-B")
+             defaults.set(false, forKey: SettingsKey.tmdbEnabled)
+             defaults.set("fr-FR", forKey: SettingsKey.tmdbLanguage)
+             defaults.set(false, forKey: SettingsKey.tmdbUseArtwork)
+diff --git a/tvosApp/NuvioTVTests/TrailerSettingsTests.swift b/tvosApp/NuvioTVTests/TrailerSettingsTests.swift
+index c5d0a7d677d818610aec0fe66411d6466c6825b5..57fc8316e57255d3bec618d64c8bd024f8294a49 100644
+--- a/tvosApp/NuvioTVTests/TrailerSettingsTests.swift
++++ b/tvosApp/NuvioTVTests/TrailerSettingsTests.swift
+@@ -10,16 +10,23 @@ private final class TrailerResolverTestState: @unchecked Sendable {
+ }
+ 
+ final class TrailerSettingsTests: XCTestCase {
+-    private let suiteName = "TrailerSettingsTestsSuite"
++    private let testProfile = "TrailerSettingsTests-\(UUID().uuidString)"
++    private var suiteName: String { "nuvio.tv.profile.settings.\(testProfile)" }
++    private let credentials = InMemoryProviderCredentialKeychain()
++    private func setKey(_ key: String?) {
++        XCTAssertTrue(ProviderCredentialStore.set(key, forKey: SettingsKey.tmdbApiKey,
++            in: testDefaults, profileScope: testProfile, keychain: credentials, notifyChange: false))
++    }
+     private var testDefaults: UserDefaults!
+ 
+     override func setUp() {
+         super.setUp()
+-        testDefaults = UserDefaults(suiteName: suiteName)!
++        testDefaults = ProfileSettings.store(for: testProfile)
+         testDefaults.removePersistentDomain(forName: suiteName)
+     }
+ 
+     override func tearDown() {
++        if !credentials.values.isEmpty { setKey(nil) }
+         testDefaults?.removePersistentDomain(forName: suiteName)
+         testDefaults = nil
+         ProfileSettings.clearActiveProfile()
+@@ -301,7 +308,7 @@ final class TrailerSettingsTests: XCTestCase {
+ 
+     func testTrailerConfigurationIdentityDoesNotExposeRawAPIKey() async {
+         let key = "trailer-cache-test-secret"
+-        testDefaults.set(key, forKey: SettingsKey.tmdbApiKey)
++        setKey(key)
+         testDefaults.set(true, forKey: SettingsKey.tmdbEnabled)
+         testDefaults.set(true, forKey: SettingsKey.tmdbUseTrailers)
+ 
+@@ -653,7 +660,7 @@ final class TrailerSettingsTests: XCTestCase {
+ 
+         // When TMDB integration is disabled, Auto must default to English rather than letting
+         // App Language or legacy TMDB language force localized YouTube trailers over direct HD sources.
+-        testDefaults.set("tmdb-key", forKey: SettingsKey.tmdbApiKey)
++        setKey("tmdb-key")
+         TmdbMetadataLanguage.selectManual("de", in: testDefaults)
+         XCTAssertEqual(TrailerLanguagePreference.resolvedLanguage(in: testDefaults, systemLanguage: "nl-NL"), "en")
+ 
 diff --git a/tvosApp/NuvioTVTests/WatchPartyAPITests.swift b/tvosApp/NuvioTVTests/WatchPartyAPITests.swift
 index 51cc1ac0fc60ccf070a65157c00cb613fa37db9a..c414c5ccc667b9690823536f4557048984e4cb42 100644
 --- a/tvosApp/NuvioTVTests/WatchPartyAPITests.swift
@@ -64886,11 +65141,226 @@ index 109fcada6b9c41b6de31c48f409a0d2841754015..c2a9fb820720cbff40bc1e7b69d4bf51
      func testUnchangedSnapshotIsAcknowledgedAndRepeatedAckIsHarmless() {
          withProfile { profileId in
              let sent = makeRecord()
+diff --git a/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift b/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
+index 96a8c98bf20b06768dcb89305763282a235e3f61..dc067528ffca32763f8082ada9ec238b60a171ce 100644
+--- a/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
++++ b/tvosApp/NuvioTVUITests/CatalogBrowseUITests.swift
+@@ -15,7 +15,7 @@ final class CatalogBrowseUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+diff --git a/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift b/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
+index 222fc23f46da8769747f81f9b52568215f45682f..e65608e51833bbbbe871c2a1736814c3caa1beb6 100644
+--- a/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
++++ b/tvosApp/NuvioTVUITests/DetailsScreenUITests.swift
+@@ -15,7 +15,7 @@ final class DetailsScreenUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -24,17 +24,12 @@ final class DetailsScreenUITests: XCTestCase {
+ 
+     // Helper function to navigate to details screen
+     func navigateToDetailsScreen() {
+-        sleep(2)
+-
+-        // Tap first content item
+-        let images = app.images
+-        if requireUICondition(images.count > 0) {
+-            let firstImage = images.element(boundBy: 0)
+-            if requireUICondition(firstImage.exists && firstImage.isHittable) {
+-                selectTVElement(firstImage, in: app)
+-                sleep(1)
+-            }
++        let poster = homePosterButtons(app).firstMatch
++        guard poster.waitForExistence(timeout: 15) else {
++            XCTFail("Home has no selectable poster for the Details flow")
++            return
+         }
++        selectTVElement(poster, in: app)
+         XCTAssertTrue(
+             app.buttons["Play"].waitForExistence(timeout: 5) ||
+                 app.buttons["Watchlist"].waitForExistence(timeout: 2),
+diff --git a/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift b/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
+index a68bd0df868dd65d08801eb8a0c74af815704a7e..10579cbfdf19f2ea64d66e743b04a81508d25ca4 100644
+--- a/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
++++ b/tvosApp/NuvioTVUITests/EndToEndFlowTests.swift
+@@ -15,7 +15,7 @@ final class EndToEndFlowTests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -40,7 +40,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 4. Tap a content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -104,7 +104,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 6. Tap an item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 5) {
+             let item = images.element(boundBy: 5)
+             if requireUICondition(item.exists && item.isHittable) {
+@@ -130,7 +130,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testWatchlistManagementFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -170,7 +170,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testContentRatingFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -201,7 +201,7 @@ final class EndToEndFlowTests: XCTestCase {
+     func testContentSharingFlow() throws {
+         // 1. Navigate to content details
+         sleep(2)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -236,7 +236,7 @@ final class EndToEndFlowTests: XCTestCase {
+         sleep(2)
+ 
+         // 2. Navigate to first content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 2) {
+             // First item
+             let firstImage = images.element(boundBy: 0)
+@@ -351,7 +351,7 @@ final class EndToEndFlowTests: XCTestCase {
+         }
+ 
+         // 6. View a filtered item's details
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -388,7 +388,7 @@ final class EndToEndFlowTests: XCTestCase {
+         sleep(2)
+ 
+         for iteration in 1...5 {
+-            let images = app.images
++            let images = homePosterButtons(app)
+             if requireUICondition(images.count > iteration) {
+                 let image = images.element(boundBy: iteration % images.count)
+                 if requireUICondition(image.exists && image.isHittable) {
+@@ -438,7 +438,7 @@ final class EndToEndFlowTests: XCTestCase {
+             sleep(2)
+ 
+             // Complete flow: home -> details -> back
+-            let images = app.images
++            let images = homePosterButtons(app)
+             if requireUICondition(images.count > 0) {
+                 let firstImage = images.element(boundBy: 0)
+                 if requireUICondition(firstImage.exists && firstImage.isHittable) {
 diff --git a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c5617357f47 100644
+index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf021ff76d96 100644
 --- a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
 +++ b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-@@ -252,6 +252,42 @@ final class HomeScreenUITests: XCTestCase {
+@@ -15,7 +15,7 @@ final class HomeScreenUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -50,7 +50,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Should display content posters
+-        let images = app.images
++        let images = homePosterButtons(app)
+         XCTAssertGreaterThan(images.count, 5, "Home screen should display multiple content items")
+     }
+ 
+@@ -69,7 +69,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Hero should display featured content
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             XCTAssertTrue(images.firstMatch.exists, "Hero carousel should display featured content")
+         }
+@@ -79,7 +79,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Try swiping the hero carousel
+-        let firstImage = app.images.firstMatch
++        let firstImage = homePosterButtons(app).firstMatch
+         if requireUICondition(firstImage.exists) {
+             moveTVFocus(.right, in: app, within: firstImage)
+             sleep(1)
+@@ -106,7 +106,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Category rows should be horizontally scrollable
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.firstMatch
+             if requireUICondition(firstImage.exists) {
+@@ -122,7 +122,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Tap a content item in a category row
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 1) {
+             let item = images.element(boundBy: 1)
+             if requireUICondition(item.exists && item.isHittable) {
+@@ -155,7 +155,7 @@ final class HomeScreenUITests: XCTestCase {
+ 
+         if requireUICondition(app.staticTexts["Continue Watching"].exists) {
+             // Should have continue watching items
+-            let images = app.images
++            let images = homePosterButtons(app)
+             XCTAssertGreaterThan(images.count, 0, "Continue watching should display items")
+         }
+     }
+@@ -178,7 +178,7 @@ final class HomeScreenUITests: XCTestCase {
+ 
+         if requireUICondition(app.staticTexts["My Watchlist"].exists || app.staticTexts["Watchlist"].exists) {
+             // Should have watchlist items
+-            let images = app.images
++            let images = homePosterButtons(app)
+             XCTAssertGreaterThan(images.count, 0, "Watchlist should display items")
+         }
+     }
+@@ -252,13 +252,49 @@ final class HomeScreenUITests: XCTestCase {
  
      // MARK: - Navigation Tests
  
@@ -64900,7 +65370,7 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c56
 +        app.launchArguments = ["-nuvio.auth.skippedLogin", "YES",
 +                               "-notflix.tv.appearance.style", "Notflix",
 +                               "-nuvio.tv.settings.layout.showSurpriseMeTab", "YES"]
-+        app.launch()
++        launchGuestHome(app)
 +        let remote = XCUIRemote.shared
 +        let gear = app.buttons["notflix.header.Settings"]
 +        let profile = app.buttons["notflix.header.Profile"]
@@ -64933,6 +65403,101 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..dedec3eaba0c78ca14417fe0f15f2c56
      func testImmediateLeftAfterDetailsReturnsToPreviousCard() throws {
          app.terminate()
          app.launchArguments = [
+             "-nuvio.auth.skippedLogin", "YES",
+             "-nuvio.tv.settings.layout.homeLayout", "Modern"
+         ]
+-        app.launch()
++        launchGuestHome(app)
+ 
+         let catalogPrefix = "poster-card-movie_top\u{1}"
+         let focusedPoster = app.buttons.matching(NSPredicate(
+@@ -331,7 +367,7 @@ final class HomeScreenUITests: XCTestCase {
+             "-nuvio.auth.skippedLogin", "YES",
+             "-nuvio.tv.settings.layout.searchStyle", style
+         ]
+-        app.launch()
++        launchGuestHome(app)
+ 
+         let homeCard = app.buttons.matching(NSPredicate(
+             format: "identifier BEGINSWITH %@ AND hasFocus == true", "poster-card-movie_top\u{1}"
+@@ -380,7 +416,7 @@ final class HomeScreenUITests: XCTestCase {
+         sleep(2)
+ 
+         // Tap content item
+-        let images = app.images
++        let images = homePosterButtons(app)
+         if requireUICondition(images.count > 0) {
+             let firstImage = images.element(boundBy: 0)
+             if requireUICondition(firstImage.exists && firstImage.isHittable) {
+@@ -442,7 +478,7 @@ final class HomeScreenUITests: XCTestCase {
+     func testHeroCarouselTransitionPerformance() throws {
+         sleep(2)
+ 
+-        let firstImage = app.images.firstMatch
++        let firstImage = homePosterButtons(app).firstMatch
+         if requireUICondition(firstImage.exists) {
+             measure {
+                 moveTVFocus(.right, in: app, within: firstImage)
+diff --git a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
+index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..e2e831847a98c683579a13e0a18c40f770227858 100644
+--- a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
++++ b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
+@@ -15,7 +15,7 @@ final class NuvioTVUITests: XCTestCase {
+     override func setUpWithError() throws {
+         continueAfterFailure = false
+         app = XCUIApplication()
+-        app.launch()
++        launchGuestHome(app)
+     }
+ 
+     override func tearDownWithError() throws {
+@@ -43,7 +43,7 @@ final class NuvioTVUITests: XCTestCase {
+         sleep(2)
+ 
+         // Check for at least one content item (poster card)
+-        let images = app.images
++        let images = homePosterButtons(app)
+         XCTAssertGreaterThan(images.count, 0, "Home screen should display content posters")
+     }
+ 
+diff --git a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
+index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..c24bc8846cca17edb2529d768641c098bfd7c485 100644
+--- a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
++++ b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
+@@ -4,6 +4,33 @@ import CoreGraphics
+ /// Test-only navigation. Never send Select until the requested control has focus.
+ @MainActor
+ extension XCTestCase {
++    /// These flows start on Home. A clean simulator has a single local guest,
++    /// but the app still presents Who's Watching before the first row.
++    func launchGuestHome(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
++        if !app.launchArguments.contains("-nuvio.auth.skippedLogin") {
++            app.launchArguments += ["-nuvio.auth.skippedLogin", "YES"]
++        }
++        app.launch()
++        let home = app.buttons["notflix.header.Home"]
++        let avatars = app.buttons.matching(identifier: "notflix.profiles.avatar")
++        let deadline = Date().addingTimeInterval(20)
++        while !home.exists && !avatars.firstMatch.exists && Date() < deadline {
++            _ = home.waitForExistence(timeout: 0.5)
++        }
++        if !home.exists && avatars.firstMatch.exists {
++            guard avatars.count == 1 else {
++                XCTFail("Guest fixture requires exactly one local profile", file: file, line: line)
++                return
++            }
++            selectTVElement(avatars.firstMatch, in: app, file: file, line: line)
++        }
++        XCTAssertTrue(home.waitForExistence(timeout: 15), "Guest profile did not reach Home", file: file, line: line)
++    }
++
++    func homePosterButtons(_ app: XCUIApplication) -> XCUIElementQuery {
++        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'poster-card-'"))
++    }
++
+     func selectTVElement(
+         _ element: XCUIElement, in app: XCUIApplication,
+         file: StaticString = #filePath, line: UInt = #line
 diff --git a/tvosApp/Project.swift b/tvosApp/Project.swift
 index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..27c5db4f94a97e67ab38e07f11f2928a044e56b6 100644
 --- a/tvosApp/Project.swift

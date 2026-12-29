@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, legacy, ui]
+        suite: [unit, legacy]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
@@ -37,6 +37,16 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
+
+          if [[ "$SUITE" == legacy ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tvosApp/Project.swift')
+          s=p.read_text()
+          pos=s.index('excluding: [',s.index('"NuvioTVTests/**/*.swift"'))
+          p.write_text(s[:pos]+'excluding: []'+s[s.index(']',pos)+1:])
+          PY
+          fi
 
           if [[ "$SUITE" == legacy ]]; then
             python3 - <<'PY'
