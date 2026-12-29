@@ -1,73 +1,15 @@
 name: tvOS device archive
 on:
   push:
-    branches: [tvos-beta-build-5]
+    branches: [tvos-beta-tests-5]
 permissions:
   contents: read
 jobs:
-  archive:
-    runs-on: macos-26
-    timeout-minutes: 105
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: bobsupra/NuvioTVOS
-          ref: c1372e7bc4801e9713253b5905047d9d33c751f4
-          path: source
-          persist-credentials: false
-      - name: Apply reviewed tvOS changes
-        working-directory: source
-        run: |
-          sed -i '' -E 's/^    static let clientID = "[^"]+"$/    static let clientID = ""/' tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
-          git add -- tvosApp/NuvioTV/Sources/Core/MDBList/MdbListAuthService.swift
-          git apply --index ../tvos.patch
-          python3 -B tvosApp/NotflixTools/check-notflix.py
-          python3 -B tvosApp/NotflixTools/check-ipa.py --self-test
-          xcodebuild -version
-          command -v mise >/dev/null || brew install mise
-      # Same public client keys as the published TV, Android and iPhone apps.
-      - name: Archive Apple TV device build with the app's client keys
-        working-directory: source
-        env:
-          NUVIO_IPA_OUTPUT_DIR: ${{ runner.temp }}/NotflixIPA
-          RUNTIME_PROPERTIES: ${{ secrets.NUVIO_LOCAL_PROPERTIES_BASE64 }}
-          MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
-          NOTFLIX_TRAKT_CLIENT_ID: 3Mlaij0SYIv2a7KpuLjMepaoyllTJk8ddQ56jaMOH-A
-        run: |
-          value() {
-            printf '%s' "$RUNTIME_PROPERTIES" | base64 --decode | tr -d '\r' |
-              awk -v key="$1" '{ line=$0; sub(/^[ \t]+/, "", line); if (match(line, /^[A-Z_]+[ \t]*=/)) { name=substr(line, 1, RLENGTH-1); gsub(/[ \t]/, "", name); if (name == key) { found=substr(line, RLENGTH+1); gsub(/^[ \t]+|[ \t]+$/, "", found) } } } END { print found }'
-          }
-          TMDB_API_KEY="$(value TMDB_API_KEY)"
-          SIMKL_CLIENT_ID="$(value SIMKL_CLIENT_ID)"
-          TRAKT_CLIENT_ID="$(value TRAKT_CLIENT_ID)"
-          TRAKT_CLIENT_ID="${TRAKT_CLIENT_ID:-$NOTFLIX_TRAKT_CLIENT_ID}"
-          unset RUNTIME_PROPERTIES NOTFLIX_TRAKT_CLIENT_ID
-          # Checked here, not after the archive. Names only, never values.
-          for key in TMDB_API_KEY TRAKT_CLIENT_ID SIMKL_CLIENT_ID MDBLIST_CLIENT_ID; do
-            [[ "${!key}" =~ ^[a-zA-Z0-9._~-]{20,}$ ]] || { echo "::error::Missing or invalid $key"; exit 1; }
-            echo "::add-mask::${!key}"
-            export "${key?}"
-          done
-          mise exec tuist@4.207.0 -- bash scripts/build-ipa.sh
-      - name: Encrypt archive for the maintainer
-        run: node seal.cjs "$RUNNER_TEMP"/NotflixIPA/*.ipa
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tvos-encrypted-${{ github.run_id }}
-          path: tvos.enc
-          retention-days: 1
-          compression-level: 0
-          if-no-files-found: error
-
   simulator:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, ui]
+        suite: [unit, legacy]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
@@ -95,10 +37,37 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
-          mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
-          if [[ "$SUITE" == unit ]]; then
-            bash scripts/test-tvos.sh
-          else
-            target=$(xcrun simctl list devices available --json | python3 -B tvosApp/NotflixTools/select-simulator.py)
-            xcodebuild -workspace tvosApp/NuvioTV.xcworkspace -scheme NuvioTV-UI -destination "platform=tvOS Simulator,id=$target" -parallel-testing-enabled NO -quiet test CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES
+
+          if [[ "$SUITE" == legacy ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tvosApp/Project.swift')
+          s=p.read_text()
+          pos=s.index('excluding: [',s.index('"NuvioTVTests/**/*.swift"'))
+          p.write_text(s[:pos]+'excluding: []'+s[s.index(']',pos)+1:])
+          PY
           fi
+          mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
+          export NUVIO_TEST_ARTIFACTS="$RUNNER_TEMP/results"
+          bash scripts/test-tvos.sh > "$RUNNER_TEMP/test.log" 2>&1 || {
+            grep -E 'error:|Tests\.test' "$RUNNER_TEMP/test.log" | cut -c1-220 | head -80 || true
+            exit 1
+          }
+      - name: Save encrypted diagnostics
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          if [ -d results/Tests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path results/Tests.xcresult --format json > summary.json || true
+          fi
+          tar -cf diag.tar test.log $(test ! -s summary.json || echo summary.json)
+          cd "$GITHUB_WORKSPACE"
+          node seal.cjs "$RUNNER_TEMP/diag.tar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-${{ matrix.suite }}-${{ github.run_id }}
+          path: tvos.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
