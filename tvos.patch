@@ -41104,6 +41104,38 @@ S0J4E05CmY193c<{V2m7Pj<w1F
 literal 0
 HcmV?d00001
 
+diff --git a/tvosApp/NuvioTV/Resources/SettingsGuides/advanced-about.md b/tvosApp/NuvioTV/Resources/SettingsGuides/advanced-about.md
+index 3744ffa3232eaf74e3b297fb85c9ca4f5ac0fe3c..94c321c44de35da4cf56884badddeb8451cf1b1d 100644
+--- a/tvosApp/NuvioTV/Resources/SettingsGuides/advanced-about.md
++++ b/tvosApp/NuvioTV/Resources/SettingsGuides/advanced-about.md
+@@ -22,23 +22,13 @@ Where: Settings › About.
+ 
+ ![Settings › About › NuvioTV › Check for Updates](images/about-nuviotv-check-for-updates.jpg)
+ 
+-- [Check for Updates](setting:release_update_check_toggle): looks on GitHub for a newer NuvioTV release. [Check Now](setting:release_update_check_now) checks right away; [Release Details](setting:release_update_details) shows the release notes and a QR code to download it.
+-- When a new version is out, Nuvio says so ("NuvioTV 1.x is available") and previews its **What's New** headings: **View Release** shows the full changelog beside a QR code to open the release page on your phone (download the tvOS build and install it with your sideloading tool), **Skip This Version** stops asking about that version, **Don't Show Again** stops asking. Nuvio doesn't update itself; the atvloadly section below can install it for you.
+-- **Engine Core**, **Playback Stack**, **Catalog Protocol**: what Nuvio is built on.
++- [Check for Updates](setting:release_update_check_toggle) checks the Notflix Apple TV channel. Use [Check Now](setting:release_update_check_now) to look for a newer version or build.
++- Open [Release Details](setting:release_update_details) for the release notes. Sign the Apple TV IPA with your usual tool and install it over the existing app.
++- **Engine Core**, **Playback Stack**, **Catalog Protocol** describe the components used by Notflix.
+ - Announcements: [Check for Announcements](setting:announcements_check_toggle) (notices from the maintainers), **Message Status**, [Read Message](setting:announcement_read_message).
+ - Open Source: [Licenses & Attributions](setting:about_licenses_attributions), the open-source components and data providers.
+ 
+-## Sideload Updates (atvloadly)
+-Where: Settings › About › Sideload Updates. For a sideloaded Nuvio: atvloadly is a self-hosted signing server on your network that installs apps on the Apple TV.
+-
+-![Settings › About › Sideload Updates › atvloadly › Use atvloadly](images/about-sideload-updates-atvloadly-use-atvloadly.jpg)
+-
+-- [Use atvloadly](setting:atvloadly_use): shows Install on the update notice and installs from Check Now.
+-- [Server](setting:atvloadly_server): the address of your atvloadly.
+-- [Install Updates Automatically](setting:atvloadly_auto_install) (off): installs a new version from the Home screen after a 10-second countdown, never during playback; Nuvio closes while it updates.
+-- [Apple TV](setting:atvloadly_device): which Apple TV's NuvioTV to update, when atvloadly has several. [Status](setting:atvloadly_status): the last check and install.
+-
+ ## Problems
+-- **Update not offered**: Check for Updates must be on; a sideloaded build updates only through your signing tool or atvloadly.
++- **Update not offered**: Check for Updates must be on; a sideloaded build updates only through your signing tool.
+ - **Stale or broken Home rows**: Clear Cache.
+ - **Reporting a playback problem**: turn on Playback Issue Reports and Persistent Playback History, reproduce it, then export the history from View / Export Diagnostic History.
 diff --git a/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md b/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md
 index c215bd78d7c2064d9cfbae6e0dc456283883cd71..13bbe3e5abbba027d72e2628a5542d41ba83a6a1 100644
 --- a/tvosApp/NuvioTV/Resources/SettingsGuides/appearance.md
@@ -41116,6 +41148,100 @@ index c215bd78d7c2064d9cfbae6e0dc456283883cd71..13bbe3e5abbba027d72e2628a5542d41
  - [Seasonal Effects](setting:tvos_settings_seasonal_effects) (on by default): adds a Christmas hat to the Nuvio logo and Home Screen app icon and light snow on Home from 1 December to 6 January. Respects Reduce Motion and reverts when turned off. Kept on this Apple TV only.
  - [App Icon](setting:tvos_settings_app_icon): the icon of Nuvio on the Apple TV Home Screen, with Nuvio Branding on or off; select one of the eight icons in the row (Original, Arctic Blue, Emerald, Rose Gold, Copper, Graphite, Liquid Glass, or NuvioTVOS, the app's own icon).
  
+diff --git a/tvosApp/NuvioTV/Resources/SettingsGuides/sideloading.md b/tvosApp/NuvioTV/Resources/SettingsGuides/sideloading.md
+index 64cadb2bd3af101afff9ea8fa4f1342704ba7108..c610851064ca02557cf17fe65404a83ef3279632 100644
+--- a/tvosApp/NuvioTV/Resources/SettingsGuides/sideloading.md
++++ b/tvosApp/NuvioTV/Resources/SettingsGuides/sideloading.md
+@@ -1,80 +1,14 @@
+-# Sideloading on Apple TV
++# Installing Notflix on Apple TV
+ 
+-Install Nuvio on Windows, Linux or macOS with **Top Shelf** working on the Apple TV Home Screen.
++## Choose the Apple TV build
++Use the Apple TV IPA provided for your beta or the Apple TV release on the Notflix GitHub page. The filename includes both the app version and build number, for example `Notflix-tvOS-X.Y.Z-build-N-unsigned.ipa`. The iPhone IPA is for a different platform.
+ 
+-## Home Screen extensions when sideloading
+-Nuvio's Top Shelf is an extension (`TopShelf.appex`) inside the app that reads Continue Watching, Today and Library rows through a shared **App Group**. Each release build (`NuvioTV-*-unsigned-release.ipa`) includes that extension and declares the App Group so your signing tool can enable it on both the app and the extension.
+-
+-Top Shelf only works after sideloading when **both** hold:
+-- **The Top Shelf extension is kept**: never turn on an option that strips app extensions (`PlugIns`).
+-- **Both targets share an App Group**: the sideloader signs both `NuvioTV` and `TopShelf.appex` with provisioning profiles that allow the same App Group.
+-
+-![Settings › Advanced › Diagnostics › Top Shelf](images/advanced-diagnostics-top-shelf.jpg)
+-
+-You can check the result anytime in Settings › Advanced › Diagnostics › [Top Shelf](setting:tvos_settings_topshelf_status). It reads **OK** when both the extension and its shared App Group are signed properly, or **Unavailable** with **What's Missing** explaining what the installer left out.
+-
+-## Recommended for Windows, Linux and macOS: atvloadly
+-**atvloadly** (`https://github.com/bitxeno/atvloadly`) works wirelessly with every Apple TV (including portless Apple TV 4K models) across Windows, Linux and macOS. It keeps `TopShelf.appex` by default, registers a shared App Group on both the app and the extension—even with a **free Apple ID**—refreshes before the 7-day expiry, and integrates with Nuvio's built-in updater.
+-
+-- **Free Apple ID vs paid account**: a free Apple ID allows up to 3 active sideloaded apps and 10 App IDs per 7 days (Nuvio plus Top Shelf uses 2 App IDs) and refreshes every 7 days. Using a dedicated secondary Apple ID for sideloading is recommended. With a paid Apple Developer account, you can also import your own `.p12` certificate and tvOS `.mobileprovision` profile in `atvloadly` (**External certificate**).
+-
+-### Windows
+-1. Download and run the Windows setup installer (`*setup.exe`) from `https://github.com/bitxeno/atvloadly/releases` (Windows 10/11 x64 or ARM64). Keep the PC on the same local network as the Apple TV and allow mDNS / `atvloadly` in Windows Firewall if prompted.
+-2. Open `atvloadly`, go to **Accounts** and sign in with your Apple ID (complete the 2FA prompt) or import your `.p12` and tvOS `.mobileprovision`.
+-3. On the Apple TV, open **Settings › Remotes and Devices › Remote App and Devices** and leave that screen open. In `atvloadly`, select your Apple TV and enter the PIN shown on TV.
+-4. Download the latest `NuvioTV-*-unsigned-release.ipa` from `https://github.com/bobsupra/NuvioTVOS/releases` (or add the GitHub repo / AltStore source `https://raw.githubusercontent.com/bobsupra/NuvioTVOS/main/apps.json` in `atvloadly`). Leave **Remove extensions** **off** and click **Install**.
+-
+-### Linux
+-1. Install and start `avahi-daemon` on the Linux host so mDNS discovers your Apple TV (on OpenWrt, install `avahi-dbus-daemon` and start `/etc/init.d/avahi-daemon`):
+-```bash
+-sudo apt-get -y install avahi-daemon
+-sudo systemctl restart avahi-daemon
+-```
+-2. Start `atvloadly` in Docker with the host's D-Bus and Avahi sockets mounted (this container includes the signing engine and Apple TV pairing libraries):
+-```bash
+-docker run --security-opt seccomp:unconfined -d --name=atvloadly --restart=always \
+-  -p 5533:80 -v /etc/atvloadly:/data \
+-  -v /var/run/dbus:/var/run/dbus \
+-  -v /var/run/avahi-daemon:/var/run/avahi-daemon \
+-  bitxeno/atvloadly:latest
+-```
+-3. Open `http://localhost:5533` (or your Linux host's IP on port `5533`) in a browser, add your Apple ID or `.p12` + tvOS profile under **Accounts**, and pair your Apple TV while it is on **Settings › Remotes and Devices › Remote App and Devices**.
+-4. Upload `NuvioTV-*-unsigned-release.ipa` from `https://github.com/bobsupra/NuvioTVOS/releases` (or track the GitHub repo / `apps.json` source in `atvloadly`), make sure **Remove extensions** stays **off**, and click **Install**.
++## Update an existing installation
++Use [Check Now](setting:release_update_check_now) in Settings to look for a newer build. [Check for Updates](setting:release_update_check_toggle) controls automatic checks. Always sign the IPA before installation.
+ 
+-### macOS
++Use the same signing identity and app identifier as before. Install over the existing app. If your installer proposes removing it or creating another copy, stop and check those identifiers. Deleting the app can remove local profiles and preferences.
+ 
+-#### Option A — atvloadly (no Xcode needed)
+-1. Install with Homebrew (`brew install --cask bitxeno/tap/atvloadly`) or download the `.dmg` from `https://github.com/bitxeno/atvloadly/releases` (macOS 15+).
+-2. Add your Apple ID (or `.p12` + tvOS profile) under **Accounts**, pair your Apple TV via **Settings › Remotes and Devices › Remote App and Devices**, leave **Remove extensions** **off**, and install `NuvioTV-*-unsigned-release.ipa`.
+-
+-#### Option B — Xcode (build from source)
+-1. Clone the repository with submodules (`git clone --recurse-submodules https://github.com/bobsupra/NuvioTVOS.git`), run `mise install`, then run `(cd tvosApp && tuist generate)`.
+-2. Copy `tvosApp/Configurations/Signing.local.example.xcconfig` to `tvosApp/Configurations/Signing.local.xcconfig` and set `DEVELOPMENT_TEAM` to your Team ID (free Personal Team or paid Apple Developer).
+-3. If you use a free Personal Team (or if the default identifiers are already claimed), set a unique Bundle ID prefix and matching App Group on **both** the `NuvioTV` and `TopShelf` targets in Xcode **Signing & Capabilities**. Pair your Apple TV in **Window › Devices and Simulators** and run from Xcode.
+-
+-## Enable Home Screen cards and Sideload Updates
+-1. On the Apple TV Home Screen, hold **Select** on the **Nuvio** icon and move it into the **top row** of the Dock.
+-
+-![Settings › Layout › Top Shelf › Home Screen Cards](images/layout-discovery-top-shelf-home-screen-cards.jpg)
+-
+-2. Open Settings › Layout & Discovery › Top Shelf, turn on [Home Screen Cards](setting:tvos_settings_topshelf_enabled), and visit Nuvio's Home screen once so it writes the shelf rows.
+-3. Open Settings › Advanced › Diagnostics › [Top Shelf](setting:tvos_settings_topshelf_status) and verify it says **OK**.
+-
+-![Settings › About › Sideload Updates › atvloadly › Use atvloadly](images/about-sideload-updates-atvloadly-use-atvloadly.jpg)
+-
+-4. To install future Nuvio updates directly from the TV using `atvloadly`, open Settings › About › Sideload Updates, turn on [Use atvloadly](setting:atvloadly_use), set [Server](setting:atvloadly_server) to your `atvloadly` address (for example `http://192.168.1.10:5533`), pick your [Apple TV](setting:atvloadly_device) if `atvloadly` manages more than one, and check [Status](setting:atvloadly_status). You can also enable [Install Updates Automatically](setting:atvloadly_auto_install), [Check for Updates](setting:release_update_check_toggle), and run [Check Now](setting:release_update_check_now).
+-
+-## Other sideloading tools and sources
+-- **AltStore / SideStore / Feather source (`apps.json`)**: `https://raw.githubusercontent.com/bobsupra/NuvioTVOS/main/apps.json` is updated automatically for every release.
+-  - **atvloadly (Windows, Linux, macOS)**: add that `apps.json` URL as an AltStore source (or `bobsupra/NuvioTVOS` as a GitHub source) to install and update Nuvio with **Top Shelf working**.
+-  - **AltServer / AltStore** (`altstore://source?url=https://raw.githubusercontent.com/bobsupra/NuvioTVOS/main/apps.json`): AltStore itself runs on iOS; AltServer (macOS/Windows) can sideload an Apple TV `.ipa` via Option/Shift-click **Sideload .ipa…** after pairing in Xcode, without background Apple TV auto-refresh, and free accounts may lack shared App Group provisioning for Top Shelf.
+-  - **SideStore** (`sidestore://source?url=https://raw.githubusercontent.com/bobsupra/NuvioTVOS/main/apps.json`) **and Feather**: standard SideStore and Feather target iOS/iPadOS rather than tvOS directly (unless using a community tvOS port).
+-- **BeamIPA (macOS / Windows)**: [Install with BeamIPA (macOS & Windows)](https://beamipa.app/install?repo=bobsupra/NuvioTVOS) (`https://beamipa.app/install?repo=bobsupra/NuvioTVOS`). Supports wireless Apple TV 4K pairing, but defaults to stripping `PlugIns/` extensions to save App ID slots—which removes `TopShelf.appex` so Top Shelf shows **Unavailable** unless signed with extensions and a shared App Group kept (such as via its macOS Xcode mode with a matching App Group).
+-- **Sideloadly (macOS / Windows)**: on Windows, Sideloadly only detects Apple TVs with a USB port (portless Apple TV 4K models require macOS for Wi-Fi pairing). With a free Apple ID, Sideloadly cannot provision shared App Groups so Top Shelf stays **Unavailable**; Top Shelf in Sideloadly requires a paid Apple Developer profile granting the shared App Group on both `NuvioTV` and `TopShelf.appex` with app extensions kept (or **Normal Install** for an already-signed IPA).
++## Home Screen extensions when sideloading
++Keep the Top Shelf extension when signing. The app and extension need the same App Group. Some signing tools or accounts cannot preserve that permission.
+ 
+-## Problems
+-- **Top Shelf shows "Unavailable" in Diagnostics**: open Settings › Advanced › Diagnostics › [Top Shelf](setting:tvos_settings_topshelf_status) and read **What's Missing**. `extension missing` means the installer removed `TopShelf.appex` (turn off **Remove extensions** or switch to `atvloadly`). `app without App Group` or `extension without App Group` means the signing tool or profile didn't enable the shared App Group on both targets (`atvloadly` sets it up for both, even on a free Apple ID).
+-- **Top Shelf says "OK", but the Home Screen row is empty**: make sure Nuvio is in the **top row** of the Apple TV Dock, [Home Screen Cards](setting:tvos_settings_topshelf_enabled) is on, you have items in Continue Watching, Today or Library, and restart the Apple TV (**Settings › System › Restart**) if tvOS cached an empty shelf.
+-- **atvloadly cannot find the Apple TV**: keep the Apple TV open on **Settings › Remotes and Devices › Remote App and Devices**, disconnect any VPN, ensure the computer and Apple TV are on the same subnet (no guest Wi-Fi isolation), allow mDNS in Windows Firewall, or on Linux restart `avahi-daemon` and try `--privileged` instead of `--security-opt seccomp:unconfined` in Docker.
+-- **`plugins are busy` or install timeout when updating**: Top Shelf can hold a plugin lock while Nuvio is highlighted on the Apple TV Home Screen; open Settings or another app on the Apple TV and retry the update.
+-- **App ID or 3-app limit error on a free Apple ID**: Nuvio plus Top Shelf uses 2 of your 10 weekly App IDs, and Apple allows at most 3 active sideloaded apps at once. Remove an unused sideloaded app or wait for old App IDs to expire after 7 days.
++Check [Top Shelf](setting:tvos_settings_topshelf_status) in Diagnostics. Enable [Home Screen Cards](setting:tvos_settings_topshelf_enabled), visit Home and place Notflix in the top row of the Apple TV Home Screen.
 diff --git a/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json b/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json
 index caf6de271c30168c2590dccfa3943e14d760567c..acbd6ffece4e378a375c17506325057edb8cc640 100644
 --- a/tvosApp/NuvioTV/Resources/SettingsSearchIndex.json
@@ -43773,6 +43899,58 @@ index 50d8386cc1479b739a6a9f76f92dea92d1af5e19..08bc65f68a0a69c89a473369ee780a3c
              if image == nil, !isShutDown, decodeDisabledReason == nil, transport.trippedReason == nil,
                 !backgroundQueue.contains(cell) {
                  // Retired by a foreground request: try again after the queue moves on.
+diff --git a/tvosApp/NuvioTV/Sources/Core/Scene/SceneCoordinator.swift b/tvosApp/NuvioTV/Sources/Core/Scene/SceneCoordinator.swift
+index 5045baf969f91a9e5b46092e2aa20ec123f03532..1a65d32e6dd545fd0f335f972600a67694086501 100644
+--- a/tvosApp/NuvioTV/Sources/Core/Scene/SceneCoordinator.swift
++++ b/tvosApp/NuvioTV/Sources/Core/Scene/SceneCoordinator.swift
+@@ -38,6 +38,7 @@ final class SceneCoordinator: ObservableObject {
+     private var pausedTransientRetriesRemaining: Int = 2
+     private var consecutiveTransientCaptureFailures: Int = 0
+     private var needsFrameAnalysisAfterCastLoad: Bool = false
++    private var permanentCaptureFailureGeneration: UInt64?
+     private var lastAnalyzedFrameSourceTime: Double?
+     private var currentGeneration: UInt64 = 0
+     private var isPlayingProvider: () -> Bool = { false }
+@@ -348,7 +349,10 @@ final class SceneCoordinator: ObservableObject {
+                             : .recognized(animeActors))
+                     }
+                 } else {
+-                    if self.isPanelOpen, self.currentSnapshot.actors.isEmpty {
++                    // Cast metadata cannot restore an unavailable video frame.
++                    // Preserve the diagnostic regardless of which request finishes first.
++                    let captureFailed = self.permanentCaptureFailureGeneration == self.currentGeneration
++                    if self.isPanelOpen, !captureFailed, self.currentSnapshot.actors.isEmpty {
+                         self.updateActorStatus(candidates.isEmpty
+                             ? .unavailable(reason: "No cast candidates available for this title")
+                             : .preparingReferences)
+@@ -358,7 +362,7 @@ final class SceneCoordinator: ObservableObject {
+                             await self.actorRecognition.preloadReferences(candidates: candidates)
+                         }
+                     }
+-                    if self.isPanelOpen, !candidates.isEmpty {
++                    if self.isPanelOpen, !captureFailed, !candidates.isEmpty {
+                         if self.isAnalyzingFrame {
+                             self.needsFrameAnalysisAfterCastLoad = true
+                         } else {
+@@ -566,6 +570,10 @@ final class SceneCoordinator: ObservableObject {
+                             context: context,
+                             providerWasSupported: providerWasSupported
+                         ) else { return }
++                        if !providerWasSupported || (!captureResult.isTransientFailure && captureResult.unavailabilityReason?.isEmpty == false) {
++                            self.permanentCaptureFailureGeneration = gen
++                            self.needsFrameAnalysisAfterCastLoad = false
++                        }
+                         if !activeTracked.isEmpty {
+                             self.updateActorStatus(.recognized(activeTracked))
+                         } else if !providerWasSupported {
+@@ -765,6 +773,7 @@ final class SceneCoordinator: ObservableObject {
+     }
+ 
+     private func resetCaptureRetryState() {
++        permanentCaptureFailureGeneration = nil
+         pausedRetryTask?.cancel()
+         pausedRetryTask = nil
+         pausedTransientRetriesRemaining = 2
 diff --git a/tvosApp/NuvioTV/Sources/Core/Scene/SceneModels.swift b/tvosApp/NuvioTV/Sources/Core/Scene/SceneModels.swift
 index ac2aff34c116371af35690a8219674200317e092..55acc108997b0023697bfbee95aecad4aaaafe4c 100644
 --- a/tvosApp/NuvioTV/Sources/Core/Scene/SceneModels.swift
@@ -55722,10 +55900,10 @@ index 0055621df0abd8bbe8881d5b9d9ce74693e0d6ea..e5afbbdafcfe5774dc6f19c8bb51fcac
  
      private func deleteDigit() {
 diff --git a/tvosApp/NuvioTV/Sources/UI/Profile/UserProfileView.swift b/tvosApp/NuvioTV/Sources/UI/Profile/UserProfileView.swift
-index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e7040e84fdb 100644
+index 88103ca8e5ed92789dde365692b06692bb82d626..54d64eec272062778ce9a7aeeca60fd82e9c5ec5 100644
 --- a/tvosApp/NuvioTV/Sources/UI/Profile/UserProfileView.swift
 +++ b/tvosApp/NuvioTV/Sources/UI/Profile/UserProfileView.swift
-@@ -2,12 +2,40 @@ import SwiftUI
+@@ -2,12 +2,41 @@ import SwiftUI
  import Foundation
  import UIKit
  
@@ -55755,6 +55933,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
 +}
 +
  public struct UserProfileView: View {
++    @Environment(\.isEnabled) private var pickerEnabled
 +    @Environment(\.cardAppearance) private var appearance
      @StateObject private var viewModel: ProfileViewModel
 +    @Environment(\.notflixAgeRules) private var ageRules
@@ -55766,7 +55945,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
      @State private var newProfileName = ""
      @State private var newProfilePin = ""
      @State private var newProfileAvatarId = ProfileAvatarCatalog.defaultId
-@@ -33,24 +61,32 @@ public struct UserProfileView: View {
+@@ -33,24 +62,32 @@ public struct UserProfileView: View {
  
      public var body: some View {
          ZStack {
@@ -55812,7 +55991,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
  
                  if let profileCreationError = viewModel.profileCreationError {
                      Spacer().frame(height: 18)
-@@ -72,7 +108,7 @@ public struct UserProfileView: View {
+@@ -72,7 +109,7 @@ public struct UserProfileView: View {
  
                              Text(L10n.string(
                                  "profile_account_sync_compatibility_message",
@@ -55821,7 +56000,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
                              ))
                                  .font(.appFont(size: 16, weight: .regular))
                                  .foregroundColor(.white.opacity(0.72))
-@@ -86,38 +122,68 @@ public struct UserProfileView: View {
+@@ -86,38 +123,68 @@ public struct UserProfileView: View {
                      .frame(maxWidth: 900)
                  }
  
@@ -55885,9 +56064,9 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
                  .padding(.horizontal, 80)
 -                .frame(maxWidth: .infinity)
 -                .defaultFocusIfAvailable($focusedItem, initialFocusTarget())
--
--                Spacer()
  
+-                Spacer()
+-
 -                Spacer().frame(height: 56)
 +                Group {
 +                    if let focusedItem, case .limited? = ageRules[focusedItem] {
@@ -55913,19 +56092,28 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
              .disabled(viewModel.isPinEntryVisible || showingAddProfile)
  
              if viewModel.isPinEntryVisible {
-@@ -148,9 +214,9 @@ public struct UserProfileView: View {
+@@ -148,24 +215,39 @@ public struct UserProfileView: View {
          .animation(.easeInOut(duration: 0.18), value: showingAddProfile)
          .onAppear {
              AvatarCatalogStore.shared.loadIfNeeded()
 -            ProfileBackgroundCatalogStore.shared.loadIfNeeded()
-+            if !appearance.isNotflix { ProfileBackgroundCatalogStore.shared.loadIfNeeded() }
-             if accountSyncError != nil, onRetryAccountSync != nil {
+-            if accountSyncError != nil, onRetryAccountSync != nil {
 -                focusRetryIfNeeded()
-+                focusedItem = Self.retryFocusId
-             } else if focusedItem == nil {
-                 focusedItem = initialFocusTarget()
-             }
-@@ -160,12 +226,24 @@ public struct UserProfileView: View {
+-            } else if focusedItem == nil {
+-                focusedItem = initialFocusTarget()
+-            }
++            if !appearance.isNotflix { ProfileBackgroundCatalogStore.shared.loadIfNeeded() }
+             updateFocusedColor(for: focusedItem ?? initialFocusTarget())
+         }
++        // The launch cover owns focus until it enables the underlying app.
++        // Request the picker focus after tvOS has installed the enabled buttons.
++        .task(id: pickerEnabled) {
++            guard pickerEnabled else { return }
++            await Task.yield()
++            guard !Task.isCancelled else { return }
++            restorePickerFocus(preferred: focusedItem)
++        }
+         .onChange(of: focusedItem) { _, newFocus in
              updateFocusedColor(for: newFocus)
          }
          .onChange(of: accountSyncError) { _, _ in
@@ -55954,7 +56142,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
              updateFocusedColor(for: focusedItem ?? initialFocusTarget())
          }
          .onReceive(AvatarCatalogStore.shared.$items) { _ in
-@@ -186,10 +264,22 @@ public struct UserProfileView: View {
+@@ -186,10 +268,22 @@ public struct UserProfileView: View {
          if let activeOrLastId, viewModel.profiles.contains(where: { $0.id == activeOrLastId }) {
              return activeOrLastId
          }
@@ -55963,7 +56151,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
 +    }
 +
 +    private func restorePickerFocus(preferred: String?) {
-+        guard !showingAddProfile, !viewModel.isPinEntryVisible else { return }
++        guard pickerEnabled, !showingAddProfile, !viewModel.isPinEntryVisible else { return }
 +        focusedItem = NotflixPickerFocus.target(
 +            preferred: preferred,
 +            available: viewModel.profiles.map(\.id),
@@ -55978,7 +56166,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
          guard let itemId else {
              if let first = viewModel.profiles.first {
                  focusedColor = Self.profileColor(for: first, in: viewModel.profiles)
-@@ -230,18 +320,9 @@ public struct UserProfileView: View {
+@@ -230,18 +324,9 @@ public struct UserProfileView: View {
          return Color(hex: "#1E88E5")
      }
  
@@ -55998,7 +56186,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
      }
  }
  
-@@ -417,71 +498,68 @@ fileprivate extension Color {
+@@ -417,71 +502,68 @@ fileprivate extension Color {
  }
  
  struct ProfileCard: View {
@@ -56112,7 +56300,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
                  Circle()
                      .fill(Color.white.opacity(isFocused ? 0.16 : 0.06))
                      .frame(width: avatarSize, height: avatarSize)
-@@ -492,19 +570,23 @@ struct AddProfileButton: View {
+@@ -492,19 +574,23 @@ struct AddProfileButton: View {
                      )
                      .overlay(
                          Circle()
@@ -56142,7 +56330,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
      }
  }
  
-@@ -798,7 +880,7 @@ struct ProfileAvatarView: View {
+@@ -798,7 +884,7 @@ struct ProfileAvatarView: View {
      var showsFocusOutline: Bool = true
  
      @ObservedObject private var catalog = AvatarCatalogStore.shared
@@ -56151,7 +56339,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
  
      var body: some View {
          let catalogItem = catalog.item(for: avatarId)
-@@ -840,10 +922,10 @@ struct ProfileAvatarView: View {
+@@ -840,10 +926,10 @@ struct ProfileAvatarView: View {
          )
          .shadow(color: .black.opacity(0.24), radius: isFocused ? 24 : 10, x: 0, y: 8)
          .task(id: imageURL) {
@@ -56166,7 +56354,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
          }
      }
  
-@@ -852,7 +934,7 @@ struct ProfileAvatarView: View {
+@@ -852,7 +938,7 @@ struct ProfileAvatarView: View {
          if let hit = ProfileAvatarCache.shared.image(for: url) {
              return hit
          }
@@ -56175,7 +56363,7 @@ index 88103ca8e5ed92789dde365692b06692bb82d626..e1e0606e93bdfa4fe03d78f03a692e70
      }
  }
  
-@@ -882,8 +964,7 @@ struct AddProfileView: View {
+@@ -882,8 +968,7 @@ struct AddProfileView: View {
  
      var body: some View {
          ZStack {
@@ -65389,19 +65577,38 @@ index a68bd0df868dd65d08801eb8a0c74af815704a7e..10579cbfdf19f2ea64d66e743b04a815
                  let firstImage = images.element(boundBy: 0)
                  if requireUICondition(firstImage.exists && firstImage.isHittable) {
 diff --git a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf021ff76d96 100644
+index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..72ec6cddd14f2f9ddec37c9f5d0c9a379793da0c 100644
 --- a/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
 +++ b/tvosApp/NuvioTVUITests/HomeScreenUITests.swift
-@@ -15,7 +15,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -15,7 +15,6 @@ final class HomeScreenUITests: XCTestCase {
      override func setUpWithError() throws {
          continueAfterFailure = false
          app = XCUIApplication()
 -        app.launch()
-+        launchGuestHome(app)
      }
  
      override func tearDownWithError() throws {
-@@ -50,7 +50,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -25,6 +24,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Home Screen Load Tests
+ 
+     func testHomeScreenAppearsOnLaunch() throws {
++        launchGuestHome(app)
+         // Home screen should be visible after launch
+         XCTAssertTrue(app.exists, "App should launch to home screen")
+ 
+@@ -36,6 +36,7 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testHomeScreenLoadsCatalogs() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Should have catalog titles (Trending Movies, Trending Series, etc.)
+@@ -47,16 +48,18 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testHomeScreenLoadsCatalogItems() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Should display content posters
@@ -65410,7 +65617,18 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          XCTAssertGreaterThan(images.count, 5, "Home screen should display multiple content items")
      }
  
-@@ -69,7 +69,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Hero Carousel Tests
+ 
+     func testHeroCarouselExists() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Hero carousel should be at the top
+@@ -66,20 +69,22 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testHeroCarouselDisplaysContent() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Hero should display featured content
@@ -65419,7 +65637,10 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(images.count > 0) {
              XCTAssertTrue(images.firstMatch.exists, "Hero carousel should display featured content")
          }
-@@ -79,7 +79,7 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testHeroCarouselSwipeable() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Try swiping the hero carousel
@@ -65428,7 +65649,19 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(firstImage.exists) {
              moveTVFocus(.right, in: app, within: firstImage)
              sleep(1)
-@@ -106,7 +106,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -92,6 +97,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Category Row Tests
+ 
+     func testCategoryRowsExist() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Should have multiple category rows
+@@ -103,10 +109,11 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testCategoryRowHorizontalScrolling() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Category rows should be horizontally scrollable
@@ -65437,7 +65670,11 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(images.count > 0) {
              let firstImage = images.firstMatch
              if requireUICondition(firstImage.exists) {
-@@ -122,7 +122,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -119,10 +126,11 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testTapCategoryItem() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Tap a content item in a category row
@@ -65446,7 +65683,20 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(images.count > 1) {
              let item = images.element(boundBy: 1)
              if requireUICondition(item.exists && item.isHittable) {
-@@ -155,7 +155,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -141,6 +149,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Continue Watching Section Tests
+ 
+     func testContinueWatchingSectionExists() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Continue watching section might be present
+@@ -151,11 +160,12 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testContinueWatchingItems() throws {
++        launchGuestHome(app)
+         sleep(2)
  
          if requireUICondition(app.staticTexts["Continue Watching"].exists) {
              // Should have continue watching items
@@ -65455,7 +65705,20 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
              XCTAssertGreaterThan(images.count, 0, "Continue watching should display items")
          }
      }
-@@ -178,7 +178,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -163,6 +173,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Watchlist Section Tests
+ 
+     func testWatchlistSectionExists() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Watchlist section might be present
+@@ -174,11 +185,12 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testWatchlistItems() throws {
++        launchGuestHome(app)
+         sleep(2)
  
          if requireUICondition(app.staticTexts["My Watchlist"].exists || app.staticTexts["Watchlist"].exists) {
              // Should have watchlist items
@@ -65464,13 +65727,36 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
              XCTAssertGreaterThan(images.count, 0, "Watchlist should display items")
          }
      }
-@@ -252,13 +252,49 @@ final class HomeScreenUITests: XCTestCase {
+@@ -186,6 +198,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Vertical Scrolling Tests
+ 
+     func testHomeScreenVerticalScrolling() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         let scrollView = app.scrollViews.firstMatch
+@@ -207,6 +220,7 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testScrollToBottomAndTop() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         let scrollView = app.scrollViews.firstMatch
+@@ -230,6 +244,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Loading State Tests
+ 
+     func testHomeScreenLoadingState() throws {
++        launchGuestHome(app)
+         // On fresh launch, might see loading indicator
+         let loadingIndicator = app.activityIndicators.firstMatch
+ 
+@@ -252,13 +267,51 @@ final class HomeScreenUITests: XCTestCase {
  
      // MARK: - Navigation Tests
  
 +    func testNotflixHeaderSettingsWithRemote() throws {
 +        // Use the guest fixture with startup notices dismissed and Notflix style enabled.
-+        app.terminate()
 +        app.launchArguments = ["-nuvio.auth.skippedLogin", "YES",
 +                               "-notflix.tv.appearance.style", "Notflix",
 +                               "-nuvio.tv.settings.layout.showSurpriseMeTab", "YES"]
@@ -65490,13 +65776,17 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
 +        for _ in 0..<8 where !headerFocus.exists { remote.press(.up) }
 +        XCTAssertTrue(headerFocus.waitForExistence(timeout: 3))
 +        for _ in 0..<7 where !profile.hasFocus { remote.press(.right) }
-+        XCTAssertTrue(profile.hasFocus)
++        func focused(_ target: XCUIElement) -> Bool {
++            let focus = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hasFocus == true"), object: target)
++            return XCTWaiter.wait(for: [focus], timeout: 3) == .completed
++        }
++        guard focused(profile) else { return XCTFail("Could not reach the profile button from the header") }
 +        remote.press(.left)
-+        XCTAssertTrue(gear.hasFocus)
++        guard focused(gear) else { return XCTFail("Left from Profile did not focus Settings") }
 +        remote.press(.left)
-+        XCTAssertTrue(surprise.hasFocus)
++        guard focused(surprise) else { return XCTFail("Left from Settings did not focus Surprise Me") }
 +        remote.press(.right)
-+        XCTAssertTrue(gear.hasFocus)
++        guard focused(gear) else { return XCTFail("Right from Surprise Me did not focus Settings") }
 +        remote.press(.select)
 +        XCTAssertTrue(app.buttons["settings-search-field"].waitForExistence(timeout: 5))
 +        remote.press(.menu)
@@ -65505,7 +65795,7 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
 +    }
 +
      func testImmediateLeftAfterDetailsReturnsToPreviousCard() throws {
-         app.terminate()
+-        app.terminate()
          app.launchArguments = [
              "-nuvio.auth.skippedLogin", "YES",
              "-nuvio.tv.settings.layout.homeLayout", "Modern"
@@ -65515,7 +65805,12 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
  
          let catalogPrefix = "poster-card-movie_top\u{1}"
          let focusedPoster = app.buttons.matching(NSPredicate(
-@@ -331,7 +367,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -326,12 +379,11 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     private func verifySearchReturnLeft(style: String, resultPrefix: String) throws {
+-        app.terminate()
+         app.launchArguments = [
              "-nuvio.auth.skippedLogin", "YES",
              "-nuvio.tv.settings.layout.searchStyle", style
          ]
@@ -65524,7 +65819,11 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
  
          let homeCard = app.buttons.matching(NSPredicate(
              format: "identifier BEGINSWITH %@ AND hasFocus == true", "poster-card-movie_top\u{1}"
-@@ -380,7 +416,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -377,10 +429,11 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testNavigateFromHomeToDetails() throws {
++        launchGuestHome(app)
          sleep(2)
  
          // Tap content item
@@ -65533,8 +65832,27 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(images.count > 0) {
              let firstImage = images.element(boundBy: 0)
              if requireUICondition(firstImage.exists && firstImage.isHittable) {
-@@ -442,7 +478,7 @@ final class HomeScreenUITests: XCTestCase {
+@@ -407,6 +460,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Platform-Specific Tests
+ 
+     func testHomeScreenAdaptiveLayout() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         #if os(iOS)
+@@ -428,6 +482,7 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
+     func testHomeScreenScrollPerformance() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         let scrollView = app.scrollViews.firstMatch
+@@ -440,9 +495,10 @@ final class HomeScreenUITests: XCTestCase {
+     }
+ 
      func testHeroCarouselTransitionPerformance() throws {
++        launchGuestHome(app)
          sleep(2)
  
 -        let firstImage = app.images.firstMatch
@@ -65542,20 +65860,55 @@ index b84f0eddd2b5dc85dac5a57eb3d5b2ec9ea6b5d8..2ce254f62f65bcc7874a98c667b2bf02
          if requireUICondition(firstImage.exists) {
              measure {
                  moveTVFocus(.right, in: app, within: firstImage)
+@@ -454,6 +510,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Memory Tests
+ 
+     func testHomeScreenMemoryStability() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Scroll multiple times to test memory stability
+@@ -477,6 +534,7 @@ final class HomeScreenUITests: XCTestCase {
+     // MARK: - Content Variety Tests
+ 
+     func testHomeScreenShowsMoviesAndSeries() throws {
++        launchGuestHome(app)
+         sleep(2)
+ 
+         // Should display both movies and series
 diff --git a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
-index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..e2e831847a98c683579a13e0a18c40f770227858 100644
+index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..67c71ba8b7ff1c575769f5de1d899123d0e5aeb4 100644
 --- a/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
 +++ b/tvosApp/NuvioTVUITests/NuvioTVUITests.swift
-@@ -15,7 +15,7 @@ final class NuvioTVUITests: XCTestCase {
+@@ -15,7 +15,6 @@ final class NuvioTVUITests: XCTestCase {
      override func setUpWithError() throws {
          continueAfterFailure = false
          app = XCUIApplication()
 -        app.launch()
-+        launchGuestHome(app)
      }
  
      override func tearDownWithError() throws {
-@@ -43,7 +43,7 @@ final class NuvioTVUITests: XCTestCase {
+@@ -25,12 +24,14 @@ final class NuvioTVUITests: XCTestCase {
+     // MARK: - App Launch Tests
+ 
+     func testAppLaunches() throws {
++        app.launch()
+         XCTAssertTrue(app.exists, "App should launch successfully")
+     }
+ 
+     // MARK: - Home Screen Tests
+ 
+     func testHomeScreenLoads() throws {
++        launchGuestHome(app)
+         // Wait for home screen to load
+         let homeScreenExists = app.staticTexts["Trending Movies"].waitForExistence(timeout: 5.0) ||
+                                app.staticTexts["Trending Series"].waitForExistence(timeout: 5.0)
+@@ -39,15 +40,17 @@ final class NuvioTVUITests: XCTestCase {
+     }
+ 
+     func testHomeScreenHasContent() throws {
++        launchGuestHome(app)
+         // Wait for content to load
          sleep(2)
  
          // Check for at least one content item (poster card)
@@ -65564,11 +65917,40 @@ index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..e2e831847a98c683579a13e0a18c40f7
          XCTAssertGreaterThan(images.count, 0, "Home screen should display content posters")
      }
  
+     func testHeroCarouselExists() throws {
++        launchGuestHome(app)
+         // Wait for screen to load
+         sleep(2)
+ 
+@@ -60,6 +63,7 @@ final class NuvioTVUITests: XCTestCase {
+     // MARK: - Navigation Tests
+ 
+     func testNavigateToCatalogBrowse() throws {
++        launchGuestHome(app)
+         // Wait for home screen
+         sleep(2)
+ 
+@@ -75,6 +79,7 @@ final class NuvioTVUITests: XCTestCase {
+     }
+ 
+     func testNavigateToContentDetails() throws {
++        launchGuestHome(app)
+         let firstPosterCard = app.buttons.matching(
+             NSPredicate(format: "identifier BEGINSWITH %@", "poster-card-")
+         ).firstMatch
+@@ -96,6 +101,7 @@ final class NuvioTVUITests: XCTestCase {
+     // MARK: - Scroll Performance Tests
+ 
+     func testHomeScreenScrolling() throws {
++        launchGuestHome(app)
+         // Wait for screen to load
+         sleep(2)
+ 
 diff --git a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
-index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..c24bc8846cca17edb2529d768641c098bfd7c485 100644
+index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..96995aa57557cd6ad47645837795d1fdec226b10 100644
 --- a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
 +++ b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
-@@ -4,6 +4,33 @@ import CoreGraphics
+@@ -4,6 +4,53 @@ import CoreGraphics
  /// Test-only navigation. Never send Select until the requested control has focus.
  @MainActor
  extension XCTestCase {
@@ -65590,9 +65972,29 @@ index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..c24bc8846cca17edb2529d768641c098
 +                XCTFail("Guest fixture requires exactly one local profile", file: file, line: line)
 +                return
 +            }
-+            selectTVElement(avatars.firstMatch, in: app, file: file, line: line)
++            // The picker assigns its initial focus after the avatar appears.
++            // Don't search for a directional route during that transition.
++            let guest = avatars.firstMatch
++            let focused = XCTNSPredicateExpectation(
++                predicate: NSPredicate(format: "hasFocus == true"), object: guest
++            )
++            guard XCTWaiter.wait(for: [focused], timeout: 8) == .completed,
++                  avatars.count == 1, guest.exists, guest.isEnabled, guest.hasFocus else {
++                XCTFail("The single guest profile did not receive initial focus", file: file, line: line)
++                return
++            }
++            XCUIRemote.shared.press(.select)
 +        }
-+        XCTAssertTrue(home.waitForExistence(timeout: 15), "Guest profile did not reach Home", file: file, line: line)
++        // The header can already exist while profile preparation disables it.
++        let ready = XCTNSPredicateExpectation(
++            predicate: NSPredicate { object, _ in
++                guard let button = object as? XCUIElement else { return false }
++                return button.exists && button.isEnabled
++            }, object: home
++        )
++        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed,
++                       home.exists ? "Home remained disabled after profile selection" : "Guest profile did not reach Home",
++                       file: file, line: line)
 +    }
 +
 +    func homePosterButtons(_ app: XCUIApplication) -> XCUIElementQuery {
@@ -65602,6 +66004,19 @@ index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..c24bc8846cca17edb2529d768641c098
      func selectTVElement(
          _ element: XCUIElement, in app: XCUIApplication,
          file: StaticString = #filePath, line: UInt = #line
+@@ -91,10 +138,11 @@ extension XCTestCase {
+             if target.hasFocus { return true }
+             let focused = app.descendants(matching: .any)
+                 .matching(NSPredicate(format: "hasFocus == true")).firstMatch
+-            guard focused.exists else {
++            guard focused.waitForExistence(timeout: 2) else {
+                 XCTFail("App has no observable focused element", file: file, line: line)
+                 return false
+             }
++            if target.hasFocus { return true }
+             let from = focused.frame
+             let to = target.frame
+             guard !from.isEmpty, !to.isEmpty, !from.isNull, !to.isNull,
 diff --git a/tvosApp/Project.swift b/tvosApp/Project.swift
 index 52bb11f05dd4fe5fa8efcf71304675dfb23731cd..27c5db4f94a97e67ab38e07f11f2928a044e56b6 100644
 --- a/tvosApp/Project.swift

@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, legacy]
+        suite: [unit, ui]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
