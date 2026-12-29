@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, legacy]
+        suite: [unit, legacy, ui]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
@@ -49,6 +49,9 @@ jobs:
           fi
           mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
           export NUVIO_TEST_ARTIFACTS="$RUNNER_TEMP/results"
+          if [[ "$SUITE" == ui ]]; then
+            sed -i '' 's/-scheme NuvioTV /-scheme NuvioTV-UI /' scripts/test-tvos.sh
+          fi
           bash scripts/test-tvos.sh > "$RUNNER_TEMP/test.log" 2>&1 || {
             grep -E 'error:|Tests\.test' "$RUNNER_TEMP/test.log" | cut -c1-220 | head -80 || true
             exit 1

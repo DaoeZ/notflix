@@ -61764,7 +61764,7 @@ index 5c3d02e18e54c69e1ac02d99f3f0666c2c7eb369..b8ff9ace4471f631c34a5d22ff79f4e7
          let announcement = makeAnnouncement(id: tag)
  
 diff --git a/tvosApp/NuvioTVTests/AtvloadlyServiceTests.swift b/tvosApp/NuvioTVTests/AtvloadlyServiceTests.swift
-index 451f0f6057a4adea096b88cab28f69d11f63c2b4..c7d9a0f543dbe4cc8a231cc96b564a5826443285 100644
+index 451f0f6057a4adea096b88cab28f69d11f63c2b4..edf48b75ecac55bd818b2178d39a8d4cef340d00 100644
 --- a/tvosApp/NuvioTVTests/AtvloadlyServiceTests.swift
 +++ b/tvosApp/NuvioTVTests/AtvloadlyServiceTests.swift
 @@ -42,13 +42,13 @@ final class AtvloadlyServiceTests: XCTestCase {
@@ -61785,6 +61785,24 @@ index 451f0f6057a4adea096b88cab28f69d11f63c2b4..c7d9a0f543dbe4cc8a231cc96b564a58
      )!
  
      // MARK: - Client
+@@ -201,7 +201,7 @@ final class AtvloadlyServiceTests: XCTestCase {
+         XCTAssertTrue(service.isCountingDown)
+ 
+         await waitUntil { service.isInstalling }
+-        XCTAssertEqual(service.phase, .installing(version: "3.4.7"))
++        XCTAssertEqual(service.phase, .installing(version: "3.4.7 (3)"))
+         XCTAssertEqual(AtvloadlyURLProtocolStub.requests.filter { $0.httpMethod == "POST" }.count, 1)
+         XCTAssertEqual(defaults.string(forKey: AtvloadlyService.autoInstalledTagKey), Self.release.tagName)
+ 
+@@ -277,7 +277,7 @@ final class AtvloadlyServiceTests: XCTestCase {
+         async let first: Void = service.install(release: Self.release)
+         async let second: Void = service.install(release: Self.release)
+         _ = await (first, second)
+-        XCTAssertEqual(service.phase, .installing(version: "3.4.7"))
++        XCTAssertEqual(service.phase, .installing(version: "3.4.7 (3)"))
+         XCTAssertEqual(AtvloadlyURLProtocolStub.requests.filter { $0.httpMethod == "POST" }.count, 1)
+         // While installing, another request does nothing.
+         await service.install(release: Self.release)
 @@ -313,7 +313,7 @@ final class AtvloadlyServiceTests: XCTestCase {
      func testCheckNowSkipsTheDailyLimit() async {
          AtvloadlyURLProtocolStub.handler = { request in
@@ -61794,6 +61812,19 @@ index 451f0f6057a4adea096b88cab28f69d11f63c2b4..c7d9a0f543dbe4cc8a231cc96b564a58
              """)
          }
          let configuration = URLSessionConfiguration.ephemeral
+diff --git a/tvosApp/NuvioTVTests/CardAppearanceTests.swift b/tvosApp/NuvioTVTests/CardAppearanceTests.swift
+index 83e09611bc6c8475eba23f78762253fc9979fa23..f0bcde7d2dcadbe1b6dca597e7593834df1dbcc4 100644
+--- a/tvosApp/NuvioTVTests/CardAppearanceTests.swift
++++ b/tvosApp/NuvioTVTests/CardAppearanceTests.swift
+@@ -12,7 +12,7 @@ final class CardAppearanceTests: XCTestCase {
+         XCTAssertEqual(CardAppearance.stored(in: defaults), CardAppearance())
+         XCTAssertTrue(CardAppearance().liquidGlassCards)
+         XCTAssertTrue(CardAppearance().smoothFocus)
+-        XCTAssertEqual(CardAppearance().trailerDelay, 7)
++        XCTAssertEqual(CardAppearance().trailerDelay, 3)
+     }
+ 
+     func testSavedSettingsAreRead() {
 diff --git a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift b/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
 index cc2ca893efe7a016ac2089ace7879938169cd818..fe1b12e4cc59a6079eb66c50a85ebd3ed5ebf609 100644
 --- a/tvosApp/NuvioTVTests/CatalogPlaceholderTests.swift
