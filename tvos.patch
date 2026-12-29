@@ -46433,7 +46433,7 @@ index 5e683c9035db574b70c9393e7483eb2f0e677309..89f27a0616983f76c9bc46040ff9d0b7
      /// episodes. Matches `progressKeyForEntry` in the phone app so both
      /// platforms upsert the same row instead of forking parallel ones.
 diff --git a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
-index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456b688bf06 100644
+index 79f45e347445bdb7612748374605afc1323656de..ca1335852e3408f5fbef9c2172a7cca387008848 100644
 --- a/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 +++ b/tvosApp/NuvioTV/Sources/NuvioTVApp.swift
 @@ -18,6 +18,8 @@ import AetherEngine
@@ -48173,7 +48173,30 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
          focusWork.fastScrollSettleTask?.cancel()
          focusWork.fastScrollSettleTask = Task { @MainActor in
              try? await Task.sleep(nanoseconds: 180_000_000)
-@@ -19133,7 +19625,7 @@ let TVHomeRowPrefetchThreshold = 18
+@@ -17403,8 +17895,20 @@ enum CatalogHomeVisibilityResolver {
+             contentType: contentType,
+             catalogId: catalogID
+         )
+-        guard !disabledHomeKeys.contains(key), manifestShowInHome != false else { return false }
+-        if manifestShowInHome == true || explicitHomeKeys.contains(key) { return true }
++        // A synchronized preference may use either Cinemeta identifier.
++        // An explicit hide wins even when the show and hide keys use different aliases.
++        var keys = [key]
++        let canonical = CinemetaCatalogRepository.cinemetaAddonId
++        if addonID.caseInsensitiveCompare("cinemeta") == .orderedSame ||
++            addonID.caseInsensitiveCompare(canonical) == .orderedSame {
++            for alias in ["cinemeta", canonical] where alias != addonID {
++                keys.append(TVHomeCatalogOrder.catalogSettingsKey(
++                    addonId: alias, contentType: contentType, catalogId: catalogID
++                ))
++            }
++        }
++        guard manifestShowInHome != false, disabledHomeKeys.isDisjoint(with: keys) else { return false }
++        if manifestShowInHome == true || !explicitHomeKeys.isDisjoint(with: keys) { return true }
+         return !isCollectionSource(
+             addonID: addonID,
+             contentType: contentType,
+@@ -19133,7 +19637,7 @@ let TVHomeRowPrefetchThreshold = 18
  struct TVCollectionFolderHeroView: View, Equatable {
      let folder: TVCollectionFolderItem
      var leadingPadding: CGFloat = TVLayout.rowLeading
@@ -48182,7 +48205,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
      static func == (lhs: TVCollectionFolderHeroView, rhs: TVCollectionFolderHeroView) -> Bool {
          lhs.folder.id == rhs.folder.id &&
-@@ -19206,7 +19698,7 @@ struct TVHeroView: View {
+@@ -19206,7 +19710,7 @@ struct TVHeroView: View {
      var leadingPadding: CGFloat = TVLayout.rowLeading
      let onSelect: () -> Void
      @Environment(\.colorSchemeContrast) private var contrast
@@ -48191,7 +48214,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      @AppStorage(SettingsKey.hideUnwatchedEpisodeDescriptions) private var hideUnwatchedEpisodeDescriptions = false
      @AppStorage(SettingsKey.hideUnwatchedEpisodeTitles) private var hideUnwatchedEpisodeTitles = false
      @AppStorage(SettingsKey.revealNextEpisodeSpoilers) private var revealNextEpisodeSpoilers = false
-@@ -19357,6 +19849,7 @@ private enum GridHeroFocusTarget: Hashable {
+@@ -19357,6 +19861,7 @@ private enum GridHeroFocusTarget: Hashable {
      case leadingTrap
      case play
      case watchlist
@@ -48199,7 +48222,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      case info
      case next
      case trailingTrap
-@@ -19387,6 +19880,7 @@ private final class GridHeroNativeFocusTracker {
+@@ -19387,6 +19892,7 @@ private final class GridHeroNativeFocusTracker {
  
  #if os(tvOS)
  private enum GridHeroArrow: Equatable {
@@ -48207,7 +48230,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      case left
      case right
  }
-@@ -19452,6 +19946,7 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
+@@ -19452,6 +19958,7 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
      private let directionalPressTarget = GridHeroDirectionalPressTarget()
      private var leftEdgePressRecognizer: UITapGestureRecognizer?
      private var rightEdgePressRecognizer: UITapGestureRecognizer?
@@ -48215,7 +48238,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
      init(
          rootView: Content,
-@@ -19481,6 +19976,9 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
+@@ -19481,6 +19988,9 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
          rightEdgePressRecognizer = rightRecognizer
          view.addGestureRecognizer(leftRecognizer)
          view.addGestureRecognizer(rightRecognizer)
@@ -48225,7 +48248,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      }
  
      func update(
-@@ -19583,6 +20081,7 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
+@@ -19583,6 +20093,7 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
      private func arrowDirection(for press: UIPress) -> GridHeroArrow? {
          if press.type == .leftArrow || press.key?.keyCode == .keyboardLeftArrow { return .left }
          if press.type == .rightArrow || press.key?.keyCode == .keyboardRightArrow { return .right }
@@ -48233,7 +48256,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
          return nil
      }
  
-@@ -19591,7 +20090,12 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
+@@ -19591,7 +20102,12 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
              target: directionalPressTarget,
              action: #selector(GridHeroDirectionalPressTarget.recognized(_:))
          )
@@ -48247,7 +48270,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
          recognizer.allowedPressTypes = [NSNumber(value: pressType.rawValue)]
          recognizer.allowedTouchTypes = []
          recognizer.delaysTouchesBegan = true
-@@ -19633,11 +20137,12 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
+@@ -19633,11 +20149,12 @@ private final class GridHeroActionHostingController<Content: View>: UIHostingCon
      private func edgeArrow(for recognizer: UIGestureRecognizer) -> GridHeroArrow? {
          if recognizer === leftEdgePressRecognizer { return .left }
          if recognizer === rightEdgePressRecognizer { return .right }
@@ -48261,7 +48284,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      }
  
      private var isInputTraceEnabled: Bool {
-@@ -19685,79 +20190,31 @@ private struct TvHeroActionButtonStyle: ButtonStyle {
+@@ -19685,79 +20202,31 @@ private struct TvHeroActionButtonStyle: ButtonStyle {
      }
  }
  
@@ -48359,7 +48382,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      let items: [NuvioMeta]
      let isPlaybackAllowed: Bool
      let repository: CatalogRepository
-@@ -19768,15 +20225,15 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19768,15 +20237,15 @@ private struct TVGridHeroSlideshowView: View {
      let shouldRequestInitialFocus: Bool
      let onInitialFocusRequested: () -> Void
      let onPlay: (NuvioMeta) -> Void
@@ -48378,7 +48401,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      @AppStorage(SettingsKey.homeHeroRatingsEnabled) private var homeHeroRatingsEnabled = true
      @Environment(\.scenePhase) private var scenePhase
      @FocusState private var focusedTarget: GridHeroFocusTarget?
-@@ -19784,13 +20241,16 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19784,13 +20253,16 @@ private struct TVGridHeroSlideshowView: View {
      @State private var gridHeroRatings: [String: [NuvioExternalRating]] = [:]
      @State private var heroRatingConfigurationIdentity = AddonRatingsService.heroRatingsConfigurationIdentity()
      @State private var heroRatingConfigurationRevision = 0
@@ -48402,7 +48425,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      @State private var nativeFocusTracker = GridHeroNativeFocusTracker()
      @State private var resolvedSeriesMetadata: NuvioMeta?
      @State private var resolvedSeriesMetadataIdentity: String?
-@@ -19806,6 +20266,13 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19806,6 +20278,13 @@ private struct TVGridHeroSlideshowView: View {
          items.indices.contains(index) ? items[index] : nil
      }
  
@@ -48416,7 +48439,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      private var activeHeroRatingsCacheKey: String {
          activeItem.map { AddonRatingsService.heroRatingsCacheKey(for: $0) } ?? ""
      }
-@@ -19819,7 +20286,7 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19819,7 +20298,7 @@ private struct TVGridHeroSlideshowView: View {
      }
  
      private var playTargetTaskIdentity: String {
@@ -48425,20 +48448,14 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      }
  
      private var currentPlayTarget: TvDetailsPlayTarget? {
-@@ -19832,41 +20299,14 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19832,41 +20311,14 @@ private struct TVGridHeroSlideshowView: View {
          "\(profileID)\u{1f}\(meta.type)\u{1f}\(meta.id)"
      }
  
 -    private var currentTrailerPreviewIdentity: String? {
 -        activeItem.map { "\(index)\u{1f}\(trailerPreviewIdentity(for: $0))" }
-+    private var canRotate: Bool {
-+        NotflixHomeDefaults.rotates(visible: billboardVisible, active: isPlaybackAllowed && scenePhase == .active,
-+                                    // A transient focus stop during launch must not latch forever.
-+                                    // Pause while any secondary action is selected.
-+                                    focused: isAnyFocused && focusedTarget != .play,
-+                                    reduced: reducedMotion, count: items.count)
-     }
- 
+-    }
+-
 -    private var isTrailerPreviewEligible: Bool {
 -        isPlaybackAllowed && isAnyFocused && scenePhase == .active && trailersEnabled
 -            && activeItem?.supportsTrailerLookup == true
@@ -48464,8 +48481,14 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
 -        }
 -        if isFallbackCountdownEligible { return fallbackCountdownProgress }
 -        return 0
--    }
--
++    private var canRotate: Bool {
++        NotflixHomeDefaults.rotates(visible: billboardVisible, active: isPlaybackAllowed && scenePhase == .active,
++                                    // A transient focus stop during launch must not latch forever.
++                                    // Pause while any secondary action is selected.
++                                    focused: isAnyFocused && focusedTarget != .play,
++                                    reduced: reducedMotion, count: items.count)
+     }
+ 
 -    private func trailerPreviewIdentity(for item: NuvioMeta) -> String {
 -        let streams = item.trailerStreams?.map(\.url).joined(separator: ",") ?? ""
 -        return "\(item.type)\u{1f}\(item.id)\u{1f}\(item.trailerYtIds?.joined(separator: ",") ?? "")\u{1f}\(streams)\u{1f}\(TrailerSettings.resolutionIdentity())"
@@ -48473,7 +48496,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
      private func currentContinueWatchingItem(for meta: NuvioMeta) -> ContinueWatchingItem? {
          if RemoteTrackingState.isProgressSourceAuthenticated {
-@@ -19911,10 +20351,9 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19911,10 +20363,9 @@ private struct TVGridHeroSlideshowView: View {
  
      @MainActor
      private func resolveCurrentHeroPlayTarget() async {
@@ -48486,7 +48509,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                item.supportsTrailerLookup,
                item.isSeries else { return }
  
-@@ -19967,56 +20406,12 @@ private struct TVGridHeroSlideshowView: View {
+@@ -19967,56 +20418,12 @@ private struct TVGridHeroSlideshowView: View {
                  alignment: .top
              )
  
@@ -48545,7 +48568,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                      .init(color: .clear, location: 0.58)
                  ],
                  startPoint: .leading,
-@@ -20026,9 +20421,9 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20026,9 +20433,9 @@ private struct TVGridHeroSlideshowView: View {
              // Bottom vertical gradient dissolving softly right at the continue watching shelf
              LinearGradient(
                  stops: [
@@ -48558,7 +48581,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                      .init(color: background, location: 1.0)
                  ],
                  startPoint: .top,
-@@ -20054,23 +20449,31 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20054,23 +20461,31 @@ private struct TVGridHeroSlideshowView: View {
                  gridHeroContent(activeItem)
              }
  
@@ -48600,7 +48623,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
              }
          }
          .onAppear {
-@@ -20078,33 +20481,36 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20078,33 +20493,36 @@ private struct TVGridHeroSlideshowView: View {
              guard shouldRequestInitialFocus else { return }
              onInitialFocusRequested()
              DispatchQueue.main.async {
@@ -48646,7 +48669,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  }
                  return
              }
-@@ -20112,10 +20518,11 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20112,10 +20530,11 @@ private struct TVGridHeroSlideshowView: View {
              let isFocused = newFocus != nil
              onFocusChange?(isFocused)
          }
@@ -48661,7 +48684,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
          }
          .onReceive(NotificationCenter.default.publisher(for: LibraryStore.changedNotification)) { _ in
              updateLibraryStatus()
-@@ -20127,8 +20534,8 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20127,8 +20546,8 @@ private struct TVGridHeroSlideshowView: View {
              refreshHeroRatingConfigurationIdentity()
          }
          .focusSection()
@@ -48672,7 +48695,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                    AddonRatingsService.heroNeedsFetchedRatings(source: AddonRatingsService.heroAllRatingsSource, meta: item) else { return }
              let expectedProfileID = profileID
              let cacheKey = AddonRatingsService.heroRatingsCacheKey(for: item)
-@@ -20152,6 +20559,17 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20152,6 +20571,17 @@ private struct TVGridHeroSlideshowView: View {
                    AddonRatingsService.heroRatingsCacheKey(for: item) == cacheKey else { return }
              gridHeroRatings[cacheKey] = ratings
          }
@@ -48690,7 +48713,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
          .task(id: playTargetTaskIdentity) {
              await resolveCurrentHeroPlayTarget()
          }
-@@ -20170,125 +20588,29 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20170,125 +20600,29 @@ private struct TVGridHeroSlideshowView: View {
          ) { _ in
              refreshHeroPlayTargetFromCurrentData()
          }
@@ -48716,18 +48739,18 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
 -        }
 -        .task(id: fallbackCountdownTaskIdentity) {
 -            await runFallbackCountdown()
-+        .onChange(of: slideKeys) { old, new in
-+            let next = NotflixHomeDefaults.retainedIndex(previous: selectedIndex, old: old, new: new)
-+            if selectedIndex != next { selectedIndex = next }
-         }
+-        }
 -        .onChange(of: items.count) { _, count in
 -            if count == 0 { selectedIndex = 0 }
 -            else if selectedIndex >= count { selectedIndex = count - 1 }
 -            trailerPlaybackProgress = 0
 -            fallbackCountdownProgress = 0
--        }
--    }
--
++        .onChange(of: slideKeys) { old, new in
++            let next = NotflixHomeDefaults.retainedIndex(previous: selectedIndex, old: old, new: new)
++            if selectedIndex != next { selectedIndex = next }
+         }
+     }
+ 
 -    @MainActor
 -    private func activateTrailerPreviewAfterDelay() async {
 -        activeTrailerPreviewIdentity = nil
@@ -48805,8 +48828,8 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
 -        readyTrailerPreviewIdentity = nil
 -        activeTrailerPreviewIdentity = nil
 -        trailerPlaybackProgress = 0
-     }
- 
+-    }
+-
      @ViewBuilder
      private func gridHeroContent(_ item: NuvioMeta) -> some View {
          VStack(alignment: .leading, spacing: 14) {
@@ -48829,7 +48852,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                          .layoutPriority(nameBelow == nil ? 0 : 1)
                  } else {
                      Text(item.name)
-@@ -20298,16 +20620,22 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20298,16 +20632,22 @@ private struct TVGridHeroSlideshowView: View {
                          .shadow(color: .black.opacity(0.6), radius: 6, y: 3)
                  }
              }
@@ -48855,7 +48878,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  TvHeroRatingsRow(badges: gridRatingBadges(for: item), iconHeight: 22, fontSize: 19)
                      .shadow(color: .black.opacity(0.6), radius: 4, y: 2)
                      .id("hero-ratings-\(item.id)")
-@@ -20317,9 +20645,9 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20317,9 +20657,9 @@ private struct TVGridHeroSlideshowView: View {
              // 3. Description (2 lines, clean Apple TV typography)
              if let description = item.description, !description.isEmpty {
                  Text(description)
@@ -48868,7 +48891,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                      .lineSpacing(4)
                      .frame(maxWidth: 820, alignment: .leading)
                      .shadow(color: .black.opacity(0.7), radius: 4, y: 2)
-@@ -20333,31 +20661,36 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20333,31 +20673,36 @@ private struct TVGridHeroSlideshowView: View {
                  shouldConsumeArrow: { arrow in
                      let target = nativeFocusTracker.currentTarget ?? focusedTarget
                      switch arrow {
@@ -48909,7 +48932,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
              }
                  .padding(.top, 4)
              #else
-@@ -20366,7 +20699,7 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20366,7 +20711,7 @@ private struct TVGridHeroSlideshowView: View {
              #endif
  
              // 5. Subtitle info under primary button
@@ -48918,7 +48941,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  Text(subtitle)
                      .font(.appFont(size: 15, weight: .medium))
                      .foregroundColor(.white.opacity(0.58))
-@@ -20376,12 +20709,12 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20376,12 +20721,12 @@ private struct TVGridHeroSlideshowView: View {
                      .transition(.opacity)
              }
          }
@@ -48935,7 +48958,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      }
  
      private func gridRatingBadges(for item: NuvioMeta) -> [TvRatingBadge] {
-@@ -20401,16 +20734,28 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20401,16 +20746,28 @@ private struct TVGridHeroSlideshowView: View {
          heroRatingConfigurationRevision &+= 1
      }
  
@@ -48971,7 +48994,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
              list.append(runtime)
          }
          return list
-@@ -20421,13 +20766,13 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20421,13 +20778,13 @@ private struct TVGridHeroSlideshowView: View {
          let metadataItems = metadataStrings(for: item)
  
          HStack(spacing: 8) {
@@ -48992,7 +49015,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
              if let cert = item.certification, !cert.isEmpty {
                  heroBadge(cert)
-@@ -20454,26 +20799,27 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20454,26 +20811,27 @@ private struct TVGridHeroSlideshowView: View {
  
      @ViewBuilder
      private func heroActionButtons(_ item: NuvioMeta, playTarget: TvDetailsPlayTarget?) -> some View {
@@ -49029,7 +49052,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  .shadow(
                      color: .black.opacity(focusedTarget == .play ? 0.35 : 0.18),
                      radius: focusedTarget == .play ? 18 : 7,
-@@ -20483,16 +20829,18 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20483,16 +20841,18 @@ private struct TVGridHeroSlideshowView: View {
              .buttonStyle(TvHeroActionButtonStyle(onNativeFocusChange: { isFocused in
                  nativeFocusTracker.update(target: .play, isFocused: isFocused)
              }))
@@ -49051,7 +49074,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                          .offset(x: -16)
                          .focusable()
                          .focused($focusedTarget, equals: .leadingTrap)
-@@ -20501,38 +20849,23 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20501,38 +20861,23 @@ private struct TVGridHeroSlideshowView: View {
                  }
              }
  
@@ -49103,7 +49126,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                      .shadow(
                          color: .black.opacity(focusedTarget == .info ? 0.35 : 0.18),
                          radius: focusedTarget == .info ? 18 : 7,
-@@ -20544,41 +20877,108 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20544,41 +20889,108 @@ private struct TVGridHeroSlideshowView: View {
              }))
              .focused($focusedTarget, equals: .info)
              .focusEffectDisabledIfAvailable()
@@ -49236,7 +49259,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  }
              }
          }
-@@ -20589,7 +20989,8 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20589,7 +21001,8 @@ private struct TVGridHeroSlideshowView: View {
          if isInLibraryCache {
              return L10n.string("details_in_library", fallback: "In your library")
          }
@@ -49246,7 +49269,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
      }
  
      private func updateLibraryStatus() {
-@@ -20621,7 +21022,7 @@ private struct TVGridHeroSlideshowView: View {
+@@ -20621,7 +21034,7 @@ private struct TVGridHeroSlideshowView: View {
      }
  
      private func setIndex(_ newIndex: Int) {
@@ -49255,7 +49278,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
              selectedIndex = newIndex
          }
      }
-@@ -20634,6 +21035,7 @@ struct CachedHeroLogo: View {
+@@ -20634,6 +21047,7 @@ struct CachedHeroLogo: View {
      /// season would otherwise look like its first.
      var nameBelow: String? = nil
      var logoMaxHeight: CGFloat = 136
@@ -49263,7 +49286,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
      @State private var image: UIImage?
      /// The part of `image` that is logo, without its transparent margins.
-@@ -20648,7 +21050,7 @@ struct CachedHeroLogo: View {
+@@ -20648,7 +21062,7 @@ struct CachedHeroLogo: View {
          image != nil || outgoingImage != nil
      }
  
@@ -49272,7 +49295,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
      /// `image` offset so that its `visible` part fills a frame of the size HeroLogoLayout
      /// gives that shape.
-@@ -20659,7 +21061,7 @@ struct CachedHeroLogo: View {
+@@ -20659,7 +21073,7 @@ struct CachedHeroLogo: View {
          if shown.width > 0, shown.height > 0 {
              let size = HeroLogoLayout.size(
                  aspect: shown.width / shown.height,
@@ -49281,7 +49304,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  maxHeight: logoMaxHeight
              )
              let scale = size.width / shown.width
-@@ -20696,7 +21098,7 @@ struct CachedHeroLogo: View {
+@@ -20696,7 +21110,7 @@ struct CachedHeroLogo: View {
                                  .id(loadedURL)
                          }
                      }
@@ -49290,7 +49313,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
  
                      if let nameBelow, !nameBelow.isEmpty {
                          // Whole, on up to two lines; a very long name gets a smaller font
-@@ -20719,7 +21121,14 @@ struct CachedHeroLogo: View {
+@@ -20719,7 +21133,14 @@ struct CachedHeroLogo: View {
              }
          }
          .task(id: url) {
@@ -49306,7 +49329,7 @@ index 79f45e347445bdb7612748374605afc1323656de..e03a7915817f313c1da62374f5d59456
                  outgoingImage = nil
                  outgoingOpacity = 0
                  return
-@@ -20732,6 +21141,7 @@ struct CachedHeroLogo: View {
+@@ -20732,6 +21153,7 @@ struct CachedHeroLogo: View {
                  outgoingOpacity = 0
                  return
              }
@@ -62065,10 +62088,23 @@ index 83e09611bc6c8475eba23f78762253fc9979fa23..9ff6b8d8ebbc13f7c404fd230c01c297
  
      func testSavedSettingsAreRead() {
 diff --git a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
-index 7859db6c6a2d9ff86498767bb2f29300278f2642..dd091980ffeb1c8aa38401ca923a2764379c93aa 100644
+index 7859db6c6a2d9ff86498767bb2f29300278f2642..84e9532fd0e863443295c385cb32655036ba1020 100644
 --- a/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
 +++ b/tvosApp/NuvioTVTests/CatalogDecodingTests.swift
-@@ -1214,9 +1214,11 @@ final class CatalogDecodingTests: XCTestCase {
+@@ -262,6 +262,12 @@ final class CatalogDecodingTests: XCTestCase {
+             collectionSources: [source], manifestURL: manifestURL,
+             explicitHomeKeys: ["com.linvo.cinemeta_movie_top"]
+         ))
++        XCTAssertFalse(CatalogHomeVisibilityResolver.shouldInclude(
++            addonID: "com.linvo.cinemeta", contentType: "movie", catalogID: "top",
++            collectionSources: [], manifestURL: manifestURL,
++            explicitHomeKeys: ["com.linvo.cinemeta_movie_top"],
++            disabledHomeKeys: ["cinemeta_movie_top"]
++        ))
+     }
+ 
+     func testCatalogHomeVisibilityResolverPreservesURLPathAndQueryCase() throws {
+@@ -1214,9 +1220,11 @@ final class CatalogDecodingTests: XCTestCase {
  
          let nuvioCatalog = NuvioCatalog(
              id: catalog.id,
@@ -63581,7 +63617,7 @@ index d7831cd70686cd7c8e61e3759df45a494e245e1a..0b4fce89d07ea64a7b40931355f1f514
              NuvioBranding.wantedIconName(appIcon: .liquidGlass, seasonalHat: false),
              "NuvioIconLiquidGlass"
 diff --git a/tvosApp/NuvioTVTests/PerformanceTests.swift b/tvosApp/NuvioTVTests/PerformanceTests.swift
-index 998eac248a6a25f6e75a27c5ab82be9d007e3c62..adafabf97fc83c9d03523de538c1417f2e42a0eb 100644
+index 998eac248a6a25f6e75a27c5ab82be9d007e3c62..330a327bc2bf59db89e74c862a30e1fa9da6011d 100644
 --- a/tvosApp/NuvioTVTests/PerformanceTests.swift
 +++ b/tvosApp/NuvioTVTests/PerformanceTests.swift
 @@ -42,8 +42,7 @@ final class PerformanceTests: XCTestCase {
@@ -63647,7 +63683,21 @@ index 998eac248a6a25f6e75a27c5ab82be9d007e3c62..adafabf97fc83c9d03523de538c1417f
          }
      }
  
-@@ -364,7 +363,7 @@ final class PerformanceTests: XCTestCase {
+@@ -303,7 +302,13 @@ final class PerformanceTests: XCTestCase {
+     func testTVMemoryDiagnosticCaptureAndReport() {
+         let snapshot = TVMemoryDiagnostic.capture()
+         XCTAssertGreaterThan(snapshot.totalPhysicalRAMMB, 0, "Total physical RAM should be non-zero")
++        #if targetEnvironment(simulator)
++        // The simulator can report zero when there is no device memory budget.
++        XCTAssertTrue(snapshot.availableMemoryMB.isFinite)
++        XCTAssertGreaterThanOrEqual(snapshot.availableMemoryMB, 0)
++        #else
+         XCTAssertGreaterThan(snapshot.availableMemoryMB, 0, "Available memory should be non-zero")
++        #endif
+         XCTAssertGreaterThanOrEqual(snapshot.physicalFootprintMB, 0, "Physical footprint should be non-negative")
+ 
+         let detailed = TVMemoryDiagnostic.detailedReport(snapshot: snapshot, label: "TEST_WATCHDOG_RAM")
+@@ -364,7 +369,7 @@ final class PerformanceTests: XCTestCase {
          XCTAssertEqual(tracker.metrics.totalBytes, 0)
      }
  
@@ -63656,7 +63706,7 @@ index 998eac248a6a25f6e75a27c5ab82be9d007e3c62..adafabf97fc83c9d03523de538c1417f
          XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(10, 20), 10)
          XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(15, 25), 5)
          XCTAssertEqual(AnimatedGIFCache.greatestCommonDivisor(7, 13), 1)
-@@ -381,7 +380,7 @@ final class PerformanceTests: XCTestCase {
+@@ -381,7 +386,7 @@ final class PerformanceTests: XCTestCase {
          let expanded = AnimatedGIFCache.expandFrames(frames: frames)
          XCTAssertNotNil(expanded)
          XCTAssertEqual(expanded?.images.count, 3) // 1 img1 + 2 img2
@@ -64956,9 +65006,18 @@ index 5e3e70f2ee09f70e306be67ffc27dfdf1f22adcc..610f29d0e16841137ea0ff7d997923be
          let url = URL(fileURLWithPath: #filePath)
              .deletingLastPathComponent()
 diff --git a/tvosApp/NuvioTVTests/StreamQualityTagsTests.swift b/tvosApp/NuvioTVTests/StreamQualityTagsTests.swift
-index 6bf7c2256f2b95b8778a19fd1fe497895387586e..1a1dc218a84f7b0914b5418151706cd113c6ee20 100644
+index 6bf7c2256f2b95b8778a19fd1fe497895387586e..5ed52732a5306c9879bf32cb7fa993ddfa1da53c 100644
 --- a/tvosApp/NuvioTVTests/StreamQualityTagsTests.swift
 +++ b/tvosApp/NuvioTVTests/StreamQualityTagsTests.swift
+@@ -210,7 +210,7 @@ final class StreamQualityTagsTests: XCTestCase {
+             url: "https://cdn.example/live-uncached-1080.mkv",
+             name: "1080p WEB-DL",
+             description: "12 GB",
+-            addonName: "Live provider"
++            addonName: "Debridio", isCached: false
+         )
+         let cached1080p = NuvioStream(
+             url: "https://cdn.example/live-cached-1080.mkv",
 @@ -459,23 +459,23 @@ final class StreamQualityTagsTests: XCTestCase {
  
      func testInfuseXCallbacksArePercentEncoded() {
@@ -65035,6 +65094,43 @@ index 6bf7c2256f2b95b8778a19fd1fe497895387586e..1a1dc218a84f7b0914b5418151706cd1
              )?.progress,
              1
          )
+@@ -730,6 +730,9 @@ final class StreamQualityTagsTests: XCTestCase {
+ 
+     func testSubHDOrTicketStreamNeverSavedOrLoadedInLastStreamQualityStore() {
+         let metaId = "test_ticket_\(UUID().uuidString)"
++        let profile = "quality-\(UUID().uuidString)"
++        let store = ProfileSettings.store(for: profile)
++        defer { store.removePersistentDomain(forName: "nuvio.tv.profile.settings.\(profile)") }
+         let ticketStream = NuvioStream(
+             url: "https://aio.example/stream",
+             name: "AIOStreams | ElfHosted · N/A 🎫",
+@@ -737,20 +740,20 @@ final class StreamQualityTagsTests: XCTestCase {
+             addonName: "AIOStreams"
+         )
+         // 1. Trying to save ticket / 0-res stream must be ignored
+-        LastStreamQualityStore.save(metaId: metaId, stream: ticketStream)
+-        XCTAssertNil(LastStreamQualityStore.load(metaId: metaId))
++        LastStreamQualityStore.save(metaId: metaId, stream: ticketStream, profileId: profile)
++        XCTAssertNil(LastStreamQualityStore.load(metaId: metaId, profileId: profile))
+ 
+         // 2. Pre-seed a corrupted 0-resolution entry in UserDefaults directly
+         let key = "nuvio.tv.lastStreamQuality." + metaId
+         let corruptTags = StreamQualityTags(resolution: 0, bingeGroup: "ticket-group")
+         let data = try! JSONEncoder().encode(corruptTags)
+-        ProfileSettings.current.set(data, forKey: key)
+-        XCTAssertNotNil(ProfileSettings.current.data(forKey: key))
++        store.set(data, forKey: key)
++        XCTAssertNotNil(store.data(forKey: key))
+ 
+         // 3. Loading must self-heal by purging the key from UserDefaults and returning nil
+-        let loaded = LastStreamQualityStore.load(metaId: metaId)
++        let loaded = LastStreamQualityStore.load(metaId: metaId, profileId: profile)
+         XCTAssertNil(loaded)
+-        XCTAssertNil(ProfileSettings.current.data(forKey: key))
++        XCTAssertNil(store.data(forKey: key))
+     }
+ 
+     func testTicketStreamCannotOutrankHDStreamsEvenWithBingeMatch() {
 diff --git a/tvosApp/NuvioTVTests/TmdbMetadataLanguageTests.swift b/tvosApp/NuvioTVTests/TmdbMetadataLanguageTests.swift
 index c130acc98cb241c37adf1abb8b0bf3bae04d2d3c..acb8aec3f58a2336c2e3d2f222bfdd793e0a0a27 100644
 --- a/tvosApp/NuvioTVTests/TmdbMetadataLanguageTests.swift
