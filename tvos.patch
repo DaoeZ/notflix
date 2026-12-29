@@ -66043,10 +66043,10 @@ index 9959d6a128d76ce2b57eb9e09f86f5b3a688edee..67c71ba8b7ff1c575769f5de1d899123
          sleep(2)
  
 diff --git a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
-index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..96995aa57557cd6ad47645837795d1fdec226b10 100644
+index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..66a8f6d055328052abe9165a0fc1f9365acaac71 100644
 --- a/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
 +++ b/tvosApp/NuvioTVUITests/TVRemoteInteractions.swift
-@@ -4,6 +4,53 @@ import CoreGraphics
+@@ -4,6 +4,58 @@ import CoreGraphics
  /// Test-only navigation. Never send Select until the requested control has focus.
  @MainActor
  extension XCTestCase {
@@ -66094,13 +66094,18 @@ index eb6f14ed8f7a2454a89500c9c929beb09504dbbe..96995aa57557cd6ad47645837795d1fd
 +    }
 +
 +    func homePosterButtons(_ app: XCUIApplication) -> XCUIElementQuery {
-+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'poster-card-'"))
++        // The Notflix spotlight wraps the native poster button. Only match
++        // title cards, never the billboard or the preview's action buttons.
++        app.buttons.matching(NSPredicate(
++            format: "identifier BEGINSWITH %@ OR identifier BEGINSWITH %@",
++            "poster-card-", "home.poster."
++        ))
 +    }
 +
      func selectTVElement(
          _ element: XCUIElement, in app: XCUIApplication,
          file: StaticString = #filePath, line: UInt = #line
-@@ -91,10 +138,11 @@ extension XCTestCase {
+@@ -91,10 +143,11 @@ extension XCTestCase {
              if target.hasFocus { return true }
              let focused = app.descendants(matching: .any)
                  .matching(NSPredicate(format: "hasFocus == true")).firstMatch
