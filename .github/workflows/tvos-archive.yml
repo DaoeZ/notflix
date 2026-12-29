@@ -1,4 +1,4 @@
-name: tvOS device archive
+name: tvOS simulator checks
 on:
   push:
     branches: [tvos-beta-tests-5]
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [ui, legacy]
+        suite: [unit, ui, legacy]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
@@ -52,7 +52,13 @@ jobs:
           if [[ "$SUITE" == ui ]]; then
             sed -i '' 's/-scheme NuvioTV /-scheme NuvioTV-UI /' scripts/test-tvos.sh
           fi
-          bash scripts/test-tvos.sh > "$RUNNER_TEMP/test.log" 2>&1 || {
+          set --
+          if [[ "$SUITE" == legacy ]]; then
+            for suite in CatalogDecodingTests DetailsViewModelTests PerformanceTests CatalogRepositoryIntegrationTests StreamQualityTagsTests; do
+              set -- "$@" "-only-testing:NuvioTVTests/$suite"
+            done
+          fi
+          bash scripts/test-tvos.sh "$@" > "$RUNNER_TEMP/test.log" 2>&1 || {
             grep -E 'error:|Tests\.test' "$RUNNER_TEMP/test.log" | cut -c1-220 | head -80 || true
             exit 1
           }
