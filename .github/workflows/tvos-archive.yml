@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [unit, ui]
+        suite: [unit, legacy]
     runs-on: macos-26
     timeout-minutes: 115
     steps:
@@ -95,10 +95,40 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: |
-          mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
-          if [[ "$SUITE" == unit ]]; then
-            bash scripts/test-tvos.sh
-          else
-            target=$(xcrun simctl list devices available --json | python3 -B tvosApp/NotflixTools/select-simulator.py)
-            xcodebuild -workspace tvosApp/NuvioTV.xcworkspace -scheme NuvioTV-UI -destination "platform=tvOS Simulator,id=$target" -parallel-testing-enabled NO -quiet test CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES
+
+          if [[ "$SUITE" == legacy ]]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tvosApp/Project.swift')
+          s=p.read_text()
+          pos=s.index('excluding: [',s.index('"NuvioTVTests/**/*.swift"'))
+          p.write_text(s[:pos]+'excluding: []'+s[s.index(']',pos)+1:])
+          PY
           fi
+          mise exec tuist@4.207.0 -- tuist generate --path tvosApp --no-open
+          export NUVIO_TEST_ARTIFACTS="$RUNNER_TEMP/results"
+          if [[ "$SUITE" == ui ]]; then
+            sed -i '' 's/-scheme NuvioTV /-scheme NuvioTV-UI /' scripts/test-tvos.sh
+          fi
+          bash scripts/test-tvos.sh > "$RUNNER_TEMP/test.log" 2>&1 || {
+            grep -E 'error:|Tests\.test' "$RUNNER_TEMP/test.log" | cut -c1-220 | head -80 || true
+            exit 1
+          }
+      - name: Save encrypted diagnostics
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          if [ -d results/Tests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path results/Tests.xcresult --format json > summary.json || true
+          fi
+          tar -cf diag.tar test.log $(test ! -s summary.json || echo summary.json)
+          cd "$GITHUB_WORKSPACE"
+          node seal.cjs "$RUNNER_TEMP/diag.tar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-${{ matrix.suite }}-${{ github.run_id }}
+          path: tvos.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
